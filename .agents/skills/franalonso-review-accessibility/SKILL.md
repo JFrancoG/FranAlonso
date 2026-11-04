@@ -18,9 +18,10 @@ Operate strictly read-only. Do not edit files, change Git, publish, or resolve f
 4. Audit names, roles, values, traits, grouping, headings, actions, order, focus, announcements and errors.
 5. Audit Dynamic Type through AX 5, contrast/color, 44×44 pt project policy, motion/transparency preferences, orientation,
    window sizes, keyboard, gesture alternatives, localization and RTL.
-6. Use Xcode MCP to discover preview overrides and inspect affected screens in supported `Large`, `XXX Large` and
-   `AX 5` variants, including for the functional gate under ADR 0011. Use representative states/appearances; complete
-   the remaining exhaustive matrix for integral validation. Reuse accepted evidence and retest by impact.
+6. Independently inspect the actual Xcode MCP render artifacts for supported `Large`, `XXX Large` and `AX 5` variants,
+   including for the functional gate. Check the revision or working diff, screen, state, appearance and destination.
+   Discover overrides and render missing, affected or inconclusive variants with Xcode MCP. Complete the remaining
+   exhaustive matrix for integral validation.
 7. Separate static, preview, Inspector and manual runtime evidence. Unexecuted VoiceOver, Voice Control, Switch Control,
    keyboard, focus or announcements remain pending.
 8. Do not claim WCAG certification or legal conformity. Audit the project's internal objective and its evidence.

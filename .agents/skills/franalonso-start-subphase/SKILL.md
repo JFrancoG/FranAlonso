@@ -1,11 +1,12 @@
 ---
 name: franalonso-start-subphase
-description: Start a FranAlonso phase or subphase by verifying repository instructions, active specs and ADRs, Git and connector state, baseline evidence, Linear scope, primary sources, alternatives, risks, tests, and independent proposal review. Use before any executable implementation for a new phase, subphase, feature, fix, or chore in this repository.
+description: Prepare the opening proposal for a FranAlonso phase or subphase. Includes the mandatory independent review before executable feature, fix or chore work.
 ---
 
 # Start FranAlonso Subphase
 
-Prepare an auditable proposal; do not implement product code during this skill.
+Use this project workflow for the start gate. If a generic preflight already located the Linear item, branch or baseline,
+reuse that evidence after checking that it still describes the current worktree and scope. Finish at the proposal handoff.
 
 ## Gate
 
@@ -17,7 +18,8 @@ Prepare an auditable proposal; do not implement product code during this skill.
 5. Establish the latest trustworthy build/test/diagnostic baseline without rerunning irrelevant work.
 6. Research only unstable or uncertain technical choices, preferring repository authority and official primary sources.
 7. Write the exact proposal: behavior, files/areas, alternatives, risks, TDD plan, validation and explicit exclusions.
-8. Launch one fresh read-only proposal reviewer. Resolve valid findings before requesting owner approval.
+8. Give one fresh read-only `ios-standards-reviewer` the proposal, exact scope and sources. It applies
+   `$franalonso-review-ios-standards` in proposal mode. Resolve valid findings before requesting owner approval.
 9. Record blockers. Do not treat connector availability, local tests or scaffolding as live-service readiness.
 
 Use [references/gate-output.md](references/gate-output.md) for the compact handoff shape.

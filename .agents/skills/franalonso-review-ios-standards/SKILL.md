@@ -12,7 +12,8 @@ implementation pass is not independent.
 
 1. Read `AGENTS.md`, constitution, active spec, applicable accepted ADRs, `docs/standards/swift-code-policy.md` and the
    exact approval/proposal.
-2. Declare whether this is a pre-implementation proposal review or post-implementation specialist audit.
+2. Declare the gate and identify its input: the proposal before code or the candidate diff after implementation.
+   This project reviewer owns the general iOS verdict for that gate under ADR 0011.
 3. Inspect only the requested diff and directly affected call paths. Preserve pre-existing issues as out of scope unless
    they make the change unsafe.
 4. For a proposal, verify real project state, applicability of primary sources, viable alternatives, risks, reversibility,

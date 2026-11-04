@@ -7,7 +7,7 @@ Then report:
 
 - UI diff and flows audited.
 - Read-only evidence mode: enforced sandbox or matching operational pre/post digest.
-- Preview variants rendered and visually inspected.
+- Preview variants personally inspected, with the artifact references and any variants that needed a fresh render.
 - Criterion register coverage.
 - Static, Inspector and manual assistive-technology evidence separately.
 - Pending validation and residual risks.

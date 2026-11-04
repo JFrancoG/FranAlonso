@@ -31,8 +31,10 @@ classify every conditional criterion instead of silently ignoring it.
   evidence and repeat checks according to impact.
 - Complete the remaining exhaustive matrix, Accessibility Inspector and applicable manual runtime passes for VoiceOver,
   Voice Control, Switch Control or Full Keyboard Access for integral validation. Previews cannot prove these behaviors.
-- Copy the per-screen evidence template from the matrix into `docs/progress/phase-XX.md`.
-- Run the independent `$franalonso-review-accessibility` agent after implementation.
+- Update one evidence record per affected screen or flow using the matrix template. If it lives in
+  `docs/accessibility/evidence/`, link it from `docs/progress/phase-XX.md`.
+- Hand the final diff, render artifacts, variants/states and manual limitations to the closeout coordinator for the
+  independent accessibility audit. Keep the artifacts available for inspection.
 
 ADR 0029 permits deferring the exhaustive/manual matrix and known accessibility defects to a linked issue with an
 owner and recovery after feedback and stabilization of each flow, before the first candidate for real use. Preserve
