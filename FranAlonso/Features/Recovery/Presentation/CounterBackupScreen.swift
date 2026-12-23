@@ -14,6 +14,8 @@ struct CounterBackupScreen: View {
     @AccessibilityFocusState private var failureFocused: Bool
     @AccessibilityFocusState private var exportFocused: Bool
     @AccessibilityFocusState private var importFocused: Bool
+    @AccessibilityFocusState private var automaticFocused: Bool
+    @AccessibilityFocusState private var setupFocused: Bool
 
     var body: some View {
         NavigationStack {
@@ -24,6 +26,8 @@ struct CounterBackupScreen: View {
                             transferPanel(transfer)
                         } else if model.confirmsReplacement {
                             confirmation
+                        } else if let auto = model.automatic, auto.configuring {
+                            automation(auto)
                         } else {
                             overview
                         }
@@ -32,6 +36,22 @@ struct CounterBackupScreen: View {
                     .frame(maxWidth: 560, alignment: .leading)
                     .padding()
                     .frame(maxWidth: .infinity)
+                }
+                .onChange(of: model.automatic?.phase) { _, phase in
+                    guard phase != nil, model.transfer == nil, !model.confirmsReplacement, !model.isBusy else { return }
+                    if phase == .off {
+                        reader.scrollTo("setup")
+                        setupFocused = true
+                    } else {
+                        reader.scrollTo("automatic", anchor: .top)
+                        automaticFocused = true
+                    }
+                }
+                .onAppear {
+                    if model.automatic?.needsAttention == true {
+                        reader.scrollTo("automatic", anchor: .top)
+                        automaticFocused = true
+                    }
                 }
                 .onChange(of: model.transfer?.step) {
                     if let step = model.transfer?.step {
@@ -76,19 +96,13 @@ struct CounterBackupScreen: View {
             }
             .navigationTitle(Text(.recoveryTitle))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Label {
-                            Text(.recoveryClose)
-                        } icon: {
-                            Image(systemName: "xmark")
-                        }
-                        .frame(minWidth: 44, minHeight: 44)
-                    }
-                }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                action(.recoveryClose) { dismiss() }
+                    .frame(maxWidth: 560)
+                    .padding(.horizontal)
+                    .padding(.vertical, 8)
+                    .frame(maxWidth: .infinity)
+                    .background(.background)
             }
         }
         .task(id: model.requestID) {
@@ -132,6 +146,10 @@ struct CounterBackupScreen: View {
         }
         if model.status != .denied {
             controls
+            if let auto = model.automatic {
+                Divider()
+                automation(auto)
+            }
         }
     }
 
@@ -163,6 +181,78 @@ struct CounterBackupScreen: View {
                 .accessibilityFocused($importFocused)
                 .id("import")
         }
+    }
+
+    private func automation(_ auto: CounterAutomaticBackupViewModel) -> some View {
+        @Bindable var auto = auto
+        return VStack(alignment: .leading, spacing: 14) {
+            Text(automaticTitle(auto.phase))
+                .font(.title2.bold())
+                .accessibilityHeading(.h2)
+                .accessibilityFocused($automaticFocused)
+                .id("automatic")
+            if let last = auto.receipt {
+                pointDate(.automaticVerified, last.date)
+                reference(.transferReference, last.reference)
+            }
+            switch auto.phase {
+            case .off:
+                Text(.automaticIntro)
+                action(.automaticBegin, perform: auto.start)
+                    .accessibilityFocused($setupFocused)
+                    .id("setup")
+            case .copy:
+                Text(.automaticCopyHint)
+                action(.transferCopyFolder, perform: auto.choose)
+                action(.recoveryCancel, role: .cancel, perform: auto.stop)
+            case .key, .sameFolder:
+                Text(.automaticKeyHint)
+                action(.automaticActivate, perform: auto.choose)
+                action(.recoveryCancel, role: .cancel, perform: auto.stop)
+            case .active, .checking:
+                action(.automaticStop, perform: auto.stop)
+                Text(.automaticMode)
+                if auto.receipt != nil {
+                    Text(.automaticWarning)
+                }
+            case .failed:
+                Text(.automaticFailure)
+                action(.automaticRetry, perform: auto.retry)
+                action(.automaticStop, perform: auto.stop)
+            case .denied:
+                Text(.recoveryDenied)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .fileImporter(
+            isPresented: $auto.showsPicker,
+            allowedContentTypes: [.folder],
+            allowsMultipleSelection: false,
+            onCompletion: auto.selected,
+            onCancellation: auto.cancelPicker
+        )
+    }
+
+    private func automaticTitle(_ phase: CounterAutomaticBackupViewModel.Phase) -> LocalizedStringResource {
+        switch phase {
+        case .off: .automaticTitle
+        case .copy: .automaticCopy
+        case .key: .automaticKey
+        case .sameFolder: .automaticSeparate
+        case .checking: .automaticChecking
+        case .active: .automaticActive
+        case .failed, .denied: .automaticPause
+        }
+    }
+
+    private func reference(_ label: LocalizedStringResource, _ code: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(label).font(.headline)
+            Text(verbatim: code)
+                .monospaced()
+                .speechSpellsOutCharacters(true)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private func pointDate(_ title: LocalizedStringResource, _ date: Date) -> some View {
@@ -281,13 +371,7 @@ struct CounterBackupScreen: View {
         case .openKey:
             Text(.transferOpenKeyAdvice)
             if let reference = transfer.reference {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(.transferReference).font(.headline)
-                    Text(verbatim: reference)
-                        .monospaced()
-                        .speechSpellsOutCharacters(true)
-                }
-                .accessibilityElement(children: .combine)
+                self.reference(.transferReference, reference)
             }
             action(.transferKeyFile, perform: transfer.choose)
         case .saved:
@@ -296,6 +380,10 @@ struct CounterBackupScreen: View {
             if let review = transfer.review {
                 Text(.transferReviewAdvice)
                 pointDate(.transferDate, review.date)
+                if let code = review.reference {
+                    reference(.automaticReview, code)
+                    Text(.automaticCompare)
+                }
                 metrics(review.report)
                 balances(review.report)
             }
@@ -395,5 +483,25 @@ struct CounterBackupScreen: View {
 
 #Preview("External review", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .previewTransfer(nil))
+}
+
+#Preview("Automatic folders", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .copy))
+}
+
+#Preview("Automatic key", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .key))
+}
+
+#Preview("Automatic verified", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .active))
+}
+
+#Preview("Automatic paused", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .failed))
+}
+
+#Preview("Automatic overlapping", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .sameFolder))
 }
 #endif

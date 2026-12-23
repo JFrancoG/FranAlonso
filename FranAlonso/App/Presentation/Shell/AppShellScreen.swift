@@ -1,3 +1,6 @@
+#if FRANALONSO_AUTH_FIXTURE
+import Accessibility
+#endif
 import SwiftData
 import SwiftUI
 
@@ -7,12 +10,18 @@ struct AppShellScreen: View {
     @State private var viewModel: AppShellViewModel
     let requestSignOut: @MainActor () -> Void
 #if FRANALONSO_AUTH_FIXTURE
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.locale) private var locale
     @AccessibilityFocusState private var backupFocused: Bool
     @FocusState private var backupKeyboardFocused: Bool
 #endif
 
     var body: some View {
         @Bindable var viewModel = viewModel
+#if FRANALONSO_AUTH_FIXTURE
+        let automatic = viewModel.backup?.automatic
+        let checkID = scenePhase == .active ? automatic?.requestID : nil
+#endif
 
         TabView(selection: $viewModel.selectedSection) {
             ForEach(viewModel.sections, id: \.self) { section in
@@ -23,7 +32,6 @@ struct AppShellScreen: View {
                         NavigationStack {
                             content(for: section)
                                 .toolbar {
-                                    signOutToolbar
 #if FRANALONSO_AUTH_FIXTURE
                                     if section == .inventory, let make = dependencies.makeCounterBackup {
                                         ToolbarItem(placement: .topBarLeading) {
@@ -42,6 +50,7 @@ struct AppShellScreen: View {
                                         }
                                     }
 #endif
+                                    signOutToolbar
                                 }
                         }
                     }
@@ -50,6 +59,43 @@ struct AppShellScreen: View {
         }
         .tabViewStyle(.sidebarAdaptable)
 #if FRANALONSO_AUTH_FIXTURE
+        .task(id: checkID) {
+            if let checkID {
+                await automatic?.monitor(checkID)
+            }
+        }
+        .onChange(of: viewModel.backupPause) {
+            if viewModel.takePauseAnnouncement() {
+                var message = LocalizedStringResource.automaticPause
+                message.locale = locale
+                AccessibilityNotification.Announcement(String(localized: message)).post()
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            if automatic?.needsAttention == true, let make = dependencies.makeCounterBackup {
+                Button {
+                    viewModel.reviewAutomaticBackups(using: make)
+                } label: {
+                    Text(.automaticAttention)
+                        .font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.textPrimary)
+                .padding(8)
+                .overlay {
+                    RoundedRectangle(cornerRadius: 16)
+                        .strokeBorder(.textPrimary)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+                .padding(.horizontal)
+                .padding(.vertical, 8)
+                .background(.background)
+            }
+        }
         .sheet(isPresented: $viewModel.showsBackup) {
             backupKeyboardFocused = true
             backupFocused = true
@@ -176,3 +222,23 @@ private extension AppSection {
     AppShellScreen(profile: .counter) {}
         .environment(\.layoutDirection, .rightToLeft)
 }
+
+#if FRANALONSO_AUTH_FIXTURE
+extension AppShellScreen {
+    fileprivate init(previewWith backup: CounterBackupViewModel) {
+        let model = AppShellViewModel(profile: .counter)
+        model.presentBackup { backup }
+        model.showsBackup = false
+        _viewModel = State(initialValue: model)
+        requestSignOut = {}
+    }
+}
+
+#Preview("Automatic backups paused", traits: .modifier(CounterPreviewModifier())) {
+    let backup = CounterBackupViewModel.preview(.idle, automatic: .failed)
+    AppShellScreen(previewWith: backup)
+        .transformEnvironment(\.appDependencies) { dependencies in
+            dependencies.makeCounterBackup = { backup }
+        }
+}
+#endif

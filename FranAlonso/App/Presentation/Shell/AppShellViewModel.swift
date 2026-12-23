@@ -1,3 +1,4 @@
+import Foundation
 import Observation
 import SwiftData
 
@@ -13,6 +14,41 @@ final class AppShellViewModel {
 #if FRANALONSO_AUTH_FIXTURE
     private(set) var backup: CounterBackupViewModel?
     var showsBackup = false
+
+    struct BackupPause: Equatable {
+        enum Location { case outside, blocked, panel }
+        let id: UUID
+        let location: Location
+    }
+
+    private var previousPause: BackupPause?
+    private var handledPauseID: UUID?
+
+    var backupPause: BackupPause? {
+        guard let backup, let id = backup.automatic?.pauseID else { return nil }
+        guard showsBackup else { return BackupPause(id: id, location: .outside) }
+        let busy = backup.transfer != nil || backup.confirmsReplacement || backup.isBusy
+        return BackupPause(id: id, location: busy ? .blocked : .panel)
+    }
+
+    /// The panel focuses an immediately visible pause. Announce a deferred pause once,
+    /// even if a retry and another failure arrive in the same SwiftUI update.
+    func takePauseAnnouncement() -> Bool {
+        let previous = previousPause
+        let current = backupPause
+        previousPause = current
+        guard let current, current.id != handledPauseID, current.location != .blocked else { return false }
+        handledPauseID = current.id
+        return current.location == .outside || previous != nil
+    }
+
+    func reviewAutomaticBackups(
+        using make: @MainActor () -> CounterBackupViewModel?
+    ) {
+        guard backup?.automatic?.needsAttention == true else { return }
+        selectedSection = .inventory
+        presentBackup(using: make)
+    }
 
     /// Keep a point only for the lifetime of this authorized shell, including when its sheet closes.
     func presentBackup(

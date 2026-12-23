@@ -16,6 +16,7 @@ final class CounterBackupViewModel {
     private(set) var confirmsReplacement = false
     private(set) var recovered: CounterBackupReport?
 
+    let automatic: CounterAutomaticBackupViewModel?
     private let importCopy: CounterTransferAction?
     private(set) var transfer: CounterTransferViewModel?
 
@@ -50,10 +51,12 @@ final class CounterBackupViewModel {
 
     init(
         create: @escaping @MainActor () async throws -> CounterBackupPoint,
-        importCopy: CounterTransferAction? = nil
+        importCopy: CounterTransferAction? = nil,
+        automatic: CounterAutomaticBackupViewModel? = nil
     ) {
         self.create = create
         self.importCopy = importCopy
+        self.automatic = automatic
     }
 
     func requestCreation() {
@@ -87,6 +90,7 @@ final class CounterBackupViewModel {
     }
 
     func cancelWork() {
+        automatic?.cancelSetup()
         endTransfer()
         confirmsReplacement = false
         guard isBusy else { return }
@@ -146,13 +150,16 @@ extension CounterBackupViewModel {
         if let action {
             model.transfer = CounterTransferViewModel(action: action)
         } else if let point = model.point {
-            let review = CounterTransferReview(date: point.date, report: point.summary)
+            let review = CounterTransferReview(date: point.date, report: point.summary, reference: "C7A426F8")
             model.transfer = CounterTransferViewModel(action: .review(review))
         }
         return model
     }
 
-    static func preview(_ status: Status) -> CounterBackupViewModel {
+    static func preview(
+        _ status: Status,
+        automatic: CounterAutomaticBackupViewModel.Phase = .off
+    ) -> CounterBackupViewModel {
         let report = CounterBackupReport(
             stock: [
                 .init(
@@ -177,7 +184,8 @@ extension CounterBackupViewModel {
         )
         let model = CounterBackupViewModel(
             create: { point },
-            importCopy: .openCopy { _ in throw CounterBackupFailure.invalid }
+            importCopy: .openCopy { _ in throw CounterBackupFailure.invalid },
+            automatic: .preview(automatic)
         )
         model.status = status
         if status != .idle {

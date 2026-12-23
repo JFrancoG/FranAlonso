@@ -1,0 +1,152 @@
+#if FRANALONSO_AUTH_FIXTURE
+import Foundation
+import Observation
+
+/// Owns the opt-in, folder selection and lifetime of automatic practice copies for one window.
+@MainActor @Observable
+final class CounterAutomaticBackupViewModel {
+    enum Phase { case off, copy, key, checking, active, failed, sameFolder, denied }
+    private let make: @MainActor (URL, URL) -> CounterBackupCheck
+    private var operation: CounterBackupCheck?
+    private var copies: URL?
+    private var awaitingSelection = false
+    private var inFlight = false
+    private(set) var receipt: CounterBackupReceipt?
+    private(set) var pauseID: UUID?
+    private(set) var phase: Phase = .off {
+        didSet {
+            pauseID = needsAttention ? UUID() : nil
+        }
+    }
+    private(set) var requestID: UUID?
+    var showsPicker = false
+
+    init(
+        make: @escaping @MainActor (URL, URL) -> CounterBackupCheck
+    ) {
+        self.make = make
+    }
+
+    static func preview(_ phase: Phase) -> CounterAutomaticBackupViewModel {
+        let model = CounterAutomaticBackupViewModel { _, _ in
+            CounterBackupCheck { throw CounterBackupFailure.invalid }
+        }
+        model.phase = phase
+        if phase == .active || phase == .failed {
+            let date = Date(timeIntervalSince1970: 1_790_640_000)
+            model.receipt = CounterBackupReceipt(date: date, reference: "C7A426F8")
+        }
+        return model
+    }
+
+    var configuring: Bool { phase == .copy || phase == .key || phase == .sameFolder }
+    var needsAttention: Bool { phase == .failed || phase == .denied }
+
+    func start() {
+        guard phase == .off else { return }
+        phase = .copy
+    }
+
+    func choose() {
+        guard configuring, !awaitingSelection else { return }
+        awaitingSelection = true
+        showsPicker = true
+    }
+
+    func cancelPicker() {
+        showsPicker = false
+        awaitingSelection = false
+    }
+
+    func selected(_ result: Result<[URL], any Error>) {
+        guard awaitingSelection, configuring else { return }
+        cancelPicker()
+        guard case let .success(urls) = result, urls.count == 1, let url = urls.first else {
+            stop()
+            phase = .failed
+            return
+        }
+        guard let copies else {
+            self.copies = url
+            phase = .key
+            return
+        }
+        operation = make(copies, url)
+        phase = .checking
+        requestID = UUID()
+    }
+
+    /// The panel is transient. Only unfinished enrollment should disappear with it.
+    func cancelSetup() {
+        if configuring {
+            stop()
+        }
+    }
+
+    func stop() {
+        cancelPicker()
+        requestID = nil
+        operation?.cancel()
+        operation = nil
+        receipt = nil
+        copies = nil
+        phase = .off
+    }
+
+    func retry() {
+        guard phase == .failed else { return }
+        guard operation != nil else {
+            phase = .copy
+            return
+        }
+        phase = .checking
+        requestID = UUID()
+    }
+
+    /// SwiftUI cancels this loop when the scene leaves the foreground. Resume with an immediate check.
+    func monitor(
+        _ id: UUID,
+        pause: @MainActor () async throws -> Void = { try await Task.sleep(for: .seconds(30)) }
+    ) async {
+        while requestID == id, !Task.isCancelled {
+            do {
+                if inFlight {
+                    try await Task.sleep(for: .milliseconds(100))
+                    continue
+                }
+                await check()
+                guard requestID == id, !Task.isCancelled else { return }
+                try await pause()
+            } catch {
+                return
+            }
+        }
+    }
+
+    func check() async {
+        guard let id = requestID, let operation, !inFlight, !Task.isCancelled else { return }
+        inFlight = true
+        defer { inFlight = false }
+        do {
+            let result = try await operation.perform()
+            guard requestID == id, !Task.isCancelled else { return }
+            receipt = result
+            copies = nil
+            phase = .active
+        } catch {
+            guard requestID == id, !Task.isCancelled else { return }
+            requestID = nil
+            switch error {
+            case CounterBackupFailure.denied:
+                stop()
+                phase = .denied
+            case CounterBackupFailure.sameFolder where receipt == nil:
+                self.operation = nil
+                phase = .sameFolder
+            default:
+                phase = .failed
+            }
+        }
+    }
+}
+#endif

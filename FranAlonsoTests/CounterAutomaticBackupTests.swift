@@ -1,0 +1,349 @@
+#if FRANALONSO_AUTH_FIXTURE
+import Foundation
+import SwiftData
+import Testing
+
+@testable import FranAlonso
+
+@MainActor
+@Suite("Automatic counter copies for one foreground window")
+struct CounterAutomaticBackupTests {
+    @Test
+    func copiesOnlyChangesAndReviewsInAnotherSessionWithoutReplacingItsInventory() async throws {
+        try await withFolders { source, model, copies, keys in
+            let auto = try #require(model.automatic)
+            #expect(auto.phase == .off)
+            await auto.check()
+            #expect(try files(copies).isEmpty)
+            configure(auto, copies, keys)
+            await auto.check()
+            let first = try #require(auto.receipt)
+            await auto.check()
+            #expect(auto.receipt == first)
+            #expect(try files(copies).count == 1)
+            #expect(try files(keys).count == 1)
+            try addUnit(in: source)
+            await auto.check()
+            let last = try #require(auto.receipt)
+            #expect(last.reference != first.reference)
+            #expect(try files(copies).count == 2)
+            #expect(try files(keys).count == 2)
+            #expect(model.summary == nil)
+            auto.stop()
+            #expect(auto.receipt == nil)
+            await source.signOut()
+
+            let target = try await DemoTestSession.make(configuration: .counter)
+            defer { target.observation.cancel() }
+            let receiving = try #require(target.composition.dependencies.makeCounterBackup?())
+            receiving.startImport()
+            let transfer = try #require(receiving.transfer)
+            for folder in [copies, keys] {
+                let url = try #require(files(folder).first { $0.lastPathComponent.hasPrefix(last.reference) })
+                transfer.choose()
+                transfer.selected(.success([url]))
+                await transfer.perform()
+            }
+            #expect(transfer.review?.date == last.date)
+            #expect(transfer.review?.reference == last.reference)
+            #expect(transfer.review?.report.stock.map(\.units).sorted() == [2, 9])
+            let context = ModelContext(target.composition.modelContainer)
+            let id = DevelopDemoProductScenario.primaryProductID
+            #expect(try StockLocalDataSource().quantity(for: id, in: context) == 8)
+        }
+    }
+
+    @Test
+    func rejectsOverlappingFoldersBeforeWritingAndStopsAfterSignOut() async throws {
+        try await withFolders { session, model, copies, keys in
+            let auto = try #require(model.automatic)
+            let nested = copies.appending(component: "inside")
+            try FileManager.default.createDirectory(at: nested, withIntermediateDirectories: false)
+            for (one, two) in [(copies, copies), (copies, nested), (nested, copies)] {
+                configure(auto, one, two)
+                await auto.check()
+                #expect(auto.phase == .sameFolder)
+                #expect(try files(copies).map(\.lastPathComponent) == ["inside"])
+                #expect(try files(nested).isEmpty)
+                auto.stop()
+            }
+            configure(auto, copies, keys)
+            await session.signOut()
+            try await session.signIn()
+            await auto.check()
+            #expect(auto.phase == .denied)
+            #expect(try files(keys).isEmpty)
+        }
+    }
+
+    @Test
+    func replacingBothFilesWithAnEquivalentExportDoesNotPassVerification() async throws {
+        try await withFolders { session, model, copies, keys in
+            let auto = try #require(model.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let expected = try #require(auto.receipt)
+            let other = try #require(session.composition.dependencies.makeCounterBackup?()?.automatic)
+            configure(other, copies, keys)
+            await other.check()
+            let foreign = try #require(other.receipt)
+            for folder in [copies, keys] {
+                let paths = try files(folder)
+                let old = try #require(paths.first { $0.lastPathComponent.hasPrefix(expected.reference) })
+                let new = try #require(paths.first { $0.lastPathComponent.hasPrefix(foreign.reference) })
+                try FileManager.default.removeItem(at: old)
+                try FileManager.default.moveItem(at: new, to: old)
+            }
+            await auto.check()
+            #expect(auto.phase == .failed)
+            #expect(auto.receipt == expected)
+            #expect(auto.requestID == nil)
+        }
+    }
+
+    @Test
+    func missingKeyPausesUntilRetryAndReplacedFolderCannotReceiveMoreCopies() async throws {
+        try await withFolders { session, model, copies, keys in
+            let auto = try #require(model.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let first = try #require(auto.receipt)
+            let key = try #require(files(keys).first)
+            let held = keys.appending(component: "held")
+            try FileManager.default.moveItem(at: key, to: held)
+            try addUnit(in: session)
+            await auto.check()
+            #expect(auto.phase == .failed)
+            #expect(auto.receipt == first)
+            try FileManager.default.moveItem(at: held, to: key)
+            await auto.check()
+            #expect(try files(copies).count == 1)
+            auto.retry()
+            await auto.check()
+            #expect(auto.phase == .active)
+            #expect(try files(copies).count == 2)
+            let moved = keys.deletingLastPathComponent().appending(component: "oldKeys")
+            try FileManager.default.moveItem(at: keys, to: moved)
+            try FileManager.default.createDirectory(at: keys, withIntermediateDirectories: false)
+            for url in try files(moved) {
+                try FileManager.default.copyItem(at: url, to: keys.appending(component: url.lastPathComponent))
+            }
+            await auto.check()
+            #expect(auto.phase == .failed)
+        }
+    }
+
+    @Test
+    func pausedNoticeReopensTheAffectedWindowWithoutReplacingItsBackup() async throws {
+        try await withFolders { _, model, copies, keys in
+            let shell = AppShellViewModel(profile: .counter)
+            shell.presentBackup { model }
+            shell.showsBackup = false
+            shell.selectedSection = .history
+            let auto = try #require(model.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let verified = try #require(auto.receipt)
+            let key = try #require(files(keys).first)
+            try FileManager.default.removeItem(at: key)
+            await auto.check()
+            #expect(auto.needsAttention)
+            shell.reviewAutomaticBackups { nil }
+            #expect(shell.selectedSection == .inventory)
+            #expect(shell.showsBackup)
+            #expect(shell.backup === model)
+            #expect(auto.receipt == verified)
+            auto.stop()
+            shell.showsBackup = false
+            shell.selectedSection = .history
+            shell.reviewAutomaticBackups { nil }
+            #expect(shell.selectedSection == .history)
+            #expect(!shell.showsBackup)
+        }
+    }
+
+    @Test
+    func pauseAnnouncementWaitsForManualWorkAndIsNotRepeated() async throws {
+        try await withFolders { _, model, copies, keys in
+            let shell = AppShellViewModel(profile: .counter)
+            shell.presentBackup { model }
+            let auto = try #require(model.automatic)
+            model.requestCreation()
+            await model.perform()
+            configure(auto, copies, keys)
+            await auto.check()
+            let key = try #require(files(keys).first)
+            try FileManager.default.removeItem(at: key)
+
+            model.startImport()
+            model.transfer?.choose()
+            await auto.check()
+            #expect(shell.backupPause?.location == .blocked)
+            #expect(!shell.takePauseAnnouncement())
+            model.transfer?.cancelPicker()
+            #expect(!shell.takePauseAnnouncement())
+            model.endTransfer()
+            #expect(shell.backupPause?.location == .panel)
+            #expect(shell.takePauseAnnouncement())
+            model.requestCreation()
+            #expect(shell.backupPause?.location == .blocked)
+            #expect(!shell.takePauseAnnouncement())
+            model.cancelReplacement()
+            #expect(!shell.takePauseAnnouncement())
+
+            auto.retry()
+            #expect(!shell.takePauseAnnouncement())
+            model.requestCreation()
+            await auto.check()
+            #expect(!shell.takePauseAnnouncement())
+            model.confirmReplacement()
+            #expect(shell.backupPause?.location == .blocked)
+            #expect(!shell.takePauseAnnouncement())
+            await model.perform()
+            #expect(shell.takePauseAnnouncement())
+            #expect(!shell.takePauseAnnouncement())
+
+            auto.retry()
+            #expect(!shell.takePauseAnnouncement())
+            model.startExport()
+            await auto.check()
+            #expect(!shell.takePauseAnnouncement())
+            shell.showsBackup = false
+            #expect(shell.backupPause?.location == .outside)
+            #expect(shell.takePauseAnnouncement())
+            model.cancelWork()
+            #expect(!shell.takePauseAnnouncement())
+
+            shell.reviewAutomaticBackups { nil }
+            #expect(!shell.takePauseAnnouncement())
+            auto.retry()
+            await auto.check()
+            #expect(shell.takePauseAnnouncement())
+            #expect(!shell.takePauseAnnouncement())
+            auto.retry()
+            #expect(!shell.takePauseAnnouncement())
+            await auto.check()
+            #expect(shell.backupPause?.location == .panel)
+            #expect(!shell.takePauseAnnouncement())
+            auto.stop()
+            #expect(shell.backupPause == nil)
+            #expect(!shell.takePauseAnnouncement())
+        }
+    }
+
+    @Test
+    func monitorUsesOneCheckPerTickAndIgnoresCancellationAndLateResults() async throws {
+        var count = 0
+        let now = Date()
+        let auto = CounterAutomaticBackupViewModel { _, _ in
+            CounterBackupCheck {
+                count += 1
+                return CounterBackupReceipt(date: now, reference: "AB12AB12")
+            }
+        }
+        let folder = FileManager.default.temporaryDirectory
+        configure(auto, folder, folder)
+        let id = try #require(auto.requestID)
+        await auto.monitor(id) {
+            if count == 2 {
+                throw CancellationError()
+            }
+        }
+        #expect(count == 2)
+        await auto.monitor(id) {
+            auto.stop()
+        }
+        #expect(count == 3)
+        await auto.monitor(id) {
+            Issue.record("A stopped monitor must not schedule another check")
+        }
+        #expect(count == 3)
+        #expect(auto.receipt == nil)
+
+        weak var owner: CounterAutomaticBackupViewModel?
+        let late = CounterAutomaticBackupViewModel { _, _ in
+            CounterBackupCheck {
+                owner?.stop()
+                return CounterBackupReceipt(date: now, reference: "AB12AB12")
+            }
+        }
+        owner = late
+        configure(late, folder, folder)
+        await late.check()
+        #expect(late.phase == .off)
+        #expect(late.receipt == nil)
+        late.start()
+        late.choose()
+        late.cancelSetup()
+        late.selected(.success([folder]))
+        #expect(late.phase == .off)
+    }
+
+    @Test
+    func interruptedCheckCannotContinueWritingAfterStop() async throws {
+        try await withFolders { session, _, copies, keys in
+            let snapshot = try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa")
+            weak var owner: CounterAutomaticBackupViewModel?
+            var reads = 0
+            let service = CounterBackupService(
+                principal: "qa",
+                authorized: { true },
+                read: {
+                    reads += 1
+                    if reads == 2 {
+                        owner?.stop()
+                    }
+                    return snapshot
+                },
+                makeDestination: { throw CounterBackupFailure.invalid }
+            )
+            let auto = CounterAutomaticBackupViewModel(make: service.automaticCheck)
+            owner = auto
+            configure(auto, copies, keys)
+            await auto.check()
+            #expect(reads == 2)
+            #expect(auto.phase == .off)
+            #expect(try files(copies).isEmpty)
+            #expect(try files(keys).isEmpty)
+        }
+    }
+
+    private func configure(_ auto: CounterAutomaticBackupViewModel, _ copies: URL, _ keys: URL) {
+        auto.start()
+        for folder in [copies, keys] {
+            auto.choose()
+            auto.selected(.success([folder]))
+        }
+    }
+
+    private func files(_ folder: URL) throws -> [URL] {
+        try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+    }
+
+    private func addUnit(in session: DemoTestSession) throws {
+        let movement = try PrepareStockAdjustmentUseCase()(
+            id: StockMovementID(rawValue: viewModelUUID(2221)),
+            productID: DevelopDemoProductScenario.primaryProductID,
+            quantityDelta: 1,
+            reason: "Synthetic receipt",
+            occurredAt: Date(timeIntervalSince1970: 1_790_641_000)
+        )
+        _ = try StockLocalDataSource().append(movement, in: ModelContext(session.composition.modelContainer))
+    }
+
+    private func withFolders(
+        _ run: @MainActor (DemoTestSession, CounterBackupViewModel, URL, URL) async throws -> Void
+    ) async throws {
+        let root = try BillingMaterializationPersistenceFixtures.temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let folders = ["copies", "keys"].map { root.appending(component: $0, directoryHint: .isDirectory) }
+        for folder in folders {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+        }
+        let session = try await DemoTestSession.make(configuration: .counter)
+        defer { session.observation.cancel() }
+        let model = try #require(session.composition.dependencies.makeCounterBackup?())
+        try await run(session, model, folders[0], folders[1])
+    }
+}
+#endif

@@ -67,7 +67,12 @@ struct DevelopDemoComposition {
                     read: { try CounterBackupSnapshot.read(from: container, principal: identity.principalID) },
                     makeDestination: { try .inMemory(for: .franAlonso) }
                 )
-                return CounterBackupViewModel(create: backup.capture, importCopy: backup.importCopy)
+                let automatic = CounterAutomaticBackupViewModel(make: backup.automaticCheck)
+                return CounterBackupViewModel(
+                    create: backup.capture,
+                    importCopy: backup.importCopy,
+                    automatic: automatic
+                )
             }
         }
         return DevelopDemoComposition(

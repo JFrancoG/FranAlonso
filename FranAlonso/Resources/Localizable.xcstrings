@@ -10729,6 +10729,384 @@
         }
       }
     },
+    "automatic.activate" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Elegir carpeta de llaves y activar",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir carpeta de llaves y activar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose key folder and turn on"
+          }
+        }
+      }
+    },
+    "automatic.active" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Copias automáticas activadas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copias automáticas activadas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic backups are on"
+          }
+        }
+      }
+    },
+    "automatic.attention" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Revisar copias automáticas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar copias automáticas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review automatic backups"
+          }
+        }
+      }
+    },
+    "automatic.begin" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Configurar copias automáticas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurar copias automáticas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set up automatic backups"
+          }
+        }
+      }
+    },
+    "automatic.checking" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Comprobando copia automática…",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando copia automática…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking automatic backup…"
+          }
+        }
+      }
+    },
+    "automatic.compare" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Compara esta referencia y la fecha con las del iPad de origen. Una copia anterior también puede abrirse.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compara esta referencia y la fecha con las del iPad de origen. Una copia anterior también puede abrirse."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare the reference and date with those on the original iPad. Earlier backups can also open."
+          }
+        }
+      }
+    },
+    "automatic.copy" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. 1 de 2. Elige la carpeta de copias",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 de 2. Elige la carpeta de copias"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 of 2. Choose the backup folder"
+          }
+        }
+      }
+    },
+    "automatic.copyHint" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Solo para datos inventados. Elige una carpeta protegida fuera de este iPad. Tu proveedor puede sincronizar los archivos.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo para datos inventados. Elige una carpeta protegida fuera de este iPad. Tu proveedor puede sincronizar los archivos."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use only sample data. Choose a protected folder outside this iPad. Your provider may sync these files."
+          }
+        }
+      }
+    },
+    "automatic.failure" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. No se pudo verificar la copia. Revisa las carpetas, el espacio y los permisos. Puede haber archivos incompletos. Reintenta o detén las copias para elegir otras carpetas.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo verificar la copia. Revisa las carpetas, el espacio y los permisos. Puede haber archivos incompletos. Reintenta o detén las copias para elegir otras carpetas."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t verify the backup. Check folders, space and permissions. Some files may be incomplete. Retry or stop backups to choose different folders."
+          }
+        }
+      }
+    },
+    "automatic.intro" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Mientras esta ventana esté activa, se guardarán los cambios en dos carpetas. Tendrás que configurarlas de nuevo al cerrar la ventana o salir de la cuenta.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mientras esta ventana esté activa, se guardarán los cambios en dos carpetas. Tendrás que configurarlas de nuevo al cerrar la ventana o salir de la cuenta."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save changes to two folders while this window is active. Set them up again after closing the window or signing out."
+          }
+        }
+      }
+    },
+    "automatic.key" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. 2 de 2. Separa las llaves",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 de 2. Separa las llaves"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 of 2. Keep the keys separate"
+          }
+        }
+      }
+    },
+    "automatic.keyHint" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Las llaves de prueba se guardan sin cifrar. Elige otro lugar protegido. Al elegirlo, la app hará una primera copia y comprobará los cambios cada 30 segundos y al volver a esta ventana. Se conservan las copias anteriores.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las llaves de prueba se guardan sin cifrar. Elige otro lugar protegido. Al elegirlo, la app hará una primera copia y comprobará los cambios cada 30 segundos y al volver a esta ventana. Se conservan las copias anteriores."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Practice keys are stored unencrypted. Choose another protected location. Selecting it starts the first backup. The app checks for changes every 30 seconds and when you return to this window. Earlier backups are kept."
+          }
+        }
+      }
+    },
+    "automatic.mode" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Se comprueban los cambios cada 30 segundos y al volver a esta ventana. Al detener las copias se conservan los archivos.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se comprueban los cambios cada 30 segundos y al volver a esta ventana. Al detener las copias se conservan los archivos."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes are checked every 30 seconds and when you return to this window. Stopping backups keeps your files."
+          }
+        }
+      }
+    },
+    "automatic.pause" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Copias automáticas en pausa",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copias automáticas en pausa"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic backups paused"
+          }
+        }
+      }
+    },
+    "automatic.retry" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Reintentar",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry"
+          }
+        }
+      }
+    },
+    "automatic.review" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Referencia verificada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Referencia verificada"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verified reference"
+          }
+        }
+      }
+    },
+    "automatic.separate" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Elige otra carpeta. Las dos deben ser distintas y ninguna puede estar dentro de la otra.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige otra carpeta. Las dos deben ser distintas y ninguna puede estar dentro de la otra."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose another folder. They must be different and neither can be inside the other."
+          }
+        }
+      }
+    },
+    "automatic.stop" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Detener copias automáticas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detener copias automáticas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop automatic backups"
+          }
+        }
+      }
+    },
+    "automatic.title" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Copias automáticas de prueba",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copias automáticas de prueba"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic practice backups"
+          }
+        }
+      }
+    },
+    "automatic.verified" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Última copia automática verificada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última copia automática verificada"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last verified automatic backup"
+          }
+        }
+      }
+    },
+    "automatic.warning" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Comprueba en otro iPad que la referencia y la fecha coincidan. Los archivos podrían estar solo en este dispositivo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba en otro iPad que la referencia y la fecha coincidan. Los archivos podrían estar solo en este dispositivo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the reference and date on another iPad. The files might be on this device only."
+          }
+        }
+      }
+    },
     "recovery.back" : {
       "comment" : "Copia temporal del mostrador de prueba. Volver a la copia",
       "extractionState" : "manual",

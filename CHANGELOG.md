@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-23 | ✨ feat(counter): add accessible backup controls
+
 - 2026-12-23 | ✨ feat(recovery): verify automatic demo backups
 
 - 2026-12-23 | ✨ feat(counter): compose inventory and manual checkout
