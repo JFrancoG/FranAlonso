@@ -34,9 +34,27 @@ final class StockAdjustmentViewModel {
     }
 
     let destination: StockAdjustmentDestination
-    var direction: StockAdjustmentDirection = .entry
-    var unitsText = ""
-    var reason = ""
+    var direction: StockAdjustmentDirection = .entry {
+        didSet {
+            if direction != oldValue {
+                dictationRevision = UUID()
+            }
+        }
+    }
+    var unitsText = "" {
+        didSet {
+            if unitsText != oldValue {
+                dictationRevision = UUID()
+            }
+        }
+    }
+    var reason = "" {
+        didSet {
+            if reason != oldValue {
+                dictationRevision = UUID()
+            }
+        }
+    }
     private(set) var loadedProduct: Product?
     private(set) var quantity: Int?
     private(set) var acceptedMovement: StockMovement?
@@ -49,6 +67,7 @@ final class StockAdjustmentViewModel {
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> StockMovementID
     @ObservationIgnored private var pendingMovement: StockMovement?
+    private var dictationRevision = UUID()
     @ObservationIgnored private var operationGeneration = UUID()
     @ObservationIgnored private var balanceGeneration = UUID()
 
@@ -203,5 +222,24 @@ final class StockAdjustmentViewModel {
             return .productNotFound
         }
         return .storageFailure
+    }
+}
+
+extension StockAdjustmentViewModel: FormDictationTarget {
+    var dictationContext: DictationContext? {
+        guard canEdit, pendingMovement == nil, let product = loadedProduct else { return nil }
+        return DictationContext(scope: .stock(product), session: destination.id, revision: dictationRevision)
+    }
+
+    /// Copies reviewed fields only while this exact draft is editable. Does not submit the form.
+    func applyDictation(_ proposal: DictationProposal, to context: DictationContext) -> Bool {
+        guard dictationContext == context else { return false }
+        guard let movement = proposal.movement, proposal.price == nil, proposal.name == nil else { return false }
+        direction = movement.delta > 0 ? .entry : .withdrawal
+        unitsText = String(movement.delta.magnitude)
+        if let reason = proposal.reason {
+            self.reason = reason
+        }
+        return true
     }
 }

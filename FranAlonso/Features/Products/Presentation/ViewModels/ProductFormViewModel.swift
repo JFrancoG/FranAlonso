@@ -32,7 +32,9 @@ final class ProductFormViewModel {
     /// Clears only invalid-name feedback once the user supplies a valid editable name.
     var name = "" {
         didSet {
-            guard name != oldValue, state == .failed(.save, .invalidName),
+            guard name != oldValue else { return }
+            dictationRevision = UUID()
+            guard state == .failed(.save, .invalidName),
                   (try? prepareProfile(name: name)) != nil else { return }
             state = .editing
         }
@@ -46,6 +48,7 @@ final class ProductFormViewModel {
     private let create: SaveOperation
     private let update: SaveOperation
     private let deactivateProduct: DeactivateOperation
+    private var dictationRevision = UUID()
     @ObservationIgnored private var operationGeneration = UUID()
 
     /// Receives App-composed capabilities without retaining a persistent context.
@@ -178,5 +181,20 @@ final class ProductFormViewModel {
 
     private func productError(_ error: any Error) -> ProductError {
         (error as? ProductError) ?? .persistenceUnavailable
+    }
+}
+
+extension ProductFormViewModel: FormDictationTarget {
+    var dictationContext: DictationContext? {
+        guard canEdit, stockAdjustmentDestination == nil else { return nil }
+        return DictationContext(scope: .product, session: destination.id, revision: dictationRevision)
+    }
+
+    /// Copies reviewed fields only while this exact draft is editable. Does not submit the form.
+    func applyDictation(_ proposal: DictationProposal, to context: DictationContext) -> Bool {
+        guard dictationContext == context else { return false }
+        guard let name = proposal.name, proposal.price == nil, proposal.movement == nil else { return false }
+        self.name = name
+        return true
     }
 }
