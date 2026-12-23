@@ -13,6 +13,7 @@ struct CounterBackupScreen: View {
     @AccessibilityFocusState private var transferFocused: CounterTransferViewModel.Step?
     @AccessibilityFocusState private var failureFocused: Bool
     @AccessibilityFocusState private var exportFocused: Bool
+    @AccessibilityFocusState private var lookupFocused: Bool
     @AccessibilityFocusState private var importFocused: Bool
     @AccessibilityFocusState private var automaticFocused: Bool
     @AccessibilityFocusState private var setupFocused: Bool
@@ -21,7 +22,7 @@ struct CounterBackupScreen: View {
         NavigationStack {
             ScrollViewReader { reader in
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: model.status == .idle ? 12 : 20) {
                         if let transfer = model.transfer {
                             transferPanel(transfer)
                         } else if model.confirmsReplacement {
@@ -58,10 +59,14 @@ struct CounterBackupScreen: View {
                         reader.scrollTo(step, anchor: .top)
                         transferFocused = step
                     } else if model.status != .denied {
-                        if model.lastTransferWasExport {
+                        switch model.origin {
+                        case .lookup:
+                            reader.scrollTo("lookup")
+                            lookupFocused = true
+                        case .export:
                             reader.scrollTo("export")
                             exportFocused = true
-                        } else {
+                        case .files:
                             reader.scrollTo("import")
                             importFocused = true
                         }
@@ -176,6 +181,11 @@ struct CounterBackupScreen: View {
                     .id("update")
             } else {
                 action(.recoveryCreate, perform: model.requestCreation)
+            }
+            if model.canLookup {
+                action(.lookupBegin, perform: model.startLookup)
+                    .accessibilityFocused($lookupFocused)
+                    .id("lookup")
             }
             action(.transferImport, perform: model.startImport)
                 .accessibilityFocused($importFocused)
@@ -316,9 +326,7 @@ struct CounterBackupScreen: View {
                 ProgressView().accessibilityHidden(true)
             } else {
                 if let failure = model.failure {
-                    Text(failure == .sameFolder
-                        ? LocalizedStringResource.transferSameFolder
-                        : model.selectsFolder ? .transferWriteFailure : .transferReadFailure)
+                    Text(transferFailure(failure, step: model.step))
                         .font(.headline)
                         .accessibilityFocused($failureFocused)
                         .id("transferFailure")
@@ -344,11 +352,26 @@ struct CounterBackupScreen: View {
         }
     }
 
+    private func transferFailure(
+        _ failure: CounterTransferViewModel.Failure,
+        step: CounterTransferViewModel.Step
+    ) -> LocalizedStringResource {
+        guard failure != .sameFolder else { return .transferSameFolder }
+        switch step {
+        case .copyFolder: return .lookupMissing
+        case .trustedKey: return .lookupInvalid
+        case .saveCopy, .saveKey: return .transferWriteFailure
+        default: return .transferReadFailure
+        }
+    }
+
     private func transferTitle(_ step: CounterTransferViewModel.Step) -> LocalizedStringResource {
         switch step {
         case .saveCopy: .transferSaveCopy
         case .saveKey: .transferSaveKey
         case .saved: .transferSaved
+        case .trustedKey: .lookupKey
+        case .copyFolder: .lookupFolder
         case .openCopy: .transferOpenCopy
         case .openKey: .transferOpenKey
         case .review: .transferReview
@@ -365,6 +388,12 @@ struct CounterBackupScreen: View {
         case .saveKey:
             Text(.transferKeyAdvice)
             action(.transferKeyFolder, perform: transfer.choose)
+        case .trustedKey:
+            Text(.lookupKeyAdvice)
+            action(.lookupSelectKey, perform: transfer.choose)
+        case .copyFolder:
+            Text(.lookupFolderAdvice)
+            action(.lookupFind, perform: transfer.choose)
         case .openCopy:
             Text(.transferOpenAdvice)
             action(.transferCopyFile, perform: transfer.choose)
@@ -503,5 +532,20 @@ struct CounterBackupScreen: View {
 
 #Preview("Automatic overlapping", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .preview(.idle, automatic: .sameFolder))
+}
+
+#Preview("Lookup key", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewTransfer(.trustedKey { _ in throw CounterBackupFailure.invalid }))
+}
+
+#Preview("Lookup folder", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewTransfer(.copyFolder { _ in throw CounterBackupFailure.invalid }))
+}
+
+#Preview("Lookup unavailable", traits: .modifier(CounterPreviewModifier())) {
+    let model = CounterBackupViewModel.previewTransfer(.copyFolder { _ in throw CounterBackupFailure.invalid })
+    let _ = model.transfer?.choose()
+    let _ = model.transfer?.selected(.failure(CounterBackupFailure.invalid))
+    CounterBackupScreen(model: model)
 }
 #endif

@@ -11107,6 +11107,168 @@
         }
       }
     },
+    "lookup.begin" : {
+      "comment" : "Comprobación de copias de ensayo. Buscar copia con la llave",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar copia con la llave"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find backup using a key"
+          }
+        }
+      }
+    },
+    "lookup.find" : {
+      "comment" : "Comprobación de copias de ensayo. Elegir carpeta y buscar copia",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir carpeta y buscar copia"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose folder and find backup"
+          }
+        }
+      }
+    },
+    "lookup.folder" : {
+      "comment" : "Comprobación de copias de ensayo. 2 de 2. Localiza la copia",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 de 2. Localiza la copia"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 of 2. Locate the backup"
+          }
+        }
+      }
+    },
+    "lookup.folderAdvice" : {
+      "comment" : "Comprobación de copias de ensayo. Si ves las llaves, vuelve atrás en Archivos y elige la carpeta de copias. La copia puede ser antigua. El inventario de este iPad seguirá igual.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si ves las llaves, vuelve atrás en Archivos y elige la carpeta de copias. La copia puede ser antigua. El inventario de este iPad seguirá igual."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you see the keys, go back in Files and choose the backup folder. The backup may be old. This iPad’s inventory will stay unchanged."
+          }
+        }
+      }
+    },
+    "lookup.invalid" : {
+      "comment" : "Comprobación de copias de ensayo. No se ha podido leer la llave. Prueba con el archivo de llave guardado por la app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido leer la llave. Prueba con el archivo de llave guardado por la app."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not read the key. Try the key file saved by the app."
+          }
+        }
+      }
+    },
+    "lookup.key" : {
+      "comment" : "Comprobación de copias de ensayo. 1 de 2. Elige la llave de confianza",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 de 2. Elige la llave de confianza"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 of 2. Choose the trusted key"
+          }
+        }
+      }
+    },
+    "lookup.keyAdvice" : {
+      "comment" : "Comprobación de copias de ensayo. Usa la llave de prueba de la versión que quieres consultar. Si dudas de su origen, cancela. No necesitas recordar ningún código.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa la llave de prueba de la versión que quieres consultar. Si dudas de su origen, cancela. No necesitas recordar ningún código."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the practice key for the version you want to review. Cancel if you are unsure where it came from. You do not need to remember a code."
+          }
+        }
+      }
+    },
+    "lookup.missing" : {
+      "comment" : "Comprobación de copias de ensayo. No se ha podido abrir la copia. Revisa la carpeta y la conexión. Si cambió el nombre o es de una demo anterior, cancela y usa «Restaurar desde archivos».",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido abrir la copia. Revisa la carpeta y la conexión. Si cambió el nombre o es de una demo anterior, cancela y usa «Restaurar desde archivos»."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not open the backup. Check the folder and connection. If the file was renamed or is from an earlier demo, cancel and use Restore from files."
+          }
+        }
+      }
+    },
+    "lookup.selectKey" : {
+      "comment" : "Comprobación de copias de ensayo. Elegir archivo de llave",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir archivo de llave"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose key file"
+          }
+        }
+      }
+    },
     "recovery.back" : {
       "comment" : "Copia temporal del mostrador de prueba. Volver a la copia",
       "extractionState" : "manual",

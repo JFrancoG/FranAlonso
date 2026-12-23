@@ -17,20 +17,29 @@ final class CounterBackupViewModel {
     private(set) var recovered: CounterBackupReport?
 
     let automatic: CounterAutomaticBackupViewModel?
+    private let lookupCopy: CounterTransferAction?
     private let importCopy: CounterTransferAction?
     private(set) var transfer: CounterTransferViewModel?
 
-    private(set) var lastTransferWasExport = false
+    enum Origin { case export, files, lookup }
+    private(set) var origin = Origin.files
+    var canLookup: Bool { lookupCopy != nil }
+
+    func startLookup() {
+        guard let lookupCopy, status != .denied, !isBusy, !confirmsReplacement, transfer == nil else { return }
+        origin = .lookup
+        transfer = CounterTransferViewModel(action: lookupCopy)
+    }
 
     func startExport() {
         guard let point, !isBusy, !confirmsReplacement, transfer == nil else { return }
-        lastTransferWasExport = true
+        origin = .export
         transfer = CounterTransferViewModel(action: point.export)
     }
 
     func startImport() {
         guard let importCopy, status != .denied, !isBusy, !confirmsReplacement, transfer == nil else { return }
-        lastTransferWasExport = false
+        origin = .files
         transfer = CounterTransferViewModel(action: importCopy)
     }
 
@@ -52,10 +61,12 @@ final class CounterBackupViewModel {
     init(
         create: @escaping @MainActor () async throws -> CounterBackupPoint,
         importCopy: CounterTransferAction? = nil,
+        lookupCopy: CounterTransferAction? = nil,
         automatic: CounterAutomaticBackupViewModel? = nil
     ) {
         self.create = create
         self.importCopy = importCopy
+        self.lookupCopy = lookupCopy
         self.automatic = automatic
     }
 
@@ -185,6 +196,7 @@ extension CounterBackupViewModel {
         let model = CounterBackupViewModel(
             create: { point },
             importCopy: .openCopy { _ in throw CounterBackupFailure.invalid },
+            lookupCopy: .trustedKey { _ in throw CounterBackupFailure.invalid },
             automatic: .preview(automatic)
         )
         model.status = status

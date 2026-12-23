@@ -5,7 +5,7 @@ import Observation
 /// Owns one two-step file exchange. A cancelled picker keeps the current step for retry.
 @MainActor @Observable
 final class CounterTransferViewModel {
-    enum Step { case saveCopy, saveKey, saved, openCopy, openKey, review, denied }
+    enum Step { case saveCopy, saveKey, saved, openCopy, openKey, trustedKey, copyFolder, review, denied }
     enum Failure { case sameFolder, unavailable }
 
     private var action: CounterTransferAction
@@ -25,6 +25,8 @@ final class CounterTransferViewModel {
         case .saveKey: .saveKey
         case .openCopy: .openCopy
         case .openKey: .openKey
+        case .trustedKey: .trustedKey
+        case .copyFolder: .copyFolder
         case .review: .review
         case .saved: .saved
         case .denied: .denied
@@ -41,7 +43,7 @@ final class CounterTransferViewModel {
         return reference
     }
 
-    var selectsFolder: Bool { step == .saveCopy || step == .saveKey }
+    var selectsFolder: Bool { step == .saveCopy || step == .saveKey || step == .copyFolder }
 
     func choose() {
         guard !awaitingSelection, requestID == nil, step != .denied, step != .review, step != .saved else { return }
@@ -87,6 +89,8 @@ final class CounterTransferViewModel {
             try Task.checkCancellation()
             let next: CounterTransferAction
             switch action {
+            case let .trustedKey(run), let .copyFolder(run):
+                next = try await run(url)
             case let .saveCopy(run), let .saveKey(run), let .openCopy(run), let .openKey(_, run):
                 next = try await run(url)
             case .review, .saved, .denied:

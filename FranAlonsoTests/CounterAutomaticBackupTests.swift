@@ -364,6 +364,93 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    @Test
+    func trustedKeyLocatesOnlyItsCopyAndRejectsRenamedSubstitutesAndLinks() async throws {
+        try await withFolders { session, model, copies, keys in
+            let auto = try #require(model.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let old = try #require(files(copies).first)
+            try addUnit(in: session)
+            await auto.check()
+            let receipt = try #require(auto.receipt)
+            auto.stop()
+            let key = try #require(files(keys).first { $0.lastPathComponent.hasPrefix(receipt.reference) })
+            let renamed = keys.appending(component: "trusted.bin")
+            try FileManager.default.moveItem(at: key, to: renamed)
+            let correct = try #require(files(copies).first { $0.lastPathComponent.hasPrefix(receipt.reference) })
+            let saved = try Data(contentsOf: correct)
+            try Data(contentsOf: old).write(to: correct)
+            let target = try await DemoTestSession.make(configuration: .counter)
+            defer { target.observation.cancel() }
+            let panel = try #require(target.composition.dependencies.makeCounterBackup?())
+            panel.startLookup()
+            let transfer = try #require(panel.transfer)
+            #expect(transfer.step == .trustedKey)
+            await select(renamed, in: transfer)
+            #expect(transfer.step == .copyFolder)
+            #expect(transfer.selectsFolder)
+            transfer.choose()
+            transfer.cancelPicker()
+            #expect(transfer.step == .copyFolder)
+            for folder in [keys, copies] {
+                await select(folder, in: transfer)
+                #expect(transfer.failure == .unavailable)
+                #expect(transfer.review == nil)
+            }
+            try FileManager.default.removeItem(at: correct)
+            let external = keys.appending(component: "other.bin")
+            try saved.write(to: external)
+            try FileManager.default.createSymbolicLink(at: correct, withDestinationURL: external)
+            await select(copies, in: transfer)
+            #expect(transfer.failure == .unavailable)
+            #expect(transfer.review == nil)
+            try FileManager.default.removeItem(at: correct)
+            try saved.write(to: correct)
+            await select(copies, in: transfer)
+            #expect(transfer.review?.reference == receipt.reference)
+            #expect(transfer.review?.date == receipt.date)
+            #expect(transfer.review?.report.stock.map(\.units).sorted() == [2, 9])
+            let context = ModelContext(target.composition.modelContainer)
+            let id = DevelopDemoProductScenario.primaryProductID
+            #expect(try StockLocalDataSource().quantity(for: id, in: context) == 8)
+        }
+    }
+
+    @Test
+    func closingOrChangingSessionRevokesFolderLookup() async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let key = try #require(files(keys).first)
+            auto.stop()
+            for close in [true, false] {
+                panel.startLookup()
+                let transfer = try #require(panel.transfer)
+                await select(key, in: transfer)
+                #expect(transfer.step == .copyFolder)
+                transfer.choose()
+                if close {
+                    panel.cancelWork()
+                } else {
+                    await session.signOut()
+                    try await session.signIn()
+                }
+                transfer.selected(.success([copies]))
+                await transfer.perform()
+                #expect(transfer.step == .denied)
+                #expect(transfer.review == nil)
+            }
+        }
+    }
+
+    private func select(_ url: URL, in transfer: CounterTransferViewModel) async {
+        transfer.choose()
+        transfer.selected(.success([url]))
+        await transfer.perform()
+    }
+
     private func configure(_ auto: CounterAutomaticBackupViewModel, _ copies: URL, _ keys: URL) {
         auto.start()
         for folder in [copies, keys] {

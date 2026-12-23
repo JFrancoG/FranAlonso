@@ -68,6 +68,21 @@ struct CounterBackupService {
         }
     }
 
+    /// The key determines a lookup hint only. Authentication still covers the full checkpoint and principal.
+    var lookupCopy: CounterTransferAction {
+        .trustedKey { key in
+            try requireAccess()
+            let protection = try await CounterTransferFiles.readKey(key, principal: principal)
+            try requireAccess()
+            return .copyFolder { folder in
+                try requireAccess()
+                let archive = try await CounterTransferFiles.locateCopy(in: folder, checkpoint: protection.checkpoint)
+                try requireAccess()
+                return try await .review(reconstruct(archive, using: protection))
+            }
+        }
+    }
+
     private func reconstruct(
         _ archive: Data,
         using protection: ProtectedCounterBackup

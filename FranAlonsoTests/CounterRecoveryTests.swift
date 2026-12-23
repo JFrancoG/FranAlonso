@@ -162,6 +162,12 @@ struct CounterRecoveryTests {
         #expect(review.review?.report == report)
         let checked = try CounterBackupSnapshot.read(from: isolated, principal: first.principalID)
         #expect(checked == logical)
+        try await verifyKeyLookup(
+            service: service,
+            folders: (copyFolder, keyFolder),
+            receipt: automatic,
+            expected: logical
+        )
 #endif
         #expect(await remote.documentCount == 2)
         for delivery in [first, recovered] {
@@ -174,6 +180,43 @@ struct CounterRecoveryTests {
         #expect(await ticket.renderer.calls == 1)
         #expect(await invoice.renderer.calls == 1)
     }
+
+#if FRANALONSO_AUTH_FIXTURE
+    private func verifyKeyLookup(
+        service: CounterBackupService,
+        folders: (copies: URL, keys: URL),
+        receipt: CounterBackupReceipt,
+        expected: CounterBackupSnapshot
+    ) async throws {
+        let keys = try FileManager.default.contentsOfDirectory(at: folders.keys, includingPropertiesForKeys: nil)
+        let key = try #require(keys.first { $0.lastPathComponent.hasPrefix(receipt.reference) })
+        for principal in ["foreign", service.principal] {
+            let store = try ModelContainer.inMemory(for: .franAlonso)
+            let reader = CounterBackupService(
+                principal: principal,
+                authorized: { true },
+                read: { throw CounterBackupFailure.invalid },
+                makeDestination: { store }
+            )
+            let transfer = CounterTransferViewModel(action: reader.lookupCopy)
+            for url in [key, folders.copies] {
+                transfer.choose()
+                transfer.selected(.success([url]))
+                await transfer.perform()
+            }
+            let image = try CounterBackupSnapshot.read(from: store, principal: principal)
+            if principal == service.principal {
+                #expect(transfer.review?.date == receipt.date)
+                #expect(transfer.review?.reference == receipt.reference)
+                #expect(image == expected)
+            } else {
+                #expect(transfer.review == nil)
+                #expect(transfer.failure == .unavailable)
+                #expect(image.sales.isEmpty && image.products.isEmpty && image.deliveries.isEmpty)
+            }
+        }
+    }
+#endif
 
     private func expectedGroups(for product: Product) throws -> [CatalogueCategory] {
         let shampooID = viewModelUUID(2050)

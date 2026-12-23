@@ -71,6 +71,7 @@ struct DevelopDemoComposition {
                 return CounterBackupViewModel(
                     create: backup.capture,
                     importCopy: backup.importCopy,
+                    lookupCopy: backup.lookupCopy,
                     automatic: automatic
                 )
             }

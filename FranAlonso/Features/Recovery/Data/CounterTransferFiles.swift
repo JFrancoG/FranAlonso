@@ -80,6 +80,16 @@ struct CounterTransferFiles {
         try decodeArchive(url).data
     }
 
+    /// Address a single archive from the selected credential without enumerating any directory.
+    @concurrent
+    static func locateCopy(in folder: URL, checkpoint: UUID) async throws -> Data {
+        try access(folder) {
+            _ = try directory(folder)
+            let filename = String(checkpoint.uuidString.prefix(8)) + copySuffix
+            return try decodeArchive(folder.appending(component: filename)).data
+        }
+    }
+
     /// Reacquire the original folder grants for the read-back, never a persisted bookmark.
     @concurrent
     func readBack(
