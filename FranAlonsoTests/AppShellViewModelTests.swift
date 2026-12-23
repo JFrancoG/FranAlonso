@@ -4,9 +4,9 @@ import Testing
 @Suite("App shell view model")
 @MainActor
 struct AppShellViewModelTests {
-    @Test("Starts in the Workday section")
+    @Test("The integrated application starts in Workday")
     func startsInWorkdaySection() {
-        let viewModel = AppShellViewModel()
+        let viewModel = AppShellViewModel(profile: .integrated)
 
         #expect(viewModel.selectedSection == .workday)
     }

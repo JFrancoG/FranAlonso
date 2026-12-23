@@ -16,21 +16,20 @@ struct WorkdayScreen<Repository: BillingDocumentReservationRepository>: View {
     @State private var viewModel: WorkdayViewModel
 
     var body: some View {
-        WorkdayContent(
-            state: viewModel.state,
-            clientNames: viewModel.clientDisplayNames,
-            focusedSale: $focusedSale,
-            onSelect: openSale,
-            onRetry: { observationRequestID = UUID() }
-        )
-        .navigationTitle(Text("sales.workday.title"))
+        // Keep the observation task attached while loading is replaced by the counter list.
+        ZStack {
+            content
+        }
+        .navigationTitle(Text(viewModel.navigationTitle))
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Button(action: beginCreating) {
-                    Label("sales.workday.create", systemImage: "plus")
-                        .frame(minWidth: 44, minHeight: 44)
+            if !viewModel.isCounter {
+                ToolbarItem(placement: .primaryAction) {
+                    Button(action: beginCreating) {
+                        Label("sales.workday.create", systemImage: "plus")
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .accessibilityFocused($createIsFocused)
                 }
-                .accessibilityFocused($createIsFocused)
             }
         }
         .sheet(item: destination, onDismiss: restoreFocus) { destination in
@@ -41,7 +40,7 @@ struct WorkdayScreen<Repository: BillingDocumentReservationRepository>: View {
                 makeDiscount: makeDiscount,
                 makeBilling: makeBilling
             )
-                .id(destination.id)
+            .id(destination.id)
         }
         .task(id: observationRequestID) {
             await viewModel.load()
@@ -51,8 +50,31 @@ struct WorkdayScreen<Repository: BillingDocumentReservationRepository>: View {
         }
         .onChange(of: viewModel.state) { _, state in
             if state == .failed {
-                announce("sales.workday.error.title")
+                announce(viewModel.errorTitle)
             }
+        }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        if let sections = viewModel.checkoutSections {
+            CheckoutSalesList(
+                sections: sections,
+                focusedSale: $focusedSale,
+                createIsFocused: $createIsFocused,
+                onCreate: beginCreating,
+                onSelect: openSale
+            )
+        } else {
+            WorkdayContent(
+                state: viewModel.state,
+                clientNames: viewModel.clientDisplayNames,
+                focusedSale: $focusedSale,
+                onSelect: openSale,
+                onRetry: { observationRequestID = UUID() },
+                loadingTitle: viewModel.loadingTitle,
+                errorTitle: viewModel.errorTitle
+            )
         }
     }
 
@@ -117,6 +139,19 @@ extension WorkdayScreen {
 }
 
 #Preview("Workday", traits: .modifier(SalesPreviewModifier())) {
+    @Previewable @Environment(\.appDependencies) var dependencies
+    NavigationStack {
+        WorkdayScreen(
+            makeViewModel: dependencies.makeWorkday,
+            makeSaleDraft: dependencies.makeSaleDraft,
+            makeServicePicker: dependencies.makeSaleServicePicker,
+            makeDiscount: dependencies.makeSaleDiscount,
+            makeBilling: dependencies.makeBilling
+        )
+    }
+}
+
+#Preview("Empty checkout", traits: .modifier(CounterPreviewModifier())) {
     @Previewable @Environment(\.appDependencies) var dependencies
     NavigationStack {
         WorkdayScreen(

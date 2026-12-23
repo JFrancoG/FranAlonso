@@ -8,7 +8,8 @@ struct ApplicationLaunchPlanTests {
         arguments: [
             ("--franalonso-demo-clients", DevelopDemoComposition.Configuration.clients),
             ("--franalonso-demo-clients-response-lost", .clientsResponseLost),
-            ("--franalonso-demo-workday", .workday)
+            ("--franalonso-demo-workday", .workday),
+            ("--franalonso-demo-counter", .counter)
         ]
     )
     func `an exact Develop gate selects the requested demo`(
@@ -24,7 +25,7 @@ struct ApplicationLaunchPlanTests {
         #expect(plan == .demo(configuration))
     }
 
-    @Test(arguments: [DevelopDemoComposition.Configuration.clients, .clientsResponseLost, .workday])
+    @Test(arguments: [DevelopDemoComposition.Configuration.clients, .clientsResponseLost, .workday, .counter])
     @MainActor
     func `a demo route invokes only its own composition factory`(
         configuration: DevelopDemoComposition.Configuration
@@ -269,6 +270,8 @@ struct ApplicationLaunchPlanTests {
     @Test(
         arguments: [
             ["--franalonso-demo-unknown"],
+            ["--franalonso-demo-counter", "--franalonso-demo-counter"],
+            ["--franalonso-demo-counter", "--franalonso-demo-workday"],
             ["--franalonso-demo-clients", "--franalonso-demo-clients"],
             ["--franalonso-demo-clients-response-lost", "--franalonso-demo-clients-response-lost"],
             ["--franalonso-demo-clients", "--franalonso-demo-clients-response-lost"],

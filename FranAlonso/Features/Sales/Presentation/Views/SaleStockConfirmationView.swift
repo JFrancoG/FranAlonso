@@ -5,13 +5,19 @@ struct SaleStockConfirmationView: View {
     let onContinue: @MainActor () -> Void
     let onCancel: @MainActor () -> Void
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text(confirmation.stockUnavailable ? LocalizedStringResource("sales.stock.confirm.unknown") :
-                        LocalizedStringResource("sales.stock.confirm.message"))
-                        .fixedSize(horizontal: false, vertical: true)
+                    if let review = confirmation.review {
+                        summary(review)
+                    }
+                    if let message = confirmation.stockMessage {
+                        Text(message)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     ForEach(confirmation.warnings) { warning in
                         Text(warning.serviceName).font(.headline).fixedSize(horizontal: false, vertical: true)
                         SaleStockWarningView(
@@ -30,7 +36,7 @@ struct SaleStockConfirmationView: View {
                 }
                 .padding()
             }
-            .navigationTitle(Text("sales.stock.confirm.title"))
+            .navigationTitle(Text(confirmation.title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -40,6 +46,40 @@ struct SaleStockConfirmationView: View {
                 }
             }
         }
+    }
+
+    private func summary(_ review: SaleStockConfirmation.PaymentReview) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            ForEach(review.lines) { line in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(.checkoutItem(line.quantity, line.serviceName))
+                        .font(.headline)
+                    Text(.checkoutUnit(line.unitPrice.amount.formatted(
+                        .currency(code: line.unitPrice.currency.rawValue).locale(locale)
+                    )))
+                    Text(line.linkedProductID == nil ? LocalizedStringResource("checkout.service") :
+                        LocalizedStringResource("checkout.product"))
+                        .font(.subheadline)
+                }
+                .accessibilityElement(children: .combine)
+            }
+            Divider()
+            VStack(alignment: .leading, spacing: 4) {
+                Text("sales.totals.total").font(.headline)
+                Text(review.total.amount, format: .currency(code: review.total.currency.rawValue).locale(locale))
+                    .font(.title.bold())
+            }
+            .accessibilityElement(children: .combine)
+            Text(review.methodTitle).font(.headline)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+#Preview("Counter card review", traits: .modifier(CheckoutPreviewModifier())) {
+    @Previewable @Environment(\.checkoutPreview) var sample
+    if let sample {
+        SaleStockConfirmationView(confirmation: sample.review, onContinue: {}, onCancel: {})
     }
 }
 

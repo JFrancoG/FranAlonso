@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SaleServicePickerContent: View {
+    var retryCategorySearch: CatalogueCategoryStore.Retry? = nil
     let state: ServicePickerViewModel.State
     let visibleServices: [Service]
     let hasNoSearchResults: Bool
@@ -137,6 +138,9 @@ struct SaleServicePickerContent: View {
                 Text("sales.services.empty.message")
             }
         case .content:
+            if let retryCategorySearch {
+                CategorySearchNotice(retry: retryCategorySearch)
+            }
             if hasNoSearchResults {
                 Section {
                     Text(.servicesListSearchEmptyTitle)

@@ -50,7 +50,7 @@ struct DevelopDemoBanner: View {
 #Preview("Shell framing", traits: .modifier(AppPreviewModifier())) {
     VStack(spacing: 0) {
         DevelopDemoBanner(simulatesResponseLoss: false)
-        AppShellScreen(requestSignOut: {})
+        AppShellScreen(profile: .integrated) {}
     }
 }
 
@@ -73,7 +73,7 @@ struct DevelopDemoBanner: View {
 #Preview("Historical shell framing", traits: .modifier(SalesHistoryPreviewModifier())) {
     VStack(spacing: 0) {
         DevelopDemoBanner(simulatesResponseLoss: false, includesHistoricalSamples: true)
-        AppShellScreen(requestSignOut: {})
+        AppShellScreen(profile: .integrated) {}
     }
 }
 #endif

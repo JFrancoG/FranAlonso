@@ -5,6 +5,30 @@ import Testing
 @Suite("Billing selection form")
 @MainActor
 struct BillingSelectionViewModelTests {
+    @Test
+    func `only switching to ticket clears the invoice draft without preparing a document`() async throws {
+        let repository = BillingPresentationRepository()
+        let model = BillingViewModel(
+            sale: try viewModelSale(stage: .awaitingDocument),
+            reserve: ReserveBillingDocumentUseCase(repository: repository)
+        )
+        model.selectKind(.invoice)
+        populateBillingForm(model)
+        model.selectKind(.invoice)
+        for field in BillingFiscalField.allCases {
+            #expect(!model.fieldValue(field).isEmpty)
+        }
+        model.selectKind(.ticket)
+        #expect(model.selectedKind == .ticket)
+        model.selectKind(.invoice)
+        #expect(model.selectedKind == .invoice)
+        for field in BillingFiscalField.allCases {
+            #expect(model.fieldValue(field).isEmpty)
+        }
+        #expect(model.request == nil)
+        #expect(await repository.received.isEmpty)
+    }
+
     @Test(arguments: [true, false])
     func `a late accepted prefill reconciles validation only when the draft changes`(
         _ changesInput: Bool

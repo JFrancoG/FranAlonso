@@ -10,6 +10,52 @@ import Testing
 
 @Suite("Application dependency composition")
 struct AppDependenciesTests {
+    @MainActor
+    @Test(arguments: [AppShellProfile.counter, .integrated])
+    func profileControlsHistoricalClientReads(_ profile: AppShellProfile) async throws {
+        let clientID = ClientID(rawValue: viewModelUUID(991))
+        let sale = try viewModelSale(stage: .awaitingDocument, clientID: clientID)
+        let closed = try viewModelSale(index: 2, stage: .closed, clientID: clientID)
+        let clients = CompositionClientRepositoryFake(clients: [])
+        let products = CompositionProductRepositoryFake(products: [])
+        let services = CompositionServiceRepositoryFake(services: [])
+        let dependencies = AppDependencies(
+            clientRepository: clients,
+            makeClientForm: AppDependencies.readOnlyClientFormFactory(repository: clients),
+            productRepository: products,
+            makeProductForm: AppDependencies.readOnlyProductFormFactory(repository: products),
+            makeStockAdjustment: AppDependencies.readOnlyStockAdjustmentFactory(productRepository: products),
+            serviceRepository: services,
+            makeServiceForm: AppDependencies.readOnlyServiceFormFactory(
+                repository: services,
+                productRepository: products
+            ),
+            saleRepository: InMemorySaleRepository(sales: [sale, closed]),
+            analyticsDataSource: CompositionAnalyticsDataSourceSpy(),
+            crashDataSource: CompositionCrashDataSourceSpy(),
+            shellProfile: profile
+        )
+        let workday = dependencies.makeWorkday()
+        await workday.load()
+        await workday.resolveClientNames()
+        let history = dependencies.makeSalesHistory()
+        await history.load()
+        await history.resolveClientNames()
+        let detail = dependencies.makeSaleDetail(SaleDetailDestination(id: viewModelUUID(992), saleID: closed.id))
+        await detail.load()
+        await detail.resolveClientName()
+        let destination = SaleDraftDestination(id: viewModelUUID(993), saleID: sale.id, mode: .operate)
+        let draft = dependencies.makeSaleDraft(destination)
+        _ = try await draft.load()
+        await draft.resolveClientName()
+        #expect(draft.sale?.clientID == clientID)
+        draft.presentBilling()
+        let billing = dependencies.makeBilling(draft, try #require(draft.billingDestination))
+        billing.selectKind(.invoice)
+        await billing.loadRecipient()
+        #expect(await clients.lookupCount == (profile == .counter ? 0 : 5))
+    }
+
 #if FRANALONSO_AUTH_FIXTURE
     @Test("Local composition accepts payment and publishes a pending document sale")
     @MainActor
@@ -343,7 +389,12 @@ struct AppDependenciesTests {
 
 private actor CompositionClientRepositoryFake: ClientRepository {
 
-    func client(id: ClientID) async throws -> Client? { throw ClientError.persistenceUnavailable }
+    private(set) var lookupCount = 0
+
+    func client(id: ClientID) async throws -> Client? {
+        lookupCount += 1
+        throw ClientError.persistenceUnavailable
+    }
 
     func createClient(id: ClientID, profile: ClientProfile) async throws -> Client {
         throw ClientError.persistenceUnavailable

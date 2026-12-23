@@ -2,12 +2,13 @@ import SwiftUI
 
 struct BillingPreparedContent: View {
     let request: BillingDocumentRequest
+    var message: LocalizedStringResource = "billing.prepared.message"
 
     var body: some View {
         Section {
             Text(request.kind.localizedTitle)
                 .font(.headline)
-            Text("billing.prepared.message")
+            Text(message)
                 .fixedSize(horizontal: false, vertical: true)
         } header: {
             Text("billing.prepared.title")

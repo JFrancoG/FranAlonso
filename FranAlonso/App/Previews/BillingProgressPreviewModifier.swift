@@ -6,6 +6,11 @@ import SwiftUI
 struct BillingProgressPreviewModifier: PreviewModifier {
     enum Stage: CaseIterable {
         case recovery, pending, generating, closable, accepted, choosingFamily
+        case counterInvoice, counterSaved, counterFailure
+
+        var isCounter: Bool {
+            self == .counterInvoice || self == .counterSaved || self == .counterFailure
+        }
     }
 
     struct Scenario {
@@ -31,6 +36,11 @@ struct BillingProgressPreviewModifier: PreviewModifier {
         if let scenario = context.scenarios[stage] {
             content
                 .modelContainer(scenario.container)
+                .environment(\.appDependencies, AppDependencies.preview(
+                    modelContainer: scenario.container,
+                    profile: stage.isCounter ? .counter : .integrated,
+                    formDictation: stage == .counterInvoice ? FormDictationPreview.samples : nil
+                ))
                 .environment(\.billingProgressPreviewModel, scenario.model)
         }
     }
@@ -52,7 +62,13 @@ struct BillingProgressPreviewModifier: PreviewModifier {
             }
         }
         let local = DefaultBillingDocumentLocalRepository(
-            persistence: BillingDocumentPersistenceActor(modelContainer: container),
+            persistence: BillingDocumentPersistenceActor(
+                modelContainer: container,
+                saveChanges: { context in
+                    guard stage != .counterFailure else { throw BillingDocumentPersistenceError.persistenceUnavailable }
+                    try context.save()
+                }
+            ),
             access: access
         )
         let reserve = ReserveBillingDocumentUseCase(repository: UnavailableBillingDocumentReservationRepository())
@@ -77,9 +93,20 @@ struct BillingProgressPreviewModifier: PreviewModifier {
                 return accepted
             },
             now: { Date(timeIntervalSince1970: 1_790_002_000) },
-            isDemonstration: true
+            isDemonstration: !stage.isCounter,
+            preparationOnly: stage.isCounter
         )
-        if stage == .recovery {
+        if stage == .counterInvoice || stage == .counterFailure {
+            try await model.load()
+            model.selectKind(.invoice)
+            for field in BillingFiscalField.allCases {
+                model.updateField(field, value: BillingPreviewFixtures.standard.input[field])
+            }
+            if stage == .counterFailure {
+                model.requestPreparation()
+                await model.performRequestedOperation(in: container.mainContext)
+            }
+        } else if stage == .recovery {
             model.requestLoad()
             await model.performRequestedOperation(in: container.mainContext)
         } else {
@@ -100,7 +127,7 @@ struct BillingProgressPreviewModifier: PreviewModifier {
                     reason: .unavailable,
                     attempt: nil
                 )
-            } else {
+            } else if stage != .counterSaved {
                 let document = try BillingDocument.numbered(
                     request: request,
                     number: BillingDocumentNumber(series: .invoice, value: 950_001),
@@ -120,7 +147,7 @@ struct BillingProgressPreviewModifier: PreviewModifier {
     }
 }
 
-private struct BillingPreviewSignatureRepository: BillingBusinessSignatureRepository {
+struct BillingPreviewSignatureRepository: BillingBusinessSignatureRepository {
     func loadSignature() async throws -> Data? { nil }
     func importSignature(_ data: Data) async throws { throw BillingAssetError.unauthorized }
 }

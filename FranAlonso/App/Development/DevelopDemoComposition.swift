@@ -7,6 +7,7 @@ struct DevelopDemoComposition {
         case clients
         case clientsResponseLost
         case workday
+        case counter
     }
 
     let applicationComposition: ApplicationComposition
@@ -19,7 +20,9 @@ struct DevelopDemoComposition {
     @MainActor
     static func make(configuration: Configuration) throws -> DevelopDemoComposition {
         let container = try ModelContainer.inMemory(for: Schema.franAlonso)
-        try DevelopDemoScenario.clients.seed(in: container)
+        if configuration != .counter {
+            try DevelopDemoScenario.clients.seed(in: container)
+        }
         try DevelopDemoProductScenario.seed(in: container)
         try DevelopDemoServiceScenario.seed(in: container)
         if configuration == .workday {
@@ -43,8 +46,9 @@ struct DevelopDemoComposition {
                 authorizer: DevelopAuthenticationFixture.localPrincipalAuthorizer()
             )
         )
-        let dependencies = AppDependencies.local(
+        var dependencies = AppDependencies.local(
             modelContainer: container,
+            profile: configuration == .counter ? .counter : .integrated,
             analyticsDataSource: DemoAnalyticsDataSource(),
             crashDataSource: DemoCrashDataSource(),
             authenticationRoot: root,
@@ -54,6 +58,18 @@ struct DevelopDemoComposition {
             billingStorage: InMemoryBillingDocumentPDFStorageRepository(),
             billingComposer: DevelopDemoBillingPDFComposer()
         )
+        if configuration == .counter {
+            dependencies.makeCounterBackup = { [weak root] in
+                guard let root, let identity = root.protectedAccessIdentity else { return nil }
+                let backup = CounterBackupService(
+                    principal: identity.principalID,
+                    authorized: { [weak root] in root?.protectedAccessIdentity == identity },
+                    read: { try CounterBackupSnapshot.read(from: container, principal: identity.principalID) },
+                    makeDestination: { try .inMemory(for: .franAlonso) }
+                )
+                return CounterBackupViewModel(create: backup.capture, importCopy: backup.importCopy)
+            }
+        }
         return DevelopDemoComposition(
             applicationComposition: ApplicationComposition(
                 modelContainer: container,

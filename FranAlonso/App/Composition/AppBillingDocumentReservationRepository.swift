@@ -7,6 +7,15 @@ enum AppBillingDocumentReservationRepository: BillingDocumentReservationReposito
     case demonstration(DevelopDemoBillingReservationRepository)
 #endif
 
+    var preparationOnly: Bool {
+        switch self {
+        case .unavailable: true
+#if FRANALONSO_AUTH_FIXTURE
+        case .demonstration: false
+#endif
+        }
+    }
+
     var isDemonstration: Bool {
         switch self {
         case .unavailable: false

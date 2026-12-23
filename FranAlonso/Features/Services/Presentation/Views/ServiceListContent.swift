@@ -2,6 +2,7 @@ import Foundation
 import SwiftUI
 
 struct ServiceListContent: View {
+    var retryCategorySearch: CatalogueCategoryStore.Retry? = nil
     let state: ServiceListViewModel.State
     let visibleServices: [Service]
     let hasNoSearchResults: Bool
@@ -26,9 +27,14 @@ struct ServiceListContent: View {
                     message: .servicesListSearchEmptyMessage
                 )
             } else {
-                List(visibleServices) { service in
-                    ServiceRow(service: service) {
-                        onSelect(service.id)
+                List {
+                    if let retryCategorySearch {
+                        CategorySearchNotice(retry: retryCategorySearch)
+                    }
+                    ForEach(visibleServices) { service in
+                        ServiceRow(service: service) {
+                            onSelect(service.id)
+                        }
                     }
                 }
             }

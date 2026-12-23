@@ -193,7 +193,15 @@ final class SaleDraftStore {
     /// Accepts an appended captured line without merging repeated services.
     /// - Throws: Session, Domain/calculation or local acceptance errors; prior accepted content remains on failure.
     func addLine(_ line: SaleLine) async throws -> Sale {
-        try await edit { try editingPolicy.adding(line, to: $0) }
+        try await addLines([line])
+    }
+
+    /// Builds the whole selection before one calculation and one repository acceptance.
+    func addLines(_ lines: [SaleLine]) async throws -> Sale {
+        guard !lines.isEmpty else { throw SaleServiceSelectionError.unavailable }
+        return try await edit { draft in
+            try lines.reduce(draft) { try editingPolicy.adding($1, to: $0) }
+        }
     }
 
     /// Accepts removal by stable line identity; a missing line is rejected.

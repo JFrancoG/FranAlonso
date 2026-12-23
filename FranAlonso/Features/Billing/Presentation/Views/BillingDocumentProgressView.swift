@@ -23,7 +23,7 @@ struct BillingDocumentProgressView<Repository: BillingDocumentReservationReposit
                 Text("billing.document.error.title")
                     .font(.headline)
                     .accessibilityAddTraits(.isHeader)
-                Text("billing.document.error.message")
+                Text(viewModel.operationErrorMessage)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if viewModel.recoveryFailed, !viewModel.requiresDocumentSelection {
@@ -34,14 +34,16 @@ struct BillingDocumentProgressView<Repository: BillingDocumentReservationReposit
                         .frame(minHeight: 44)
                 }
                 .disabled(viewModel.isWorking)
-            } else if viewModel.delivery != nil, viewModel.closedSale == nil {
-                Button {
-                    viewModel.requestGeneration()
-                } label: {
-                    Text(viewModel.generationActionTitle)
-                        .frame(minHeight: 44)
+            } else if viewModel.showsDeliveryActions {
+                if !viewModel.preparationOnly {
+                    Button {
+                        viewModel.requestGeneration()
+                    } label: {
+                        Text(viewModel.generationActionTitle)
+                            .frame(minHeight: 44)
+                    }
+                    .disabled(!viewModel.canGenerate)
                 }
-                .disabled(!viewModel.canGenerate)
                 Button {
                     viewModel.requestSaleClosure()
                 } label: {

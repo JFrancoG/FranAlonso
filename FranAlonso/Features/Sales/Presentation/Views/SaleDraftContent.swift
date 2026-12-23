@@ -25,6 +25,9 @@ struct SaleDraftContent: View {
         Form {
             errorSection
             if let sale = viewModel.sale {
+                if viewModel.prioritizesCheckout {
+                    workflow
+                }
                 clientSection(sale)
                 linesSection(sale)
                 SaleGlobalDiscountSection(
@@ -37,16 +40,8 @@ struct SaleDraftContent: View {
                 if let calculation = viewModel.calculation {
                     SaleTotalsSection(calculation: calculation)
                 }
-                if let paymentIsFocused {
-                    SaleWorkflowSection(
-                        viewModel: viewModel,
-                        isWorking: isWorking,
-                        onAdvance: onAdvance,
-                        onPayment: onPayment,
-                        paymentIsFocused: paymentIsFocused,
-                        onSelectBilling: onSelectBilling,
-                        billingIsFocused: billingIsFocused
-                    )
+                if !viewModel.prioritizesCheckout {
+                    workflow
                 }
             } else if viewModel.canCreate {
                 Section {
@@ -62,17 +57,37 @@ struct SaleDraftContent: View {
     }
 
     @ViewBuilder
+    private var workflow: some View {
+        if let paymentIsFocused {
+            SaleWorkflowSection(
+                viewModel: viewModel,
+                isWorking: isWorking,
+                onAdvance: onAdvance,
+                onPayment: onPayment,
+                paymentIsFocused: paymentIsFocused,
+                onSelectBilling: onSelectBilling,
+                billingIsFocused: billingIsFocused
+            )
+        }
+    }
+
+    @ViewBuilder
     private var errorSection: some View {
         if hasActionError {
             Section {
                 Text("sales.action.error.title")
                     .font(.headline)
-                Text("sales.action.error.message")
-                Button(action: onRetry) {
-                    Text("sales.retry")
-                        .frame(minHeight: 44)
+                if viewModel.retriesConfirmedPayment {
+                    Text("checkout.retry.message")
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    Text("sales.action.error.message")
+                    Button(action: onRetry) {
+                        Text("sales.retry")
+                            .frame(minHeight: 44)
+                    }
+                    .disabled(isWorking)
                 }
-                .disabled(isWorking)
             }
         }
     }
@@ -114,14 +129,15 @@ struct SaleDraftContent: View {
             }
             if !viewModel.isReadOnly {
                 Button(action: onAddService) {
-                    Label("sales.services.add", systemImage: "plus")
+                    Label(viewModel.addConceptTitle, systemImage: "plus")
                         .frame(minHeight: 44)
                 }
                 .disabled(isWorking || !viewModel.canAddServices)
                 .accessibilityFocused(addServiceIsFocused)
             }
         } header: {
-            Text("sales.lines.title")
+            Text(viewModel.linesTitle)
+                .foregroundStyle(.textPrimary)
                 .textCase(nil)
                 .accessibilityAddTraits(.isHeader)
         }

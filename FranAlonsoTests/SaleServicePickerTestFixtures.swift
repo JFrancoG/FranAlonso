@@ -59,8 +59,9 @@ func saleSelectionCoordinator(
     SaleServicePickerViewModel(
         picker: ServicePickerViewModel(observeServices: ObserveServicesUseCase(repository: services)),
         canAdd: { draft.canAddServices },
-        addLine: { line in
-            _ = try await draft.addLine(line)
+        canReview: { false },
+        addLines: { lines in
+            _ = try await draft.addLines(lines)
         },
         makeLineID: { lineID }
     )

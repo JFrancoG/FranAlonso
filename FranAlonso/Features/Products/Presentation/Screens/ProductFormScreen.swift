@@ -31,12 +31,17 @@ struct ProductFormScreen: View {
             Group {
                 if let viewModel {
                     formContent(viewModel)
+                        .safeAreaInset(edge: .bottom) {
+                            if request == nil {
+                                FormDictationButton(target: viewModel)
+                            }
+                        }
                 } else {
                     LoadingStateView(label: .productsFormLoading)
                 }
             }
             .navigationTitle(Text(formTitle))
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(dynamicTypeSize.isAccessibilitySize ? .inline : .large)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(action: requestCancellation) {
@@ -181,10 +186,7 @@ struct ProductFormScreen: View {
     }
 
     private var formTitle: LocalizedStringResource {
-        if dynamicTypeSize.isAccessibilitySize {
-            return destination.mode == .create ? .productsFormCreateTitleCompact : .productsFormEditTitleCompact
-        }
-        return destination.mode == .create ? .productsFormCreateTitle : .productsFormEditTitle
+        destination.mode == .create ? .productsFormCreateTitle : .productsFormEditTitle
     }
 
     private func formContent(_ viewModel: ProductFormViewModel) -> some View {
@@ -237,7 +239,7 @@ struct ProductFormScreen: View {
     }
 }
 
-#Preview("Create", traits: .modifier(AppPreviewModifier())) {
+#Preview("Create", traits: .modifier(FormDictationPreview())) {
     @Previewable @Environment(\.appDependencies) var dependencies
 
     ProductFormScreen(

@@ -7,10 +7,13 @@ struct WorkdayContent: View {
     let onSelect: @MainActor (SaleID) -> Void
     let onRetry: @MainActor () -> Void
 
+    var loadingTitle: LocalizedStringResource = "sales.workday.loading"
+    var errorTitle: LocalizedStringResource = "sales.workday.error.title"
+
     var body: some View {
         switch state {
         case .idle, .loading:
-            LoadingStateView(label: "sales.workday.loading")
+            LoadingStateView(label: loadingTitle)
         case .empty, .closed:
             UnavailableStateView(
                 title: "sales.workday.empty.title",
@@ -25,7 +28,7 @@ struct WorkdayContent: View {
             }
         case .failed:
             UnavailableStateView(
-                title: "sales.workday.error.title",
+                title: errorTitle,
                 systemImage: "exclamationmark.triangle",
                 message: "sales.workday.error.message"
             ) {

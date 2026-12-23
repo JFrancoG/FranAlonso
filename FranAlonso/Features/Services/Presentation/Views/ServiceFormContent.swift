@@ -16,6 +16,7 @@ struct ServiceFormContent: View {
     let onRetry: @MainActor () -> Void
     let onDeactivate: @MainActor () -> Void
     var assistant: ServiceFormViewModel? = nil
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @FocusState private var focusedField: ServiceFormValidationField?
     @FocusState private var isAssistantInputFocused: Bool
     @AccessibilityFocusState private var accessibleField: ServiceFormValidationField?
@@ -159,12 +160,16 @@ struct ServiceFormContent: View {
         }
     }
 
+    private var namePrompt: LocalizedStringResource {
+        dynamicTypeSize.isAccessibilitySize ? .servicesFormShortPrompt : .servicesFormNamePlaceholder
+    }
+
     private var nameSection: some View {
         FormFieldSection(.servicesFormName, systemImage: "text.alignleft") {
             TextField(
                 .servicesFormName,
                 text: $draft.name,
-                prompt: Text(.servicesFormNamePlaceholder),
+                prompt: Text(namePrompt),
                 axis: .vertical
             )
             .accessibilityLabel(.servicesFormName)
@@ -182,35 +187,56 @@ struct ServiceFormContent: View {
         }
     }
 
-    private var typeSection: some View {
-        FormFieldSection(.servicesFormType, systemImage: "square.stack") {
+    fileprivate var typeSection: some View {
+        Section {
+            if canEdit && !isRequestPending {
+                Text(.servicesFormUnlinkNotice)
+                    .font(.callout)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             Picker(selection: Binding(get: { draft.type }, set: onChangeType)) {
-                Text(.servicesTypeProfessional).tag(ServiceType.professional)
-                Text(.servicesTypeProduct).tag(ServiceType.product)
+                Text(.servicesTypeProfessional)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(minHeight: 44)
+                    .tag(ServiceType.professional)
+                Text(.servicesTypeProduct)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(minHeight: 44)
+                    .tag(ServiceType.product)
             } label: {
                 Text(.servicesFormType)
             }
-            .pickerStyle(.menu)
+            .pickerStyle(.inline)
             .labelsHidden()
-            .accessibilityLabel(.servicesFormType)
-            .frame(minHeight: 44)
             .disabled(!canEdit || isRequestPending)
+        } header: {
+            Text(.servicesFormType)
+                .textCase(nil)
+                .accessibilityAddTraits(.isHeader)
         }
     }
 
-    private var currencySection: some View {
-        FormFieldSection(.servicesFormCurrency, systemImage: "dollarsign.circle") {
+    fileprivate var currencySection: some View {
+        Section {
             Picker(selection: $draft.currency) {
-                Text(.servicesFormCurrencyEur).tag(Currency.eur)
-                Text(.servicesFormCurrencyUsd).tag(Currency.usd)
+                Text(.servicesFormCurrencyEur)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(minHeight: 44)
+                    .tag(Currency.eur)
+                Text(.servicesFormCurrencyUsd)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(minHeight: 44)
+                    .tag(Currency.usd)
             } label: {
                 Text(.servicesFormCurrency)
             }
-            .pickerStyle(.menu)
+            .pickerStyle(.inline)
             .labelsHidden()
-            .accessibilityLabel(.servicesFormCurrency)
-            .frame(minHeight: 44)
             .disabled(!canEdit || isRequestPending)
+        } header: {
+            Text(.servicesFormCurrency)
+                .textCase(nil)
+                .accessibilityAddTraits(.isHeader)
         }
     }
 
@@ -407,4 +433,32 @@ struct ServiceFormContent: View {
         }
     }
     .environment(\.locale, Locale(identifier: "es"))
+}
+
+#Preview("Choices", traits: .modifier(AppPreviewModifier())) {
+    @Previewable @State var draft = ServiceFormDraft(
+        type: .product,
+        linkedProductID: ProductPreviewFixtures.standard.primaryProduct.id
+    )
+
+    let content = ServiceFormContent(
+        draft: $draft,
+        state: .editing,
+        mode: .create,
+        isInactive: false,
+        canEdit: true,
+        canDeactivate: false,
+        isRequestPending: false,
+        validationAttemptID: nil,
+        linkableProductsState: .loaded([]),
+        onChangeType: { draft.type = $0 },
+        onSelectProduct: { _ in },
+        onRetryProducts: {},
+        onRetry: {},
+        onDeactivate: {}
+    )
+    Form {
+        content.typeSection
+        content.currencySection
+    }
 }
