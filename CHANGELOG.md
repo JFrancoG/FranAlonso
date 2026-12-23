@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-23 | ✨ feat(dictation): interpret reviewed form input on device
+
 - 2026-12-23 | ✨ feat(catalog): persist categories and search by group
 
 - 2026-10-04 | 📝 docs(billing): record series adjustment delivery

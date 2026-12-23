@@ -16,5 +16,9 @@
 	<false/>
 	<key>GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED</key>
 	<false/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>El micrófono permite dictar campos para revisarlos antes de guardar. El audio se procesa en el dispositivo.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>El dictado local convierte la voz en texto para revisar los campos del formulario.</string>
 </dict>
 </plist>
