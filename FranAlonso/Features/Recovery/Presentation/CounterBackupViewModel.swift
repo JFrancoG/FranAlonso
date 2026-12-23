@@ -185,6 +185,12 @@ final class CounterBackupViewModel {
     }
 }
 extension CounterBackupViewModel {
+    static func previewDownloadFailure() -> CounterBackupViewModel {
+        let model = preview(.ready)
+        model.transfer = .previewDownloadFailure()
+        return model
+    }
+
     static func previewTransfer(_ action: CounterTransferAction?) -> CounterBackupViewModel {
         let model = preview(.ready)
         if let action {
@@ -199,7 +205,8 @@ extension CounterBackupViewModel {
     static func preview(
         _ status: Status,
         automatic: CounterAutomaticBackupViewModel.Phase = .off,
-        upload: CounterBackupUpload = .unknown
+        upload: CounterBackupUpload = .unknown,
+        downloadBlocked: Bool = false
     ) -> CounterBackupViewModel {
         let report = CounterBackupReport(
             stock: [
@@ -227,7 +234,7 @@ extension CounterBackupViewModel {
             create: { point },
             importCopy: .openCopy { _ in throw CounterBackupFailure.invalid },
             lookupCopy: .trustedKey { _ in throw CounterBackupFailure.invalid },
-            automatic: .preview(automatic, upload: upload)
+            automatic: .preview(automatic, upload: upload, downloadBlocked: downloadBlocked)
         )
         model.status = status
         if status != .idle {

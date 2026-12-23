@@ -11071,20 +11071,92 @@
         }
       }
     },
-    "automatic.verified" : {
-      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Última copia automática verificada en este iPad",
+    "automatic.checkNow" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Comprobar cambios ahora",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Última copia automática verificada en este iPad"
+            "value" : "Comprobar cambios ahora"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Last automatic backup verified on this iPad"
+            "value" : "Check for changes now"
+          }
+        }
+      }
+    },
+    "automatic.checkedAt" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Última comprobación correcta en este iPad",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última comprobación correcta en este iPad"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last successful check on this iPad"
+          }
+        }
+      }
+    },
+    "automatic.downloadFailure" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. iCloud no ha confirmado la versión local de la copia o la llave. Conserva los archivos. Revisa las descargas y los conflictos en Archivos y vuelve a intentarlo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud no ha confirmado la versión local de la copia o la llave. Conserva los archivos. Revisa las descargas y los conflictos en Archivos y vuelve a intentarlo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud couldn’t confirm the local version of the backup or key. Keep the files. Check downloads and conflicts in Files, then retry."
+          }
+        }
+      }
+    },
+    "transfer.downloadFailure" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. No se pudo confirmar la versión local de iCloud. Revisa la descarga y los conflictos en Archivos. Vuelve a elegir el archivo o la carpeta.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo confirmar la versión local de iCloud. Revisa la descarga y los conflictos en Archivos. Vuelve a elegir el archivo o la carpeta."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t confirm the local iCloud version. Check the download and any conflicts in Files. Choose the file or folder again."
+          }
+        }
+      }
+    },
+    "automatic.verified" : {
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Creación de la última copia verificada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creación de la última copia verificada"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last verified backup created"
           }
         }
       }

@@ -49,7 +49,8 @@ struct CounterBackupScreen: View {
                     }
                 }
                 .onAppear {
-                    if model.automatic?.needsAttention == true || model.automatic?.phase == .active {
+                    if let auto = model.automatic,
+                       auto.needsAttention || auto.phase == .active || auto.phase == .checking {
                         reader.scrollTo("automatic", anchor: .top)
                         automaticFocused = true
                     }
@@ -209,10 +210,6 @@ struct CounterBackupScreen: View {
                 .accessibilityHeading(.h2)
                 .accessibilityFocused($automaticFocused)
                 .id("automatic")
-            if let last = auto.receipt {
-                pointDate(.automaticVerified, last.date)
-                reference(.transferReference, last.reference)
-            }
             switch auto.phase {
             case .off:
                 Text(.automaticIntro)
@@ -228,17 +225,24 @@ struct CounterBackupScreen: View {
                 action(.automaticActivate, perform: auto.choose)
                 action(.recoveryCancel, role: .cancel, perform: auto.stop)
             case .active, .checking:
-                action(.automaticStop, perform: auto.stop)
-                Text(.automaticMode)
+                verifiedCopy(auto)
                 if auto.phase == .active, let receipt = auto.receipt {
                     Text(uploadMessage(receipt.upload))
                         .font(.headline)
+                    action(.automaticCheckNow, perform: auto.checkNow)
+                        .disabled(!auto.canCheckNow)
+                }
+                action(.automaticStop, perform: auto.stop)
+                if auto.phase == .active {
                     Text(.automaticWarning)
                 }
+                Text(.automaticMode)
             case .failed:
-                Text(.automaticFailure)
+                Text(auto.downloadBlocked ? LocalizedStringResource.automaticDownloadFailure : .automaticFailure)
+                    .font(.headline)
                 action(.automaticRetry, perform: auto.retry)
                 action(.automaticStop, perform: auto.stop)
+                verifiedCopy(auto)
             case .denied:
                 Text(.recoveryDenied)
             }
@@ -248,9 +252,20 @@ struct CounterBackupScreen: View {
             isPresented: $auto.showsPicker,
             allowedContentTypes: [.folder],
             allowsMultipleSelection: false,
-            onCompletion: auto.selected,
-            onCancellation: auto.cancelPicker
+            onCompletion: { auto.selected($0) },
+            onCancellation: { auto.cancelPicker() }
         )
+    }
+
+    @ViewBuilder
+    private func verifiedCopy(_ auto: CounterAutomaticBackupViewModel) -> some View {
+        if let last = auto.receipt {
+            if let checkedAt = auto.checkedAt {
+                pointDate(.automaticCheckedAt, checkedAt)
+            }
+            pointDate(.automaticVerified, last.date)
+            reference(.transferReference, last.reference)
+        }
     }
 
     private func uploadMessage(_ upload: CounterBackupUpload) -> LocalizedStringResource {
@@ -358,8 +373,8 @@ struct CounterBackupScreen: View {
             isPresented: $model.showsPicker,
             allowedContentTypes: model.selectsFolder ? [.folder] : [.data],
             allowsMultipleSelection: false,
-            onCompletion: model.selected,
-            onCancellation: model.cancelPicker
+            onCompletion: { model.selected($0) },
+            onCancellation: { model.cancelPicker() }
         )
         .task(id: model.requestID) {
             if model.requestID != nil {
@@ -375,6 +390,9 @@ struct CounterBackupScreen: View {
         _ failure: CounterTransferViewModel.Failure,
         step: CounterTransferViewModel.Step
     ) -> LocalizedStringResource {
+        if failure == .download {
+            return .transferDownloadFailure
+        }
         guard failure != .sameFolder else { return .transferSameFolder }
         switch step {
         case .copyFolder: return .lookupMissing
@@ -450,7 +468,9 @@ struct CounterBackupScreen: View {
         role: ButtonRole? = nil,
         perform: @escaping @MainActor () -> Void
     ) -> some View {
-        Button(role: role, action: perform) {
+        Button(role: role) {
+            perform()
+        } label: {
             Text(title)
                 .font(.headline)
                 .foregroundStyle(.textPrimary)
@@ -578,5 +598,17 @@ struct CounterBackupScreen: View {
 
 #Preview("Upload reported", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .preview(.idle, automatic: .active, upload: .reported))
+}
+
+#Preview("Automatic download unavailable", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .failed, downloadBlocked: true))
+}
+
+#Preview("Lookup download unavailable", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewDownloadFailure())
+}
+
+#Preview("Checking automatic backup", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .checking))
 }
 #endif
