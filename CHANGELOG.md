@@ -409,6 +409,8 @@ All notable changes to this project are documented in this file.
 
 ### Tests
 
+- 2026-12-23 | ✅ test(swiftdata): control store release ordering
+
 - 2026-12-23 | ✅ test(counter): exercise checkout and recovery across sessions
 
 - 2026-12-23 | ✅ test(swiftdata): verify store release before reopening

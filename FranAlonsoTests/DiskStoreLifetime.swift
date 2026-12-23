@@ -54,16 +54,15 @@ struct DiskStoreLifetimeTests {
         let probe = DiskStoreLifetime()
         let owner = Owner()
         owner.container = try ModelContainer.inMemory(for: .franAlonso)
-        probe.container = owner.container
-        let release = Task { @MainActor in
-            owner.container = nil
+        let wait = Task.immediate { @MainActor in
+            probe.container = owner.container
+            try await probe.requireRelease()
+            #expect(probe.container == nil)
         }
-        defer {
-            release.cancel()
-        }
-        try await probe.requireRelease()
+        #expect(probe.container != nil)
+        owner.container = nil
+        try await wait.value
         #expect(probe.container == nil)
-        await release.value
     }
 
     @Test
