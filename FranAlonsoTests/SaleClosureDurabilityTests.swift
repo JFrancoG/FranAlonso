@@ -10,21 +10,23 @@ struct SaleClosureDurabilityTests {
         "failed commit reopens paid sale then retry persists one closure and write-free replay",
         arguments: [BillingDocumentKind.ticket, .invoice]
     )
-    func failedCommitReopensPaidSaleThenRetryPersistsOneClosureAndWriteFreeReplay(_ kind: BillingDocumentKind) throws {
-        try withPhaseFiveMigrationStore { url in
+    func failedCommitReopensPaidSaleThenRetryPersistsOneClosureAndWriteFreeReplay(
+        _ kind: BillingDocumentKind
+    ) async throws {
+        try await withRecoveryStore { url in
             let document = try billingRenderingDocument(kind: kind)
-            let probe = SaleClosureDiskOwnerProbe()
+            let probe = DiskStoreLifetime()
             let bytes = try failClosureOnDisk(document, at: url, probe: probe)
-            #expect(probe.container == nil)
+            try await probe.requireRelease()
             try verifyPaidClosureOnDisk(
                 document,
                 bytes: bytes,
                 at: url,
                 probe: probe
             )
-            #expect(probe.container == nil)
+            try await probe.requireRelease()
             let accepted = try acceptClosureOnDisk(document, at: url, probe: probe)
-            #expect(probe.container == nil)
+            try await probe.requireRelease()
             try verifyAcceptedClosureOnDisk(
                 document,
                 accepted: accepted,
@@ -33,7 +35,7 @@ struct SaleClosureDurabilityTests {
                 at: url,
                 probe: probe
             )
-            #expect(probe.container == nil)
+            try await probe.requireRelease()
             try verifyAcceptedClosureOnDisk(
                 document,
                 accepted: accepted,
@@ -42,38 +44,33 @@ struct SaleClosureDurabilityTests {
                 at: url,
                 probe: probe
             )
-            #expect(probe.container == nil)
+            try await probe.requireRelease()
         }
     }
 
     @Test("closure keeps the failed upload checkpoint available for durable retry after reopening")
-    func closureKeepsTheFailedUploadCheckpointAvailableForDurableRetryAfterReopening() throws {
-        try withPhaseFiveMigrationStore { url in
+    func closureKeepsTheFailedUploadCheckpointAvailableForDurableRetryAfterReopening() async throws {
+        try await withRecoveryStore { url in
             let document = try billingRenderingDocument()
-            let probe = SaleClosureDiskOwnerProbe()
+            let probe = DiskStoreLifetime()
             let delivery = try closeWithFailedUploadOnDisk(document, at: url, probe: probe)
-            #expect(probe.container == nil)
+            try await probe.requireRelease()
             try verifyClosedUploadCheckpointOnDisk(
                 document,
                 expected: delivery,
                 at: url,
                 probe: probe
             )
-            #expect(probe.container == nil)
+            try await probe.requireRelease()
         }
     }
-}
-
-@MainActor
-private final class SaleClosureDiskOwnerProbe {
-    weak var container: ModelContainer?
 }
 
 @MainActor
 private func failClosureOnDisk(
     _ document: BillingDocument,
     at url: URL,
-    probe: SaleClosureDiskOwnerProbe
+    probe: DiskStoreLifetime
 ) throws -> [UUID: Data] {
     let container = try SaleClosureTestFixtures.container(at: url)
     probe.container = container
@@ -96,7 +93,7 @@ private func verifyPaidClosureOnDisk(
     _ document: BillingDocument,
     bytes: [UUID: Data],
     at url: URL,
-    probe: SaleClosureDiskOwnerProbe
+    probe: DiskStoreLifetime
 ) throws {
     let container = try SaleClosureTestFixtures.container(at: url)
     probe.container = container
@@ -108,11 +105,7 @@ private func verifyPaidClosureOnDisk(
 }
 
 @MainActor
-private func acceptClosureOnDisk(
-    _ document: BillingDocument,
-    at url: URL,
-    probe: SaleClosureDiskOwnerProbe
-) throws -> Sale {
+private func acceptClosureOnDisk(_ document: BillingDocument, at url: URL, probe: DiskStoreLifetime) throws -> Sale {
     let container = try SaleClosureTestFixtures.container(at: url)
     probe.container = container
     return try SaleClosureTestFixtures.close(document, in: container.mainContext)
@@ -125,7 +118,7 @@ private func verifyAcceptedClosureOnDisk(
     bytes: [UUID: Data],
     replayAt: Date,
     at url: URL,
-    probe: SaleClosureDiskOwnerProbe
+    probe: DiskStoreLifetime
 ) throws {
     let container = try SaleClosureTestFixtures.container(at: url)
     probe.container = container
@@ -154,7 +147,7 @@ private func verifyAcceptedClosureOnDisk(
 private func closeWithFailedUploadOnDisk(
     _ document: BillingDocument,
     at url: URL,
-    probe: SaleClosureDiskOwnerProbe
+    probe: DiskStoreLifetime
 ) throws -> BillingDocumentDelivery {
     let container = try SaleClosureTestFixtures.container(at: url)
     probe.container = container
@@ -173,7 +166,7 @@ private func verifyClosedUploadCheckpointOnDisk(
     _ document: BillingDocument,
     expected: BillingDocumentDelivery,
     at url: URL,
-    probe: SaleClosureDiskOwnerProbe
+    probe: DiskStoreLifetime
 ) throws {
     let container = try SaleClosureTestFixtures.container(at: url)
     probe.container = container

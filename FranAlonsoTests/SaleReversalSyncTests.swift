@@ -178,7 +178,7 @@ private func withReversalConflictStore(
         try? FileManager.default.removeItem(at: directory)
     }
     let url = directory.appending(path: "reversal-conflicts.store")
-    let lifetime = SaleReversalLifetime()
+    let lifetime = DiskStoreLifetime()
     try await persistReversalConflicts(
         at: url,
         closed: closed,
@@ -186,10 +186,10 @@ private func withReversalConflictStore(
         remote: remote,
         lifetime: lifetime
     )
-    #expect(lifetime.container == nil)
+    try await lifetime.requireRelease()
     for _ in 0..<2 {
         try verifyReversalConflicts(at: url, lifetime: lifetime)
-        #expect(lifetime.container == nil)
+        try await lifetime.requireRelease()
     }
 }
 
@@ -199,7 +199,7 @@ private func persistReversalConflicts(
     closed: Sale,
     inverses: [StockMovement],
     remote: StockSyncTestRemote,
-    lifetime: SaleReversalLifetime
+    lifetime: DiskStoreLifetime
 ) async throws {
     let container = try stockSyncDiskContainer(at: url)
     lifetime.container = container
@@ -223,7 +223,7 @@ private func persistReversalConflicts(
 }
 
 @MainActor
-private func verifyReversalConflicts(at url: URL, lifetime: SaleReversalLifetime) throws {
+private func verifyReversalConflicts(at url: URL, lifetime: DiskStoreLifetime) throws {
     let container = try stockSyncDiskContainer(at: url)
     lifetime.container = container
     let context = ModelContext(container)
@@ -233,11 +233,6 @@ private func verifyReversalConflicts(at url: URL, lifetime: SaleReversalLifetime
     #expect(try context.fetch(FetchDescriptor<StockMovementModel>()).filter(\.isPendingSync).count == 3)
     #expect(try StockLocalDataSource().quantity(for: saleStockProductID(1), in: context) == 0)
     #expect(try StockLocalDataSource().quantity(for: saleStockProductID(2), in: context) == 0)
-}
-
-@MainActor
-final class SaleReversalLifetime {
-    weak var container: ModelContainer?
 }
 
 private actor ReversalSaleRemote: SaleRemoteDataSource {

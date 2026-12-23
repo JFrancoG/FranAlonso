@@ -7,7 +7,7 @@ import Testing
 @MainActor
 struct AtomicSalePaymentDurabilityTests {
     @Test
-    func `failed payment reopens unpaid then retry persists the complete immutable receipt twice`() throws {
+    func `failed payment reopens unpaid then retry persists the complete immutable receipt twice`() async throws {
         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer {
@@ -15,15 +15,15 @@ struct AtomicSalePaymentDurabilityTests {
         }
         let url = directory.appending(path: "atomic-sale.store")
         let original = try saleStockFixture(paid: false)
-        let lifetime = AtomicPaymentLifetime()
+        let lifetime = DiskStoreLifetime()
         try failAtomicPaymentOnDisk(at: url, sale: original, lifetime: lifetime)
-        #expect(lifetime.container == nil)
+        try await lifetime.requireRelease()
         for _ in 0..<2 {
             try verifyFailedAtomicPaymentOnDisk(at: url, sale: original, lifetime: lifetime)
-            #expect(lifetime.container == nil)
+            try await lifetime.requireRelease()
         }
         let payloads = try acceptAtomicPaymentOnDisk(at: url, sale: original, lifetime: lifetime)
-        #expect(lifetime.container == nil)
+        try await lifetime.requireRelease()
         for _ in 0..<2 {
             try replayAtomicPaymentOnDisk(
                 at: url,
@@ -31,14 +31,9 @@ struct AtomicSalePaymentDurabilityTests {
                 payloads: payloads,
                 lifetime: lifetime
             )
-            #expect(lifetime.container == nil)
+            try await lifetime.requireRelease()
         }
     }
-}
-
-@MainActor
-private final class AtomicPaymentLifetime {
-    weak var container: ModelContainer?
 }
 
 private func atomicPaymentDiskContainer(at url: URL) throws -> ModelContainer {
@@ -58,7 +53,7 @@ private func atomicPaymentDiskContainer(at url: URL) throws -> ModelContainer {
 }
 
 @MainActor
-private func failAtomicPaymentOnDisk(at url: URL, sale: Sale, lifetime: AtomicPaymentLifetime) throws {
+private func failAtomicPaymentOnDisk(at url: URL, sale: Sale, lifetime: DiskStoreLifetime) throws {
     let container = try atomicPaymentDiskContainer(at: url)
     lifetime.container = container
     _ = try saleStockRepository(in: container)
@@ -77,7 +72,7 @@ private func failAtomicPaymentOnDisk(at url: URL, sale: Sale, lifetime: AtomicPa
 }
 
 @MainActor
-private func verifyFailedAtomicPaymentOnDisk(at url: URL, sale: Sale, lifetime: AtomicPaymentLifetime) throws {
+private func verifyFailedAtomicPaymentOnDisk(at url: URL, sale: Sale, lifetime: DiskStoreLifetime) throws {
     let container = try atomicPaymentDiskContainer(at: url)
     lifetime.container = container
     let context = ModelContext(container)
@@ -90,11 +85,7 @@ private func verifyFailedAtomicPaymentOnDisk(at url: URL, sale: Sale, lifetime: 
 }
 
 @MainActor
-private func acceptAtomicPaymentOnDisk(
-    at url: URL,
-    sale: Sale,
-    lifetime: AtomicPaymentLifetime
-) throws -> [UUID: Data] {
+private func acceptAtomicPaymentOnDisk(at url: URL, sale: Sale, lifetime: DiskStoreLifetime) throws -> [UUID: Data] {
     let container = try atomicPaymentDiskContainer(at: url)
     lifetime.container = container
     _ = try atomicSourcePay(sale, source: SaleLocalDataSource(), in: container.mainContext)
@@ -106,7 +97,7 @@ private func replayAtomicPaymentOnDisk(
     at url: URL,
     sale: Sale,
     payloads: [UUID: Data],
-    lifetime: AtomicPaymentLifetime
+    lifetime: DiskStoreLifetime
 ) throws {
     let container = try atomicPaymentDiskContainer(at: url)
     lifetime.container = container
