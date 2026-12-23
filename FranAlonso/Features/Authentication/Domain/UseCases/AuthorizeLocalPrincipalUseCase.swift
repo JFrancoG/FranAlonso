@@ -4,10 +4,13 @@ struct AuthorizeLocalPrincipalUseCase {
 
     /// Authorizes the session without exposing persistence or secure-storage details.
     ///
-    /// - Parameter session: The principal published by the authoritative provider stream.
+    /// Rechecking existing access never grants permission to claim an unbound store by default.
     /// - Throws: `CancellationError` or a `LocalPrincipalAuthorizationError` unchanged.
-    func callAsFunction(session: AuthenticationSession) async throws {
-        try await localPrincipalAuthorizer.authorize(session)
+    func callAsFunction(
+        session: AuthenticationSession,
+        canClaim: LocalPrincipalAuthorizer.ClaimPermission = { false }
+    ) async throws {
+        try await localPrincipalAuthorizer.authorize(session, canClaim: canClaim)
     }
 }
 

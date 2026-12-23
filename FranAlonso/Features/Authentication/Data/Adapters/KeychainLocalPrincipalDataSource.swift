@@ -28,10 +28,16 @@ struct KeychainLocalPrincipalDataSource {
     /// The blocking live Keychain operations execute outside the caller actor. A duplicate add is
     /// resolved by rereading and comparing the exact UTF-8 UID bytes.
     ///
-    /// - Parameter principalID: The opaque UID published by the authentication session stream.
+    /// - Parameters:
+    ///   - principalID: The opaque UID published by the authentication session stream.
+    ///   - canClaim: Permission to start an atomic add, checked after inspection. An add already in flight
+    ///     cannot be undone by subsequent revocation.
     /// - Throws: `CancellationError` or a fail-closed `LocalPrincipalAuthorizationError`.
     @concurrent
-    func authorize(principalID: String) async throws {
+    func authorize(
+        principalID: String,
+        canClaim: LocalPrincipalAuthorizer.ClaimPermission
+    ) async throws {
         try Task.checkCancellation()
         let principalData = Data(principalID.utf8)
 
@@ -39,7 +45,7 @@ struct KeychainLocalPrincipalDataSource {
         case let .found(storedData):
             try Self.requireMatch(storedData, principalData: principalData)
         case .missing:
-            try await claimMissingBinding(principalData)
+            try await claimMissingBinding(principalData, canClaim: canClaim)
         case .failed:
             throw LocalPrincipalAuthorizationError.secureStorageUnavailable
         }
@@ -47,7 +53,10 @@ struct KeychainLocalPrincipalDataSource {
         try Task.checkCancellation()
     }
 
-    private func claimMissingBinding(_ principalData: Data) async throws {
+    private func claimMissingBinding(
+        _ principalData: Data,
+        canClaim: LocalPrincipalAuthorizer.ClaimPermission
+    ) async throws {
         let isPristine: Bool
         do {
             isPristine = try await isStorePristineOperation()
@@ -60,6 +69,8 @@ struct KeychainLocalPrincipalDataSource {
         guard isPristine else { throw LocalPrincipalAuthorizationError.localStoreNotPristine }
         try Task.checkCancellation()
 
+        guard await canClaim() else { throw CancellationError() }
+        try Task.checkCancellation()
         switch await addBindingOperation(principalData) {
         case .stored:
             return

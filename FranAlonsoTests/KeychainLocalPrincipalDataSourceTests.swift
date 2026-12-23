@@ -4,12 +4,50 @@ import Testing
 
 @Suite("Keychain local principal data source")
 struct KeychainLocalPrincipalDataSourceTests {
+    @Test
+    func documentRevalidationCannotCreateABinding() async {
+        let operations = KeychainOperationsFake(reads: [.missing])
+        let source = makeDataSource(operations: operations, isStorePristine: true)
+        let authorizer = LocalPrincipalAuthorizer(localDataSource: source)
+        let revalidate = AuthorizeLocalPrincipalUseCase(authorizer: authorizer)
+        await #expect(throws: CancellationError.self) {
+            try await revalidate(session: AuthenticationSession(id: "reader"))
+        }
+        #expect(await operations.addedValues.isEmpty)
+    }
+
+    @Test
+    func cancellationDuringInspectionDoesNotClaimTheStore() async {
+        let operations = KeychainOperationsFake(reads: [.missing])
+        let entered = AsyncStream<Void>.makeStream()
+        let release = AsyncStream<Void>.makeStream()
+        let source = KeychainLocalPrincipalDataSource(
+            readBinding: { await operations.read() },
+            addBinding: { await operations.add($0) },
+            isStorePristine: {
+                entered.continuation.finish()
+                for await _ in release.stream {}
+                return true
+            }
+        )
+        let task = Task {
+            try await source.authorize(principalID: "previous") { true }
+        }
+        for await _ in entered.stream {}
+        task.cancel()
+        release.continuation.finish()
+        await #expect(throws: CancellationError.self) {
+            try await task.value
+        }
+        #expect(await operations.addedValues.isEmpty)
+    }
+
     @Test("A matching binding authorizes without inspecting or claiming the store")
     func matchingBindingAuthorizesWithoutInspectingOrClaimingStore() async throws {
         let operations = KeychainOperationsFake(reads: [.found(Data("principal-a".utf8))])
         let dataSource = makeDataSource(operations: operations, isStorePristine: false)
 
-        try await dataSource.authorize(principalID: "principal-a")
+        try await dataSource.authorize(principalID: "principal-a") { true }
 
         #expect(await operations.readCount == 1)
         #expect(await operations.addedValues.isEmpty)
@@ -22,7 +60,7 @@ struct KeychainLocalPrincipalDataSourceTests {
         let dataSource = makeDataSource(operations: operations, isStorePristine: true)
 
         await #expect(throws: LocalPrincipalAuthorizationError.differentPrincipal) {
-            try await dataSource.authorize(principalID: "principal-b")
+            try await dataSource.authorize(principalID: "principal-b") { true }
         }
 
         #expect(await operations.addedValues.isEmpty)
@@ -34,7 +72,7 @@ struct KeychainLocalPrincipalDataSourceTests {
         let operations = KeychainOperationsFake(reads: [.missing], addResult: .stored)
         let dataSource = makeDataSource(operations: operations, isStorePristine: true)
 
-        try await dataSource.authorize(principalID: "principal-first")
+        try await dataSource.authorize(principalID: "principal-first") { true }
 
         #expect(await operations.addedValues == [Data("principal-first".utf8)])
         #expect(await operations.storeInspectionCount == 1)
@@ -46,7 +84,7 @@ struct KeychainLocalPrincipalDataSourceTests {
         let dataSource = makeDataSource(operations: operations, isStorePristine: false)
 
         await #expect(throws: LocalPrincipalAuthorizationError.localStoreNotPristine) {
-            try await dataSource.authorize(principalID: "principal-first")
+            try await dataSource.authorize(principalID: "principal-first") { true }
         }
 
         #expect(await operations.addedValues.isEmpty)
@@ -60,7 +98,7 @@ struct KeychainLocalPrincipalDataSourceTests {
         )
         let dataSource = makeDataSource(operations: operations, isStorePristine: true)
 
-        try await dataSource.authorize(principalID: "principal-race")
+        try await dataSource.authorize(principalID: "principal-race") { true }
 
         #expect(await operations.readCount == 2)
         #expect(await operations.addedValues == [Data("principal-race".utf8)])
@@ -75,7 +113,7 @@ struct KeychainLocalPrincipalDataSourceTests {
         let dataSource = makeDataSource(operations: operations, isStorePristine: true)
 
         await #expect(throws: LocalPrincipalAuthorizationError.differentPrincipal) {
-            try await dataSource.authorize(principalID: "principal-race")
+            try await dataSource.authorize(principalID: "principal-race") { true }
         }
 
         #expect(await operations.readCount == 2)
@@ -87,7 +125,7 @@ struct KeychainLocalPrincipalDataSourceTests {
         let dataSource = makeDataSource(operations: operations, isStorePristine: true)
 
         await #expect(throws: LocalPrincipalAuthorizationError.secureStorageUnavailable) {
-            try await dataSource.authorize(principalID: "principal-first")
+            try await dataSource.authorize(principalID: "principal-first") { true }
         }
 
         #expect(await operations.addedValues == [Data("principal-first".utf8)])
@@ -99,14 +137,14 @@ struct KeychainLocalPrincipalDataSourceTests {
         let keychainDataSource = makeDataSource(operations: keychainFailure, isStorePristine: true)
 
         await #expect(throws: LocalPrincipalAuthorizationError.secureStorageUnavailable) {
-            try await keychainDataSource.authorize(principalID: "principal")
+            try await keychainDataSource.authorize(principalID: "principal") { true }
         }
 
         let storeFailure = KeychainOperationsFake(reads: [.missing], storeInspectionFails: true)
         let storeDataSource = makeDataSource(operations: storeFailure, isStorePristine: true)
 
         await #expect(throws: LocalPrincipalAuthorizationError.localStoreUnavailable) {
-            try await storeDataSource.authorize(principalID: "principal")
+            try await storeDataSource.authorize(principalID: "principal") { true }
         }
     }
 }

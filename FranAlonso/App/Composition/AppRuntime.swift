@@ -62,9 +62,7 @@ final class AppRuntime {
             let dataSource = FirebaseAuthenticationDataSource()
             let repository = DefaultAuthenticationRepository(dataSource: dataSource)
             let localDataSource = KeychainLocalPrincipalDataSource(modelContainer: modelContainer)
-            let localAuthorizer = LocalPrincipalAuthorizer { session in
-                try await localDataSource.authorize(principalID: session.id)
-            }
+            let localAuthorizer = LocalPrincipalAuthorizer(localDataSource: localDataSource)
 
             return AuthenticationRootViewModel(
                 signIn: SignInUseCase(repository: repository),
@@ -208,4 +206,13 @@ final class AppRuntime {
         )
     }
 
+}
+
+extension LocalPrincipalAuthorizer {
+    /// Shares the first-binding permission check with the durable adapter without exposing Keychain to Domain.
+    init(localDataSource: KeychainLocalPrincipalDataSource) {
+        self.init { session, canClaim in
+            try await localDataSource.authorize(principalID: session.id, canClaim: canClaim)
+        }
+    }
 }

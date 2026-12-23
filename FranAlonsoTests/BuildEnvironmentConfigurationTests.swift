@@ -321,12 +321,9 @@ struct BuildEnvironmentConfigurationTests {
             ),
             (
                 "FranAlonso/App/FranAlonsoApp.swift",
-                "private let authenticationRootViewModel: AuthenticationRootViewModel?"
+                "if let authenticationRootViewModel = composition.authenticationRootViewModel"
             ),
-            (
-                "FranAlonso/App/FranAlonsoApp.swift",
-                "private let demoConfiguration: DevelopDemoComposition.Configuration?"
-            )
+            ("FranAlonso/App/FranAlonsoApp.swift", "if let demoConfiguration = composition.demoConfiguration")
         ]
 
         for (relativePath, seam) in guardedSeams {

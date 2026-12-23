@@ -290,7 +290,12 @@ final class AuthenticationRootViewModel {
         let revision = authorizationRevision
 
         do {
-            try await authorizeLocalPrincipalUseCase(session: request.session)
+            try await authorizeLocalPrincipalUseCase(session: request.session) { [weak self] in
+                await MainActor.run {
+                    guard let self, self.authorizationRevision == revision else { return false }
+                    return self.sessionViewModel.actionState != .signingOut && self.evidenceIsCurrent(request)
+                }
+            }
             try Task.checkCancellation()
             guard authorizationRevision == revision, evidenceIsCurrent(request) else { return }
 

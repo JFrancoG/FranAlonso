@@ -58,7 +58,7 @@ extension ApplicationComposition {
         modelContainer: ModelContainer,
         dependencies: AppDependencies,
         runtime: AppRuntime?,
-        authenticationRootViewModel: AuthenticationRootViewModel?
+        authenticationRootViewModel: AuthenticationRootViewModel? = nil
     ) {
         self.init(
             modelContainer: modelContainer,
