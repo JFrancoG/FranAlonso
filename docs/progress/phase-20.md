@@ -1,4 +1,105 @@
 # Fase transversal 20 — Registro de planificación y entrega
+
+## 2026-12-23 · 20.7 · Subida y recuperación por llave en el borrador
+
+Actualización autorizada de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)
+sobre `54830d3`. Cuatro bloques con sus entradas de CHANGELOG. El motor consulta el
+estado de subida en `b302fa5`, la búsqueda por llave y carpeta se incorpora en
+`c58c3c3` y los avisos accesibles en `d36a0f5`. El último bloque recoge la guía,
+las pruebas y los límites del ensayo. PLU-112 y PLU-25 siguen en curso.
+
+La huella del POST de E7 coincide en 1281 rutas al descontar la nota de los dos
+dictámenes. Se reutilizan las compilaciones para pruebas, los diagnósticos,
+las 3346 pruebas Develop y las 32 capturas vigentes del ensayo local. Quedan fuera
+del envío los cambios locales de nombre de la app y lanzamiento de demo que
+intervinieron en Xcode. La revisión de los bloques aislados cubre gobernanza y
+localización. Xcode N/A para el registro documental y CHANGELOG.
+Siguen abiertos 20.7 y la fase 20, sin distribución ni activación real.
+
+## 2026-12-23 · 20.7 local · Salida de la copia y consulta por llave
+
+Ampliación de [PLU-112](https://linear.app/plusprojects/issue/PLU-112) en
+`codex/plu-112-phase-20-counter` sobre `54830d3`. [Propuesta](20-7-verificacion-externa-propuesta.md)
+y [guía de práctica](20-7-guia-fran.md). Solo mostrador de prueba autenticado en Debug-Develop.
+Se mantienen sin tocar los tres cambios locales del proyecto, esquema y catálogo de InfoPlist.
+La configuración local interviene en la validación. PR 63 sin actualizar en este avance.
+
+- PRE técnico independiente favorable, lectura coordinada de la señal del archivo cifrado,
+  comprobación completa de la pareja y rechazo de sustituciones. Huella idéntica en
+  1280 rutas antes y después,
+  `61e457667ff81241d1e86d2841ca08cddd83aeda62962b025d6477d55ef205fb`.
+- El ciclo de 30 segundos vuelve a consultar los metadatos de subida sin duplicar la pareja.
+  Distingue señal desconocida, pendiente, incidencia y presencia indicada por iCloud.
+  La verificación de este iPad y la disponibilidad en otro equipo son comprobaciones distintas.
+  Ningún estado acredita vigencia o custodia. La lectura de metadatos no activa un proveedor.
+- Con una llave de ensayo de confianza y la carpeta de copias se busca un nombre concreto,
+  sin enumerar el contenido ni elegir por fecha. El prefijo identifica un candidato. La
+  apertura requiere el punto completo y el titular de la sesión. Restauración aislada
+  de consulta. Si el archivo cambió de nombre se mantiene la selección manual de dos archivos.
+- Swift Testing con Xcode MCP 27.3. RED por ausencia de señales y de búsqueda por llave en
+  `GetBuildLog/47C7BCA2-E96C-456F-A5AA-DA4B404444DB.txt`. GREEN 12/12 en
+  `RunSomeTests/E2C1CEC8-884F-4914-A117-D85B68CE8958.txt`. Incluye señales contradictorias,
+  cambio sin duplicación, archivo sustituido con el nombre esperado, enlace, carpeta errónea,
+  llave renombrada, reintento, cierre y cambio de sesión. El validador detectó el inventario
+  de textos pendiente. Se agregaron las 13 entradas y se ajustaron dos traducciones ES/EN.
+- [Escritura automática fuera del simulador y lectura desde otro](20-6-ensayo-recuperacion.md).
+  Origen iPad Air M4 de 13 pulgadas 27.2, 2/2 en `RunSomeTests/0ACFBB8A-7964-4C41-A9ED-C6A6FCEA4692.txt`.
+  Receptor iPad mini A17 Pro 27.2, 1/1 en `RunSomeTests/86DE5BFE-EF1E-41E9-866B-7E7B2B9FD366.txt`.
+  Ruta del Mac y control de comparación exclusivos del ensayo. Retirados junto con la
+  instrumentación. En el código permanente las dos interrupciones de subida de factura
+  comprueban también la reconstrucción íntegra por llave y carpeta y el rechazo de otro titular.
+  Selección de 92/92 en `RunSomeTests/05117F3A-5326-4608-A8C0-6399728B50F9.txt`.
+- [Accesibilidad de copias](../accessibility/evidence/20-7-copias.md), E6 y P6, 32 renders,
+  R8 y R9 en el A16 y otros 26 renders P7 tras los ajustes.
+  El equipo iOS retomará [PLU-25](https://linear.app/plusprojects/issue/PLU-25) al estabilizar
+  la ruta y antes del primer candidato real. Pendientes Inspector, ayudas, foco y anuncios.
+  No se ha usado iCloud real. Faltan proveedor, custodia, conservación, titular verificado,
+  último punto fiable y recuperación operativa tras pérdida física. 20.7 y la fase siguen abiertas.
+
+R8 en iPad A16 simulado. Lectura local sin confirmación de subida, carpeta equivocada,
+reintento con la misma llave, revisión y retorno a las existencias 8 y 2. Se retiraron
+los archivos de ensayo. El selector recuerda la última carpeta. Se añadió una indicación
+para volver atrás. El pie fijo ocultaba parte de Configurar al entrar. Tras reducir el
+espaciado inicial, R9 mostró 28 pt libres entre Configurar y el cierre. Sin cambios en
+los tamaños de los botones. Repetir con ayudas en dispositivo físico.
+
+Xcode MCP 27.3 en iPad mini A17 Pro 27.2 simulado. Diagnósticos limpios en los 12
+Swift modificados, dos consultas repetidas al no devolver datos. Compilación para
+pruebas Develop `BuildProject-Log-20261223-213517.txt` y Production
+`BuildProject-Log-20261223-213555.txt`. Dos avisos del extractor de metadatos de
+AppIntents por registro. Regresión Develop **3345/3345** sin omisiones,
+`RunAllTests/9BEBE097-E7B3-43F0-93EE-8798DA0A8D37.txt`. Gobernanza, 904 textos
+ES/EN, claves únicas, enlaces y espacios correctos. Las dos firmas multilínea breves
+identificadas en la revisión de estilo ya existían y contienen tipos función.
+
+Primer POST técnico favorable. El POST de accesibilidad detectó que un cambio de
+estado de subida durante el trabajo manual podía quedarse sin anunciar. Huella idéntica
+antes y después de ambas revisiones y del PRE incremental técnico favorable en 1281 rutas,
+`f6b3957b04b3806f0274234bc62f7b33274b865b61abe76665b3ef5b9f1fd617`.
+
+E7. Se conserva el último estado vigente en la hoja y se pide la lectura una sola vez
+al liberar el foco manual, con [prioridad baja](https://developer.apple.com/documentation/foundation/attributescopes/accessibilityattributes/accessibilityspeechannouncementpriority).
+RED por falta de `takeUploadAnnouncement` en `GetBuildLog/DA15C5A3-5544-4D17-B71E-5C33E705BB0F.txt`.
+GREEN 13/13 en `RunSomeTests/14FB7FF5-E44B-449E-94D0-4384AF9FAA94.txt`. Se conservan
+los renders y medidas de P7 y R9 por no cambiar la composición visual ni los textos.
+El ensayo de escucha en el dispositivo de destino sigue pendiente.
+
+Tras E7, diagnósticos limpios de los 12 Swift, incluida la repetición de la consulta
+de recuperación. Mismo mini simulado y Xcode MCP. Compilación para pruebas correcta
+en Develop `BuildProject-Log-20261223-214300.txt` y Production
+`BuildProject-Log-20261223-214334.txt`, dos avisos de extracción de metadatos de
+AppIntents por registro. Regresión final Develop **3346/3346** sin omisiones en
+`RunAllTests/DF9E7D0C-1C2C-4A24-82F2-FB5C0F645512.txt`.
+
+Ambos POST incrementales de E7 favorables para el avance parcial de la demo, sin
+hallazgos nuevos. Se comprobó la misma huella antes y después en 1281 rutas,
+`27e6327a512924ca09f133ada6a983b56010ca1761e4dd375c74086e5035fd84`.
+Se revisaron las 32 capturas vigentes, 26 de P7 y las seis de `b1` y `b16`.
+En AX 5 hace falta desplazar para llegar al estado de subida y al reintento.
+La omisión queda corregida en la lógica. Sigue pendiente escuchar los anuncios
+en PLU-25 y repetir el contraste en dispositivo. El registro de estos dictámenes
+es exclusivamente documental, sin impacto en la validación de Xcode.
+
 ## 2026-12-23 · Actualización del borrador de 20.7
 
 Jesús autoriza agrupar los cambios, hacer push a la rama existente y actualizar la

@@ -119,7 +119,7 @@ ensayo se guarda sin cifrar. No utilices datos del salón ni envíes la llave po
    Elige la carpeta de copias. Después elige otra para las llaves. Una no puede estar
    dentro de la otra. Seleccionar la segunda activa la primera copia.
 2. Espera a **Copias automáticas activadas**. Anota la hora y la referencia de ocho
-   caracteres que aparecen bajo **Última copia automática verificada**. La referencia
+   caracteres que aparecen bajo **Última copia automática verificada en este iPad**. La referencia
    te ayuda a localizar los dos archivos. No es una contraseña.
 3. Pulsa **Volver al mostrador**. Con la demo recién abierta y 8 champús, registra una
    entrada de 1. Deja la ventana activa durante algo más de 30 segundos y vuelve a Copias.
@@ -130,13 +130,45 @@ ensayo se guarda sin cifrar. No utilices datos del salón ni envíes la llave po
 5. Pulsa **Detener copias automáticas**. Los archivos ya creados se conservan. Cerrar la
    ventana o salir de la cuenta también detiene el ensayo. La app no guarda las carpetas
    para el siguiente inicio. Cuando la ventana está inactiva se interrumpen las comprobaciones.
-6. Sigue los pasos de restauración del apartado anterior en el otro iPad. Compara la última
+6. En el otro iPad, usa la búsqueda con la llave que se explica a continuación. Compara la última
    referencia anotada, la fecha y las existencias de 9 y 2. Abre también la primera pareja
    y comprueba que recupera 8 y 2. Si no coinciden, detente y avisa a Jesús.
 
 La verificación en el primer dispositivo confirma que se han podido leer los dos archivos.
 Para saber si sobrevivirían a la pérdida de ese iPad, comprueba el acceso desde el segundo
 con el primero desconectado. Dos carpetas de «En mi iPad» se pierden con ese iPad.
+
+## Comprueba que la copia está fuera del iPad
+
+Mientras el mostrador esté activo, la app vuelve a consultar el estado de subida del archivo
+cifrado aunque no hayas cambiado las existencias. La llave se comprueba por separado.
+
+- **Sin confirmación de subida.** Puede estar solo en este iPad. Otros proveedores pueden
+  no informar de la subida. Comprueba el acceso desde el segundo dispositivo.
+- **Subida pendiente.** Mantén la conexión y espera. No borres nada del primero.
+- **Error o conflicto.** Conserva las versiones, revisa el proveedor con Jesús y evita
+  sustituir archivos.
+- **Hay datos en la nube.** iCloud informa de que hay datos. Aún hay que abrir la versión
+  esperada en el segundo iPad. Ese mensaje no confirma la disponibilidad de la llave.
+
+## Busca una copia con la llave en otro iPad
+
+1. En la misma demo y cuenta de prueba, abre **Inventario → Copias de seguridad →
+   Buscar copia con la llave**. No hace falta crear una copia en el segundo iPad.
+2. Pulsa **Elegir archivo de llave**. Elige la llave de confianza de la versión que quieras
+   consultar. La app buscará el archivo correspondiente sin pedirte que escribas un código.
+3. Pulsa **Elegir carpeta y buscar copia**. Selecciona la carpeta que contiene las copias,
+   sin abrir ningún archivo. Si Archivos abre de nuevo la carpeta de llaves, vuelve atrás y
+   elige la de copias. Puedes corregir la carpeta sin volver a elegir la llave. Si has
+   elegido otra llave, cancela y empieza de nuevo.
+4. Comprueba la referencia, la fecha, los movimientos y los saldos con tus anotaciones.
+   También se puede abrir una versión antigua. Si falta la esperada, conserva los originales.
+5. Pulsa **Volver al mostrador** y comprueba que las existencias del destino siguen igual.
+   Si el archivo cambió de nombre o se creó con una demo antigua, usa **Restaurar desde
+   archivos** y elige los dos archivos como en el ensayo anterior.
+
+Esta consulta no activa el negocio en el segundo iPad. No repitas un cobro ni emitas otro
+documento como parte de la comprobación.
 
 ## Si alguien pide otra copia de un documento ya emitido
 

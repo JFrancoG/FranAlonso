@@ -204,6 +204,83 @@ sin acreditar el orden ni la audición. Reutilizar P5 y R7 para el diseño, que 
 En D comprobar especialmente la vuelta del selector, cancelar y confirmar, reintentar
 y cerrar directamente, incluida la locución del resultado manual sin interrupción.
 
+**E6.** 23 de diciembre de 2026. [Propuesta](../../progress/20-7-verificacion-externa-propuesta.md)
+y [guía del ensayo](../../progress/20-7-guia-fran.md). En la consulta por llave y carpeta
+no hace falta apuntar ni escribir un identificador para seleccionar los dos archivos.
+Se conserva la llave durante el reintento de la carpeta. La opción de elegir ambos
+archivos sigue disponible para nombres cambiados y parejas antiguas. El título del paso,
+el mensaje de error y la vuelta a Buscar copia con la llave tienen solicitudes de foco.
+La última verificación indica que se hizo en el iPad actual. El estado de subida del
+archivo cifrado usa texto. El cambio de ese estado en la sección activa solicita un
+anuncio localizado si no hay acción manual en curso. Pendiente comprobar la escucha.
+
+**P6.** Xcode MCP 27.3. iPad mini A17 Pro 27.2 simulado, variantes -0 Large ES claro
+vertical, -1 XXX Large EN claro horizontal y -2 AX 5 ES oscuro vertical. `b0` inicio,
+`b1` punto manual, `b13` subida sin confirmar, `b14` pausa, `b16` llave, `b17` carpeta,
+`b18` error, `b19` pendiente, `b20` incidencia y `b21` presencia comunicada por iCloud.
+Las señales de iCloud son simuladas. El acceso desde inicio y las acciones de los dos
+pasos se leen completos en las tres variantes. AX 5 requiere desplazar para reintentar
+tras el error, leer el estado del proveedor y alcanzar las acciones del resumen manual.
+En horizontal XXX Large también hay contenido bajo el pliegue. Volver al mostrador
+permanece separado en el borde inferior. No se infiere que toda la ruta sea accesible.
+
+Contraste puntual con el método P. Buscar copia con la llave, 20,36:1 en `b0-0` y 21:1
+en `b0-2`. Error de carpeta, 20,48:1 en `b18-0` y `b18-1` y 21:1 en `b18-2`.
+Mismo error con contraste aumentado en Large ES, claro y oscuro, 21:1 en
+`b18-0contrast` y `b18-2contrast`. Se repitió la captura clara que inicialmente
+mostraba el resumen. Señal de error en `b20-0` de 20,36:1 y presencia informada en
+`b21-1` de 20,48:1. En D, probar cambio de estado con foco en Detener y la nueva ruta
+con lectura seguida, teclado y controles por voz y por botón.
+
+**R8.** Xcode MCP 27.3, Fran Lookup Trial. iPad A16 27.2 simulado, vertical en
+castellano, 820 × 1180 pt. 23 de diciembre. Las capturas son de la versión de P6,
+antes del ajuste de espacio inicial y de la aclaración sobre la carpeta predeterminada.
+
+- Entrada con 8 y 2 en `21_30_17_481`. En `21_30_22_250` el botón de configuración
+  termina en y 864 y el cierre empieza en y 852. Tras desplazar en `21_30_26_874` el
+  botón se ve entero, y 768–828. Acciones de 548 × 60 pt.
+- Primera copia automática y lectura local en `21_31_16_080`, con «No hay confirmación
+  de subida» a 18,67:1. Detener en `21_31_19_747`. Elección de llave en `21_31_24_972`
+  y `21_31_30_974`, carpeta en `21_31_35_907`. Acciones de 18,68:1 en cada paso.
+- El selector recuerda la carpeta de las llaves. Al elegirla en lugar de la de copias se
+  muestra el error en `21_31_47_672`, 19,02:1. La acción para repetir da 18,79:1.
+  Sin repetir la llave se elige la carpeta correcta. En `21_32_07_863` y `21_32_12_127`
+  coinciden la referencia, la fecha, 8 y 2 unidades y dos movimientos. Volver a Copias
+  y al mostrador en `21_32_17_531` y `21_32_22_350`. Saldos originales, sin dato de
+  foco final en la jerarquía. Área de Copias en barra de 45,5 × 36 pt. Pendiente en D.
+  Sesión cerrada y archivos y carpetas de la prueba retirados.
+
+**R9.** Mismo simulador y ajustes en Fran Lookup Layout. Tras reducir el espaciado de
+inicio, Configurar se ve entero sin desplazar en `21_34_12_003`. De y 764 a 824,
+28 pt antes del cierre. Pulsación y cancelación en `21_34_16_114` y `21_34_19_648`.
+Buscar copia con la llave mide 548 × 60 pt e inicia el primer paso en `21_34_24_580`.
+Se cancela en `21_34_29_067`. Ambos botones Cancelar de 548 × 60 pt. Inventario intacto
+en `21_34_33_893`. Sin confirmación del foco real. El ajuste resuelve la visibilidad
+inicial observada en R8 para esta configuración. Quedan el giro, el teclado y el tamaño
+efectivo de la herramienta de barra en D.
+
+**P7.** Tras R8, 26 renders en el mismo mini y variantes de P6. `c0`, `c13`,
+`c14`, `c17`, `c18`, `c19`, `c20` y `c21` repiten los estados de igual índice.
+Se conservan `b1` y `b16` sin cambios. En `c0-1` se ve Configurar completo, 20,36:1.
+En `c0-0`, Buscar copia con la llave da 20,48:1. En `c17-2` la aclaración sobre la
+carpeta y los dos botones aparecen completos. Error de carpeta de 20,48:1 en claro,
+21:1 en AX 5 oscuro y 21:1 en ambas variantes de contraste aumentado Large.
+Se descartó otra captura inicial de `c18-0contrast` que mostraba el resumen.
+Mensaje de incidencia en `c20-0` y de presencia en `c21-1`, ambos a 20,48:1.
+En AX 5 se requiere desplazar hasta los mensajes de subida y las acciones tras error.
+Repetir la ruta con las ayudas en D.
+
+**E7.** El POST detectó una posible omisión en 4.1.3. En E6 la creación y la
+recuperación manual descartaban los cambios de subida y la transferencia y la
+confirmación ocultaban el observador. El observador se sitúa ahora en la raíz de la hoja.
+El ViewModel distingue cada ciclo y consume una sola vez la última señal vigente cuando
+queda libre el panel. Detener o perder autorización descarta la señal. La locución se
+solicita con prioridad baja, sin mover el foco manual. Swift Testing comprueba las
+intenciones, incluidos el reinicio del ciclo y el cambio de incidencia a presencia comunicada
+antes de regresar. Se conserva P7 sin cambios de aspecto. En D verificar si VoiceOver
+lee el aviso completo después del resultado manual y si evita duplicados o interrupciones
+al volver del selector. El estado sigue Pendiente.
+
 **D.** [PLU-25](https://linear.app/plusprojects/issue/PLU-25), equipo iOS. Tras estabilizar la ruta
 y antes del primer candidato de uso real, repetir en iPad con Inspector, VoiceOver, Control por voz,
 Control por botón, teclado completo, puntero, multitarea y preferencias de pantalla. Probar estados
@@ -241,7 +318,7 @@ Probar asimismo el selector nativo al guardar, cancelar, abrir y denegar permiso
 | 2.3.1 | Aplicable | Sin destellos propios. Revisar transiciones del panel y confirmación. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 2.4.1 | Condicional | Probar rotor entre resultado y existencias con muchos productos. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 2.4.2 | Aplicable | Título del panel coincide con la herramienta de Inventario. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
-| 2.4.3 | Aplicable | Verificar entrada y salida de Archivos, error, cancelación y retorno al botón correcto. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 2.4.3 | Aplicable | E6 y R8. Verificar entrada y salida de Archivos, error, cancelación y retorno a la acción correcta. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 2.4.4 | Aplicable | Distinguir consulta local, guardado externo, importación y los botones Volver por su nombre y contexto. | Pendiente | E, R y revisión manual | E | Validar en D | Equipo iOS |
 | 2.4.5 | Condicional | Comprobar navegación y búsqueda del selector de archivos en carpetas extensas. | Pendiente | E3, R3 | E3 | Validar en D | Equipo iOS |
 | 2.4.6 | Aplicable | Comprobar encabezados y diferencias entre volver a la copia y al mostrador. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
@@ -252,7 +329,7 @@ Probar asimismo el selector nativo al guardar, cancelar, abrir y denegar permiso
 | 2.5.3 | Aplicable | Probar nombres de botones en ES y EN con Control por voz. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 2.5.4 | N/A | Sin activación por movimiento del dispositivo. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
 | 2.5.7 | N/A | Sin acciones que exijan arrastrar. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
-| 2.5.8 | Aplicable | Cierre de 548 × 60 pt en R6 y R7. Acceso de 45,5 × 36 pt en barra. Verificar área efectiva en ambas orientaciones. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 2.5.8 | Aplicable | Acciones de 548 × 60 pt en R6 a R9. Acceso de 45,5 × 36 pt en barra. Verificar área efectiva en ambas orientaciones. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 3.1.1 | Aplicable | Catálogo ES/EN. Revisar pronunciación de la hora y de cantidades. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 3.1.2 | Condicional | Nombres del inventario conservados. Probar marcas en otro idioma. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 3.2.1 | Aplicable | El enfoque no crea, restaura ni confirma por sí solo. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
@@ -261,10 +338,10 @@ Probar asimismo el selector nativo al guardar, cancelar, abrir y denegar permiso
 | 3.2.4 | Aplicable | La confirmación reutiliza el nombre de la acción de actualizar. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 3.2.6 | N/A | Sin mecanismo de ayuda recurrente en el panel. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
 | 3.3.1 | Aplicable | Diferencia fallo al crear, guardar, abrir, usar la misma carpeta y sesión caducada. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
-| 3.3.2 | Aplicable | Aviso sobre alcance temporal y consulta separada. Referencia común visible antes de elegir llave. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
-| 3.3.3 | Aplicable | Revisar reintento con carpeta distinta, par correcto y espacio disponible. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 3.3.2 | Aplicable | Aviso sobre alcance temporal y consulta separada. Referencia visible al elegir primero la copia. La otra ruta busca con la llave. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 3.3.3 | Aplicable | R8. Se corrigió la carpeta conservando la llave. Repetir con ayudas y poco espacio. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 3.3.4 | Aplicable | Confirmación al sustituir, sin sobrescribir ficheros. Revisar aviso del secreto antes de guardar. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
-| 3.3.7 | Aplicable | Repetir selección de llave tras fallo conserva la copia elegida. | Pendiente | E3, R3 | E3 | Validar en D | Equipo iOS |
+| 3.3.7 | Aplicable | Se conserva la copia al repetir la llave o la llave al repetir la carpeta. | Pendiente | E3, R3, E6, P6, R8 | E3, E6 | Validar en D | Equipo iOS |
 | 3.3.8 | Aplicable | Llave en archivo, sin transcribir la referencia. Probar autenticación del proveedor y de la app. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 4.1.2 | Aplicable | Revisar nombres, rol y valor en la barra, la confirmación y los recuentos. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
-| 4.1.3 | Aplicable | E5. Escuchar pausa diferida y resultado sin solapamiento, también en reintentos rápidos. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 4.1.3 | Aplicable | E5–E7. Escuchar pausa y subida diferidas, errores y resultado sin solapamiento. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |

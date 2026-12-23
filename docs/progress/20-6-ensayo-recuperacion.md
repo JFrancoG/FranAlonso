@@ -5,6 +5,30 @@ de las dos ventas con ambos PDF locales y el acuse de subida de la factura todav
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. Hay un traslado de archivos para consulta en la demo.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
 
+## Copia automática directa al Mac y lectura en otro simulador
+
+El 23 de diciembre de 2026, Xcode MCP 27.3 y Swift Testing. El iPad Air de 13 pulgadas
+M4 simulado, 27.2, escribió directamente desde el ciclo automático de la app a dos
+directorios privados temporales del Mac. El archivo cifrado ocupó 78 627 bytes y la
+llave sintética 123. No se trasladaron los archivos entre simuladores. Se guardó aparte
+un control efímero con referencia, fecha, identidad ficticia, modelo de origen y huella
+de los registros de entrega completos con los PDF.
+
+Terminada la ejecución de origen, una segunda en iPad mini A17 Pro simulado, 27.2,
+comprobó que el modelo era distinto y usó la llave y la carpeta de copias del Mac.
+El intento con otro titular falló sin importar productos, ventas ni entregas. Con el
+titular del ensayo se verificaron la referencia y fecha, dos grupos, cinco movimientos,
+dos unidades, dos pagos, dos documentos, uno pendiente, y la huella de ambos registros.
+La prueba usó el adaptador de la app y un destino independiente en memoria.
+Se retiraron la instrumentación intermedia, la pareja y el control externo.
+
+Ambos simuladores comparten un Mac. Esta prueba demuestra escritura automática y lectura
+desde otra instalación sin un paso manual de copia. No demuestra custodia independiente,
+una subida real a iCloud, pérdida física ni funcionamiento sin el Mac. Para repetir el salto
+hay que preparar de nuevo las rutas temporales fuera del repositorio. La prueba permanente
+de las dos interrupciones de facturación coteja la imagen completa por la vía de llave
+y carpeta y comprueba el rechazo de otro titular en el mismo simulador.
+
 ## Dos copias automáticas en otro iPad simulado
 
 El 23 de diciembre de 2026 se activó la comprobación en el mostrador de prueba de un iPad

@@ -10,15 +10,15 @@ Servicios y Caja con rótulos persistentes. En Caja se toca el campo directament
 simulado y títulos completos en las muestras AX 5. Se unificaron 28 comprobaciones de liberación de
 SwiftData. Probada la cancelación antes y durante la espera.
 [Formularios](accessibility/evidence/20-7-formularios.md) con títulos distintos, opciones en filas
-y avisos de consumo, vínculo y destinatario. El día 23 pasaron 3341/3341 pruebas Develop y 891 textos.
+y avisos de consumo, vínculo y destinatario. El día 23 pasaron 3346/3346 pruebas Develop y 904 textos.
 Ambos esquemas compilan para pruebas con dos avisos de AppIntents por registro.
 [Revisiones favorables al avance parcial](progress/phase-20.md).
 Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas de Fran, emisión y recuperación reales.
 
 [20.6 · Recuperación](progress/20-6-ensayo-recuperacion.md) sigue parcial.
-Traslado cifrado entre iPad Air y mini simulados. Coinciden dos grupos, 2 envases,
+El Air simulado escribió la copia en el Mac. El mini la abrió con llave y carpeta. Coinciden 2 grupos, 2 envases,
 2 pagos por 70,70 €, ticket y factura. En [Inventario de demo](accessibility/evidence/20-7-copias.md)
-hay copias manuales y automáticas en primer plano. El mini simulado abrió dos versiones del A16.
+hay copias manuales. Las automáticas en primer plano muestran el estado de subida si está disponible.
 Solo consulta. Pendientes custodia con Fran, titular verificado y recuperación operativa en otro iPad.
 [Evidencia](progress/phase-20.md) · [Plan](progress/20-plan-entrega-fran.md).
 
