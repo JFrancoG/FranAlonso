@@ -136,6 +136,32 @@ struct CounterRecoveryTests {
         #expect(imported.review?.date == point.date)
         let fromFiles = try CounterBackupSnapshot.read(from: fresh, principal: first.principalID)
         #expect(fromFiles == logical)
+
+        let schedule = CounterBackupSchedule(service: service, copies: copyFolder, keys: keyFolder)
+        let automatic = try await schedule.check()
+        let next = try await schedule.check()
+        #expect(next == automatic)
+        let isolated = try ModelContainer.inMemory(for: .franAlonso)
+        let verifier = CounterBackupService(
+            principal: first.principalID,
+            authorized: { true },
+            read: { throw CounterBackupFailure.invalid },
+            makeDestination: { isolated }
+        )
+        let review = CounterTransferViewModel(action: verifier.importCopy)
+        for directory in [copyFolder, keyFolder] {
+            let entries = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
+            try #require(entries.count == 2)
+            let file = try #require(entries.first { $0.lastPathComponent.hasPrefix(automatic.reference) })
+            review.choose()
+            review.selected(.success([file]))
+            await review.perform()
+        }
+        #expect(review.review?.date == automatic.date)
+        #expect(review.review?.reference == automatic.reference)
+        #expect(review.review?.report == report)
+        let checked = try CounterBackupSnapshot.read(from: isolated, principal: first.principalID)
+        #expect(checked == logical)
 #endif
         #expect(await remote.documentCount == 2)
         for delivery in [first, recovered] {

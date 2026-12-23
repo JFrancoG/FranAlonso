@@ -47,5 +47,17 @@ enum CounterTransferAction {
 struct CounterTransferReview {
     let date: Date
     let report: CounterBackupReport
+    var reference: String?
+}
+
+struct CounterBackupReceipt: Equatable {
+    let date: Date
+    let reference: String
+}
+
+/// Stopping revokes subsequent steps even before SwiftUI delivers cancellation to the scene task.
+struct CounterBackupCheck {
+    var cancel: @MainActor () -> Void = {}
+    let perform: @MainActor () async throws -> CounterBackupReceipt
 }
 #endif

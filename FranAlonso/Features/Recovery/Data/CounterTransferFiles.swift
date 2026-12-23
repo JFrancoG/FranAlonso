@@ -3,14 +3,15 @@ import Foundation
 
 /// Coordinates one user selection at a time. Never persists provider URLs, bookmarks or errors.
 struct CounterTransferFiles {
-    private let name = String(UUID().uuidString.prefix(8))
+    let id = UUID()
+    var name: String { String(id.uuidString.prefix(8)) }
     private static let copySuffix = "-Fran-DEMO.bin"
     private static let prefix = Data("FranAlonso.demo.v1\n".utf8)
     private static let archiveLimit = CounterStoreImage.maximumBytes + 28
     private static let keyLimit = 1024
 
     /// Compare directory identity as well as path. Renaming a folder does not separate the key.
-    struct Location {
+    struct Location: Equatable {
         fileprivate let path: String
         fileprivate let volume: UInt64
         fileprivate let file: UInt64
@@ -18,6 +19,24 @@ struct CounterTransferFiles {
         fileprivate func sharesFolder(with other: Location) -> Bool {
             path == other.path || (volume == other.volume && file == other.file)
         }
+    }
+
+    /// Repeated writes must stay in the two original directories, even if a path has been recycled.
+    struct Folders: Equatable {
+        let copies: Location
+        let keys: Location
+    }
+
+    @concurrent
+    static func folders(_ copies: URL, _ keys: URL) async throws -> Folders {
+        let a = try access(copies) { try directory(copies) }
+        let b = try access(keys) { try directory(keys) }
+        let left = a.path.lowercased().split(separator: "/")
+        let right = b.path.lowercased().split(separator: "/")
+        guard !a.sharesFolder(with: b), !left.starts(with: right), !right.starts(with: left) else {
+            throw CounterBackupFailure.sameFolder
+        }
+        return Folders(copies: a, keys: b)
     }
 
     /// A filename hint for the picker only. Never display arbitrary provider filenames or trust this for matching.
@@ -30,20 +49,27 @@ struct CounterTransferFiles {
     }
 
     @concurrent
-    func writeCopy(_ archive: Data, to folder: URL) async throws -> Location {
+    func writeCopy(_ archive: Data, to folder: URL, expected: Location? = nil) async throws -> Location {
         guard archive.count <= Self.archiveLimit else { throw CounterBackupFailure.invalid }
         return try Self.access(folder) {
             let location = try Self.directory(folder)
+            guard expected == nil || location == expected else { throw CounterBackupFailure.invalid }
             try Self.write(Self.prefix + archive, at: folder.appending(component: name + Self.copySuffix))
             return location
         }
     }
 
     @concurrent
-    func writeKey(_ protection: ProtectedCounterBackup, to folder: URL, separateFrom copy: Location) async throws {
+    func writeKey(
+        _ protection: ProtectedCounterBackup,
+        to folder: URL,
+        separateFrom copy: Location,
+        expected: Location? = nil
+    ) async throws {
         try Self.access(folder) {
             let selected = try Self.directory(folder)
             guard !selected.sharesFolder(with: copy) else { throw CounterBackupFailure.sameFolder }
+            guard expected == nil || selected == expected else { throw CounterBackupFailure.invalid }
             let credential = try CounterTransferKey.encode(protection)
             try Self.write(credential, at: folder.appending(component: "\(name)-Key-DEMO.bin"))
         }
@@ -51,6 +77,31 @@ struct CounterTransferFiles {
 
     @concurrent
     static func readCopy(_ url: URL) async throws -> Data {
+        try decodeArchive(url)
+    }
+
+    /// Reacquire the original folder grants for the read-back, never a persisted bookmark.
+    @concurrent
+    func readBack(
+        copies: URL,
+        keys: URL,
+        principal: String,
+        expected: Folders
+    ) async throws -> (Data, ProtectedCounterBackup) {
+        let archive = try Self.access(copies) {
+            guard try Self.directory(copies) == expected.copies else { throw CounterBackupFailure.invalid }
+            return try Self.decodeArchive(copies.appending(component: name + Self.copySuffix))
+        }
+        let protection = try Self.access(keys) {
+            guard try Self.directory(keys) == expected.keys else { throw CounterBackupFailure.invalid }
+            let url = keys.appending(component: "\(name)-Key-DEMO.bin")
+            return try CounterTransferKey.protection(from: Self.read(url, limit: Self.keyLimit), principal: principal)
+        }
+        guard protection.checkpoint == id else { throw CounterBackupFailure.invalid }
+        return (archive, protection)
+    }
+
+    private static func decodeArchive(_ url: URL) throws -> Data {
         let data = try read(url, limit: archiveLimit + prefix.count)
         guard data.starts(with: prefix), data.count > prefix.count + 28 else { throw CounterBackupFailure.invalid }
         return Data(data.dropFirst(prefix.count))

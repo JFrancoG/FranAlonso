@@ -28,10 +28,10 @@ struct CounterBackupService {
                 try requireAccess()
                 let payload = try await protection.openSnapshot(archive)
                 try requireAccess()
-                let portable = freshProtection()
+                let files = CounterTransferFiles()
+                let portable = freshProtection(checkpoint: files.id)
                 let encrypted = try await portable.sealSnapshot(payload)
                 try requireAccess()
-                let files = CounterTransferFiles()
                 let location = try await files.writeCopy(encrypted, to: folder)
                 try requireAccess()
                 return .saveKey { other in
@@ -45,6 +45,11 @@ struct CounterBackupService {
                 try await reconstruct(archive, using: protection).report
             }
         )
+    }
+
+    func automaticCheck(copies: URL, keys: URL) -> CounterBackupCheck {
+        let schedule = CounterBackupSchedule(service: self, copies: copies, keys: keys)
+        return CounterBackupCheck(cancel: schedule.cancel, perform: schedule.check)
     }
 
     /// Requires a separately selected practice credential. Neither input can authorize a session.
@@ -75,15 +80,19 @@ struct CounterBackupService {
         try requireAccess()
         let report = try payload.snapshot.restore(into: destination, principal: principal)
         try requireAccess()
-        return CounterTransferReview(date: payload.date, report: report)
+        return CounterTransferReview(
+            date: payload.date,
+            report: report,
+            reference: String(protection.checkpoint.uuidString.prefix(8))
+        )
     }
 
     /// Each export of the same snapshot needs its own key, even when the previous export was cancelled.
-    private func freshProtection() -> ProtectedCounterBackup {
-        ProtectedCounterBackup(key: SymmetricKey(size: .bits256), principal: principal, checkpoint: UUID())
+    func freshProtection(checkpoint: UUID = UUID()) -> ProtectedCounterBackup {
+        ProtectedCounterBackup(key: SymmetricKey(size: .bits256), principal: principal, checkpoint: checkpoint)
     }
 
-    private func requireAccess() throws {
+    func requireAccess() throws {
         try Task.checkCancellation()
         guard authorized(), !principal.isEmpty else { throw CounterBackupFailure.denied }
     }
