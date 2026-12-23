@@ -2,6 +2,7 @@
 import Foundation
 
 enum CounterBackupFailure: Error {
+    case download
     case invalid
     case denied
     case sameFolder

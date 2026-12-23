@@ -11,6 +11,8 @@ struct CounterBackupService {
     let read: @MainActor () throws -> CounterBackupSnapshot
     let makeDestination: @MainActor () throws -> ModelContainer
 
+    var inspectDownload: CounterDownloadSignals.Inspect = CounterDownloadSignals.read
+
     func capture() async throws -> CounterBackupPoint {
         try requireAccess()
         let snapshot = try read()
@@ -56,11 +58,15 @@ struct CounterBackupService {
     var importCopy: CounterTransferAction {
         .openCopy { url in
             try requireAccess()
-            let archive = try await CounterTransferFiles.readCopy(url)
+            let archive = try await CounterTransferFiles.readCopy(url, inspectDownload: inspectDownload)
             try requireAccess()
             return .openKey(reference: CounterTransferFiles.reference(for: url)) { key in
                 try requireAccess()
-                let protection = try await CounterTransferFiles.readKey(key, principal: principal)
+                let protection = try await CounterTransferFiles.readKey(
+                    key,
+                    principal: principal,
+                    inspectDownload: inspectDownload
+                )
                 try requireAccess()
                 let review = try await reconstruct(archive, using: protection)
                 return .review(review)
@@ -72,11 +78,19 @@ struct CounterBackupService {
     var lookupCopy: CounterTransferAction {
         .trustedKey { key in
             try requireAccess()
-            let protection = try await CounterTransferFiles.readKey(key, principal: principal)
+            let protection = try await CounterTransferFiles.readKey(
+                key,
+                principal: principal,
+                inspectDownload: inspectDownload
+            )
             try requireAccess()
             return .copyFolder { folder in
                 try requireAccess()
-                let archive = try await CounterTransferFiles.locateCopy(in: folder, checkpoint: protection.checkpoint)
+                let archive = try await CounterTransferFiles.locateCopy(
+                    in: folder,
+                    checkpoint: protection.checkpoint,
+                    inspectDownload: inspectDownload
+                )
                 try requireAccess()
                 return try await .review(reconstruct(archive, using: protection))
             }

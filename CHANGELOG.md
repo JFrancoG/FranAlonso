@@ -239,6 +239,8 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- 2026-12-23 | 🐛 fix(recovery): reject outdated iCloud files
+
 - 2026-12-23 | 🐛 fix(startup): guard store opening and ownership claims
 
 - 2026-09-30 | 🐛 fix(localization): complete English coverage

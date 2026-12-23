@@ -598,6 +598,91 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    @Test
+    func onlyCurrentUnambiguousCloudFilesCanBeReviewed() {
+        var signals = CounterDownloadSignals()
+        #expect(signals.canRead)
+        signals.ubiquitous = true
+        #expect(!signals.canRead)
+        signals.conflict = false
+        signals.status = .notDownloaded
+        #expect(!signals.canRead)
+        signals.status = .downloaded
+        #expect(!signals.canRead)
+        signals.status = .current
+        #expect(signals.canRead)
+        signals.downloading = true
+        #expect(!signals.canRead)
+        signals.downloading = false
+        signals.conflict = true
+        #expect(!signals.canRead)
+        signals.conflict = false
+        signals.failed = true
+        #expect(!signals.canRead)
+        signals.ubiquitous = false
+        #expect(!signals.canRead)
+    }
+
+    @Test(arguments: [true, false])
+    func unavailableCloudFileBlocksVerificationAndBothRestoreRoutes(keyBlocked: Bool) async throws {
+        try await withFolders { session, _, copies, keys in
+            let snapshot = try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa")
+            let marker = copies.deletingLastPathComponent().appending(component: "stale")
+            let identity = try #require(session.root.protectedAccessIdentity)
+            var service = CounterBackupService(
+                principal: "qa",
+                authorized: { session.root.protectedAccessIdentity == identity },
+                read: { snapshot },
+                makeDestination: { try .inMemory(for: .franAlonso) }
+            )
+            service.inspectDownload = { url in
+                let blocked = url.lastPathComponent.contains("-Key-") == keyBlocked
+                    && FileManager.default.fileExists(atPath: marker.path())
+                return CounterDownloadSignals(
+                    ubiquitous: true,
+                    status: blocked ? .downloaded : .current,
+                    conflict: false
+                )
+            }
+            let auto = CounterAutomaticBackupViewModel(make: service.automaticCheck)
+            configure(auto, copies, keys)
+            await auto.check()
+            let receipt = try #require(auto.receipt)
+            let copy = try #require(files(copies).first)
+            let key = try #require(files(keys).first)
+            try Data([1]).write(to: marker)
+            auto.checkNow()
+            await auto.check()
+            #expect(auto.phase == .failed && auto.downloadBlocked)
+            #expect(auto.receipt == receipt)
+            let manual = CounterTransferViewModel(action: service.importCopy)
+            let lookup = CounterTransferViewModel(action: service.lookupCopy)
+            await select(copy, in: manual)
+            await select(key, in: lookup)
+            if keyBlocked {
+                await select(key, in: manual)
+            } else {
+                await select(copies, in: lookup)
+            }
+            #expect(manual.failure == .download && manual.review == nil)
+            #expect(lookup.failure == .download && lookup.review == nil)
+            try FileManager.default.removeItem(at: marker)
+            auto.retry()
+            await auto.check()
+            #expect(auto.phase == .active && !auto.downloadBlocked)
+            #expect(auto.receipt == receipt)
+            if keyBlocked {
+                await select(key, in: lookup)
+            }
+            await select(copies, in: lookup)
+            #expect(lookup.review?.reference == receipt.reference)
+            await session.signOut()
+            await select(keyBlocked ? key : copy, in: manual)
+            #expect(manual.step == .denied)
+            auto.stop()
+        }
+    }
+
     private func select(_ url: URL, in transfer: CounterTransferViewModel) async {
         transfer.choose()
         transfer.selected(.success([url]))

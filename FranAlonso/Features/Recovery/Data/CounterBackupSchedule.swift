@@ -89,6 +89,7 @@ final class CounterBackupSchedule {
             keys: keys,
             principal: service.principal,
             expected: folders,
+            inspectDownload: service.inspectDownload,
             inspectUpload: inspectUpload
         )
         try requireAccess()

@@ -76,17 +76,25 @@ struct CounterTransferFiles {
     }
 
     @concurrent
-    static func readCopy(_ url: URL) async throws -> Data {
-        try decodeArchive(url).data
+    static func readCopy(
+        _ url: URL,
+        inspectDownload: CounterDownloadSignals.Inspect = CounterDownloadSignals.read
+    ) async throws -> Data {
+        try decodeArchive(url, inspectDownload: inspectDownload).data
     }
 
     /// Address a single archive from the selected credential without enumerating any directory.
     @concurrent
-    static func locateCopy(in folder: URL, checkpoint: UUID) async throws -> Data {
+    static func locateCopy(
+        in folder: URL,
+        checkpoint: UUID,
+        inspectDownload: CounterDownloadSignals.Inspect
+    ) async throws -> Data {
         try access(folder) {
             _ = try directory(folder)
             let filename = String(checkpoint.uuidString.prefix(8)) + copySuffix
-            return try decodeArchive(folder.appending(component: filename)).data
+            let url = folder.appending(component: filename)
+            return try decodeArchive(url, inspectDownload: inspectDownload).data
         }
     }
 
@@ -97,17 +105,18 @@ struct CounterTransferFiles {
         keys: URL,
         principal: String,
         expected: Folders,
+        inspectDownload: CounterDownloadSignals.Inspect,
         inspectUpload: @Sendable (URL) -> CounterBackupUpload
     ) async throws -> (Data, ProtectedCounterBackup, CounterBackupUpload) {
         let archive = try Self.access(copies) {
             guard try Self.directory(copies) == expected.copies else { throw CounterBackupFailure.invalid }
             let url = copies.appending(component: name + Self.copySuffix)
-            return try Self.decodeArchive(url, inspectUpload: inspectUpload)
+            return try Self.decodeArchive(url, inspectDownload: inspectDownload, inspectUpload: inspectUpload)
         }
         let protection = try Self.access(keys) {
             guard try Self.directory(keys) == expected.keys else { throw CounterBackupFailure.invalid }
             let url = keys.appending(component: "\(name)-Key-DEMO.bin")
-            let data = try Self.read(url, limit: Self.keyLimit).data
+            let data = try Self.read(url, limit: Self.keyLimit, inspectDownload: inspectDownload).data
             return try CounterTransferKey.protection(from: data, principal: principal)
         }
         guard protection.checkpoint == id else { throw CounterBackupFailure.invalid }
@@ -116,16 +125,27 @@ struct CounterTransferFiles {
 
     private static func decodeArchive(
         _ url: URL,
+        inspectDownload: CounterDownloadSignals.Inspect,
         inspectUpload: @Sendable (URL) -> CounterBackupUpload = { _ in .unknown }
     ) throws -> (data: Data, upload: CounterBackupUpload) {
-        let (data, upload) = try read(url, limit: archiveLimit + prefix.count, inspectUpload: inspectUpload)
+        let (data, upload) = try read(
+            url,
+            limit: archiveLimit + prefix.count,
+            inspectDownload: inspectDownload,
+            inspectUpload: inspectUpload
+        )
         guard data.starts(with: prefix), data.count > prefix.count + 28 else { throw CounterBackupFailure.invalid }
         return (Data(data.dropFirst(prefix.count)), upload)
     }
 
     @concurrent
-    static func readKey(_ url: URL, principal: String) async throws -> ProtectedCounterBackup {
-        try CounterTransferKey.protection(from: read(url, limit: keyLimit).data, principal: principal)
+    static func readKey(
+        _ url: URL,
+        principal: String,
+        inspectDownload: CounterDownloadSignals.Inspect
+    ) async throws -> ProtectedCounterBackup {
+        let data = try read(url, limit: keyLimit, inspectDownload: inspectDownload).data
+        return try CounterTransferKey.protection(from: data, principal: principal)
     }
 
     private static func access<Value>(
@@ -175,6 +195,7 @@ struct CounterTransferFiles {
     private static func read(
         _ url: URL,
         limit: Int,
+        inspectDownload: CounterDownloadSignals.Inspect,
         inspectUpload: @Sendable (URL) -> CounterBackupUpload = { _ in .unknown }
     ) throws -> (data: Data, upload: CounterBackupUpload) {
         try access(url) {
@@ -182,6 +203,8 @@ struct CounterTransferFiles {
             var outcome: Result<(Data, CounterBackupUpload), any Error>?
             NSFileCoordinator().coordinate(readingItemAt: url, error: &error) { source in
                 outcome = Result {
+                    try Task.checkCancellation()
+                    guard try inspectDownload(source).canRead else { throw CounterBackupFailure.download }
                     let info = try source.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
                     guard info.isRegularFile == true, info.isSymbolicLink != true,
                           let size = info.fileSize, (1...limit).contains(size) else {
@@ -196,6 +219,7 @@ struct CounterTransferFiles {
                         guard data.count <= size else { throw CounterBackupFailure.invalid }
                     }
                     guard data.count == size else { throw CounterBackupFailure.invalid }
+                    guard try inspectDownload(source).canRead else { throw CounterBackupFailure.download }
                     return (data, inspectUpload(source))
                 }
             }
