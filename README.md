@@ -19,9 +19,9 @@ Los builds, tests, previews y diagnósticos se realizan exclusivamente mediante 
 
 ## Estado
 
-Las fases 01–06 están cerradas. Las entregas de la fase 07 y la limpieza Swift PLU-33 están integradas; 07.4 queda diferida a 12.3–12.4. La puerta actual es el cierre independiente de fase 07 / PLU-25. La siguiente propuesta es 08.1, contratos y casos de uso CRUD/búsqueda de Clientes, todavía sin iniciar.
+La primera versión para el iPad de Fran se centra en **inventario y facturación sin fichas de clientes**. El plan incluye categorías de productos y servicios, PVP y entrada por teclado o dictado local. Fran revisa los campos antes de guardar; el número de ticket o factura se asigna por el circuito de numeración. Las recetas siguen en su agenda. Está abierta la [ficha de mostrador de 20.1](docs/progress/20-1-counter-workflow.md) para contrastar con Fran el inventario, el ticket y la factura. Tras la entrega y el feedback se retomarán la última receta, la agenda demo y el asistente general de Jornada.
 
-El [progreso actual](docs/Progress.md) y el [detalle de fase 07](docs/progress/phase-07.md) mantienen la evidencia y los pendientes. El [índice de especificaciones](docs/specs/00_index.md) fija el orden del roadmap.
+El [orden de fases](docs/specs/00_index.md) y los [criterios de cada entrega](docs/specs/20_stock_first_roadmap.md) distinguen los módulos ya implementados de lo que falta demostrar en uso real. El [progreso actual](docs/Progress.md) enlaza la evidencia.
 
 ## Obsidian
 

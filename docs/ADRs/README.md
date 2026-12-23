@@ -19,7 +19,7 @@ Los ADR se escriben antes de implementar una decisión no trivial y no se reescr
 | [0007](0007-firebase-temporary-vapor-exit.md) | Excepción temporal Firebase y salida a Vapor | Aceptado |
 | [0008](0008-atomic-billing-numbering.md) | Numeración atómica e idempotente | Aceptado |
 | [0009](0009-client-consent-activation.md) | Consentimiento y activación offline-first | Sustituido parcialmente por 0028 |
-| [0010](0010-on-device-assistant-provider-strategy.md) | Asistente local en el MVP y proveedor remoto pos-MVP | Aceptado; secuencia parcialmente sustituida por0030 |
+| [0010](0010-on-device-assistant-provider-strategy.md) | Asistente local en el MVP y proveedor remoto pos-MVP | Aceptado; secuencia ajustada por 0030 y alcance de la primera entrega por 0035/0036 |
 | [0011](0011-swiftui-boundaries-specialized-reviews.md) | Límites SwiftUI y revisiones especializadas | Aceptado |
 | [0012](0012-firestore-incremental-change-feed.md) | Feed incremental ordenado para Firestore | Aceptado |
 | [0013](0013-durable-sync-retry-scheduling.md) | Reintentos durables y cancelables de sincronización | Aceptado |
@@ -39,11 +39,17 @@ Los ADR se escriben antes de implementar una decisión no trivial y no se reescr
 | [0027](0027-freehand-signature-input-product-exception.md) | Firma a mano alzada; excepción limitada a la entrada por trayectoria | Aceptado |
 | [0028](0028-client-signed-information-and-photo-authorization.md) | Información firmada y autorización opcional de fotografía | Aceptado |
 | [0029](0029-progressive-accessibility-validation.md) | Entrega funcional y validación progresiva de accesibilidad | Aceptado; orden de ejecución sustituido parcialmente por0030 |
-| [0030](0030-reusable-demo-and-early-foundation-models.md) | Demo reutilizable y adelanto textual de Foundation Models | Aceptado |
+| [0030](0030-reusable-demo-and-early-foundation-models.md) | Demo reutilizable y adelanto textual de Foundation Models | Aceptado; orden pendiente sustituido por 0035 |
 | [0031](0031-sale-decimal-coefficient-certification.md) | Certificar la precisión decimal del calculador de ventas | Aceptado para implementación local de 11.2 |
 | [0032](0032-provisional-global-sale-discount.md) | Global provisional y snapshot comercial versionado | Aceptado para implementación local11.7 |
 | [0033](0033-immutable-stock-movement-sync.md) | Feed inmutable de Stock y metadata durable | Aceptado para implementación12.7 |
 | [0034](0034-sale-stock-compensation.md) | Anulación local y compensación Stock versionada | Aceptado para implementación12.8 |
+| [0035](0035-stock-and-manual-billing-first.md) | Inventario y facturación manual sin fichas como primera entrega en iPad | Aceptado; entrada y orden del dictado precisados por 0036 |
+| [0036](0036-reviewed-dictation-for-manual-entry.md) | Categorías, solo PVP y dictado opcional para rellenar formularios de V1 | Aceptado para planificación |
+
+El 4 de noviembre de 2026 el propietario confirmó el alcance de la primera versión: inventario y facturación manual
+en la app. En la aclaración posterior, [0036](0036-reviewed-dictation-for-manual-entry.md) adelanta el dictado de formularios a V1; la voz general permanece para después. [0035](0035-stock-and-manual-billing-first.md) conserva la demo aislada de 0030 y el trabajo ya entregado;
+pospone la ampliación de CRM, recetas y voz hasta después de poner V1 en manos de Fran.
 
 El propietario aceptó ADR 0030 el 29 de septiembre de 2026: base de demo 08.8a, catálogo09–10, adelanto textual
 acotado de16 y venta11–13; 08.9 se recupera después del feedback. Sustituye solo el orden de ejecución afectado de

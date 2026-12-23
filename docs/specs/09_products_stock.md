@@ -2,14 +2,28 @@
 
 ## Objetivo
 
-Gestionar productos como inventario sin precios ni descuentos y registrar ajustes de stock auditables e idempotentes.
+Gestionar productos físicos y registrar ajustes de stock auditables e idempotentes. En V1 Fran debe poder
+organizar el catálogo por categorías y editar el precio de venta del artículo cobrable vinculado, cuya autoridad
+es el catálogo de servicios. [Modelo de dominio](04_domain_model.md).
 
 ## Diseño
 
-- [ADR0030](../ADRs/0030-reusable-demo-and-early-foundation-models.md): iniciar tras la entrega funcional de08.8a
-  y08.8, sin esperar fotografía08.9 ni cierre integral de fase08. Cada subfase conserva su propia puerta de inicio.
-- Incorporar escenarios sintéticos de producto/stock al perfil de demo mantenido en spec08 cuando estén implementados
-  estos flujos. No reactivar motores live ni cambiar las fixtures de autenticación vacías; el seed no prueba sync real.
+- [ADR 0030](../ADRs/0030-reusable-demo-and-early-foundation-models.md) permitió entregar 09.1–09.7 con un perfil
+  sintético. La primera versión para Fran reutiliza este trabajo en el almacén persistente del iPad.
+- Fran debe poder dar de alta y editar productos, conservar la grafía de marcas y referencias, clasificarlos,
+  buscarlos y consultar su saldo. En la operación de stock, selecciona el producto e indica entrada o salida,
+  cantidad y motivo. Tras confirmar y reabrir, debe recuperar el saldo resultante.
+- Puede escribir o seleccionar los valores o dictar una propuesta local. Una marca ambigua se resuelve eligiendo
+  el artículo exacto. Dirección y cantidad quedan a la vista para corregirlas. Descartar o interrumpir el dictado
+  conserva los valores previos y el saldo. Solo la confirmación habitual registra el movimiento. [Dictado de V1](16_on_device_voice_assistant.md).
+- 09.1–09.7 aportan altas, edición por nombre y ajustes. La clasificación y la presentación del precio de venta
+  son trabajo de V1. Validar con Fran las categorías y agrupaciones útiles y si necesita un campo propio de marca
+  antes de decidir un modelo o migración. El único precio de V1 es el PVP del concepto cobrable vinculado. No se
+  captura coste de adquisición en el producto ni en la entrada de stock.
+- La [hoja de ruta](20_stock_first_roadmap.md) fija qué falta para entregar ese recorrido. 09.7 aporta observación
+  por producto con un mínimo explícito. Para la consulta de V1, Fran solo necesita el saldo de cada producto.
+  Historial visible, mínimos y reposición quedan fuera. Los movimientos siguen siendo el origen del saldo y el aviso
+  de stock insuficiente en una venta conserva el contrato de la [fase 12](12_stock_sale_integration.md).
 
 - `ProductRepository` y casos de uso viven en Domain; SwiftData/Firestore en Data.
 - `Product` no contiene precio de compra, precio de venta o descuento.

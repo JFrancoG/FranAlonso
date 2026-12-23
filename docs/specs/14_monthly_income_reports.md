@@ -2,7 +2,8 @@
 
 ## Objetivo
 
-Mostrar ingresos del mes actual y anterior, además de rankings acordados, sin introducir gastos o beneficio en el MVP.
+Tras la primera entrega de inventario y facturación manual, mostrar en la aplicación integrada ingresos del mes
+actual y anterior y los rankings acordados a partir de ventas pagadas. Gastos y beneficio quedan fuera de alcance.
 
 ## Diseño
 

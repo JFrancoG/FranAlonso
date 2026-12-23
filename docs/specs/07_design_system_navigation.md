@@ -16,10 +16,15 @@ sin introducir lógica de negocio en Views.
 - 07.4 queda `N/A`/diferida a 12.3–12.4: no existe todavía una pantalla de venta ni un estado de Presentation que
   consuma la advertencia o confirmación. La fase 12 conserva `SaleDraftStore` y `SaleDraftViewModel` como propietarios
   del flujo real; no se crea una abstracción compartida, copy ni comportamiento de logout para anticiparlo.
-- La raíz autenticada usa `TabView` con `.sidebarAdaptable`; `AppShellViewModel` posee `AppSection` y comienza en Jornada.
+- En la aplicación integrada, la raíz autenticada usa `TabView` con `.sidebarAdaptable` y `AppShellViewModel` posee
+  `AppSection`. La selección inicial de Jornada corresponde a ese recorrido.
+- Tras desbloquear la primera versión en el iPad, Fran debe tener acceso directo al inventario y a la facturación
+  manual. En los formularios acordados, un control explícito ofrece dictar y revisar campos, junto a la edición
+  por teclado o selección. Se verifican todas las pantallas y acciones alcanzables desde ambas entradas.
+  [Hoja de ruta de inventario y facturación](20_stock_first_roadmap.md).
 - Cada sección conserva su `NavigationStack`; las rutas tipadas son locales y solo existen si hay varios destinos.
 - No se crea router global, `NavigationPath` global, deep links ni restauración completa sin requisito demostrado.
-- Jornada, Histórico, Clientes, Catálogo e Informes son secciones principales; Agenda permanece auxiliar `Demo`.
+- En la aplicación integrada, Jornada, Histórico, Clientes, Catálogo e Informes son secciones principales; Agenda permanece auxiliar `Demo`.
 - Formularios y ediciones identificadas usan `.sheet(item:)`.
 - Carga, vacío, contenido y error se representan explícitamente.
 

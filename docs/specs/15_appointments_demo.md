@@ -2,7 +2,10 @@
 
 ## Objetivo
 
-Crear una agenda demostrativa para comparar con el sistema actual sin convertirla todavía en sistema de producción.
+Tras entregar el inventario y la facturación manual, crear una agenda demostrativa para comparar con el sistema actual.
+Durante la primera entrega Fran conserva sus recetas en la agenda del iPad, por día de visita. La demo utiliza visitas ficticias para
+evaluar cómo localizar la última receta cuando el recorrido esté disponible. Acceder a la agenda del dispositivo,
+importar su contenido o reemplazarla con una agenda real requiere una decisión posterior. [Orden de entrega](20_stock_first_roadmap.md).
 
 ## Alcance deliberado
 

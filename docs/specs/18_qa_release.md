@@ -15,9 +15,21 @@ Preparar una versión estable para uso real en iPad, con evidencia de calidad, m
 - Antes del primer candidato para uso real, inventariar las issues de validación vinculadas a entregas funcionales,
   completar evidencia aplicable, resolver defectos y obtener revisión independiente. Una issue funcional `Done` no
   acredita por sí sola esta puerta. El inventario inicial de 08.7 vive en su [matriz](../accessibility/evidence/08-7-consent-flow.md).
-- [ADR0030](../ADRs/0030-reusable-demo-and-early-foundation-models.md) conserva08.9 y todo el resto de16 en el MVP.
-  Su aplazamiento/adelanto parcial no permite omitirlos de esta puerta. Comprobar que el perfil de demo no existe como
-  capacidad activable en Production/Release; numeración, transporte y datos sintéticos no son evidencia de servicios reales.
+- Aplicar 18.1–18.10 al primer candidato de inventario y facturación manual y repetir por impacto al ampliar el
+  producto. Antes de aceptar la primera build, documentar todas las rutas y acciones alcanzables, incluidos autenticación,
+  catálogo cobrable, venta y pago, PDF, recuperación y cualquier correo o histórico expuestos. Completar su evidencia de
+  accesibilidad y resolver sus hallazgos conforme a ADR 0022/0029. La deuda de un módulo futuro queda vinculada, con
+  evidencia de que el candidato no permite acceder a él. El cierre integral de esas fases sigue pendiente.
+- Verificar que Production/Release no admite el perfil de demo. El primer candidato requiere inventario persistente,
+  numeración autorizada con sus dos series, PDF de la operación pagada y restauración comprobada en el iPad acordado.
+  Ensayar pérdida de conexión y reapertura, comprobando que no se duplican movimiento, pago, documento ni número.
+  Fran debe completar ambos recorridos por teclado o selección, sin ficha de cliente ni permiso de micrófono. Validar
+  requisitos fiscales y conservación antes de usar datos o documentos del negocio.
+- Para el dictado opcional de V1, registrar el resultado de voz e inferencia reales en iPad compatible y las
+  capacidades del iPad de Fran. Usar los casos de aceptación de la [spec 16](16_on_device_voice_assistant.md).
+  Verificar edición accesible, rechazo, permisos e interrupciones, ruta manual con modelo no disponible y ausencia
+  de contenido de voz o fiscal en logs o analítica. El ensayo de ocho horas es para el asistente de Jornada posterior.
+  [Puertas de la primera entrega](20_stock_first_roadmap.md).
 
 ## Subfases
 
@@ -26,7 +38,7 @@ Preparar una versión estable para uso real en iPad, con evidencia de calidad, m
 | 18.1 | Ejecutar suite completa y revisar tests frágiles. | Reproducir cualquier fallo antes de corregir. | Suite verde, paralela y determinista. |
 | 18.2 | Compilar todos los targets con warnings como errores. | Diagnóstico reproducible. | Cero warnings mediante Xcode MCP. |
 | 18.3 | Validar migración y recuperación de datos. | Esquema anterior, pendientes y reinicios. | Sin pérdida ni duplicados. |
-| 18.4 | Ejecutar checklist manual iPad/iPhone acordado. | No aplica test UI nativo. | Navegación, multitarea, accesibilidad, documentos y asistente local. |
+| 18.4 | Ejecutar checklist manual iPad/iPhone acordado. | No aplica test UI nativo. | Navegación, multitarea, accesibilidad y documentos. Añadir el asistente local al distribuir ese recorrido. |
 | 18.5 | Corregir defectos UX sin nuevas features. | Test de lógica antes de cada corrección. | Previews y recorrido afectado. |
 | 18.6 | Revisar privacidad, permisos y datos sensibles. | Estados denegado/restringido y ausencia de retención conversacional. | Descripciones y comportamiento correctos. |
 | 18.7 | Crear guía de uso y recuperación. | Revisión contra build candidata. | Pasos reproducibles para Fran, incluido fallback manual. |

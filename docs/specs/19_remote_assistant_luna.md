@@ -1,10 +1,12 @@
-# Fase 19 — Proveedor remoto GPT-5.6 Luna (pos-MVP)
+# Fase 19 — Proveedor remoto GPT-5.6 Luna (posterior a la entrega integrada)
 
 ## Objetivo
 
 Evaluar e integrar `gpt-5.6-luna` como intérprete remoto opcional detrás del contrato del asistente de la fase 16, comparando calidad, latencia, disponibilidad y coste sin enviar audio ni permitir que el proveedor ejecute mutaciones directamente.
 
-Esta fase empieza después de entregar el MVP en la fase 18 y de revisar el informe de jornada real de la fase 16. No bloquea la salida del producto.
+Solo se evalúa después de entregar la aplicación integrada por su puerta de fase 18 y de revisar el informe de
+jornada real de la fase 16. El primer lanzamiento de inventario y facturación manual precede a esta evaluación.
+[Orden de entrega](20_stock_first_roadmap.md).
 
 ## Prerrequisitos
 
@@ -18,7 +20,7 @@ Esta fase empieza después de entregar el MVP en la fase 18 y de revisar el info
 - `LunaAssistantInterpreter` implementa el mismo contrato Domain que Foundation Models; Domain y Presentation no conocen OpenAI.
 - La aplicación conserva reconocimiento y síntesis Apple locales. Solo envía al backend texto y contexto tipado estrictamente necesario; nunca audio, historial completo, credenciales ni acceso directo a SwiftData/Firebase.
 - El backend usa Responses API con `gpt-5.6-luna`, salida estructurada y allowlist cerrada de capacidades. La respuesta se valida y mapea a `AssistantProposal` antes de volver a Presentation.
-- Igual que en el MVP, Luna solo puede producir lectura, navegación o borradores. Guardar sigue siendo una confirmación visual normal de Fran fuera del intérprete; una respuesta remota no eleva privilegios ni cambia invariantes.
+- Igual que el intérprete local, Luna solo puede producir lectura, navegación o borradores. Guardar sigue siendo una confirmación visual normal de Fran fuera del intérprete; una respuesta remota no eleva privilegios ni cambia invariantes.
 - Foundation Models y el flujo manual permanecen disponibles. La selección de proveedor es explícita, observable y reversible; un fallo de red o presupuesto no bloquea la operación del salón.
 - GPT Realtime no forma parte de esta fase. Su eventual adopción exige otro ADR y una evaluación específica de audio, privacidad y coste.
 
@@ -36,7 +38,7 @@ Esta fase empieza después de entregar el MVP en la fase 18 y de revisar el info
 
 ## Resultado de fase
 
-Una decisión basada en evidencia y, solo si supera las puertas acordadas, un proveedor Luna opcional que mejora la interpretación sin alterar la seguridad, el flujo manual ni la arquitectura del MVP.
+Una decisión basada en evidencia y, solo si supera las puertas acordadas, un proveedor Luna opcional que mejora la interpretación sin alterar la seguridad, el flujo manual ni la arquitectura de la aplicación integrada.
 
 ## Cierre obligatorio de cada subfase
 

@@ -2,7 +2,9 @@
 
 ## Objetivo
 
-Integrar el MVP, probar recuperación e idempotencia entre features y endurecer errores, seguridad, concurrencia y rendimiento antes de distribuir.
+Probar recuperación, idempotencia, seguridad y rendimiento de cada alcance antes de distribuirlo. La primera
+entrega cubre inventario, precios de catálogo y facturación en el iPad, tanto con edición manual como con dictado
+local revisado. La segunda amplía la integración a los módulos que se incorporen, incluidas recetas y asistente de Jornada. [Orden y subfases de entrega](20_stock_first_roadmap.md).
 
 ## Diseño
 
@@ -13,6 +15,24 @@ Integrar el MVP, probar recuperación e idempotencia entre features y endurecer 
 - Los errores de infraestructura se traducen a errores de dominio/presentación; los mensajes visibles son localizados.
 - Las reglas Firestore/Storage y el aislamiento de datos se prueban con emulador o entorno controlado fuera de la suite unitaria, sin convertirlo en dependencia de cada test.
 - El ciclo de vida global prueba que logout, bloqueo, background e interrupciones detienen la sesión de voz y que ningún dato conversacional entra en sync, almacenamiento o telemetría.
+
+## Aplicación al primer candidato
+
+- Para 17.1–17.8, identificar las colecciones, servicios y operaciones efectivamente accesibles desde sesión,
+  inventario, catálogo cobrable, venta, pago y emisión. Verificar sus permisos, fallos y conflictos con la composición
+  prevista para trabajar. La indisponibilidad de red debe conservar los datos locales y los trabajos pendientes.
+- Para 17.9–17.11, ensayar con datos ficticios en un entorno controlado. Crear un producto, registrar entrada/salida,
+  cobrar un producto vinculado y un servicio, y emitir ticket y factura sin ficha. Cortar red o terminar la app antes y
+  después de aceptar el movimiento, el pago, la reserva de número y el PDF. Al reabrir, el saldo, los pagos, las dos
+  series y cada documento deben reconciliarse sin pérdidas, registros de pago duplicados ni descuentos repetidos. Recuperar la
+  copia acordada en un almacén separado y cotejarla con productos, movimientos y documentos conocidos.
+- Distinguir el funcionamiento sin conexión del inventario de la reserva remota definitiva. Toda operación remota
+  necesaria para trabajar requiere validación en el entorno correspondiente y autorización de activación separada.
+  La integración con Clientes, informes, agenda y asistente de Jornada se completa después al introducir cada recorrido.
+- Repetir con el dictado por formulario disponible, denegado e interrumpido. Comparar el mismo guardado por teclado y
+  desde campos revisados tras dictarlos. Una respuesta tardía, la pérdida de red o el cambio de formulario no alteran
+  campos ya corregidos, duplican un movimiento ni reservan un número. Comprobar que solo el dato de negocio confirmado
+  entra en persistencia, copia y sincronización. [Alcance local de V1](16_on_device_voice_assistant.md).
 
 ## Subfases
 
@@ -36,7 +56,8 @@ los adaptadores reales bajo su gate operativo; no presenta resultados simulados 
 
 ## Resultado de fase
 
-MVP integrado, recuperable, seguro y sin deuda conocida de concurrencia o sincronización.
+La evidencia identifica la versión y los recorridos probados. El cierre del primer corte permite evaluar su
+candidato. El cierre integral de fase requiere también el resto de las subfases y recorridos de la aplicación integrada.
 
 ## Cierre obligatorio de cada subfase
 

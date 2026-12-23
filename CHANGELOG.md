@@ -221,6 +221,8 @@ All notable changes to this project are documented in this file.
 
 ### Documentation
 
+- 2026-12-23 | 📝 docs(roadmap): prioritize inventory and manual billing
+
 - 2026-11-04 | 📝 docs(skills): streamline subphase reviews
 
 - 2026-10-04 | 📝 docs(billing): record email delivery

@@ -1,6 +1,13 @@
 # Navegación y Jornada
 
-Estado: diseño acordado con el propietario del producto el 14 de julio de 2026.
+Diseño del recorrido integrado acordado el 14 de julio de 2026. Desde el 4 de noviembre, la primera entrega sigue
+[ADR 0035](../ADRs/0035-stock-and-manual-billing-first.md): acceso directo a inventario y a la venta, ticket/factura
+e histórico necesarios para facturar a mano sin ficha. La entrada antigua por Jornada y las secciones siguientes
+describen el shell integrado existente. En [20.2](../progress/20-2-entry-session-proposal.md) la composición
+normal abre **Inventario**. **Cobrar** lleva a Jornada, **Histórico** a la consulta de ventas y **Servicios** al
+catálogo cobrable. La selección se reinicia al cambiar de sesión. Quedan fuera Clientes, la agenda, Informes y
+el asistente de Jornada. La consulta del PDF desde el histórico corresponde a 20.5.
+[ADR 0036](../ADRs/0036-reviewed-dictation-for-manual-entry.md) añade el dictado desde los formularios de V1: iniciar y detener en contexto, revisar los campos y guardar con el mismo control que al escribir.
 
 ## Principio
 
@@ -56,7 +63,7 @@ El ciclo se modela con estados finitos, no con booleanos independientes: `draft 
 
 ### Asistente de voz local
 
-Jornada aloja un control persistente y accesible para iniciar/detener la sesión de voz del MVP. El estado (`Preparando`, `Escuchando`, `Interpretando`, `Revisar borrador` o `No disponible`), su duración y `Detener` permanecen visibles mientras el micrófono está activo; el color nunca es la única señal.
+Jornada aloja un control persistente y accesible para iniciar/detener la sesión de voz de la versión integrada. El estado (`Preparando`, `Escuchando`, `Interpretando`, `Revisar borrador` o `No disponible`), su duración y `Detener` permanecen visibles mientras el micrófono está activo; el color nunca es la única señal.
 
 La sesión solo existe con la escena activa en primer plano. Se detiene al bloquear, pasar a background, cerrar sesión, perder permisos o pulsar `Detener`, descarta el estado conversacional y nunca se reanuda sola. `AppShellViewModel` no absorbe esta responsabilidad: un `VoiceAssistantViewModel` coordina el control y posee el `VoiceSessionStore` cohesivo, mientras las rutas siguen siendo tipadas y locales.
 

@@ -12,8 +12,12 @@ ADR 0009 y [ADR 0028](../ADRs/0028-client-signed-information-and-photo-authoriza
 ADR 0028 precisa el significado del documento inicial y la autorización posterior; conserva los estados de alta.
 [ADR 0029](../ADRs/0029-progressive-accessibility-validation.md) permite separar la entrega funcional para demo de
 08.7 y su validación integral de accesibilidad, sin cambiar contratos ni dependencias funcionales.
-[ADR 0030](../ADRs/0030-reusable-demo-and-early-foundation-models.md) añade la base de demo 08.8a y aplaza
-08.9 hasta después del feedback de la demo, manteniendo su alcance y la fase abierta.
+[ADR 0030](../ADRs/0030-reusable-demo-and-early-foundation-models.md) introdujo la base de demo 08.8a. La hoja de
+ruta vigente sitúa Clientes y el trabajo pendiente de 08.9 después de entregar inventario y facturación manual.
+Fran sigue anotando la receta en la agenda del iPad el día de la visita. El inventario y la emisión de documentos
+sin ficha no abren el alta, la firma ni la autorización fotográfica. Los datos fiscales que Fran confirma para
+una factura pertenecen a ese documento, tanto si los escribió como si revisó un borrador dictado. La primera versión tampoco necesita acceder a la agenda. Si se incorpora
+una receta vinculable a una persona, se revisarán los datos y su finalidad antes del uso real. [Orden de entrega](20_stock_first_roadmap.md).
 
 ## Estado y responsabilidades
 
@@ -47,8 +51,8 @@ ADR 0028 precisa el significado del documento inicial y la autorización posteri
 
 ## 08.8a — Base reutilizable de demo
 
-[PLU-46](https://linear.app/plusprojects/issue/PLU-46), Backlog, responsable Jesus Franco: siguiente trabajo planificado
-después de PLU-42, pendiente de inicio y propuesta concreta. Conserva el patrón aislado
+[PLU-46](https://linear.app/plusprojects/issue/PLU-46) se entregó funcionalmente después de PLU-42. La
+[evidencia de fase 08](../progress/phase-08.md) recoge la entrega y su deuda accesible. Conserva el patrón aislado
 de ADR0023/0025 mediante un perfil separado: Debug-Develop, entorno/bundle correcto y argumento explícito único;
 intención inválida/conflictiva falla cerrada antes de construir Firebase. Las fixtures originales permanecen vacías.
 
@@ -60,8 +64,8 @@ intención inválida/conflictiva falla cerrada antes de construir Firebase. Las 
   conserva idempotencia/correlación: solo permite activar tras un recibo compatible, sin forzar estados en Presentation.
 - Demo identificable, activación deshabilitada por defecto y excluida de Production/Release. La selección no cambia
   la composición normal ni sus gates live. Sin PII ni payloads en logs/telemetría, también durante la demostración.
-- La propuesta de implementación concretará los argumentos, propiedad del escenario y escenarios de error/reintento,
-  reutilizando componentes existentes. No se requiere infraestructura genérica o seed remoto de fase17.
+- La [guía de demo](../progress/08-8a-demo-runbook.md) detalla los argumentos y escenarios de error o reintento.
+  El seed remoto de 17.9 tiene su propia validación.
 
 Aceptación: arranque aislado, listado/datos iniciales coherentes, crear/editar cliente sin foto, revisión/firma,
 conservación/envío simulado, alta, fallo/reintento y reapertura en el mismo proceso; nuevo lanzamiento vuelve al
@@ -69,16 +73,20 @@ escenario conocido. Probar que argumentos inválidos, logout y capacidades antig
 destino/build y límites de simulación. Construcción accesible, previews/revisión focal y deuda conforme a ADR0029.
 Esta base no acredita Storage real, sincronización ni recuperación durable; sus pruebas propias permanecen vigentes.
 
-Las fases09/10 añaden catálogo sintético cuando exista su UI; fase13 añade adaptadores de numeración/documentos de
-demo. No se implementan anticipadamente en08.8a. Foundation Models real se incorpora por el adelanto de spec16.
+Las fases 09 y 10 incorporaron catálogo sintético. La fase 13 añadió los adaptadores de numeración y documentos
+de la demo. El adelanto textual de Foundation Models se documenta en la [spec 16](16_on_device_voice_assistant.md).
 
-## 08.9 — Recuperación después de la demo
+## 08.9 — Detalle del cliente y fotografía en la aplicación integrada
 
-PLU-43 permanece Backlog, responsable Jesus Franco; retomar tras el feedback de la demo acordada de clientes,
-catálogo, borrador asistido y venta completa. Conserva selección/foto inicial y posterior, autorización independiente,
-reemplazo, retirada/limpieza recuperable y detalle con receta/notas/histórico. No se cierra parcialmente por aplazarla.
-La fase08 conserva este pendiente hasta su entrega y evidencia aplicable; debe resolverse antes de uso real.
-La ruta de demo sin foto no depende de este detalle ni de una autorización fotográfica inexistente.
+PLU-43 conserva selección/foto inicial y posterior, autorización independiente, reemplazo, retirada/limpieza
+recuperable y detalle con receta, notas e histórico. La fase 08 conserva su pendiente hasta la entrega y validación
+del recorrido correspondiente. Fran conserva las recetas en la agenda externa mientras valida la alternativa.
+
+Antes de proponer guardar recetas reales, demostrar con datos sintéticos que se puede consultar la última receta
+confirmada por fecha de visita y recuperar la anterior. Un formulario vacío, un fallo o una respuesta tardía no
+pueden sustituir una receta válida. Comprobar además el reintento sin duplicados, la reapertura y la recuperación
+desde una copia. La relación con una persona, el acceso y la retención requieren una decisión previa. Estos criterios
+adicionales de confianza tienen su propia planificación en la [hoja de ruta](20_stock_first_roadmap.md).
 
 ## Recorrido y criterios de aceptación
 
@@ -101,8 +109,8 @@ La ruta de demo sin foto no depende de este detalle ni de una autorización foto
 
 ## Dependencias y cierre de 08.4
 
-- Orden de dependencias: 08.4 → 08.5 → 08.6 → 08.7 → 08.8. Desde ADR0030 se prepara08.8a y continúa09–10,
-  adelanto16 y11–13 antes de recuperar08.9 tras el feedback. Planificar no inicia código ni cierra evidencia pendiente.
+- Cadena de dependencias de Clientes: 08.4 → 08.5 → 08.6 → 08.7 → 08.8. ADR 0030 adelantó 08.8a, 09–10,
+  el incremento textual de 16 y 11–13. Las siguientes entregas se ordenan en la [hoja de ruta](20_stock_first_roadmap.md).
 - 08.5 define el contexto de foto y autorización que 08.7 consumirá. 08.7 valida ambas variantes con fixtures;
   el selector/subida de foto reales y el recorrido completo con foto se integran en 08.9. Así no depende del código
   futuro de 08.9 para cerrar su alcance ni se declara antes una integración fotográfica inexistente.
@@ -117,7 +125,7 @@ La ruta de demo sin foto no depende de este detalle ni de una autorización foto
 - 08.4 no se cierra automáticamente por aceptar ADR 0028; entrega Git y comienzo de 08.5 conservan autorización separada.
 
 
-## Separación de entrega y validación de 08.7 — actualización 2026-09-29
+## Separación de entrega y validación de 08.7 — registro histórico de 2026-09-29
 
 - [PLU-41](https://linear.app/plusprojects/issue/PLU-41) conserva el alcance funcional de lectura, revisión, firma,
   invalidación, conservación y recuperación; `Done` funcional tras [PR #14](https://github.com/JFrancoG/FranAlonso/pull/14)
@@ -133,7 +141,7 @@ La ruta de demo sin foto no depende de este detalle ni de una autorización foto
 - 08.4/PLU-38 conserva sus pendientes separados. 08.8/PLU-42 queda Done funcional tras entrega autorizada por
   [PR #15](https://github.com/JFrancoG/FranAlonso/pull/15), merge `0126c6b`, con smoke aislado validado y sin Storage real.
   08.9/PLU-43 continúa en Backlog tras ADR0030, con dependencia funcional satisfecha y recuperación tras la demo.
-  08.8a es la siguiente puerta de inicio; la fase08 permanece abierta.
+  08.8a era entonces la siguiente puerta de inicio.
 - [PLU-45](https://linear.app/plusprojects/issue/PLU-45) conserva la validación accesible integral nueva de08.8,
   con Jesus Franco como responsable y el mismo disparador de feedback/estabilización antes del uso real.
   [Evidencia08.8](../accessibility/evidence/08-8-client-activation.md) distingue el smoke funcional aislado

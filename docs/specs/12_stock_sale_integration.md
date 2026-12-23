@@ -4,6 +4,12 @@
 
 Advertir stock insuficiente sin bloquear y aplicar exactamente una vez el impacto de una venta cuando se registra su pago.
 
+En la primera entrega coexisten ajustes manuales con motivo (09.5–09.6) e impacto de los productos cobrados en una
+venta. La entrada de stock registra unidades y motivo, sin coste de adquisición. Cada línea de producto descuenta una sola vez al aceptar el pago y la reemisión o el reintento del documento
+nunca vuelve a descontar. Un servicio profesional sin producto no mueve stock. Si la anulación está disponible,
+comprobar la compensación de 12.8. La replicación de movimientos de 12.7 requiere sus propias pruebas y autorización.
+[Orden de entrega](20_stock_first_roadmap.md).
+
 ## Diseño
 
 - `AnalyzeSaleStockImpactUseCase` calcula avisos antes de completar.

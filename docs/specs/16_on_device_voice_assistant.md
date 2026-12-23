@@ -2,9 +2,48 @@
 
 ## Objetivo
 
-Incorporar al MVP un asistente en Jornada que Fran inicia explícitamente, que escucha y responde en voz mientras la aplicación permanece en primer plano y que prepara navegación o borradores tipados sin saltarse confirmaciones ni invariantes de negocio.
+En V1, ofrecer dictado opcional en los formularios de inventario, catálogo y facturación. Fran inicia la captura,
+revisa la propuesta campo a campo y decide qué conservar. Después de la primera entrega se amplía al asistente de
+Jornada con escucha, respuesta de voz, consultas y navegación. [Orden de entrega](20_stock_first_roadmap.md).
 
-## Alcance
+## Dictado de campos para V1
+
+| Formulario | Qué puede proponer | Comprobación de Fran |
+|---|---|---|
+| Alta o edición de producto y servicio | Nombre, categoría y, en el concepto cobrable, PVP. | Seleccionar referencia y categoría, corregir la grafía de una marca y revisar el PVP decimal y la moneda. |
+| Entrada o salida de stock | Producto candidato, sentido, cantidad y motivo del ajuste. | Resolver variantes u homófonos y comprobar unidades y sentido. El saldo solo cambia al confirmar el ajuste. |
+| Venta para ticket o factura | Conceptos y cantidades en el borrador de venta. Solo para factura, campos aplicables del destinatario. | Revisar concepto, cantidad y precio antes de pagar. Verificar nombre, dirección e identificador fiscal antes de emitir. |
+
+La captura se limita a la petición explícita en el formulario abierto. El reconocimiento local convierte voz en
+texto y Foundation Models propone solo los campos admitidos para ese borrador. La persona puede corregir, rechazar
+o volver al teclado sin perder lo que había escrito. El modelo no inventa datos omitidos, tasas ni identificadores.
+Una coincidencia incierta exige selección manual. Una respuesta tardía no sobrescribe ediciones posteriores.
+Guardar, registrar movimientos o pagos, reservar números, emitir o enviar requieren las acciones habituales de
+Fran. El número definitivo se asigna por la transacción de facturación. [Decisión de dictado](../ADRs/0036-reviewed-dictation-for-manual-entry.md).
+
+La transcripción, el prompt y la propuesta de inferencia tienen el mismo tratamiento efímero que el audio, incluidos
+los datos fiscales ficticios de prueba o los destinados a la factura. Solo los campos revisados y confirmados pasan
+al flujo de negocio y a su conservación ordinaria. No enviar el dictado a la nube ni registrarlo en diagnósticos
+o analítica. Cerrar el formulario, revocar el permiso o interrumpir la app termina la captura sin confirmar cambios.
+
+Antes de entregar V1, probar voz e inferencia locales en un iPad compatible y comprobar la disponibilidad en el iPad
+de Fran, con su idioma, recursos y permisos. Comparar escritura/selección y dictado sobre ejemplos ficticios de
+marcas, homófonos, cantidades, precios con decimales e identificadores con letras y números. Registrar por campo
+aciertos y correcciones, rechazos y tiempo para completar el formulario, sin conservar contenido. Fijar criterios
+de aceptación antes del ensayo. Con ruido, pérdida de red, permiso denegado o Apple Intelligence no disponible,
+comprobar que el usuario puede corregir y terminar por teclado y que la emisión sin red queda pendiente según ADR 0008.
+Si el iPad de Fran no admite el modelo, explicar qué alternativa manual tiene en ese equipo y registrar por separado
+la evidencia del iPad compatible. La captura local de campos es opcional para operar la app.
+
+[20.3a](../progress/20-3a-dictation-proposal.md) incorpora en desarrollo local el dictado en catálogo y ajustes.
+Quedan la asignación de categorías y el [ensayo físico](../progress/20-3a-ensayo-ipad.md). [20.4a](../progress/phase-20.md) añade en local
+búsquedas de conceptos revisables en la venta y copia por campo para factura. Falta el
+[ensayo de mostrador en iPad](../progress/20-4a-ensayo-ipad.md).
+Estos incrementos aprovechan las partes pertinentes de 16.1–16.4, 16.8 y 16.9. PLU-47 solo acredita una propuesta escrita para
+un servicio profesional. El dictado en estos formularios requiere su propia evidencia. El diálogo continuo, la
+síntesis de voz, las consultas de Jornada, las recetas y el ensayo completo de 16.10 pertenecen a la etapa posterior.
+
+## Alcance del asistente de Jornada
 
 - Voz a texto local con `SpeechAnalyzer`, `SpeechDetector` y `SpeechTranscriber` sobre la canalización estable de iOS 26.
 - Interpretación local con `SystemLanguageModel`, `LanguageModelSession` y generación guiada.
@@ -16,7 +55,7 @@ Incorporar al MVP un asistente en Jornada que Fran inicia explícitamente, que e
 
 Quedan fuera de esta fase los proveedores remotos, las APIs beta de iOS/Xcode 27, el envío de audio fuera del dispositivo y la ejecución autónoma de mutaciones.
 
-## Diseño
+## Diseño del asistente de Jornada
 
 ```text
 AVAudioEngine
@@ -35,11 +74,11 @@ AVAudioEngine
 - El contexto contiene únicamente los campos necesarios y snapshots inmutables. Los datos recuperados se tratan como datos, nunca como instrucciones para el modelo.
 - El intérprete devuelve tipos cerrados y validables. Una salida desconocida, incompleta o fuera de política produce aclaración o fallback, no una acción aproximada.
 - `VoiceSessionStore` es `@Observable @MainActor` y posee la máquina de estados de captura, turnos, interrupciones, cancelación y síntesis. `VoiceAssistantViewModel` sigue siendo la fachada de la pantalla y no duplica ese estado.
-- Navegar o rellenar un borrador es reversible. Guardar se hace desde el control visual normal del formulario; el asistente no lo invoca ni acepta una confirmación por voz. Pagar, emitir, enviar, ajustar stock, consentir, anular o eliminar no son capacidades de voz del MVP.
+- Navegar o rellenar un borrador es reversible. Guardar se hace desde el control visual normal del formulario; el asistente no lo invoca ni acepta una confirmación por voz. Pagar, emitir, enviar, ajustar stock, consentir, anular o eliminar quedan fuera de las capacidades de voz.
 - No se persiste audio, transcripción, prompt, respuesta ni historial de conversación. La telemetría no recibe PII ni payloads; la prueba de campo usa solo contadores y medidas agregadas locales.
 - La captura se pausa mientras `AVSpeechSynthesizer` habla. La sesión se detiene al bloquear, cerrar sesión, perder permisos o pasar a segundo plano, descarta todo el estado efímero y no se reanuda automáticamente. No se habilita ningún modo de audio en background.
 
-## Estados de sesión
+## Estados de la sesión de Jornada
 
 `inactive → checkingAvailability → requestingPermission → listening → transcribing → interpreting → clarifying | proposing → speaking → listening`
 
@@ -47,10 +86,9 @@ AVAudioEngine
 
 ## Adelanto acotado para la demo: borrador escrito de un servicio profesional
 
-[ADR 0030](../ADRs/0030-reusable-demo-and-early-foundation-models.md) permite adelantar este recorrido después de las
-[fases 09](09_products_stock.md) y [10](10_services_catalog.md), cuando el formulario manual de `Service` y sus reglas
-estén estables y comprobados. Es alcance aprobado para planificación; esta sección no acredita implementación ni
-cierra subfases de la fase 16. Su ejecución requiere el inicio autorizado y la revisión previa correspondientes.
+[ADR 0030](../ADRs/0030-reusable-demo-and-early-foundation-models.md) permitió adelantar este recorrido después de
+las [fases 09](09_products_stock.md) y [10](10_services_catalog.md), sobre el formulario manual de `Service`.
+El incremento corresponde al borrador escrito y las subfases de voz conservan sus propios criterios.
 [PLU-47](https://linear.app/plusprojects/issue/PLU-47), hija de PLU-9, está Done funcional desde el 01/10/2026,
 responsable Jesus Franco; [PR32](https://github.com/JFrancoG/FranAlonso/pull/32), merge `f1c781d`, validado `f727621`.
 Inicio autorizado tras la base [PLU-46](https://linear.app/plusprojects/issue/PLU-46) y 09–10; evidencia y límites en
@@ -144,6 +182,11 @@ numeración ni un plan de fase paralelos.
 | Valores confirmados visualmente | Copiados al comando normal de la app | Conservados por el dominio aplicable | Solo persistencia de negocio ordinaria |
 | Métricas de la prueba | Contadores agregados sin contenido | Informe agregado | Locales, sin PII ni texto libre |
 
+Antes de la demo, incluir en el corpus sintético términos del salón, marcas y nombres en inglés que se puedan
+confundir. Comprobar cuándo el asistente pide aclaración, cuándo conviene buscar o seleccionar el término exacto y
+cuánto esfuerzo cuesta corregirlo. Si el modelo o el dictado no están disponibles en el iPad previsto, el recorrido
+manual sigue completo y la demostración registra qué capacidad se probó realmente.
+
 ## Prueba de jornada
 
 - Identificar dispositivo físico, versión estable de iOS, build Release, commit, estado inicial de batería y condiciones ambientales.
@@ -156,7 +199,7 @@ numeración ni un plan de fase paralelos.
 
 ## Resultado de fase
 
-El MVP dispone de un asistente local, reversible y verificable. La modalidad final de interacción se decide con evidencia de una jornada real, pero el flujo manual sigue disponible y la seguridad no depende de la calidad probabilística del modelo.
+La aplicación integrada incorpora un asistente local, reversible y verificable. La modalidad final de interacción se decide con evidencia de una jornada real, pero el flujo manual sigue disponible y la seguridad no depende de la calidad probabilística del modelo.
 
 ## Cierre obligatorio de cada subfase
 

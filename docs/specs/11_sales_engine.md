@@ -4,9 +4,13 @@
 
 Construir la Jornada operativa y crear ventas con líneas snapshot, cliente opcional, descuentos, efectivo/tarjeta e IVA, preservando consistencia monetaria e idempotencia.
 
+Para V1 (20.1), cada línea parte de un concepto existente y su PVP de catálogo. No se introduce una línea libre
+ni se sobrescribe el PVP solo para una venta. No cambia por ello la regla de snapshots; los descuentos aprobados
+son una operación distinta y conservan sus condiciones de exposición.
+
 ## Estado de presentación
 
-Jornada es la pantalla principal autenticada y presenta las operaciones que aún requieren acción: servicios próximos, en curso o terminados pendientes de pago o documento. El Histórico es una sección distinta y presenta operaciones terminales cerradas o anuladas; las anuladas se diferencian visualmente y conservan toda su trazabilidad.
+En la aplicación integrada, Jornada es la pantalla principal autenticada y presenta las operaciones que aún requieren acción: servicios próximos, en curso o terminados pendientes de pago o documento. El Histórico es una sección distinta y presenta operaciones terminales cerradas o anuladas; las anuladas se diferencian visualmente y conservan toda su trazabilidad.
 
 - `WorkdayViewModel` `@Observable @MainActor` como fachada del tablero, selección y navegación.
 - `SaleDraftViewModel` `@Observable @MainActor` como fachada del detalle operativo.
@@ -19,8 +23,14 @@ Solo se puede registrar el pago cuando todos los servicios han terminado y solo 
 
 ## Subfases
 
-Para la demo de [ADR0030](../ADRs/0030-reusable-demo-and-early-foundation-models.md), ejecutar esta fase después de09–10
-y del adelanto textual de16. Usar la composición aislada de08.8a con datos sintéticos; pagos, snapshots y reglas reales.
+Bajo [ADR 0030](../ADRs/0030-reusable-demo-and-early-foundation-models.md), esta fase siguió a 09–10 y al adelanto
+textual de 16. El recorrido de demo usa la composición aislada de 08.8a con datos sintéticos y reglas reales.
+La primera versión combina inventario autónomo y facturación manual. Fran debe poder iniciar una operación sin ficha
+de cliente, añadir conceptos cobrables, terminar los servicios, registrar un pago y elegir ticket o factura. Las líneas
+que correspondan a productos afectan al stock una sola vez. El documento numerado y su PDF permiten cerrar la
+operación y encontrarla de nuevo. La preparación de campos puede ser manual o dictada. Antes de registrar el pago,
+Fran comprueba conceptos, productos, cantidades y precios en pantalla. El cálculo usa los snapshots y reglas
+existentes. La voz no registra pagos ni modifica los términos de una venta ya pagada. [Orden de entrega](20_stock_first_roadmap.md).
 El formulario de venta no depende de fotografía/detalle08.9. La venta completa de la demo incluye stock12 y documento
 final/cierre13; registrar el pago no permite declarar cerrada la operación ni resuelta toda la demo.
 

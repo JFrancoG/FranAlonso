@@ -4,13 +4,30 @@
 
 Gestionar todos los conceptos cobrables, incluidos los productos vendidos al público, sin mezclar catálogo comercial e inventario.
 
+El inventario se puede usar sin dar de alta servicios ni fijar precios a los productos físicos. Para facturar en
+la primera versión, Fran puede crear o editar conceptos cobrables, consultar el catálogo por categoría y seleccionar
+líneas para una venta. Un servicio profesional puede existir sin producto. El artículo vendido usa un servicio
+vinculado al producto físico. Su precio vigente es el PVP, que se mantiene en ese concepto cobrable. V1 no captura
+costes de adquisición.
+
+Para V1, la búsqueda debe encontrar servicios tanto por su nombre como por la categoría comercial: escribir
+«Color» reúne los servicios clasificados en ese grupo aunque la palabra no aparezca en sus nombres. Conservar los
+filtros de tipo y actividad propios de la pantalla o selector. [20.3](../progress/20-3-inventory-proposal.md)
+prueba la coincidencia por categoría con asignaciones sintéticas. Queda conectar los datos del catálogo en la interfaz. La categoría no cambia el tipo ni el vínculo con stock.
+La [ficha de 20.1](../progress/20-1-counter-workflow.md) recoge las etiquetas observadas y los nombres propuestos;
+Fran decidirá la lista inicial y si debe quedar fija o admitir nuevas categorías.
+
+Nombre, categoría y precio se pueden escribir, seleccionar o proponer mediante dictado local en los formularios
+aplicables. Si dos artículos suenan igual, Fran selecciona el vínculo por su referencia. Comprueba cantidad,
+precio decimal y moneda antes de guardar. Un dato omitido o dudoso, incluidos impuestos y descuentos, se completa
+visualmente. Las ventas ya registradas conservan sus importes originales. [Orden de entrega](20_stock_first_roadmap.md).
+
 ## Diseño
 
 - [ADR0030](../ADRs/0030-reusable-demo-and-early-foundation-models.md): conserva la dependencia de09 y añade al
   perfil aislado de demo servicios sintéticos con vínculos coherentes a productos. La composición remota sigue inactiva.
-- Tras la entrega funcional de10.1–10.7, el formulario manual permite el adelanto textual acotado de
-  [spec16](16_on_device_voice_assistant.md). Es una propuesta editable de servicio profesional, no guardado automático.
-  El adelanto requiere su implementación/evidencia propias; terminar catálogo no lo entrega implícitamente.
+- Tras la entrega funcional de 10.1–10.7 se añadió el borrador textual de servicio profesional. La persona revisa
+  la propuesta y guarda desde el formulario. La [spec 16](16_on_device_voice_assistant.md) recoge el alcance de PLU-47.
 
 - `Service` contiene nombre comercial, tipo, `Money`, impuesto/descuento aplicable y estado.
 - Un servicio de tipo producto requiere `linkedProductID`; un servicio profesional no lo admite.
