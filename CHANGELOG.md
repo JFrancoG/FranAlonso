@@ -403,6 +403,8 @@ All notable changes to this project are documented in this file.
 
 ### Tests
 
+- 2026-12-23 | ✅ test(counter): exercise checkout and recovery across sessions
+
 - 2026-12-23 | ✅ test(swiftdata): verify store release before reopening
 
 - 2026-09-29 | ✅ test(services): verify CRUD sync and recovery

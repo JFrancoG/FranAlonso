@@ -163,6 +163,16 @@ struct DevelopDemoBillingCompositionTests {
         }
         await waitUntil { detail.sale?.id == sale.id }
         #expect(detail.sale == closed)
+        detail.openDocument(locale: Locale(identifier: "es_ES"))
+        let archive = try #require(detail.archive)
+        await archive.perform(archive.operationID)
+        #expect(archive.isDemonstration)
+        #expect(archive.delivery?.document == final.document)
+        #expect(archive.delivery?.pdf == final.pdf)
+        #expect(!archive.canOfferEmail)
+        archive.beginEmail()
+        #expect(archive.recipient == nil)
+        detail.closeDocument()
         #expect(composition.runtime == nil)
     }
 
