@@ -1,0 +1,1149 @@
+# Fase transversal 20 — Registro de planificación y entrega
+## 2026-12-23 · Preparación de la PR en borrador de 20.1–20.7
+
+Jesús autoriza crear rama, agrupar commits, hacer push y abrir la PR en borrador.
+Base `main` en `4552837`. Rama `codex/plu-112-phase-20-counter`. Avance parcial de
+[PLU-112](https://linear.app/plusprojects/issue/PLU-112) y trabajo transversal de fase 20.
+PLU-112 y PLU-25 seguían en curso al consultar Linear. No se cierra ninguna fase.
+
+- Validación del conjunto en un directorio aislado. Se excluyeron los cambios locales que
+  imponían Fran DEV también en Production y lanzaban Jornada por defecto. Se conservan
+  los permisos localizados del dictado. La prueba usa la configuración privada local ignorada
+  por Git. En el primer intento Xcode no pudo resolver cinco revisiones. Se reutilizaron los
+  paquetes locales tras comprobar las revisiones fijadas, sin cambiar `Package.resolved`.
+- Xcode MCP 27.3, iPad Air de 13 pulgadas M4 simulado, 27.2. Compilación para pruebas
+  Develop `BuildProject-Log-20261223-191754.txt` y Production `BuildProject-Log-20261223-191944.txt`.
+  Los Info.plist de los productos indican Fran DEV y Fran Alonso respectivamente. Dos avisos
+  de extracción de metadatos de AppIntents en cada log. Regresión Develop **3333/3333**
+  sin omisiones, `RunAllTests/A9D0AA8D-4E3D-49CF-BA32-899D2A2C59CA.txt`. Se valida el conjunto
+  final. No se atribuye una compilación independiente a cada commit.
+- Auditoría técnica de integración y estilo sobre 163 Swift sin bloqueo para borrador.
+  El revisor trabajó en solo lectura, con huella idéntica antes y después sobre 1275 archivos
+  `eed589415d2181f66f7a75ca3c2cf061fe634e199973ca22c0a8159100fccea3`.
+  Se conservan las revisiones de accesibilidad y las previews por flujo documentadas abajo.
+  Sin cambios en Swift ni en las vistas durante el empaquetado. Gobernanza, 870 textos ES/EN
+  y comprobación de espacios correctas. Xcode adicional N/A para el registro y CHANGELOG.
+- El equipo iOS retomará [PLU-25](https://linear.app/plusprojects/issue/PLU-25) al estabilizar
+  los flujos y antes del primer candidato real. Mantener los límites de las matrices, incluido
+  el [selector de archivos](../accessibility/evidence/20-7-copias.md). Faltan Release, comprobación
+  en iPad físico, custodia, recuperación operativa, emisión real y respuestas de Fran. Sin
+  autorización de integración en main, distribución ni activación de servicios.
+
+## 2026-12-19 · 20.7 · Traslado por archivos y categorías sin grupos fijos
+
+Jesús comunica que Fran descarta todas las categorías fijas. Ya se admiten grupos creados por
+el usuario. El cambio de 20.3 es de alcance y documentación, sin migración ni eliminación.
+Se actualizan spec 20, ficha, [preguntas](20-1-preguntas-para-fran.md) y plan. Quedan la
+pertenencia múltiple, nombres iniciales, renombrado y archivo. No decidirlos por analogía.
+
+- Main 4552837, 210 entradas locales previas. Linear PLU-112 y PLU-25 In Progress, solo lectura.
+  [Propuesta](20-7-traslado-propuesta.md), [ensayo](20-6-ensayo-recuperacion.md),
+  [guía](20-7-guia-fran.md#ensaya-el-traslado-a-otro-ipad-con-jesús) y
+  [matriz](../accessibility/evidence/20-7-copias.md). PRE independiente favorable a separar los
+  dos destinos y probar cancelación, cambio de sesión y reintento. Incorporado antes del código.
+  Huella idéntica en 1271 archivos `526b2aec68ed36ea5d07f16806e65835313f11ee4be110cb34b748dbebb04a9a`.
+- Solo Debug-Develop con `--franalonso-demo-counter`. Archivos de ensayo persistentes, exportación
+  manual del punto local y elección independiente de la llave de prueba en claro. No usar con datos
+  de negocio. La app carece de credenciales de producción para estas operaciones. Importación
+  para consulta aislada sin reasignar titular, modificar la base activa ni emitir documentos.
+  Las dos partes juntas permiten recuperar datos. El operador debe mantener la llave en otro lugar.
+  No se presupone que una copia guardada esté fuera del iPad, sea auténtica por su nombre ni sea
+  el último punto. Custodia real, conservación y recuperación operativa siguen pendientes.
+- Swift Testing con Xcode MCP 27.3. Develop, iPad Air de 13 pulgadas M4 simulado, 27.2.
+  RunSomeTests base 112/112 `88CCD658-FC6D-492E-ABC2-7CDA123BC8F2.txt`. RED de tres casos de
+  flujo `6EE36010-3A76-40BF-B77A-6EA6FACC0ABF.txt`. GREEN 115/115
+  `9209B18A-B4E1-4372-B7C3-40357580FFFC.txt`. Con archivos inválidos, cambio de titular, enlaces,
+  límites y no sobrescritura, 117/117 `A733BE26-846F-4808-AA96-9BB43C0CD5C8.txt`.
+- Con instrumentación temporal mediante Swift Testing, Air 2/2 `93A33984-2F0B-4980-BFA0-4009CCF93274.txt`.
+  Traslado por archivos del caso con subida no disponible al iPad mini A17 Pro 27.2 simulado, 1/1
+  `31DC729C-0E29-4FAF-B640-3816E523F348.txt`. Misma máquina, contenedores independientes. Los
+  archivos y el control temporal se eliminaron antes de la selección de 117. Sin pruebas físicas.
+- La prueba de renombrado reprodujo la aceptación de una misma carpeta tras cambiar el nombre,
+  5/6 `81AE217D-443F-4140-8F76-8482CA3B8E92.txt`. Tras comparar ruta canónica, volumen y número
+  de archivo, y ajustar espaciado y solicitudes de foco, 129/129
+  `709AC2B5-D6F9-433F-9759-B02F19C20AC7.txt`. La elección de proveedores independientes sigue
+  siendo manual. Selector local en iPad A16 27.2 simulado, R3 y R4 en la matriz.
+- El selector y el argumento de demo permanecen fuera del binario Debug-Production comprobado.
+  Tras dos peticiones de diagnóstico canceladas por Xcode se repitieron los archivos afectados.
+- Sin diagnósticos en los 13 Swift afectados. Compilación para pruebas Develop
+  `BuildProject-Log-20261219-023658.txt` y Production `BuildProject-Log-20261219-023739.txt` con dos
+  avisos del extractor de AppIntents por registro. Regresión Develop **3332/3332**, sin omisiones,
+  `RunAllTests/6568879E-6FE4-4131-86E0-F0D76539EAB7.txt`. Gobernanza, 869 textos ES/EN,
+  claves JSON sin duplicados y git diff --check correctos. Pendientes Release y pruebas físicas.
+- Primer POST sobre 1275 archivos sin variación antes y después,
+  `0228930027aafd91b2aea98bcc2d8da13560d7ac0cf4a6d084e895c3c065a73e`.
+  Técnico P2 por reutilizar la llave entre exportaciones de un mismo punto y P3 por el
+  adaptador vacío. UI favorable con P3 de identificación en Archivos. Reproducido con
+  carpetas invertidas y cancelación, RED 6/7 `6AFCCC1C-6EB0-4CBB-B206-6AAE54EFD1CE.txt`.
+  Llave independiente por exportación, mismo par en el reintento de la segunda parte.
+  El adaptador posee la referencia de ambos nombres. Se ofrece para elegir la llave
+  y se verifica la pareja independientemente del nombre. GREEN 130/130
+  `C8A473B3-4DA4-44E0-890B-DB90305AC5CD.txt`. Previews P4 y guía actualizada.
+- Después de la corrección, R5 acredita la coincidencia del texto agrupado con los dos nombres
+  en Archivos y la consulta de 8 y 2 unidades. Solo simulador, carpetas locales retiradas.
+  [Próximo ensayo con dos iPad](20-6-ensayo-recuperacion.md#próximo-ensayo-fuera-del-dispositivo--pendiente).
+  Tras repetir las peticiones canceladas de AppShellScreen y CounterRecoveryTests, los 13 Swift
+  sin diagnósticos. Compilación para pruebas en Air M4 27.2 simulado, Develop
+  `BuildProject-Log-20261219-025038.txt`, Production `BuildProject-Log-20261219-025120.txt`,
+  dos avisos de extracción AppIntents en cada una. La búsqueda en ejecutable y dylib de depuración
+  encuentra el argumento de demo, panel y adaptador de archivos solo en Develop.
+  Regresión final Develop **3333/3333**, sin omisiones,
+  `RunAllTests/B29DD2F7-C24A-4E0F-A0EC-276E7F95F7D0.txt`.
+  Gobernanza, 870 textos ES/EN, claves únicas, enlaces y git diff --check correctos.
+- Segundo POST técnico y de accesibilidad favorables al avance funcional parcial de demo.
+  Resueltos P2 de separación y P3 de responsabilidad del adaptador y de referencia visible.
+  Huella idéntica antes y después en los 1275 archivos
+  `7b16214f28593c22154df1b5473df3f9e86612edcdfbff494430926b09bf2834`.
+  Tras el dictamen solo se registra el resultado y se alinea la mención a grupos en la fila 20.1
+  de la spec con 20.3. Xcode N/A en ese ajuste documental.
+  PLU-25 sigue con el equipo iOS. Tras estabilizar el flujo y antes del primer candidato real,
+  comprobar en físico las ayudas, la lectura de la referencia, el foco y el área efectiva del
+  cierre de 36 × 36 pt en el árbol. Pendientes el proveedor y la custodia acordados, vigencia
+  y recuperación operativa. Sin entrega ni cierre de 20.7 o de la fase 20.
+
+## 2026-12-18 · 20.7 · Crear, sustituir y consultar una copia en la app
+
+Continuación local parcial en main 4552837. Conservadas las 204 entradas previas. Linear en
+lectura, PLU-112 y PLU-25 en curso. Sin cambio de estado, activación, entrega ni cierre.
+[Propuesta](20-7-integracion-copias-propuesta.md), [ensayo](20-6-ensayo-recuperacion.md),
+[práctica](20-7-guia-fran.md#prueba-la-copia-temporal-con-jesús) y
+[55 criterios de accesibilidad](../accessibility/evidence/20-7-copias.md). Jesús es un posible
+custodio pendiente de acuerdo con Fran. No se asignó ni se guardó una clave real.
+
+- PRE independiente. Se corrigió el riesgo de escrituras intercaladas exigiendo dos lecturas
+  independientes antes y después de cifrar. Dictamen favorable a esa versión y huella idéntica
+  en 1262 archivos `87305d62a983816c2e1dc0f0d01b166e88d5f1e439bfbec29fe045fa558342d0`.
+- Solo Debug-Develop con `--franalonso-demo-counter`, sesión de ejemplo y cuatro secciones.
+  En Inventario se puede crear un punto lógico cifrado por ventana, consultar fecha y alcance,
+  cancelar o confirmar su sustitución y restaurar para consulta en memoria. Comprobar la identidad
+  y revisión de acceso incluso tras salir y volver con el mismo usuario. El servicio rechaza
+  escrituras divergentes y datos fuera de perfil. Se comparan todas las filas reconstruidas antes
+  de devolver el resumen. No se sustituye el almacén activo ni se relanzan operaciones.
+  El traslado de archivos entre simuladores sigue siendo un ensayo técnico independiente.
+- Swift Testing con Xcode MCP 27.3 en iPad Air M4 de 13 pulgadas 27.2 simulado, Develop.
+  RunSomeTests base 137/137 `0F02E737-677E-4BD9-857E-A0EB5E0E8A5F.txt`. RED de siete
+  casos `CDF6C320-5DBE-49FA-81BE-D3C2FDB8654A.txt` y de ocho al incluir las dos interrupciones
+  de facturación `FB5B90A1-6988-45A8-99DD-8514BA5BCC2D.txt`. GREEN 147/147
+  `4CBAB75D-42E4-4593-AB84-D90DE28C2A1D.txt`. Nueva comprobación de formatos incompatibles,
+  cancelación tardía y destino con cambios sin guardar. Falló esta última en
+  `71829256-3957-41AB-89B5-B9AB18D0682E.txt`. Tras rechazar cambios en el contexto principal,
+  150/150 `A5F02998-EEB9-4CF1-9104-6DBBCB029AC6.txt`. En ambos casos de facturación
+  la lectura lógica coincide con el origen, incluidos dos pagos, dos PDF y un documento pendiente.
+- En la app simulada la copia conservó 8 champús tras pasar a 9 en Inventario. Tras sustituirla
+  recuperó 9. Barras, diálogo, límites y artefactos en la matriz. Previews locales en
+  `FranAlonso-20.7-copias`. Quedan ayudas, Inspector y pruebas en el iPad de 9.ª generación.
+- Diagnóstico limpio de 15 archivos Swift. Compilación para pruebas de ambos esquemas,
+  Develop `BuildProject-Log-20261218-181552.txt` y Production `BuildProject-Log-20261218-181902.txt`.
+  El argumento de demo aparece solo en el binario Debug-Develop del simulador.
+  Dos avisos del extractor de AppIntents por registro. Regresión Develop **3326/3326** sin omisiones
+  `RunAllTests/C34CFD33-A953-435C-9C51-973FCA66CC21.txt`. Pasan gobernanza, 845 textos
+  y git diff --check. Pendientes Release, custodia, copia duradera y recuperación en otro iPad físico.
+- Primer POST técnico favorable. POST accesible pidió corregir la duplicación de dos claves
+  de pestaña, la clasificación de las acciones en 2.4.4 y el contraste de la advertencia y la
+  acción del diálogo. Huella idéntica en 1270 archivos
+  `3654955e70cfb9a10a820f80e3eb34ce39c0c563b4ce139663d84bbb74111669`.
+  Se conservaron intactos los textos preexistentes y se añadieron solo 30 claves. El validador
+  ordinario no detectó las repeticiones. Verificación adicional con object_pairs_hook en los
+  tres catálogos y el inventario sin duplicados. Sustituida la alerta por un paso en el panel
+  con Cancelar primero. Medidas y repetición táctil en P2 y R2 de la matriz.
+- Tras la corrección de presentación y catálogo, diagnóstico del Swift afectado y builds para pruebas
+  Develop `BuildProject-Log-20261218-182307.txt` y Production `BuildProject-Log-20261218-182700.txt`
+  con los mismos avisos de AppIntents. Develop en el Air simulado 150/150
+  `RunSomeTests/A93599DD-56F2-4DC0-900D-18E2A68CB47A.txt` y 3326/3326 sin omisiones
+  `RunAllTests/3AA64763-4F28-4B2A-BC79-742B102347AC.txt`.
+- Segundo POST accesible favorable para el avance local parcial. Confirmados los contrastes
+  del panel, 30 claves sin duplicados y 55 criterios. Huella idéntica en 1270 archivos
+  `a097266eef3bd044b40fd95806655e34369697e419a3fe13be78c10958331f4a`.
+  La corrección afectó solo a la presentación, catálogo y evidencia. Se mantiene el dictamen
+  técnico. En PLU-25 el equipo iOS retomará las ayudas al estabilizar la ruta antes del primer
+  candidato real, en particular el retorno de foco desde el panel. Sin cierre de 20.7.
+
+## 2026-12-18 · 20.7 · Copia protegida entre simuladores y error de apertura
+
+Continuación local de Jesús en main 4552837, 201 entradas previas conservadas. Sin cierre de fase,
+activación live, cambio de estado, commit ni distribución. Linear en lectura. PLU-112 y PLU-25
+en curso. [Propuesta](20-7-copia-protegida-propuesta.md), [ensayo](20-6-ensayo-recuperacion.md)
+y [matriz de entrada](../accessibility/evidence/20-2-counter-entry.md). La custodia de la clave se
+decidirá con Fran. Se añadió la pregunta al guion sin enviarla. Sin datos reales ni cambios en el
+vínculo de la instalación. PRE favorable con huella idéntica en 1259 archivos
+`acea1a34e398d8e40dbcdd8cb17192c4831e203cda819459568cf1b73f868d40`.
+
+- Xcode MCP 27.3, Swift Testing en Develop. Registros locales de RunSomeTests.
+  Base 53/53 `C1609C7E-0E85-4B52-9A38-90C26F315F04.txt`. RED ocho fallos del sobre,
+  reintento y textos `5A776E68-D5B0-4B6E-A6BE-B3C0E940E942.txt`.
+  GREEN 58/58 `EEFB5903-DEEC-4CC8-8C54-2C69325A104F.txt`. Tras corregir una expresión de
+  la macro de prueba, RED de cuatro casos del traslado `9B7552FF-B265-4D93-B97A-79D51B339419.txt`.
+  GREEN 60/60 `8F42D8C3-643F-46F6-933A-A64EA0189ECC.txt`.
+- El filtro de la prueba parametrizada seleccionó solo la respuesta perdida. Tras refrescar
+  el inventario se seleccionó explícitamente la interrupción antes de subir. Exportación
+  1/1 en iPad Air M4 de 13 pulgadas `6958DE14-C8C2-4DBE-8430-5C7A50B0F3E5.txt`.
+  El Air de 11 pulgadas no arrancó al faltar el clon que pidió Xcode. Importación y conciliación
+  1/1 con iPad mini A17 Pro `7F128CE1-B2CF-4176-9343-0C7DD956D490.txt`. Simuladores 27.2 en
+  un mismo Mac. Solo datos sintéticos. Se retiró la instrumentación de traspaso entre modelos,
+  la copia y el control con la clave temporal. Sin limpieza de clones ni de cachés de Xcode.
+- Nueve previews de apertura y nuevo fallo. Medición puntual y limitaciones en la matriz. Pendientes
+  Inspector, ayudas y teclado en iPad real. No se provocó pérdida en equipos de usuario.
+- Sin diagnósticos en los ocho Swift afectados. Compilación para pruebas Develop y Production,
+  `BuildProject-Log-20261218-165027.txt` y `BuildProject-Log-20261218-165145.txt`,
+  cero errores y dos avisos de metadatos de AppIntents por registro. Tras retirar la instrumentación,
+  Develop **3313/3313** en iPad Air M4 de 13 pulgadas 27.2 simulado, sin omisiones,
+  `RunAllTests/092D00D7-FD9A-4587-BEB2-BCB911F05442.txt`. Gobernanza, 815 textos y git diff --check
+  correctos. Pendientes Release y ensayo de pérdida del dispositivo con el mecanismo autorizado.
+- POST técnico y accesible favorables para el avance local parcial. Sin hallazgos nuevos. Auditoría
+  de estilo en los ocho Swift, contraste puntual reproducido y revisión de las 55 filas de entrada.
+  Comprobar un único anuncio por reintento con varias ventanas en la validación física de PLU-25.
+  Huella idéntica antes y después en 1261 archivos
+  `7bc0cdfba869083e5822c047354f5b242736b70ca4a55e053d49681e8dcf71bf`.
+
+## 2026-12-18 · 20.7 · Arranque, recuperación del catálogo y búsqueda
+
+Jesús pide continuar la deuda accesible y la recuperación mientras Fran contesta. [Propuesta](20-7-busqueda-recuperacion-propuesta.md)
+y [ensayo](20-6-ensayo-recuperacion.md). Base main 4552837, 199 cambios previos conservados. Linear
+en lectura. PLU-112 en curso y PLU-54, 65 y 79 en Backlog. Sin cierre, cambio de estado, distribución,
+servicio remoto ni intervención sobre datos reales. PRE de estándares favorable, huellas idénticas
+en 1257 archivos `d5f9a11975e90903ab293a2e452b7502393c1a5f691637a05e48d628dd46dc62`.
+
+- Xcode MCP 27.3, Swift Testing en iPad Air M4 de 13 pulgadas 27.2 simulado, Develop.
+  Partida 44/44 `RunSomeTests/47E93111-4040-4C62-9D11-FFE63DFB1C9F.txt`. RED 7 fallos
+  `RunSomeTests/B9C760F8-A0EC-40D5-ADAA-CEE07719D375.txt` con los cuatro supuestos de principal
+  vacío o ausente con restos, reintento con original retenido y textos ES/EN todavía ausentes.
+  GREEN 116/116 en `RunSomeTests/AC77046C-2672-45BA-8004-FB9AFDACA5ED.txt`.
+- ModelContainerFactory aplica la comprobación en disco antes de abrir. No crea ni migra si reconoce
+  esas señales de pérdida. El reintento del arranque sigue siendo manual. Si faltan todos los archivos
+  no hay prueba de que existiera un almacén. La recuperación de categorías se comprueba junto a stock,
+  pagos, documentos, pendientes y acceso. Un segundo destino comprueba que la corrupción provocada
+  en la primera copia no altera el origen. Falta asegurar custodia, restauración y titular en otro iPad.
+- [Búsqueda en Inventario, Servicios y Caja](../accessibility/evidence/20-3-categorias.md).
+  Rótulo persistente, edición nativa, acciones de foco y borrado. Se reutilizan las consultas y filtros
+  de los ViewModels. [Guía de práctica](20-7-guia-fran.md) ampliada. Al pasar a cero coincidencias
+  en el simulador, la primera implementación perdía el foco con el campo dentro de safeAreaInset.
+  Se separó la barra del contenido variable en las tres pantallas con un VStack estable.
+- Xcode MCP sin diagnósticos en los nueve Swift afectados. Compilación para pruebas en los dos
+  esquemas, registros Develop `BuildProject-Log-20261218-161602.txt` y Production
+  `BuildProject-Log-20261218-161649.txt`. Sin errores ni incidencias en el filtro estructurado.
+  Dos avisos ya conocidos de extracción de metadatos de AppIntents en cada registro completo.
+- POST independientes de estándares y de accesibilidad favorables al avance parcial. Sin hallazgos
+  nuevos. Huellas idénticas antes y después en 1258 archivos
+  `62bee3279aba6456870e121ae182878633f813ccd6c3e8ee19e6f71243b4b2c5`.
+  Revisión de las 15 muestras finales y contraste puntual de los rótulos entre 19,01 y 21 a 1.
+  Pendiente la validación con ayudas y en dispositivo de PLU-54, 65 y 79 conforme a ADR 0029.
+- El primer intento completo `RunAllTests/369DFD40-4B28-4DD5-A3D9-1ED212915D07.txt` quedó
+  incompleto al pedir Xcode un clon del iPad A16 que ya no existía. No cuenta como regresión.
+  Repetición posterior al ajuste de foco, Develop en iPad Air M4 de 13 pulgadas 27.2 simulado,
+  **3306/3306** sin omisiones en `RunAllTests/C7366E2D-AF26-4516-B474-68D7F0BB363F.txt`.
+  Gobernanza, 814 textos y git diff --check correctos. Pendientes Release y validación física.
+- Prueba adicional del selector desde Jornada. La lupa no activaba la edición inicial en dos aperturas.
+  [C3 y cuatro capturas nuevas](../accessibility/evidence/20-3-categorias.md). En esa hoja el propio
+  campo de 540 × 44 pt ocupa la zona del botón. Se comprobó el primer toque en el centro y en el lugar
+  anterior de la lupa al reabrir. Entra la consulta entera, se borra sin perder el foco y se filtra al
+  pulsar Intro. Se retira ⌘F en la hoja. PLU-79 queda pendiente de teclado externo y ayudas en equipo real.
+  Ambas sesiones de esta comprobación se cerraron, sin ventas ni cambios guardados.
+- PRE del ajuste de Caja y repetición del POST de accesibilidad favorables sin hallazgos nuevos.
+  Huellas idénticas antes y después en cada revisión, 1258 archivos.
+  PRE `544cace6a412abf74a05fd4b5c8b312b106ff8df7a8ef87daf202904ad24ebd5`.
+  POST `da804023e88cb6f627255f91e038f37cae7c3b42a7d5a572841a4c0583aa8128`.
+  Los nueve archivos Swift siguen sin diagnósticos. Compilaciones finales para pruebas
+  `BuildProject-Log-20261218-163155.txt` y `BuildProject-Log-20261218-163234.txt` en Develop
+  y Production respectivamente, con los mismos avisos de AppIntents. Regresión final Develop
+  tras el ajuste en el mismo iPad Air simulado, **3306/3306** sin omisiones en
+  `RunAllTests/0FC538ED-3852-4AFD-A168-5C5D3DBEC8E4.txt`.
+
+## 2026-12-18 · 20.3 · Categorías del catálogo
+
+Jesús confirma el iPad de 9.ª generación y consultará con Fran si, por ejemplo, un servicio puede
+pertenecer a «Color» y «Tratamientos». La captura anterior acreditaba 27.2.1 en noviembre, sin
+suponer la versión instalada hoy. El A13 queda fuera de Apple Intelligence. [Fuentes y ensayo
+manual](20-1-counter-workflow.md), [preguntas](20-1-preguntas-para-fran.md) y
+[práctica](20-7-guia-fran.md) revisadas. No se presupone el dictado del teclado.
+
+- [Propuesta](20-3-categorias-propuesta.md) y [matriz](../accessibility/evidence/20-3-categorias.md).
+  Base main 4552837 con 183 cambios anteriores. Linear consultado en lectura, PLU-112 en curso y sin
+  ítem propio de 20.3. Sin cambio de estado, distribución, acceso real ni cierre de subfase.
+- Alta de grupos por ámbito, selección, revisión, retirada y búsqueda manual en ambos listados
+  y al elegir servicio en caja. Si el elemento ya tiene grupo, retirarlo y guardar antes de reasignarlo.
+  No hay categorías fijas ni de inicio. Pendientes decisión de pertenencia múltiple, nombres,
+  protecciones, renombrar y archivar. No se heredan grupos por vínculo comercial. Sin cambios de
+  precios, saldos ni facturación. En local, sin sincronización. Antes de activar motores, incluir
+  los grupos en los ensayos de copia/recuperación y definir conflicto y reintento.
+- PRE independiente de solo lectura favorable, 1244 archivos idénticos antes y después,
+  `88589cb47bf71733330d2a1fd8d8e457f5610299052c8b05803690290d629393`.
+  Swift Testing Develop en iPad A16 27.2 simulado por Xcode MCP. Partida 57/57
+  `RunSomeTests/989CA720-CFB9-4464-B3C9-71496A4E21CB.txt`. Primera prueba roja por esquema ausente
+  `GetBuildLog/6DB7891B-70FB-48D9-9B83-3D624C8F44E4.txt`. Puerta antes de adoptar v6 con 23/23
+  `RunSomeTests/D9D8CB88-376E-4B6C-8BC4-95B3F1E30F3C.txt`. Orígenes 1 a 5, doble reapertura,
+  datos históricos, rechazo del desconocido y almacén con solo categorías.
+- Rojo al exigir v6 como esquema por defecto `RunSomeTests/C1D0BFAC-9DEA-4BA0-9512-86B57DA93A66.txt`.
+  Tras reabrir el workspace para incluir la suite nueva, 60/60. Un nombre vacío por decodificación
+  eludía la validación en `RunSomeTests/49693A3F-EB98-4976-8ECD-69EADC33629C.txt`.
+  Corregido. 62/62 en `RunSomeTests/D68DEB08-CD64-43A3-A416-5925BF798715.txt`, incluidas
+  selección y filtros de caja, alta vacía, duplicados, fallos, edición concurrente y cambios ajenos.
+- Primer POST técnico y accesible, huella idéntica antes y después en 1254 archivos
+  `d5576bc3a834a2a0ad4c7d3ca9d4a359ac3877ab7db714e5593ad3e43c1a7c68`. P2 por acoplamiento del
+  ViewModel, lectura fallida confundida con búsqueda vacía, contraste y rótulo. P3 por falta de
+  aviso al filtrar una categoría sin coincidencias. Se trasladó la composición a App/Composition,
+  se conserva la búsqueda por nombre al fallar, aparece reintento en las tres listas y se añadieron
+  etiquetas persistentes, encabezados primarios y anuncio. Prueba roja en
+  `BuildProject-Log-20261218-131726.txt`. Develop compila para pruebas tras la corrección,
+  `BuildProject-Log-20261218-131848.txt`, con dos avisos AppIntents en el registro bruto.
+  Validación de gobernanza y 812 textos sin errores.
+- Segundo POST estático, huella idéntica en 1256 archivos
+  `dd2466a0ec5d02c8728239ac1b1b7e7eb844181843806e5708ce7e02e5069dcc`. Sin hallazgos técnicos.
+  P3 de accesibilidad por instruir a reabrir una categoría inexistente en caso de conflicto al
+  crearla. Cambiado en ES/EN para informar de que los cambios no se guardaron y recomendar
+  cancelar, revisar y reintentar en ambos modos.
+- RunAllTests/C59BFB11-DF8B-4824-BB93-12D78A7E7FBB.txt no ejecutó pruebas al referenciar
+  Xcode un clon retirado. Repetición en iPad Air M4 de 13 pulgadas simulado con iPadOS 27.2,
+  **3299/3299** en `RunAllTests/5487556F-5916-4444-BBC7-4C48D20726FB.txt`, sin omisiones.
+  Las seis pruebas de CatalogueCategoryTests pasaron, incluida la recuperación del índice.
+- El estilo primario jerárquico no cambió el contraste del encabezado de sección. Se aplicó
+  TextPrimary y se acortó la pista a «Nombre o grupo» para evitar el recorte de la barra.
+  Repetición final en el mismo iPad Air simulado, **3299/3299** en
+  `RunAllTests/70EAF035-3D5E-45E1-BE78-D689C8AB043F.txt`. Build para pruebas Develop y
+  Production en iPad A16 27.2 simulado, `BuildProject-Log-20261218-133227.txt` y
+  `BuildProject-Log-20261218-133340.txt`. Filtrado sin incidencias, dos avisos de extracción
+  de AppIntents por registro bruto. Sin añadir el framework ni silenciar los avisos.
+  XcodeRefreshCodeIssuesInFile sin diagnósticos en 32 archivos Swift tras repetir una solicitud
+  cancelada de la suite nueva. Gobernanza, 812 textos y git diff --check correctos. Destino inicial
+  restaurado, sesiones de simulador y workspace de la verificación cerrados.
+- POST accesible repetido, huella idéntica en 1256 archivos
+  `672536f655bb994cf33d020880cccfd59c051b832eb249dfcdbf674452501063`. Favorable parcial.
+  24 muestras en la matriz. En Jornada sintética se conservó la selección al reabrir y al descartar,
+  con listas separadas por ámbito. Corregidos rótulos y conflicto. P3 de contraste de la pista
+  nativa de búsqueda abierto en PLU-54, 65 y 79, junto a pruebas físicas, foco, anuncios y áreas
+  táctiles efectivas. Recuperar antes de un candidato real. Sin cierre de 20.3, 20.7 ni distribución.
+
+## 2026-12-17 · 20.7 · Inventario, catálogo y facturación
+
+El propietario pide avanzar en accesibilidad y traslada las dos respuestas de Fran. En
+[20.1](20-1-counter-workflow.md) se registra que el consumo compartido se descuenta una vez al
+agotar el envase. El saldo incluye el que está abierto. El ajuste manual de una unidad ya lo permite.
+Una venta vinculada sigue descontando al pagar. Fran quiere crear categorías. Requisito actualizado
+en [20.3](../specs/20_stock_first_roadmap.md) y el [plan](20-plan-entrega-fran.md), sin implementar
+todavía el editor. [Pregunta pendiente](20-1-preguntas-para-fran.md) sobre grupos iniciales o
+permanentes, sin imponer ninguno. [Práctica revisada](20-7-guia-fran.md).
+
+### Ejecución y límites
+
+- [Propuesta](20-7-formularios-propuesta.md), [matriz de los tres recorridos](../accessibility/evidence/20-7-formularios.md)
+  y [candidato](20-7-calidad-candidato.md). Base main 4552837, trabajo anterior conservado. Linear en
+  lectura con 108 tareas, PLU-112 en curso y sin tarea propia de 20.7. PLU-54, 57, 65, 67 y 101 abiertas.
+  Sin cambios de estado, entrega Git, activación, distribución ni inicio de 20.8.
+- Las altas se distinguían solo por el contenido del formulario a tamaño accesible. Ahora la barra
+  compacta conserva el título completo al crear y editar. El campo comercial mantiene el nombre visible
+  y usa un ejemplo corto. Cuatro selectores en filas con nombres y marca nativa. Los encabezados se
+  duplicaban en la primera iteración. Se ocultó la segunda etiqueta visual. El consejo de consumo se ve
+  al seleccionar Salida. Los avisos de vínculo y destinatario anticipan cambios ya existentes.
+  No se modifica la persistencia, la numeración, el stock ni la transición al cambiar de tipo.
+  El primer ensayo táctil en Jornada detectó un desplazamiento de 52 pt, suficiente para invertir
+  la selección al repetir una pulsación. Se estabilizó la explicación de los cambios en el servicio
+  y el documento durante la edición. Se conserva la excepción de recuperación sin edición.
+  La segunda sesión confirmó que dos toques en la misma coordenada mantienen Profesional y Factura.
+  Filas de 548 × 74 pt en las opciones inspeccionadas. Sin guardado, pago ni emisión en estas sesiones.
+  Se usó exclusivamente la demo de Jornada. El flujo normal completo sigue pendiente.
+- Xcode MCP 27.3. iPad Air M4 de 11 pulgadas e iPhone 17e simulados con 27.2. TDD de caracterización
+  antes de los cambios visuales. RunSomeTests/33F8E9DD-3E93-4B5A-973D-DEEC8200B58F.txt
+  con 265/265 en 15 suites y AF431F40-65F6-4FD2-BE99-A197CAA7FAD1.txt con 52/52 en tres suites
+  tras añadir los dos casos de ajuste y factura. El inventario con las tres ayudas nuevas falló antes
+  de incorporarlas al catálogo. Tras añadir también el ejemplo breve del nombre, 782 entradas ES/EN.
+- 72 previews incluyendo las variantes de partida y las correcciones. Contraste parcial de la marca
+  de selección en las cuatro combinaciones. Casos y referencias de las dos sesiones en la matriz.
+- Tras estabilizar las filas, 381/381 en 23 suites, RunSomeTests/41868977-DABF-4F45-A873-0ED4A594E3A7.txt.
+  Suite completa Develop 3291/3291 sin omisiones, RunAllTests/FB72E4EC-35EE-4982-A456-8CA1E14E21A3.txt.
+  Compilación para pruebas en Develop y Production, BuildProject-Log-20261217-233412.txt
+  y BuildProject-Log-20261217-233518.txt. GetBuildLog filtrado sin incidencias. Cada registro bruto
+  conserva los dos avisos del extractor de AppIntents. Sin suprimir diagnósticos ni añadir dependencias.
+  Siete Swift sin candidatos de formato ni líneas de más de 120 columnas. Gobernanza, localización
+  y git diff --check correctos.
+- Pendientes Inspector, ayudas de acceso, foco, anuncios, teclado, ventanas y dispositivo de destino.
+  Ningún ensayo de esta continuación utiliza datos del salón, inicia Production ni acredita Release.
+
+### Revisiones de formularios
+
+PRE técnico independiente favorable, de solo lectura. Huella idéntica antes y después sobre 1242 rutas
+versionadas y nuevas no ignoradas. SHA-256 `ee6a7e86bb14147beacaad3d87dd72e140b9b26a6749902dac5a4362781f6d64`.
+PRE técnico incremental favorable para la estabilización de filas, 1243 rutas idénticas antes y después.
+SHA-256 `ae04078bf92baf38dddb04921623e1702d2e571f5f4ef7c5a10827728a136804`.
+
+Los POST técnico y de accesibilidad fueron independientes, de solo lectura y favorables sin hallazgos
+para QA local parcial. Revisión técnica de los 19 archivos respecto a la base de esta continuación.
+La revisión de accesibilidad contrastó 38 capturas de la serie de 72, los cuatro textos ES/EN, los
+55 criterios y las jerarquías con toques repetidos. Huella idéntica de 1243 rutas antes y después
+de ambas revisiones, SHA-256 `504522b760a07ae7d9c0876f1ed847b941f553d47159e8ef8e13905e0afb1e99`.
+Registro añadido tras verificar las huellas. Se restauró el destino inicial de Xcode y se cerró
+la sesión de trabajo. Sin cierre funcional ni integral.
+
+## 2026-12-17 · Continuación de 20.7 · Cantidad y pruebas de reapertura
+
+Jesús pide reducir deuda técnica y de accesibilidad mientras responde Fran. [Propuesta](20-7-deuda-propuesta.md)
+y [matriz de cantidad](../accessibility/evidence/20-7-cantidad.md). La [lista de aceptación](20-7-calidad-candidato.md)
+sigue abierta. Linear en lectura, 108 issues, PLU-112 en curso y sin tarea específica de 20.7. Base 4552837
+con trabajo local anterior preservado. Sin activación, entrega Git, cambio de estado ni inicio de 20.8.
+
+### Cambios observados
+
+- En la demo sintética de Jornada, la altura solicitada en el contenedor del Stepper no hacía operables
+  los extremos de los botones de 47 × 32 pt. Tampoco los mejoraba el tamaño grande. La etiqueta repetía
+  la cantidad. Ahora el texto expone nombre, valor y ajuste. Más y menos tienen su propia acción localizada.
+  En el iPad simulado se observaron 68 × 58 pt y respuesta en dos puntos opuestos por botón separados
+  44 pt en cada eje. El giro conservó la cantidad y se recuperó la unidad inicial sin iniciar la venta.
+- El mismo control se usa al revisar conceptos dictados. El ViewModel aplica cada paso a la cantidad
+  vigente de su posición entre 1 y 99. El límite superior no se aplica al borrador manual. No hay
+  guardado por voz. La barra compacta evita recortes en el selector y en Revisar conceptos con texto
+  muy grande. Se conservaron los títulos originales. Pendiente comprobar todo el flujo en el iPad de Fran.
+- Diez suites de pruebas de almacén reutilizan DiskStoreLifetime en 28 puntos adicionales. Las comprobaciones
+  inmediatas y las esperas por número de cesiones pasan a exigir la liberación antes de seguir, con
+  cancelación y límite de dos segundos. Se mantienen los controles sobre actores, escritores, motores,
+  registros y bytes. No se repiten operaciones ni se serializan suites. El cambio no toca SwiftData de la app.
+- Gobernanza detectaba trece enlaces a archivos locales ausentes. Se conservaron los nombres de las
+  [seis capturas](../accessibility/evidence/08-3-client-screens.md), [cinco PDF](13-8-billing-pdf-evidence.md)
+  y [dos informes](phase-16.md) con sus resultados y referencias a los recorridos o tests reproducibles.
+  No se recuperaron los originales ni se reemplazaron las observaciones históricas con pruebas actuales.
+  El validador permanece intacto.
+
+### Evidencia
+
+Xcode MCP 27.3. iPad Air M4 de 11 pulgadas e iPhone 17e simulados con 27.2. App y pruebas con destino
+mínimo 27.0, Swift 6 estricto. Resúmenes temporales en ActionArtifacts/default. La instalación de ensayo
+solo usó Debug-Develop y Jornada aislada. Sin permisos, credenciales reales, terminal, envío de correo
+ni arranque de Production.
+
+- Antes del cambio, 125/125 en 20 suites (RunSomeTests/27F42493-0316-4822-BEF7-C3160C59B3B4.txt).
+  Caracterización 41/41 con cancelación y retención tras reutilizar la sonda (011EECAE-1C60-4EF1-8B53-1B42259EEC7D.txt).
+- La prueba de pasos de dictado no compiló inicialmente por la ausencia de canDecreaseQuantity en
+  CheckoutDictationTests:103. El inventario también detectó etiquetas ausentes antes de añadirlas.
+  Se ajustaron la preview y las acciones opcionales para resolver la inferencia de tipos. Tras implementar,
+  202/202 en 25 suites (87697357-7D02-48D0-AF24-7D1246CE4981.txt). Después se corrigieron los títulos.
+- Las muestras están en la matriz enlazada, con variantes Large, XXX Large y AX 5. Contraste parcial
+  de los símbolos en cuatro configuraciones. Quedan Inspector, ayudas, foco, anuncios y dispositivo real.
+  El muestreo de Cerrar en el detalle de pago cubre una parte de su altura efectiva.
+
+- Regresión antes del refuerzo de cancelación, 300/300 en 28 suites, incluidas las pruebas actuales de composición de PDF,
+  extracción y revisión de borradores (RunSomeTests/E9CAB9D2-93EC-4E1B-BD27-5302BD45C0C1.txt).
+  Dos suites completas consecutivas en Develop, 3288/3288 cada una sin omisiones.
+  RunAllTests/E687B304-0BBD-4EC2-B0CA-71373ECC5A70.txt y AB4E8BA5-CDCE-452D-BB1C-35629458D769.txt.
+- Compilación para pruebas en Develop y Production, BuildProject-Log-20261217-223614.txt
+  y BuildProject-Log-20261217-223743.txt. Diagnóstico filtrado sin errores ni avisos. Persisten
+  dos avisos del extractor de AppIntents en cada log bruto. No se ocultaron ni se añadió un framework.
+- Localización ES/EN, 778 entradas válidas, gobernanza y git diff --check correctos. Estilo en 18 Swift.
+  Cuatro candidatos de formato por cierres o parámetro funcional y dos firmas largas de test anteriores
+  sin modificar. Sin nuevos excesos.
+
+### Revisiones de esta continuación
+
+Los PRE técnicos fueron favorables y de solo lectura. Huellas SHA-256 idénticas antes y después de cada revisión.
+
+| Propuesta | Rutas | SHA-256 |
+|---|---:|---|
+| Cantidad y reapertura | 1239 | bd4b3b2d51d12336332832d0ededf8a42843db28dcb4b56db98c66b7512842c0 |
+| Revisión de conceptos | 1239 | b5a64f7824578f5abceb602c2faeb72f7c269e9114da6655ed657f77f539ee54 |
+| Títulos | 1240 | f0fd687257c45ef0e32d5a25f0ffbfa65cb8191f26e4549e727c450f7f54f073 |
+
+El POST técnico y el POST de accesibilidad fueron favorables para QA local parcial. Los revisores
+independientes trabajaron en modo operativo de solo lectura sobre los 28 archivos respecto a la base
+local de esta continuación. La huella de las 1241 rutas versionadas o nuevas no ignoradas fue idéntica
+antes y después de ambas revisiones y del PRE técnico incremental de cancelación, también favorable.
+SHA-256 `9c9732ed3f12257d53fd8370650ce5047acaee8761ef1aaa1a0f6dced7ef48e1`.
+
+- Accesibilidad sin hallazgos nuevos. Revisión de las 56 muestras de Xcode, jerarquías de Jornada
+  y 55 criterios. Siguen pendientes las verificaciones de dispositivo y ayudas de la matriz.
+- Técnica sin bloqueos. Se detectó que el test de cancelación no aislaba la interrupción durante
+  la espera. Se conservó ese caso y se añadió otro solo en DiskStoreLifetimeTests. La referencia
+  aún era nula antes de cancelar con la tarea ordinaria, 4/5 en RunSomeTests/F6320816-7FE8-4526-92BA-6A42F4911ECC.txt.
+  Con el inicio inmediato la referencia ya está asignada al cancelar y se comprueba CancellationError,
+  5/5 en RunSomeTests/813C79CE-7FFE-4A2B-A1A1-6D426BCC1F58.txt. Sin cambios en la sonda ni en la app.
+- Una ejecución posterior no devolvió resultados utilizables. Xcode MCP indicó paquete incompleto,
+  de causa desconocida. Se descarta. Las dos ejecuciones siguientes en Develop dieron 3289/3289
+  cada una sin omisiones, RunAllTests/B05EAC51-7154-4E1F-B77D-59730C6D9A46.txt
+  y B4B118E8-71DD-4BA0-A202-D0563EEE43FB.txt.
+- Compilación para pruebas repetida en Develop y Production tras añadir el caso,
+  BuildProject-Log-20261217-224206.txt y BuildProject-Log-20261217-224407.txt.
+  GetBuildLog filtrado sin incidencias y dos avisos del extractor de AppIntents en cada log bruto.
+
+POST técnico incremental favorable sin hallazgos. El revisor comprobó el nuevo caso de cancelación,
+las pruebas y ambas compilaciones. Misma huella antes y después en las 1241 rutas, con este registro
+añadido después de la comprobación. SHA-256 `56c7f93f3149fd5d086da506c6481deaf3c6880ca9143b83ae36c2116a456f1d`.
+No se repite la auditoría de accesibilidad al no haber cambiado la interfaz. La validación sigue
+siendo local y parcial. No se cierra 20.7 ni se acepta un candidato.
+
+## 2026-12-17 · 20.7 en desarrollo local parcial
+
+[Propuesta](20-7-calidad-propuesta.md), [inventario y plan de validación](20-7-calidad-candidato.md),
+[guía para Fran](20-7-guia-fran.md) y [matriz de pago](../accessibility/evidence/20-7-pago.md).
+Jesús pide avanzar mientras Fran responde. Linear en lectura, PLU-112 en curso y sin tarea específica de
+20.7 entre las 108 consultadas. Base main 4552837 con trabajo local previo. Sin cambio de versión, esquema,
+argumentos del propietario, servicios, estado de Linear, entrega Git, inicio de 20.8 ni activación real.
+
+### Corrección y pruebas
+
+El recorte de PLU-91 se reprodujo en iPhone 17e 27.2 en AX 5. El método sin elegir y el título de detalle
+se cortaban. El selector opcional muestra las alternativas en filas y el detalle
+integrado usa la barra compacta a tamaño accesible. El borrador integrado usa el rótulo breve para dejar sitio a ambas acciones.
+La pantalla del mostrador conserva Venta. Se añade una muestra de venta sin método. El modelo, los cálculos,
+la confirmación y las escrituras no cambian.
+
+Xcode MCP 27.3 con destino iPad Air M4 de 11 pulgadas 27.2. Artefactos temporales en ActionArtifacts/default.
+
+- Antes de modificar presentación, 21/21 de CounterCheckoutTests y CounterCandidateTests con retirada de
+  selección y bloqueo en revisión, textos de tres permisos en ambos idiomas, Crashlytics y ocho argumentos
+  de prueba con identidad de Production en el resolver de Develop. RunSomeTests/0B79F71C-BC11-4D77-BCE4-F71CA351A98B.txt.
+- Tras los cambios, RunSomeTests/760D3616-8736-4F36-9D43-FE699633EFEA.txt con 219/219 en 24 suites.
+  RunAllTests/9D26688E-C90F-41D2-8CFE-B325F3A8163B.txt con 3285/3285 en Develop, sin omisiones.
+  Las siete suites de migración suman 18 resultados, cinco de BillingDocumentsSchemaMigrationTests.
+- BuildProject para pruebas con Develop y Production. Registros BuildProject-Log-20261217-215140.txt
+  y BuildProject-Log-20261217-215243.txt. GetBuildLog filtrado sin errores ni avisos. Cada log bruto tiene
+  dos avisos del extractor de metadatos por ausencia de AppIntents.framework. No se suprimen ni se añade
+  una dependencia sin uso. Ambos productos de simulador mantienen 1.0.0 (1). Se inspeccionaron permisos,
+  recogida de fallos y marcadores de prueba en los paquetes. Sin arrancar Production. La rama sin fixtures
+  compila, sin evidencia de ejecución de esa rama en esta sesión. Pendiente verificar Release.
+- 39 muestras de preview conservadas fuera de Git, siete del estado anterior y 32 tras la corrección.
+  Incluyen iPhone vertical e iPad en ambas orientaciones, ES/EN, claro y oscuro, Large, XXX Large y AX 5.
+  El [registro](../accessibility/evidence/20-7-pago.md) separa las observaciones de los ensayos pendientes.
+- Localización 774 entradas sin errores. Política de formato en seis Swift, sin líneas de más de 120 columnas.
+  Tres candidatos de formato anteriores en el segundo escenario de migración sin modificar, por cierres
+  y parámetro funcional. Cero nuevos. git diff --check limpio. Gobernanza conserva los 13 enlaces temporales ausentes
+  de partida, misma salida SHA-256 eaccb406a6fb5b3ebadd3fb13be574868082f3ac4209da8a5845f6d89c74f977.
+
+### Prueba de migración intermitente
+
+La primera suite completa pasó 3285/3285 (0E6B7E2C-357D-4BEC-A92C-EA5DF05EC7FB). La segunda, tras
+ampliar el cambio del selector, obtuvo 3283/3285 (95134E87-D819-4B2B-A546-35BD7B3422DB).
+En BillingDocumentsSchemaMigrationTests, versiones 1 y 2, la línea 97 aún observaba un ModelContainer
+al salir del bloque tras leer la entrega. Se reprodujo el mismo tipo de fallo de 20.6. Se desconoce la
+causa interna. No falló una comparación de datos. Se mantuvieron las cuatro versiones y las comprobaciones
+de contenido y bytes. La prueba parametrizada reutiliza el directorio aislado y DiskStoreLifetime de 20.6
+en sus tres fronteras. Solo continúa tras observar la referencia débil nula. Una retención persistente
+falla al agotar dos segundos. No hay reintento de la operación ni cambios de esquema o de código de migración.
+Las pruebas de control del propio helper están incluidas en la selección. Tras el ajuste, la otra ejecución
+completa también pasó 3285/3285 (7930A4C0-A929-4D6F-80A1-5C497474AFB2.txt). Esto no garantiza ausencia de intermitencias futuras.
+
+### Ensayo de la parte compartida en Jornada
+
+DeviceInteraction con Debug-Develop y exclusivamente el argumento de Jornada. Cabecera de demostración
+verificada. Inicio simulado en memoria, sin aceptar permisos ni registrar cobros. La demo conserva
+cinco pestañas. No valida la navegación normal, el dictado, el terminal, la emisión ni la recuperación.
+Artefactos temporales de DeviceInteractionSynthesize con sufijos -hierarchy.txt y -screenshot.png.
+
+- En la primera iteración, Fran QA Demo-21_42_33_964, 21_42_39_692, 21_42_44_140, 21_42_53_871,
+  21_42_59_109, 21_43_03_676, 21_43_12_355 y 21_43_17_158 documentan elección, giro y retirada.
+  El menú del sistema exponía opciones contiguas de 38 pt y un selector de 34,5 pt dentro de la fila.
+  Se revisó la propuesta para mantener la misma selección por filas en todos los tamaños.
+- Con el selector definitivo, filas de 548 × 74 pt y dos puntos de activación por opción separados
+  verticalmente 44 pt. Seleccionar, girar con tarjeta y retirar la elección dejó el botón inactivo y
+  la venta pendiente tras cerrar. [Tiempos de las capturas](../accessibility/evidence/20-7-pago.md).
+  Falta verificar el área efectiva de Cerrar y las ayudas en el dispositivo físico.
+
+### Revisión independiente de 20.7
+
+PRE técnico favorable a la propuesta parcial, sin hallazgos. Huella idéntica antes y después en 1234 rutas
+versionadas o nuevas no ignoradas, SHA-256 75c2e945b1bbae4b7aab42d5e2ecfba9e5d8832cc7acbe2dd2fc592cf48bf194.
+PRE incremental favorable para retirar el menú con opciones de 38 pt. Huella idéntica en 1238 rutas
+antes y después, SHA-256 1a5678fc0bb621a464646c8b0898b9c6388d6b0d2fe243911bcb8879f4fd4f27.
+PRE incremental favorable para el ajuste de 18.1, misma huella en las 1238 rutas antes y después,
+SHA-256 a6ff3eb52229904dc49fa414804ce8ae6546845a4478e3295178742b7f5204a2.
+
+Primer POST técnico y de accesibilidad en lectura sobre 1238 rutas, SHA-256 idéntico antes y después
+a8e96a1f9c444e3fa1ae24de23bd9b34dd5f4da36f056d7621fa7037f7ebc53b. El revisor técnico señaló que
+cerrar la venta invalida el reintento de la orden de pago. La guía separa reintentar sin cerrar ni cambiar
+de método de consultar el estado tras interrumpir y conciliar antes de repetir. Al reabrir tras cancelar
+la revisión inicial indica volver a elegir Efectivo. La revisión de accesibilidad detectó que el antiguo
+marcador no explicaba la opción sin método. Se sustituyó por Sin método de pago y No payment method
+selected en el catálogo, manteniendo el valor opcional y el resto de la presentación. Se repitieron
+las 16 previews afectadas y la interacción de selección y retirada.
+
+La selección tras los cambios de texto obtuvo 218/219 (07584892-05B6-4B18-BDF3-CB4777E7B49D.txt).
+En CounterEntryTests:59, la expectativa inmediata de liberación todavía veía el primer contenedor.
+El PRE incremental fue favorable para usar DiskStoreLifetime en esa comprobación, misma huella en las
+1238 rutas antes y después, SHA-256 0a0fa4d0a6ff4bc825bbf06458764811d88d4dca1fa36bd5c3e0b026b06dcba5.
+La reapertura exige ahora observar la liberación antes de seguir, con el mismo límite de dos segundos.
+No cambia la comprobación de cuenta ajena o pérdida de filas. Queda vigilar otros tests históricos que
+dependan del instante de liberación. Formato final en siete Swift sin candidatos nuevos.
+
+Validación tras las dos correcciones de revisión. Xcode MCP, Develop, 219/219 en RunSomeTests/9506EBDF-21DA-44DC-BC18-6676A493683D.txt
+y 3285/3285 en RunAllTests/3CC75976-D3CF-4A02-94BE-548C86A77AC8.txt. Compilación para pruebas en ambos esquemas,
+BuildProject-Log-20261217-220004.txt y BuildProject-Log-20261217-220112.txt. Sin diagnósticos estructurados,
+los mismos dos avisos de AppIntents por registro bruto y las mismas comprobaciones de paquetes.
+
+Ambos POST incrementales favorables para QA local parcial. El revisor técnico confirmó la corrección
+del orden de recuperación de la guía y el ajuste de CounterEntryTests. La revisión de accesibilidad
+confirmó el nuevo rótulo, las 16 muestras repetidas y la retirada del método en el simulador.
+Huella idéntica antes y después en 1238 rutas, SHA-256
+d0298557f7505373a34e255f385b13319cae5fc929711013b4ea6ddc733207bd. Este registro se añade después.
+Sin hallazgos nuevos. Siguen abiertos PLU-91, la validación física, Release, los avisos y los demás
+pendientes del inventario. No hay cierre funcional ni integral, distribución ni autorización de uso real.
+
+## 2026-12-17 · 20.6 en desarrollo local parcial
+
+Jesús pide continuar mientras Fran responde. [Propuesta](20-6-recuperacion-propuesta.md) y
+[ensayo de recuperación](20-6-ensayo-recuperacion.md). Linear consultado, PLU-112 en curso y sin tarea
+específica 20.6 localizada entre las 108 del proyecto. Sin cambios de estado ni entrega Git. Solo tests
+y documentación. Sin modificación de la app, servicios, esquema, dependencias, distribución ni inicio de 20.7.
+
+### Qué se recuperó
+
+- El ensayo en disco conserva catálogo, pagos, existencias, operaciones pendientes y PDF originales en la
+  jornada de 20.1. Termina con dos unidades, 70,70 € en dos cobros sin ficha y dos documentos de series
+  diferentes. La copia se toma tras el segundo cierre con la subida de factura pendiente. Se simulan un
+  fallo anterior a la aceptación y una pérdida de respuesta posterior. El motor reanuda explícitamente
+  la misma solicitud en el destino. Un render por familia, dos objetos en el almacenamiento simulado.
+- La identidad ajena y la ausencia de vínculo impiden abrir los datos en el ensayo. Con vínculo simulado
+  correcto se leen. Una versión desconocida del registro conserva los bytes. La prueba impide crear un
+  almacén de sustitución si la ruta falta. Pendiente comprobar pérdida de archivos y cierre forzado reales.
+- Falta decidir con Fran el último cambio que debe recuperarse, quién puede hacerlo y cómo continuar.
+  Pendientes diseño de copia protegida y verificación de su procedencia y titular, prueba en otro dispositivo,
+  reanudación tras cierre desde la app y validación de los servicios reales autorizados. No se ha tocado
+  el Keychain real. La prueba con directorios temporales no habilita restauración en la app.
+
+### Validación de 20.6
+
+PRE técnico independiente favorable, huella idéntica en los 1227 archivos versionados y nuevos no ignorados,
+`abd45401aaa703b2c71c810605e23cbb757d55b6ee7ad996df56c9688d7e8908`.
+Se reprodujeron cuatro fallos de liberación inmediata en cinco resultados. La prueba exige ahora referencia
+débil nula antes de reabrir, con cesión cooperativa cancelable y máximo de dos segundos. Si se sigue
+reteniendo el contenedor se lanza un error. Se conservan las comprobaciones de contenido e idempotencia.
+No se conoce la causa interna de la retención momentánea ni se presupone que desaparecer la referencia
+equivalga a terminar el proceso.
+
+Xcode MCP 27.3, Swift 6 estricto, target de app 27.0, iPad Air M4 de 11 pulgadas simulado con 27.2.
+Se actualizaron los listados de tests al reconocer Xcode los archivos nuevos y se separaron dos llamadas
+asíncronas de sus macros de comparación para compilar la prueba de jornada. Seis resultados nuevos en total.
+
+| Acción | Alcance | Pasan | Resumen local |
+|---|---|---|---|
+| RunSomeTests | Referencia previa, fallan stock 118 y cierre 27 y 55 | 1/5 | `BBD6AE94-C83B-40CC-83D1-93EF501AB8F4.txt` |
+| RunSomeTests | Liberación diferida frente a comprobación inmediata | 1/2 | `1D498AC8-09BC-4C88-87BC-BCB6AF4FAA9B.txt` |
+| RunSomeTests | Comprobación acotada y series originales | 7/7 | `54E61252-7552-47D2-961F-545AF8C1D5D4.txt` |
+| RunSomeTests | Falta el directorio de destino antes de implementar la copia | 1/2 | `2F4A0422-AE77-4BAF-8494-C8C437167AB2.txt` |
+| RunSomeTests | Acceso, copia aislada y liberación | 9/9 | `F91CBCBD-EA76-42B1-A623-E7054F075757.txt` |
+| RunSomeTests | Jornada con respuesta de subida perdida | 1/1 | `92265D98-204D-46CE-857E-FDD3EFB9D883.txt` |
+| RunSomeTests | Indisponibilidad previa aún simulada como respuesta perdida | 1/2 | `05351002-9568-495B-BD3B-370420BE6ABB.txt` |
+| RunSomeTests | Regresión focal con ambos tipos de interrupción | 91/91 | `F3C4A7DC-0FC6-4FEE-A638-40CB66AFED3B.txt` |
+| RunAllTests | Develop completo sin omisiones | 3272/3272 | `7BE30EB3-BA35-4D15-8744-81A3417FD2D2.txt` |
+| RunSomeTests | Repetición de disco y jornada | 11/11 | `F1F3EA36-BE54-4A34-BCCA-7A0F59C3D118.txt` |
+| RunSomeTests | Segunda repetición de disco y jornada | 11/11 | `3B486F4D-D2D6-440E-9C28-42975B6D5405.txt` |
+
+BuildProject para pruebas Develop `BuildProject-Log-20261217-211514.txt` y Production
+`BuildProject-Log-20261217-211620.txt`. GetBuildLog sin errores ni avisos. En ambos logs completos se
+mantienen dos avisos previos del extractor de AppIntents. Estilo auditado en siete archivos Swift, un candidato
+con closure de operación. SwiftUI, previews y accesibilidad N/A por alcance exclusivo de pruebas y documentación.
+Gobernanza con la misma salida que al inicio, 13 enlaces históricos ausentes. git diff --check limpio.
+
+Primer POST independiente sin hallazgos funcionales, con huella idéntica en los 1233 archivos,
+`43d44cad52c44732ef99b4eb7df624d21c02e98233ccd3f755660506c7d917e2`. Se corrigió el P3
+de formato de bloques con efectos en las pruebas. Verificada la equivalencia del texto Swift salvo espacios
+y saltos de línea. Nueva validación para pruebas de Develop `BuildProject-Log-20261217-211927.txt`
+y Production `BuildProject-Log-20261217-212023.txt`. Mismos diagnósticos y avisos previos del extractor.
+RunAllTests Develop 3272/3272 sin omisiones en `584DDB97-A54D-4596-9D25-CA1FE79C3241.txt`.
+
+POST técnico focal favorable para desarrollo local parcial. Huella idéntica en los 1233 archivos,
+`a4ff9c864d0cf9f861f19ac5da0708e5a17c1561bf5ef6328f6cfb6dbb67f983`.
+Xcode MCP volvió a Develop con iPhone 11 y cerró el espacio abierto para el ensayo. Sin cierre de la subfase.
+
+## 2026-12-17 · 20.5 en desarrollo local parcial
+
+Jesús pide avanzar mientras Fran responde. [Propuesta](20-5-documentos-propuesta.md),
+[guion de ensayo](20-5-ensayo-documentos.md) y [matriz de accesibilidad](../accessibility/evidence/20-5-documentos.md).
+Linear en consulta. PLU-112 en curso, PLU-100 y PLU-111 entregadas. PLU-101, PLU-108 y PLU-110 en backlog.
+Sin tarea específica 20.5 localizada. Sin cambios de estado, entrega Git, distribución ni servicios live.
+
+### Historial → Detalle → Consultar documento
+
+- El lector pide al repositorio de 13.10 las solicitudes locales de esa venta bajo la autorización del titular.
+  Solo acepta el documento del cierre si coincide la operación, incluido su pago, con la política de 13.12.
+  Abre el PDF conservado en memoria con PDFKit, sin regeneración ni numeración. La venta anulada muestra
+  el original con aviso. Si cambia la venta, se cierra el detalle o la app pasa a segundo plano se retira la consulta.
+- Sin recibo de subida se ofrece volver a leer. La acción no impulsa la subida. Solo una venta cerrada con
+  recibo final y fuera de la demo ofrece preparar correo. Fran introduce una dirección para esa petición.
+  La composición de 13.11 relee el PDF. Se compara el documento, titular, recibo y contenido antes de abrir
+  Mail. El envío es manual. Cancelar permite corregir y repetir. El borrador que el usuario guarda en Mail
+  está fuera de la app. La cola de salida no acredita recepción.
+- Ensayo automatizado con ambos tipos, sin ficha de cliente, pérdida de respuesta de una autoridad de prueba,
+  render real con plantillas provisionales, almacenamiento simulado y reapertura de SwiftData en disco.
+  Dos llamadas con la misma solicitud, un solo render y un único objeto por caso. El doble de Mail comprueba
+  conservación del adjunto en cancelación, fallo, borrador y cola. Se prueban también cambios de adjunto,
+  sesión revocada, cierre durante la preparación, venta anulada y selección entre familias.
+- Sin emisión o envío reales. La composición normal conserva las solicitudes pendientes de 20.4. Las ventas
+  de la demo permiten leer muestras durante la sesión sin abrir Mail. Faltan decisiones de Fran y asesoría
+  sobre emisión, series, emisor y conservación, comprobar permisos y transacciones remotas, completar la
+  recuperación de subidas pendientes tras cierre, restaurar originales tras pérdida y validar el iPad,
+  Mail configurado y accesibilidad. No se ha abierto 20.6.
+
+### Validación de 20.5
+
+- PRE independiente favorable con 1218 archivos y huella SHA-256 idéntica antes y después,
+  `b2fbe3881fe45e8fdad3398c8657ab0d71f074e1b11d6e51a05fc2663cda8687`.
+- Xcode MCP 27.3. Target de app 27.0, Swift 6 estricto, iPad Air M4 de 11 pulgadas simulado con 27.2.
+  RunSomeTests con dos fallos iniciales `A5ABA031-D4E2-4A2A-9B75-D2AE68965671.txt`,
+  después 34/34 en `53F563CE-C1AA-45AF-8D5A-55A4F8E9D894.txt`, 54/54 en
+  `5DEF1966-3643-40DB-9CCB-2A592E5B2FE1.txt` y 57/57 en `590806BB-3E80-4014-B010-01BD09CABDD7.txt`.
+  Nueve resultados nuevos y dos casos de la demo ampliados.
+- BuildProject para pruebas Develop y Production `BuildProject-Log-20261217-205119.txt` y
+  `BuildProject-Log-20261217-205227.txt`. GetBuildLog sin errores ni avisos. Los logs completos mantienen
+  los dos avisos previos del extractor de AppIntents por esquema. 18 capturas revisadas. 774 entradas
+  localizadas ES/EN sin errores. Estilo revisado en 13 archivos Swift. Los dos candidatos usan closures y
+  las dos líneas largas de UUID ya existían. Gobernanza conserva la salida de los 13 enlaces históricos ausentes.
+- Primera suite Develop 3264/3265, RunAllTests `45F9783A-6777-46E9-AC32-50CDFFACA72F.txt`. Único fallo
+  en StockSyncDurabilityTests.swift, línea 118, por la referencia débil al ModelContainer tras el acuse.
+  Antecedentes en [fase 13](phase-13.md). Fuente intacta, sin atribuir causa.
+- Repetición aislada de stock 1/2, mismo fallo en RunSomeTests `3E6BBCB5-895E-4B66-AB1B-0FCF5A439664.txt`.
+  Segunda suite completa Develop 3265/3265 en RunAllTests `3005665A-C430-495F-BCE5-3940C79765E5.txt`.
+  La intermitencia queda abierta.
+
+- Primer POST independiente general y de interfaz. Huella idéntica en los 1226 archivos versionados y
+  nuevos no ignorados, `32956c8b88f5daf09df8ab749b15e4c063300f2a9e73f70638cc2b998bad9b2f`.
+  Dos P2 reproducidos en RunSomeTests `0786550D-ECF1-4438-BC5D-29A91271605C.txt`. A las 23:30 GMT el visor
+  podía mostrar el día siguiente y una venta anulada con subida pendiente prometía correo después de subir.
+  El encabezado usa ahora el mismo día gregoriano GMT que el original en el idioma de la pantalla. La subida
+  pendiente describe solo el estado de conservación. Se prueba el cruce de medianoche en ES/EN y el bloqueo
+  de correo en venta anulada antes y después del recibo. 58/58 en `4D158C36-6325-43A1-9B8C-3D0F6D4A772D.txt`.
+  Diez resultados nuevos frente a 20.4a en total. Nueve capturas actualizadas en la matriz de 18.
+- BuildProject para pruebas Develop `BuildProject-Log-20261217-205930.txt` y Production
+  `BuildProject-Log-20261217-210057.txt`. GetBuildLog sin errores ni avisos. Persisten los dos avisos
+  de AppIntents en cada log completo. RunAllTests Develop `D30E377F-C942-4816-84C3-5241DB4FF8EA.txt`
+  con 3264/3266. Fallan StockSyncDurabilityTests línea 118 y SaleClosureDurabilityTests línea 27 para factura.
+  Al aislar ambas suites, 3/5 en RunSomeTests `10F83098-47F8-4E40-B4AB-97F2EA8463A1.txt`. Pasan ambos casos
+  de stock y la factura. Fallan las líneas 27 para ticket y 55 para subida fallida en SaleClosureDurabilityTests.
+  Todas estas expectativas comprueban que la referencia débil al ModelContainer ya sea nula. Ambos archivos
+  están intactos frente a la copia inicial. Falta investigar la causa en las pruebas de reapertura.
+  Sin modificar el código, repetición completa 3266/3266 sin omisiones en RunAllTests Develop
+  `F6CEF285-614F-41D6-B772-C97F09C266E8.txt`. La repetición no acredita estabilidad.
+
+- Segundo POST técnico y de interfaz favorable para desarrollo local parcial. Huella idéntica en los 1226
+  archivos antes y después, `3e970badbd9a14d2b527b462d1cfa17a7b1dc72cdcf566c0096cd72307e8341c`.
+  Ambos P2 corregidos. Matriz de 55 criterios con 32 pendientes, 12 limitados y 11 N/A motivados.
+  Pendiente Inspector y ensayo en dispositivo con ayudas, PDF, teclado, foco, anuncios y Mail.
+  Xcode MCP volvió a Develop con iPhone 11 y cerró el espacio abierto para la validación.
+  Sin cierre funcional ni integral.
+
+## 2026-12-17 · 20.4a en desarrollo local
+
+Jesús pide continuar mientras Fran responde. [Propuesta](20-4a-checkout-dictation-proposal.md),
+[ensayo pendiente de iPad](20-4a-ensayo-ipad.md) y [matriz de accesibilidad](../accessibility/evidence/20-4a-checkout-dictation.md).
+Linear en consulta. PLU-112 en curso, PLU-47 y PLU-100 entregadas, PLU-9 en backlog. Sin tarea específica de
+20.4a localizada. Sin cambio de estado, entrega Git, distribución, cambios de esquema, permisos ni servicios live.
+
+### Qué probar en el mostrador
+
+- Venta editable → Añadir servicio o producto → Dictar campos. La hoja solo copia búsquedas marcadas.
+  Una referencia del catálogo activo por concepto, incluso con una sola coincidencia. Corregir búsqueda y
+  unidades, comprobar tipo y PVP. Una referencia indistinguible por nombre, tipo y PVP no se puede elegir.
+  Añadir a la venta congela las líneas y las envía juntas en una edición del borrador. El motor calcula el
+  importe. Reintento con las mismas identidades y condiciones tras fallo previo a aceptación. Comprobar
+  vigencia de la venta, el selector y la última oferta observada. Selección manual directa sin cambios.
+- Documento → Factura editable → Dictar campos. Se pueden copiar nombre, NIF, dirección, CP, ciudad y
+  provincia por partes. Cada toma empieza sin marcas. Las correcciones anteriores se conservan salvo
+  sustitución explícita. Los campos siguen editables. El identificador no se certifica. En ticket y en una
+  solicitud guardada no se ofrece esta acción. Sin ficha, pago, numeración, emisión o envío por voz.
+- Se reutiliza la captura acotada de 20.3a y una sesión local sin herramientas. La extracción requiere
+  fragmentos literales que cubran toda la frase. Límites conservadores de la propuesta local para el ensayo
+  de 20 segundos, de uno a seis conceptos con cantidad entera explícita de 1 a 99. CP de cinco dígitos
+  conservando el cero inicial. El NIF admite grupos literales o deletreo limitado. En caso de rechazo,
+  repetir o usar teclado. Las pruebas ejercitan evidencia sintética y sesiones simuladas. El micrófono,
+  la calidad de reconocimiento, el modelo real, el tiempo y los permisos en el iPad siguen sin verificar.
+- Quedan la generación del iPad y los recursos de voz, las categorías y el circuito actual de Fran.
+  La emisión, entrega y consulta de 20.5 siguen planificadas. La decisión fiscal de 20.1 continúa abierta.
+
+### Validación de 20.4a
+
+- PRE independiente favorable con 1211 archivos y SHA-256 idéntico antes y después,
+  `921aa6c5f7c19176c35a987aa54414d160d82c6be02542bb5980995e93ecf073`.
+- Xcode MCP 27.3, simulador iPad Air de 11 pulgadas M4 con 27.2, target 27.0, Swift 6 estricto.
+  RunSomeTests con dos fallos iniciales `4B4159F4-FAC7-44CE-A9D3-0ED1416B8E42.txt`. Al reconocer Xcode
+  la nueva vista sincronizada, 71/71 en `ACF8E7AE-1F65-467C-B46E-5DD2B49D8C68.txt`. Otros dos fallos
+  en `DF2D48CC-61BE-4CC9-AE38-37E00AFCF1E2.txt` revelaron que «uno o dos» podía proponer 1O2 y que
+  algunos comandos pasaban como parte del nombre. Se reforzó el rechazo y se diferenciaron visualmente
+  referencias elegidas y disponibles.
+- RunSomeTests 74/74 en `653A6BBE-F03A-4405-AFF8-15B1412FDD93.txt`. Incluye venta mixta por 55,20 €,
+  reintento sin duplicar, cambio de PVP, duplicados, propuestas antiguas, dictado por partes y corrección de NIF.
+  RunAllTests Develop 3246/3246 sin omisiones, 40 resultados nuevos en las dos suites de 20.4a,
+  `A8F82783-9C9E-4570-85E0-4A58D29464F9.txt`. BuildProject para pruebas de Develop y Production
+  `BuildProject-Log-20261217-201034.txt` y `BuildProject-Log-20261217-201137.txt`. GetBuildLog sin errores
+  ni avisos. Persisten dos avisos previos del extractor de AppIntents por esquema en los logs completos.
+- 15 capturas revisadas, 748 entradas ES/EN sin errores, git diff --check limpio y 19 archivos Swift revisados.
+  Los dos candidatos de estilo son firmas previas con closures. Dos líneas largas previas de UUID en la
+  preview de documentos. Gobernanza conserva la misma salida de los 13 enlaces históricos ausentes.
+
+- Primer POST con huella idéntica en los 1217 archivos versionados y nuevos no ignorados,
+  `bca70001990dafbfe328ebcfdadbfb938e9dca29928dcbe3c04eaa11227020c6`. La revisión técnica detectó
+  ambigüedad entre «be o uve» y los identificadores con una O deletreada y cifras tras el guion.
+  Seis fallos reproducidos en RunSomeTests `8E5AFB82-6676-402D-A545-B650B9D4A556.txt`. Se separaron
+  bloques de deletreo y cifras en ES/EN. Una O aislada solo se admite dentro de un bloque de al menos
+  cuatro letras individuales. En caso de rechazo queda el teclado.
+- La revisión de accesibilidad detectó controles sin efecto y el mensaje de búsqueda vacía ante pérdida del
+  catálogo. Se diferencian carga, error y ausencia de referencias activas. La búsqueda y las cantidades
+  solo aparecen si se pueden editar. Se conserva la selección para recarga o descarte. Se corrigió el
+  registro de la cabecera fiscal AX 5 y se repitieron las capturas de elección y catálogo vacío.
+- Nueva pasada RunSomeTests 84/84 en `B72C6B83-DD29-4297-A550-DE320A7A10CC.txt`. Suite completa
+  de Develop 3256/3256 sin omisiones, incluidos 50 resultados de 20.4a en RunAllTests
+  `5E4AA73F-D1F4-4650-8642-3DBFB85402B7.txt`. BuildProject para pruebas de ambos esquemas en
+  `BuildProject-Log-20261217-201614.txt` y `BuildProject-Log-20261217-201712.txt`, mismos avisos de
+  AppIntents. 18 capturas finales revisadas y 748 entradas localizadas sin errores.
+- POST focalizado de ambos especialistas favorable para desarrollo local. Se comprobaron los tres
+  hallazgos corregidos y la igualdad de huellas antes y después en los 1217 archivos,
+  `6e9d62a166d907a62890550198b1cfccfe56aae7f4baec2f5232eeec84b1c927`.
+  Se restauró el destino inicial y se cerró el proyecto abierto para Xcode MCP. Pendiente el ensayo físico
+  y la comprobación integral de accesibilidad. Sin cierre de demo ni autorización de uso real.
+
+## 2026-12-17 · 20.4 en desarrollo local
+
+Jesús pide continuar mientras Fran responde. [Propuesta revisada](20-4-checkout-proposal.md),
+[guion con datos ficticios](20-4-ensayo-mostrador.md) y [registro de accesibilidad](../accessibility/evidence/20-4-checkout.md).
+PRE técnico favorable. Linear conserva PLU-112 en curso y PLU-82, PLU-93 y PLU-100 entregadas. Sin tarea
+propia de 20.4 localizada. Sin cambios de estado, entrega Git, distribución ni servicios live.
+
+### Cobro y solicitud manual
+
+- Cobrar reutiliza el modelo de Jornada y separa cuatro grupos. Por cobrar, en curso, borradores y pagadas
+  pendientes de documento. Los importes salen de SaleCalculator y las líneas conservan el PVP al añadirlas.
+  El catálogo es la única entrada desde la pantalla. No hay un precio libre. El avance por línea y los
+  descuentos existentes se mantienen hasta contrastar el recorrido con Fran.
+- El mostrador sitúa el siguiente paso y el total al principio de la venta pendiente de pago o documento.
+  Incluso con saldo suficiente, exige revisar líneas, unidades, precios, impacto en stock y método. El aviso
+  de tarjeta recuerda el cobro externo. Cancelar revoca la intención sin descontar. Se conserva el comando
+  confirmado para reintento y el registro local atómico. La demo integrada mantiene su recorrido anterior.
+- El documento solo está disponible tras pagar. La composición sin autoridad permite guardar y recuperar la
+  solicitud local vinculada al titular. No ofrece generación ni intenta reservar. Ticket sin destinatario y
+  factura editable antes de confirmar. Una vez guardada, la solicitud se consulta sin editar. Su existencia
+  no acredita emisión. Sin número ni PDF, la venta sigue en Cobrar. No se ha modificado el esquema.
+- Pruebas Swift Testing sobre SwiftData en memoria, autenticación sintética y composición de mostrador.
+  El servicio profesional a 24,20 € deja el stock intacto en efectivo y tarjeta. En la venta mixta, 39,70 €
+  con 6,89 € de impuesto, el saldo pasa de cinco a cuatro. Repetir el pago conserva el resultado. Una línea
+  de dos envases a 31,00 € con 5,38 € de impuesto deja dos. Dos pagos, tres movimientos contando la entrada
+  inicial y cero clientes. Se reabre el mismo ticket pendiente y la misma solicitud de factura con código
+  postal corregido a 01234. En otra venta, cancelar, cambiar de método y confirmar un déficit deja −1.
+- Pendientes el recorrido físico, accesibilidad integral, respuesta sobre descuentos, categorías y decisión
+  fiscal. Dictado de venta y destinatario en 20.4a. Emisión y entrega en 20.5. Recuperación tras interrupción
+  real y cambio de dispositivo en 20.6. Sin cierre de subfase.
+
+### Validación
+
+- Xcode MCP 27.3, SDK 27.3, app 27.0, Swift 6 estricto. Simulador iPad Air de 11 pulgadas M4 con iPadOS 27.2.
+  En ActionArtifacts/default/RunSomeTests, cuatro fallos iniciales en `516FE21F-A7AF-457B-B3A4-1069E1C4213D.txt`.
+  La prueba de IVA también usaba un literal binario inexacto, corregido con Decimal desde texto.
+  Primera pasada 4/4 en `957E5634-7B3E-47C0-8DE1-C2D994004CB8.txt`. La prueba posterior de acceso directo
+  detectó que un intento de generar dejaba marcada una solicitud como fallida y que la interfaz aún remitía
+  a Jornada. Dos fallos en `4653C6C3-F97D-4BB5-B00E-C00205EEC549.txt`. Tras bloquear el intento en la fachada
+  y corregir el mensaje, 33/33 en `04CE5850-69DF-4E02-923F-A10D3516ED7A.txt`.
+- Se ancló la observación al cambiar de carga a lista. Una prueba nueva abre almacén vacío, observa el
+  primer borrador y vuelve a entrar por identidad. Junto al tablero, 19/19 en
+  `EFDA59E6-9DBC-4860-A8D7-022B6B995386.txt`. El estado inicial se verificó con la preview interactiva.
+- Suite Develop 3203/3203 sin omisiones, incluidos siete resultados de 20.4. RunAllTests
+  `076992D2-BA03-490A-BFAB-9D06BE917DDC.txt`. BuildProject para pruebas de ambos esquemas
+  `BuildProject-Log-20261217-193654.txt` y `BuildProject-Log-20261217-193830.txt`. GetBuildLog sin errores
+  ni avisos. Los logs completos conservan dos avisos previos del extractor de AppIntents por esquema.
+  Se revisaron 21 capturas. Validación ES/EN de 721 entradas y comprobación de estilo en 25 archivos Swift.
+  Gobernanza reproduce la misma salida que 20.3a con 13 enlaces históricos ausentes.
+- PRE de 1204 archivos sin cambios, huella SHA-256 `c4ea7778c1355e8b2aeebe552481cb62a53cdd22f3d073843dadd05100fe1a99`.
+- La primera revisión POST conservó la huella de los 1210 archivos versionados y nuevos no ignorados,
+  `1de095bca41ab39bccc432daaa8b94f2c1aa4034ecc06f4edbc0dc155b4d9821`. Se corrigió el título del
+  reintento de registro de pago tras perder la respuesta. Se conserva la misma identidad y fecha con el
+  mismo método. Cambiarlo vuelve a exigir revisión. También se mantiene visible el fallo de guardado de
+  la solicitud con el formulario editable y se reforzó el contraste de títulos e instrucciones.
+- RunSomeTests con tres resultados en rojo `83D47A47-7995-462C-B1AE-4ED04A1A0761.txt`, después 37/37 en
+  `A872CEF0-ACFA-4B6D-9493-1BEC372614B4.txt`. Suite completa 3206/3206 sin omisiones, incluidos diez
+  resultados nuevos en 20.4, RunAllTests `53BFE5E6-2C34-472F-9061-D48DF4BA4316.txt`.
+  Compilaciones para pruebas de ambos esquemas en BuildProject `BuildProject-Log-20261217-194715.txt`
+  y `BuildProject-Log-20261217-194822.txt`, con los mismos avisos de AppIntents. Localización ES/EN de 724 entradas
+  sin errores. Se revisaron las 24 capturas finales y el estilo de 26 archivos Swift. Los dos candidatos
+  de formato con closures y las dos líneas largas del inicializador de UUID eran previos a esta subfase.
+- Revisión focalizada final favorable de ambos especialistas para desarrollo local. Se confirmaron los
+  tres cambios solicitados y las limitaciones de la matriz. Huella SHA-256 idéntica antes y después en los
+  1210 archivos, `b6ef00d0a78f2d3a23127016770b60ca0250126e919dae0b15484c7d77c0cd3d`.
+  Se restauró el destino inicial de Xcode y se cerró el proyecto abierto para las comprobaciones.
+
+## 2026-12-17 · 20.3a en desarrollo local
+
+Jesús pide avanzar mientras Fran responde. [Propuesta](20-3a-dictation-proposal.md), [ensayo pendiente](20-3a-ensayo-ipad.md)
+y [registro accesible](../accessibility/evidence/20-3a-dictation.md). PRE independiente favorable con huella idéntica
+de 1188 archivos. Linear mantiene PLU-112 en curso, PLU-47 Done y PLU-9 y PLU-70 en backlog. Sin tarea 20.3a
+localizada ni modificación del tracker. No se abre 20.4 ni se activan servicios, distribución o captura en pruebas.
+
+**Resultado y decisiones locales**
+
+- En el mostrador normal, Dictar campos abre una hoja. Empezar comprueba Apple Intelligence, idioma ES/EN y
+  activos instalados antes de solicitar micrófono. Una captura a la vez, máximo 20 segundos por frase para
+  acotar el audio efímero. Al detener se procesa el audio en memoria y se revisan los campos. Al interrumpir
+  se descarta la petición. El usuario puede volver a empezar explícitamente. Las dos claves de uso de 16.4
+  están localizadas. Solo se solicita acceso al micrófono en esta ruta de [transcripción local](https://developer.apple.com/documentation/speech/asking-permission-to-use-speech-recognition).
+- En Data se usan el tap Sendable de AVAudioEngine, AVAudioConverter, SpeechAnalyzer, SpeechDetector,
+  SpeechTranscriber y una sesión local nueva de Foundation Models sin herramientas. Solo se admiten fragmentos
+  literales con gramática acotada. Los importes exigen moneda, hasta dos decimales y lectura exacta.
+  Las cantidades son enteras. Hay soporte de números simples en cifras y en letras del cero al 99.
+  La aplicación no guarda audio, transcripción, prompt o propuesta, ni los remite a telemetría.
+- La ficha física admite nombre. Para PVP se usa Servicios con el vínculo elegido a mano. La propuesta
+  comercial conserva el tipo, referencia, impuesto y descuento. La categoría se muestra solo como referencia
+  si figura en la frase. Asignarla requiere el catálogo de 20.3. El ajuste conserva el producto ya elegido y
+  exige confirmarlo. Sentido y unidades se eligen juntos, el motivo puede conservarse. La copia comprueba
+  sesión, revisión y estado editable. Ningún campo viene marcado y Guardar sigue siendo independiente.
+- La demo integrada de Develop conserva PLU-47. Las previews de 20.3a usan muestras sintéticas separadas del
+  adaptador del dispositivo. Esta revisión no acredita precisión, permisos efectivos, recursos de voz, rutas de
+  audio, rendimiento, éxito con ruido o accesibilidad física. No hay prueba en el iPad de Fran ni cierre de subfase.
+
+**Evidencia de desarrollo**
+
+- Xcode MCP 27.3, SDK 27.3, target 27.0, Swift 6 estricto. Simulador iPad Air M4 11 pulgadas, iPadOS 27.2.
+  Swift Testing RED inicial de 29 fallos y RED de coordinación con 4 fallos. Pasada focalizada verde con 112
+  resultados. Suite completa Develop 3194/3194 sin omisiones, incluidos los 40 resultados de 20.3a.
+  Xcode MCP, ActionArtifacts/default. En RunSomeTests, `46E2B77C-0A83-464A-B686-F7D66E955827.txt`,
+  `0A8B3D9A-52D1-4DE2-B70C-F3E72B35E794.txt` y `4A87E343-FF2C-485E-9070-A8E32E620B8E.txt`. En RunAllTests,
+  `FB9A278B-9345-454C-AA3E-9E2DB46FD02A.txt`. En BuildProject, `BuildProject-Log-20261217-180409.txt`
+  y `BuildProject-Log-20261217-180707.txt`.
+- Compilación para pruebas de ambos esquemas. GetBuildLog sin errores ni avisos. Los logs completos conservan
+  los avisos previos del extractor de AppIntents. Validación ES/EN de 693 entradas y revisión de 20 archivos Swift.
+  Diez frases por formulario para el ensayo de voz, separadas de las pruebas de contrato con dobles.
+  Las 24 vistas se evalúan en el registro accesible. Los 13 enlaces históricos de gobernanza continúan pendientes.
+- POST independiente con la misma huella en los 1203 archivos antes y después. Se reprodujeron en RED dos casos
+  de extracción no fiable. Se rechazan cortes en la coma decimal de 15,50 €, importes alternativos introducidos
+  en una categoría y un segundo movimiento oculto en el motivo. La revisión de ajuste explica en ES/EN que
+  confirmar el producto y marcar el movimiento son obligatorios para copiar y que el motivo es opcional.
+  Se revisaron 2.4.4 y 2.4.11 y se regeneraron las tres muestras de revisión de ajuste.
+- Segunda pasada con 3196/3196 resultados, 42 del dictado, ambos esquemas compilados y las 694 entradas
+  localizadas. RunSomeTests `484CCE6D-AFBC-49A3-A1DF-E69E76998E29.txt`, RunAllTests `AEC0AE7F-E71B-4657-A853-FBC038FE29E4.txt`,
+  BuildProject `BuildProject-Log-20261217-181157.txt` y `BuildProject-Log-20261217-181349.txt`.
+- Segunda revisión de accesibilidad favorable para desarrollo local. La revisión técnica detectó que un campo
+  podía absorber parte de «8 o 12 €» o un importe con moneda adjunta como «8EUR». Tras reproducir el fallo
+  y corregirlo, la revisión técnica final fue favorable. RunSomeTests `31BE81B1-B706-4291-9C31-4C7A1201E6A8.txt`
+  con un fallo antes del cambio. RunAllTests `AAB1AEB7-C4AF-4E9B-A806-FA794EF35742.txt` con 3196/3196
+  sin omisiones después. Compilaciones correctas con los mismos avisos de AppIntents en
+  `BuildProject-Log-20261217-181652.txt` y `BuildProject-Log-20261217-181752.txt`.
+- Huellas SHA-256 idénticas antes y después de cada revisión, con el procedimiento de 20.2.
+  PRE de 1188 archivos `e28737a4cee3dc56c7af28a5046f949883b9f17f14c2eca5622d643365981028`.
+  En las tres revisiones POST se comprobaron 1203 archivos.
+  POST inicial `ca203450d446e0b8b63d5ff608b0604ea61680bc39ed64af01ced67911d6b91f`,
+  POST focalizado `8518b801b094329835e21ca7a80df5d61524b865ad52358b36e4134b2cc80606`
+  y POST técnico final `f5c18f8b87d4cfb02aca0de4674b370193143e1c0770a34c5e14b82e77ff6613`.
+
+## 2026-12-17 · 20.3 en desarrollo local
+
+Jesús pide continuar mientras Fran responde. [Propuesta revisada](20-3-inventory-proposal.md) y
+[registro accesible](../accessibility/evidence/20-3-inventory.md). PRE independiente favorable con huella
+idéntica de 1182 archivos antes y después. Se mantienen los cambios locales anteriores, los esquemas, el
+almacén y los motores inactivos. Linear conserva PLU-112, PLU-49 y PLU-59 en curso, sin tarea 20.3 localizada.
+Sin cambios del tracker, publicación, activación de servicios o apertura de 20.3a.
+
+- La lista del mostrador y el catálogo integrado consultan las existencias por ID mientras la fila está montada.
+  Cada fila distingue carga, saldo incluido cero o negativo y fallo recuperable. La ficha sigue disponible.
+  «Ajustar stock» abre el formulario existente para esa identidad, aunque esté inactiva. Una entrada o un
+  consumo manual conserva el motivo y el flujo de confirmación. El pago mantiene la salida automática.
+- La búsqueda admite «250 brisa champu» para «Champú Brisa 250 ml». Solo usa palabras del nombre registrado.
+  Los conceptos activos vinculados muestran su nombre y PVP antes de descuentos. La edición se mantiene en
+  Servicios. Si el catálogo falla, se puede reintentar mientras se sigue trabajando con el producto físico.
+- En pruebas, «Color» reúne también Mechas y Baño de brillo por asignaciones explícitas a ID. La interfaz
+  aún carece de un origen de categorías. Fran debe concretar la lista, la agrupación y si quiere ampliarla,
+  la necesidad de un campo de marca y las unidades. Se mantiene la cantidad entera de 09. Pendientes
+  clasificación persistente y conexión a los selectores, medición con historial representativo, prueba en el
+  dispositivo, rendimiento de las relecturas tras cambios y validación integral antes del uso real.
+
+**Verificación local**
+
+- Xcode MCP 27.3, SDK 27.3, mínimo 27.0, Swift 6 estricto. Simulador iPad Air M4 de 11 pulgadas, iPadOS 27.2.
+  RED de Swift Testing con contratos provisionales, 9 fallos de 10. GREEN de 129/129 resultados focalizados.
+  Tras reabrir el contenedor temporal en disco, 2 + 4 − 1 devuelve cinco unidades y tres movimientos incluso
+  al repetir la recepción de cuatro. El ajuste contextual actualiza la lectura en la composición normal, en
+  preview y en la demo. Se cubren estados independientes, reemplazo de observación y cierres tardíos.
+- La [preview del listado](../../FranAlonso/Features/Products/Presentation/Screens/ProductListScreen.swift)
+  usa datos ficticios. El PVP se muestra sin aplicar el descuento del ejemplo. La marca y el tamaño de envase
+  en la prueba de búsqueda son parte del nombre. No se presupone que los datos de Fran tengan esa estructura.
+- Ambos esquemas compilan para pruebas. GetBuildLog devuelve cero errores y avisos. Los logs completos
+  conservan dos avisos del extractor de AppIntents por esquema. Suite Develop de 3153/3153 sin omisiones.
+  Artefactos temporales de Xcode MCP en ActionArtifacts/default. En BuildProject,
+  `BuildProject-Log-20261217-173527.txt` y `BuildProject-Log-20261217-173914.txt`. En RunSomeTests,
+  `5B9AAF2B-C38A-4018-980A-E5453E841A6D.txt` y `CE15F7F2-483C-434B-A1E6-42C586B6EC94.txt`. En RunAllTests,
+  `022356D6-517B-4B0B-8EE8-7A6F8BD0579E.txt`.
+- Diez previews revisadas. Catálogos ES/EN 656 entradas sin errores. Diff sin defectos de espaciado. La revisión
+  de estilo en 17 archivos Swift solo señala dos firmas preexistentes con closures, correctamente verticales.
+  Gobernanza reproduce la misma salida que 20.2 con 13 enlaces históricos ausentes.
+- Primera revisión POST de código y accesibilidad con huella idéntica de 1187 archivos. Se actualizó el estado
+  de la hoja de ruta, el plan, la clasificación de 1.4.12 y la condición del anuncio de precios. En la nueva
+  prueba fallaban las tres comprobaciones sin filas. Tras corregirlo, suite completa de 3154/3154 y ambos
+  esquemas verdes con los mismos avisos de AppIntents. Artefactos de la segunda pasada, RunSomeTests
+  `E5BB0E5B-B5E0-4F86-8EA0-7081C0D652DC.txt`, RunAllTests `1BEC1867-5A1B-48D5-A9DC-73026BC582E3.txt` y BuildProject
+  `BuildProject-Log-20261217-174239.txt`, `BuildProject-Log-20261217-174341.txt`.
+- Segunda revisión focalizada favorable de ambos especialistas, con los tres hallazgos menores resueltos.
+  Las dos pasadas POST conservaron la huella de los 1187 archivos versionados y nuevos no ignorados.
+  Huellas SHA-256 antes y después de cada revisión, con el mismo procedimiento de 20.2.
+  PRE `781811f3839a148d55054c8e331916492d80fd72718a7e06f6a44379c8c45d6d`,
+  POST inicial `ccf2dc0a6cd5d94f694ade4e901ff6869dac64fb3449adfa36a4625b351ff908`,
+  POST focalizado `d2c5463136d0fb962a807d3af3db22785f87a3a662121c3bd385349be108c005`.
+  La evidencia acredita desarrollo local. La entrega y el cierre de 20.3 siguen abiertos.
+
+## 2026-12-17 · 20.2 en desarrollo local mientras continúa 20.1
+
+Jesús pide avanzar con la entrada y la sesión mientras espera respuesta de Fran. [Propuesta](20-2-entry-session-proposal.md)
+y [registro accesible](../accessibility/evidence/20-2-counter-entry.md). La consulta de Linear devuelve PLU-112
+y PLU-25 In Progress, sin tarea 20.2 identificada. Sin modificaciones del tracker, aprobación de entrega,
+activación de servicios, distribución ni apertura de la siguiente fila.
+
+**Qué cambió en la app**
+
+- La composición normal abre Inventario. Cobrar reutiliza Jornada, Histórico ofrece consulta de ventas y Servicios
+  da acceso al catálogo. La selección queda limitada al perfil y se reinicia al cambiar la identidad protegida.
+  Las cinco rutas de resolución de fichas de ventas y facturación quedan sin esa capacidad en el mostrador.
+  Las demos de Develop mantienen el recorrido integrado. El esquema local ya tenía seleccionada la demo de
+  Jornada. Conservar ese ajuste implica que al lanzarlo tal cual se verá la demo. Para ver el mostrador sin
+  iniciar servicios, usar la preview «Authenticated counter» de AuthenticationRootScreen.
+- La app conserva el mismo plan de lanzamiento en cada reintento local de apertura. Un fallo de composición
+  presenta una explicación y permite reintentar sin exponer errores internos ni crear otro almacén. El delegado
+  mantiene su configuración inicial independiente. La recuperación de una copia perdida sigue en 20.6.
+- Al inspeccionar un almacén sin vínculo, una autorización obsoleta podía iniciar el alta pese al cambio de
+  identidad. La raíz revalida la revisión, el titular, la prueba y la salida de sesión antes de solicitar el
+  alta. Las comprobaciones documentales no pueden reclamar el almacén. No se intenta revertir una operación
+  de Keychain ya iniciada. Pruebas con dobles, sin escritura en el llavero real.
+
+**Evidencia de desarrollo**
+
+- Xcode MCP 27.3 (27C47), SDK 27.3, mínimo 27.0, Swift 6, concurrencia completa, iPad Air M4 de 11 pulgadas
+  simulado con iPadOS 27.2. Baseline 117/117. PRE inicial precisó arranque y cancelación. Revisión favorable
+  tras ajustar la propuesta. Huella idéntica en cada pase de 1.176 archivos.
+- RED de entrada 4 fallos de 29, selección incorrecta en ambos perfiles, consultas de clientes y reintento
+  ausente (`92426939`). GREEN focal 153/153 (`B67B48FA`). Primera suite 3.134/3.135. La comprobación de
+  aislamiento buscaba dos propiedades eliminadas del App. Ahora exige que ambas lecturas en la composición
+  permanezcan bajo la condición de compilación de Develop, además de las declaraciones originales.
+- POST técnico identificó un P1 de identidad tardía. PRE focal favorable. RED con inspector suspendido sin
+  cancelación manual, 4 fallos de 51 (`7B2F1E9A`). Los casos con sesión vacía, B, B y después A, o sesión vacía
+  y después A iniciaban alta. GREEN 156/156 (`D38D725F`), incluidas las cuatro secuencias y los controles A
+  estable y repetida. POST focal favorable. Suite intermedia 3.142/3.142 (`4635C36B`).
+- Prueba adicional de reapertura física del archivo temporal de SwiftData en simulador. Se liberó el primer
+  contenedor, se reabrió el esquema actual y se rechazó el intento de vincular otra identidad sin perder la
+  venta sintética. Cuatro pruebas de entrada correctas (`5B075869`). No acredita restauración en otro iPad.
+- La primera revisión accesible detectó que el reintento de la preview carecía de un fallo previo y pidió
+  precisar espaciado y anuncios. Se corrigieron la muestra y el registro, y se añadió la raíz autenticada
+  de mostrador con productos y servicios en memoria sin fichas.
+
+**Validación de esta iteración**
+
+- Builds para pruebas Develop y Production correctas en el simulador indicado (logs 17:15:22 y 17:16:27).
+  Sin diagnósticos estructurados Swift/Clang. Dos avisos de extracción de metadatos AppIntents en cada log.
+  Esquema, plan Develop y destino original restaurados. Cerrado el workspace de servicio abierto para esta sesión.
+- Primera ejecución final 3.142/3.143 (`924DF982`). El contenedor débil de
+  [SaleClosureDurabilityTests](../../FranAlonsoTests/SaleClosureDurabilityTests.swift) seguía presente en la línea
+  55. Al repetir junto con entrada, 4/6 con el mismo síntoma en las líneas 27 y 55, luego 6/6 sin cambios.
+  Último RunAllTests `82274EC1-3DEE-4842-B763-49DC66BF81AE`, **3.143/3.143**, sin omisiones. Incluye las seis
+  secuencias de identidad, cuatro pruebas de entrada y tres ejecuciones de durabilidad de cierre. Queda por
+  diagnosticar la intermitencia de la liberación del contenedor. No se modificó esa prueba ni el cierre de venta.
+- Revisiones independientes de código y estilo favorables en el alcance revisado. 26 archivos Swift revisados,
+  ocho candidatos justificados por closures o tipos función. Los revisores inspeccionaron 23 capturas de Xcode.
+  Corregidos los P3 de preview y trazabilidad. Sin bloqueo visual observado para avanzar. Huellas idénticas antes
+  y después de las revisiones finales sobre 1.181 archivos. Validador EN/ES 648 entradas sin errores. Diff limpio
+  de errores de formato. Gobernanza conserva los mismos 13 enlaces históricos ausentes.
+- **Pendiente antes de cerrar.** Verificar sesión y navegación sobre instalación de prueba sin demo, acceso al
+  alta en la barra y a Servicios en AX 5, teclado, ayudas, foco, anuncios y multitarea. No consta una entrega
+  funcional con aplazamiento formal ni cierre integral. La prueba en el iPad de Fran, la restauración de copia,
+  la consulta del PDF y la emisión real siguen pendientes en sus recorridos. El nombre local de Production
+  sigue requiriendo revisión separada.
+
+## 2026-12-17 · Revisión de estado y plan de entrega
+
+El [plan de entrega](20-plan-entrega-fran.md) concreta las prioridades, refactorizaciones mínimas y pruebas de
+salida de la [spec 20](../specs/20_stock_first_roadmap.md). [PLU-112](https://linear.app/plusprojects/issue/PLU-112)
+continúa In Progress. Linear devuelve 108 issues del proyecto sin paginación pendiente, 77 Done, 10 In Progress
+y 21 Backlog. Mezclan fases, subfases y validaciones diferidas. Las filas posteriores a 20.1 siguen planificadas.
+El recuento no mide el porcentaje de V1. GitHub y HEAD local coinciden en `4552837`. El árbol local ya incluía
+el nuevo orden de trabajo, cambios de proyecto, esquema Develop y catálogo InfoPlist sin integrar.
+
+- **Revisión técnica y de accesibilidad.** Dos revisores independientes de solo lectura contrastaron la evidencia
+  existente. Huella SHA-256 antes y después sobre 1.174 archivos versionados y no ignorados idéntica
+  (`f9295c777f93841b5ccbd80662ad2209120c3b9a5b60c66a1d8b1e0186e748cc`). Revisión consultiva previa a esta nota,
+  sin aprobación de código ni validación integral. Pendientes arranque sin pérdida, rutas V1, consulta y reenvío
+  tras el cierre, almacenamiento y restauración, permisos y numeración. PLU-91 conserva recortes en AX 5.
+  Comprobar la identidad de la build fuera de la demo en memoria.
+- **Actualización de Jesús.** La captura que Fran le envió el 27 de noviembre mostraba iPadOS 27.2.1.
+  Esa versión supera el mínimo 27.0 del target de la app. La posible actualización a 27.3 sigue sin confirmar.
+  Jesús reenvió las preguntas el 17 de diciembre. Las demás respuestas siguen pendientes.
+- **Siguiente decisión.** Confirmar la generación del iPad Air y revisar los tres casos, catálogo, unidades, dictado y recuperación.
+  Identificar con la asesoría los requisitos y el corte de series antes de comprometer la fecha de uso real.
+- **Validación documental.** Xcode MCP, Swift Testing, previews y pruebas de dispositivo N/A porque este repaso
+  solo añade documentación. Los 3.129 resultados de [13.13](phase-13.md) son históricos. El validador de gobernanza
+  ya señalaba 13 enlaces a evidencias locales ausentes en 08.3, 13.8 y 16. Sin intervención en servicios,
+  datos del salón, publicación, cambios de estado ni apertura de 20.2.
+
+## 2026-11-04 · Apertura de 20.1 — Recorrido de mostrador
+
+El propietario abre 20.1 con «Vamos con la 20.1». [PLU-112](https://linear.app/plusprojects/issue/PLU-112)
+en curso, vinculada al proyecto FranAlonso. La [ficha para Fran](20-1-counter-workflow.md) contiene los tres
+casos enlazados y sus resultados esperados, los campos de cada dictado y los asuntos que requieren decisión.
+
+- **Alcance:** acuerdo de producto y pruebas de salida para la [fila 20.1](../specs/20_stock_first_roadmap.md).
+  Se elige un turno continuo en lugar de tres demos independientes: así un segundo descuento de stock se ve en el
+  saldo final. El propietario ratifica catálogo con PVP sin línea libre/precio puntual y el PDF por correo a petición
+  para ambas familias (13.11 y PLU-108 pasan al alcance de uso real). Indica iPad Air reciente; generación, iPadOS
+  y disponibilidad del modelo no comprobados. El sistema actual de emisión y la continuidad de series siguen pendientes.
+  Cambiar el guion es reversible; no se introduce un nuevo contrato de dominio ni se autoriza 20.2 o live.
+- **Aclaración de mostrador:** para inventario basta el saldo por producto; se mantienen movimientos trazables sin
+  añadir un historial visible o funciones de reposición. Para los servicios, el propietario describe grupos creados
+  por Fran y propone recuperar sus nombres. La ficha separa tipo de operación y categoría comercial, documenta cuatro
+  etiquetas observadas y plantea una prueba del buscador. Lista inicial y posible ampliación pendientes de Fran.
+- **Autoridad:** [ADR 0035](../ADRs/0035-stock-and-manual-billing-first.md), [0036](../ADRs/0036-reviewed-dictation-for-manual-entry.md)
+  y [0008](../ADRs/0008-atomic-billing-numbering.md). El [cálculo de venta](../../FranAlonso/Features/Sales/Domain/Policies/SaleCalculator.swift),
+  la [preparación del documento](../../FranAlonso/Features/Billing/Domain/UseCases/PrepareBillingDocumentRequestUseCase.swift)
+  y la [condición de cierre](../../FranAlonso/Features/Sales/Domain/Policies/SaleClosureAcceptancePolicy.swift)
+  distinguen registrar un pago, obtener la reserva y disponer del PDF. Requisitos fiscales: preguntas y fuentes
+  oficiales en la ficha; requieren respuesta de la asesoría, no una interpretación del ensayo.
+- **Preflight:** árbol local en main, HEAD 4552837, un commit por delante de origin/main al consultar. La planificación
+  anterior y los cambios previos en el proyecto, esquema Develop e InfoPlist se conservan. Configuración del target
+  de app: iOS/iPadOS 27.0, SDKROOT iphoneos, Swift 6, strict concurrency complete y warnings como errores.
+  Xcode MCP estable respondió al inventario de workspaces; FranAlonso no estaba abierto en esa conexión.
+  La [última evidencia funcional de 13.13](phase-13.md) registra 3.129/3.129 y avisos conocidos de AppIntents;
+  no se extrapola al árbol actual ni al iPad de Fran.
+- **Validación 20.1:** revisar en papel saldos, importes, tipología de campos y fronteras del reintento; distinguir
+  cada cuestión acordada, propuesta o dependiente de terceros. Build, TDD y previews N/A por documentación; no
+  hay cambio de comportamiento ni pantalla. Pruebas de dispositivo, accesibilidad y servicios reales pertenecen a
+  las filas ejecutables correspondientes. La revisión PRE identificó que ambas ventas requieren terminar todas sus
+  líneas, incluidas las de producto, antes de cobrar. Corrección verificada: PRE documental PASS, sin hallazgos. Saldos y desglose de los dos
+  totales verificados aritméticamente; el validador mantiene sus mismos 13 enlaces históricos indisponibles.
+  Sin publicación de Git, datos reales, emisión o distribución.
+
+## 2026-11-04 · Aclaración posterior: campos de catálogo y dictado en V1
+
+Fran podrá rellenar los formularios a mano o dictar para que el modelo local proponga valores revisables. El
+propietario confirmó «Solo PVP en la primera versión». [ADR 0036](../ADRs/0036-reviewed-dictation-for-manual-entry.md)
+precisa el alcance de 0035 sin modificar su texto. 20.3a cubre catálogo, precio y movimientos; 20.4a cubre la venta
+editable y, para factura, el destinatario. La asignación real por serie no se dicta. Ninguna de estas filas está
+iniciada; el asistente general de Jornada y las recetas permanecen para después de V1.
+
+El [producto físico](../../FranAlonso/Features/Products/Domain/Entities/Product.swift) tiene ID, nombre y estado;
+el [concepto cobrable](../../FranAlonso/Features/Services/Domain/Entities/Service.swift) contiene PVP e impuesto.
+La categoría de negocio no existe en esos contratos. El [borrador escrito](../../FranAlonso/Features/Assistant/Domain/ValueObjects/ServiceDraftProposal.swift)
+y los [campos fiscales](../../FranAlonso/Features/Billing/Domain/ValueObjects/BillingFiscalRecipientInput.swift)
+permiten acotar trabajo, pero no acreditan dictado en esos formularios ni capacidades del iPad de Fran.
+Para 20.1 quedan la taxonomía, los ejemplos ficticios y qué medir por campo en el equipo de destino. Xcode/TDD N/A:
+modificación de la planificación, sin cambios ejecutables. Revisión independiente de la aclaración: sin hallazgos.
+El resumen y la cabecera del proyecto Linear se ajustaron a 20.3a/20.4a y se verificó que el historial y el estado
+In Progress se conservaron. El índice mantiene las 12 filas originales y añade las dos filas de dictado.
+
+## 2026-11-04 · Cambio de prioridad inicial acordado con el propietario
+
+Tras hablar con Fran, el propietario solicitó reordenar el trabajo y precisó «Inventario y facturación manual en la
+app». Se registra en [ADR 0035](../ADRs/0035-stock-and-manual-billing-first.md). El [índice](../specs/00_index.md)
+mantiene los IDs históricos y la [spec 20](../specs/20_stock_first_roadmap.md) contiene las pruebas de salida.
+No hay entrega, despliegue o implementación 20.x en este registro.
+
+**Punto de partida comprobado en las fuentes del repositorio:**
+
+- La [raíz de navegación](../../FranAlonso/App/Presentation/Shell/AppShellViewModel.swift) parte de Jornada. El
+  [almacén](../../FranAlonso/App/Persistence/ModelContainerFactory.swift) y el
+  [vínculo del titular](../ADRs/0021-local-store-principal-authorization.md) requieren demostrar restauración con
+  identidad válida. Sus modos de fallo no se resuelven con una sesión ficticia ni borrando datos.
+- El [borrador de venta](../../FranAlonso/Features/Sales/Presentation/ViewModels/SaleDraftViewModel.swift) puede iniciar
+  sin cliente. La [preparación de la solicitud](../../FranAlonso/Features/Billing/Domain/UseCases/PrepareBillingDocumentRequestUseCase.swift)
+  distingue ticket y factura; los datos manuales son del documento. La
+  [composición de facturación](../../FranAlonso/App/Composition/BillingDocumentComposition.swift) no da hoy autoridad
+  remota real a la versión normal. Falta acreditar una emisión con sus series, el canal de entrega y la recuperación.
+- [09](phase-09.md), [10](phase-10.md), [11](phase-11.md), [12](phase-12.md) y [13](phase-13.md) registran la
+  evidencia funcional y sus límites. Los documentos y series de muestra y el adelanto textual [16](phase-16.md)
+  no se convierten en evidencias de fiscalidad, servicios o voz de producción.
+
+**Seguimiento.** En [Linear](https://linear.app/plusprojects/project/franalonso-ced946bf6e7e) se contrastaron el proyecto
+In Progress, los grupos abiertos 07–12 y sus deudas, 13.13/PLU-111 Done y 08.9/PLU-43, 16/PLU-9 y 19/PLU-10 en
+Backlog. 13 conserva evidencia por subfase, sin inventar una issue padre. [Progress](../Progress.md) identifica el
+subconjunto alcanzable que habrá que comprobar. Los pasos 20.x son filas de planificación, no tickets en ejecución.
+El resumen y la cabecera del proyecto Linear se actualizaron con el orden 20.1–20.12 y se releyeron: el estado
+sigue In Progress y se conserva íntegro el texto histórico. Al abrir 20.1 se vinculará el trabajo operativo con el
+recorrido aceptado y las dependencias existentes.
+
+**Validación y siguiente paso.** Xcode MCP, TDD y previews: N/A, solo cambia el plan documental; no se declara un
+resultado de runtime. Los cambios previos de configuración y del catálogo InfoPlist del árbol de trabajo quedan fuera.
+El revisor independiente señaló dos ambigüedades: el correo no es el único canal posible de V1 y la demo en
+memoria no acredita 17.10–17.11. Se corrigieron el índice y las specs 13/20. La comparación de gobernanza con HEAD
+identificó los mismos 13 enlaces históricos no disponibles (seis capturas 08.3, dos resultados 16 y cinco PDF 13.8);
+sin enlaces rotos añadidos. 20.1 concretará los ejemplos ficticios y las decisiones con Fran y la asesoría. Nada de este registro inicia código,
+cambia estados del tracker, distribuye la app ni autoriza operar sobre datos, series o servicios reales.

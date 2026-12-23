@@ -237,6 +237,8 @@ All notable changes to this project are documented in this file.
 
 ### Documentation
 
+- 2026-12-23 | 📝 docs(qa): record counter checks and outstanding work
+
 - 2026-12-23 | 📝 docs(roadmap): prioritize inventory and manual billing
 
 - 2026-11-04 | 📝 docs(skills): streamline subphase reviews

@@ -48,14 +48,14 @@ superior al desplazar no representa truncamiento horizontal. Queda resuelta la c
 pendiente de la nueva presentación. No se atribuye a estas imágenes una activación de los botones;
 el retorno al cancelar y VoiceOver conservan su evidencia previa.
 
-Capturas originales locales, aportadas por el propietario:
-
-- [13.40.20](</Users/jesusf/Desktop/Captura de pantalla 2026-09-10 a las 13.40.20.png>)
-- [13.40.38](</Users/jesusf/Desktop/Captura de pantalla 2026-09-10 a las 13.40.38.png>)
-- [13.41.01](</Users/jesusf/Desktop/Captura de pantalla 2026-09-10 a las 13.41.01.png>)
-- [13.41.20](</Users/jesusf/Desktop/Captura de pantalla 2026-09-10 a las 13.41.20.png>)
-- [13.41.46](</Users/jesusf/Desktop/Captura de pantalla 2026-09-10 a las 13.41.46.png>)
-- [13.41.57](</Users/jesusf/Desktop/Captura de pantalla 2026-09-10 a las 13.41.57.png>)
+**Disponibilidad revisada el 17 de diciembre.** Las seis capturas que aportó el propietario ya no
+están disponibles en las rutas originales del escritorio. Sus nombres seguían el patrón
+`Captura de pantalla 2026-09-10 a las HH.MM.SS.png` y correspondían a las horas 13.40.20, 13.40.38, 13.41.01,
+13.41.20, 13.41.46 y 13.41.57. La descripción anterior conserva la observación histórica.
+Para repetir la comprobación, abrir la edición en [ClientFormScreen](../../../FranAlonso/Features/Clients/Presentation/Screens/ClientFormScreen.swift)
+desde el [listado](../../../FranAlonso/Features/Clients/Presentation/Screens/ClientListScreen.swift)
+con datos de demostración. En ventana estrecha de iPad y texto ampliado, abrir la confirmación,
+desplazar hasta ambas acciones y cancelar. Registrar las capturas nuevas por separado.
 
 ## Autoridad y superficies evaluadas
 

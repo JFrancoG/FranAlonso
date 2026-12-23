@@ -1,0 +1,280 @@
+# 20.3 · Crear y buscar categorías
+
+## E · Alcance y responsables
+
+18 de diciembre de 2026. Evidencia local parcial de Inventario, Servicios, sus hojas de categorías y búsqueda
+manual al cobrar. No extiende la validación a dictado, venta o factura. Equipo iOS, con seguimiento en
+[PLU-54](https://linear.app/plusprojects/issue/PLU-54), [PLU-65](https://linear.app/plusprojects/issue/PLU-65) y [PLU-79 en caja](11-6-sale-service-selector.md).
+La [propuesta](../../progress/20-3-categorias-propuesta.md) delimita este incremento. La prueba física D es
+obligatoria tras la revisión de Fran y antes del primer candidato de uso real. Sin cierre de deuda.
+
+- C. Inspección de SwiftUI, recursos nativos y catálogos ES/EN. El texto introducido por Fran es literal.
+- T. [Pruebas locales](../../../FranAlonsoTests/CatalogueCategoryTests.swift) con Swift Testing y SwiftData.
+- D. En el iPad de 9.ª generación y en teléfono compatible, probar VoiceOver, rotor, Control por voz y por
+  botón, teclado y puntero. Recorrer alta vacía, duplicado, búsqueda sin coincidencias, edición con activos
+  e inactivos, elementos ocupados, quitar, cancelar, guardar y retorno a la búsqueda. Verificar homónimos,
+  nombres largos, desplazamiento y foco después de filtrar. Medir objetivos, contraste normal y aumentado,
+  color, movimiento y transparencia reducidos, RTL, ventanas y rotación. Registrar hallazgos por criterio.
+  Las pruebas automáticas y las capturas no verifican el uso de ayudas.
+
+## P y R · Muestras locales
+
+- P. RenderPreview, Develop en iPad A16 27.2 simulado, 18 de diciembre. Editor de servicios
+  en Large claro ES vertical (131239), XXX Large claro EN apaisado (131251) y AX 5 oscuro ES
+  vertical (131237). Alta y cierre del gestor vacío de productos en Large (131301) y AX 5 (131258).
+  En AX 5 el contenido continúa al desplazar. La preview a pantalla completa no mide la hoja en uso.
+- R. DeviceInteractionSynthesize, Fran QA Categories en el mismo simulador, demo aislada de Jornada.
+  13_12_37_493 muestra Categorías en Más. 13_12_42_932 presenta Crear categoría de 548 × 74 pt.
+  13_12_48_186 y 13_12_57_010 documentan nombre y selección. 13_13_03_869 confirma la categoría.
+  13_13_13_408 devuelve solo el servicio elegido al buscar ColorQA y 13_13_28_254 recupera la lista.
+  La segunda sesión cubre la reapertura y la entrada a productos. Sin datos reales ni confirmación de voz.
+- R mide 38 pt en la opción del menú, 36 pt en botones nativos de barra y 22 pt en los campos internos.
+  Son marcos de la jerarquía. Comprobar la respuesta efectiva en los bordes antes de dar por cumplidos
+  44 × 44 pt, y revisar el acceso desde Más al girar y con multitarea.
+
+### Primer POST y correcciones
+
+En la primera versión, contraste máximo del texto de ayuda de búsqueda en sRGB de 1,82 a 1
+en 131239, 1,80 en 131251 y 2,68 en 131237. Encabezados pequeños de 3,93 y 3,82 a 1 en 131301
+y 131239. Fallos 1.4.3 y 3.3.2. Se sustituyeron las pistas por rótulos persistentes y se indicó
+estilo primario en encabezados. Se agregó anuncio al pasar a cero coincidencias y aviso de búsqueda
+por nombre con reintento cuando falla la lectura del índice en inventario, servicios y caja.
+
+- R2. Segunda ejecución con los campos y las pistas corregidas. Fran QA Category Review en
+  DeviceInteractionSynthesize. Grupo con un servicio (13_30_19_846), selección tras reabrir
+  (13_30_26_158), filtro (13_30_30_632), desmarcar, cancelar y confirmar descarte (13_30_34_334).
+  Al reabrir seguía seleccionado (13_30_37_344). Productos sin grupos (13_30_53_779 y 13_30_55_294).
+  Filas de 74 o 99,5 pt. Persisten marcos de 22 y 34 pt en campos, 36 pt en barra, 38 pt en menú.
+  No se infiere su superficie táctil efectiva.
+
+### Comprobación posterior
+
+Se repitieron las muestras con rótulos independientes de los campos. La primera corrección con el
+estilo jerárquico primario conservó el gris del encabezado de sección en claro. Se aplicó el color
+TextPrimary del catálogo en la cabecera de creación, selección y pie de grupo ocupado. El indicador
+de búsqueda de las tres listas se acortó a «Nombre o grupo» para evitar el recorte de la barra.
+El mensaje de conflicto también sirve para un grupo aún sin crear.
+
+Medición de los PNG originales sRGB sin redimensionar. Contraste entre el píxel de texto de mayor
+contraste y el fondo dominante del recorte, luminancia relativa sRGB. Coordenadas de referencia
+sobre el lado largo normalizado a 490, redondeadas al píxel en el original. Muestras puntuales,
+sin extrapolar el resultado a otros elementos o configuraciones.
+
+| Muestra | Zona (x, y, x final, y final) | Texto y fondo | Contraste |
+|---|---|---|---|
+| readyedit0 · Selección | 17, 150, 155, 159 | #060607 y #F2F2F7 | 18,15 a 1 |
+| readyedit0 · Buscar por nombre | 17, 100, 100, 109 | #000000 y #FFFFFF | 21 a 1 |
+| readyedit1 · Selección | 18, 158, 190, 170 | #0B0B0D y #F2F2F7 | 17,62 a 1 |
+| readyedit2 · Selección | 17, 228, 280, 277 | #FFFFFF y #000000 | 21 a 1 |
+| readyempty0 · Instrucciones | 18, 40, 247, 49 | #010103 y #F2F2F7 | 18,69 a 1 |
+
+**P3 detectado en 20.3, 1.4.3.** La pista «Nombre o grupo» de la barra de búsqueda nativa cabe, pero su
+contraste máximo en los PNG sRGB es inferior a 4,5 a 1. Inventario y Servicios dan 3,30 / 3,27 /
+3,44 a 1 y Caja 3,22 / 3,25 / 3,44 a 1 en Large / XXX Large / AX 5. Recortes normalizados Large
+(253, 19, 311, 27) y AX 5 (255, 19, 320, 27). La indicación persistente del gestor explica la
+búsqueda por categoría con contraste alto. Falta comprobar la barra en el dispositivo y ofrecer
+ayuda persistente accesible junto a la búsqueda sin depender de la pista. Equipo iOS, PLU-54,
+65 y 79 tras estabilización y antes del candidato real. Se conserva aquí el fallo observado. La nueva medición de 20.7 figura a continuación.
+
+## 20.7 · Buscar por nombre o grupo
+
+18 de diciembre, segunda revisión. Mismo alcance E y las 55 filas de este registro. [Propuesta](../../progress/20-7-busqueda-recuperacion-propuesta.md)
+y [código](../../../FranAlonso/Features/Categories/Presentation/CatalogueSearchField.swift).
+Los tres flujos comparten un campo nativo con etiqueta persistente fuera del texto editable.
+El nombre del campo coincide con el rótulo. Hay una acción Borrar búsqueda. Botón Buscar
+con atajo ⌘F en Inventario y Servicios. En el selector de Caja se entra directamente en el campo.
+La intención de borrar devuelve el foco al campo. Al enviar se retira el foco del teclado. El campo se dispone
+debajo del rótulo en anchura compacta y tamaños de accesibilidad. El filtro y el modelo de
+selección permanecen bajo los mismos ViewModels.
+
+### B · Primera interacción en simulador
+
+Sesión Fran QA Search Controls de DeviceInteractionSynthesize. iPad A16 27.2, Develop con Jornada
+sintética. Interacción táctil ordinaria, sin herramientas de asistencia activadas. No se realizan
+ventas ni se usan datos reales.
+
+- 16_10_07_966 muestra la entrada a Servicios. Lupa de 44 × 44 pt con centro en (170, 348,5).
+  En 16_10_23_498 y 16_10_41_596 se confirma el foco de teclado tras pulsar a 21 pt por encima
+  y por debajo del centro. Campo de 604 × 44 pt sin consulta y 556 × 44 pt al escribir.
+- 16_10_29_543 filtra por «corte». Aspa de 44 × 44 pt con centro en (778, 348,5).
+  En 16_10_33_657, pulsar 21 pt por encima recupera la lista y mantiene el foco.
+  En 16_10_38_207, Intro retira el foco de teclado.
+- Con la barra ligada al contenido cambiante por safeAreaInset se perdió el foco al entrar en
+  «Sin resultados». En 16_10_50_108 y 16_10_57_031 solo entró la primera letra de «zzqa».
+  En 16_11_10_022 y 16_11_13_841 se repitió al escribir «cortexyz», detenido en «cortex».
+  El aspa 21 pt por debajo del centro recuperó ambas filas sin conservar el foco en 16_11_05_297.
+  Se sustituyó la inserción superior prevista por un VStack en las tres pantallas. El campo mantiene
+  su identidad al cambiar la lista por el estado sin resultados. La inserción de dictado de caja
+  conserva su posición inferior.
+
+### C2 · Repetición con campo estable
+
+- Servicios, misma sesión y dispositivo. Estado inicial 16_12_32_330. La lupa a −21 pt
+  activa el campo en 16_12_36_921. En 16_12_40_495 figura «cortexyz» completo, sin coincidencias
+  y con foco de teclado. El aspa a +21 pt devuelve los dos servicios y conserva el foco en
+  16_12_43_794. Buscar «corte» e Intro dejan uno y retiran el teclado en 16_12_47_108.
+  Lupa a +21 pt en 16_12_50_799 y aspa a −21 pt en 16_12_54_067. Los dos centros mantienen
+  su posición y las alturas son de 44 pt. Las coordenadas comprueban los puntos ensayados.
+- Productos. En 16_14_00_295 se ven dos productos. En 16_14_04_746 «champu» encuentra
+  «Champú». En 16_14_08_197 «champuxyz» entra completo y mantiene el foco sin resultados.
+  En 16_14_31_905 el aspa a +21 pt devuelve los dos productos y el campo conserva el foco.
+- Selector compartido con Caja, recorrido adicional posterior al POST desde un borrador de Jornada
+  en Fran QA Checkout Search, misma configuración. En 16_23_24_890 se lee «cortexyz» completo,
+  con foco de teclado y sin resultados. El aspa de 44 × 44 pt devuelve las dos filas de 548 × 105 pt
+  en 16_23_28_395 y el campo vacío conserva el foco de teclado. «corte» e Intro en 16_23_32_080
+  dejan una sola coincidencia, sin foco de teclado.
+- Sin uso de datos del salón. Falta repetir con el perfil normal de mostrador. Las comprobaciones
+  táctiles anteriores no demuestran VoiceOver, teclado externo, Control por voz o por botón.
+  Mantener D, incluido ⌘F con varias pestañas y ventanas, apertura del teclado, edición intermedia,
+  acción de borrar y retorno desde Ajustar stock.
+
+### C3 · Entrada directa en el selector
+
+- En la primera versión, al pulsar la lupa nada más abrir el selector, el borde se activaba pero
+  «cortexyz» no entraba. Fran QA Checkout Search, 16_23_06_444 y 16_23_10_822. Se repitió al
+  reabrir en 16_23_44_055 y 16_23_52_021. El toque directo sí funcionó en C2.
+- Para evitar un botón sin efecto se amplía el campo sobre la zona de la lupa solo en el selector.
+  El atajo ⌘F del botón también deja de ofrecerse en esta hoja. PLU-79, equipo iOS, comprobar entrada,
+  tabulación, borrado y retorno con teclado externo y ayudas antes del candidato real.
+
+- Fran QA Direct Search, mismo iPad A16 27.2 y demo Jornada. 16_29_10_155 y 16_29_16_682,
+  campo vacío de 540 × 44 pt, toque en (410, 386) y «cortexyz» completo con foco de teclado.
+  16_29_20_182, borrar devuelve las dos filas de 548 × 105 pt y mantiene ese foco. 16_29_23_998,
+  «corte» e Intro dejan una fila y retiran el teclado. 16_29_31_533 y 16_29_35_926, se reabre
+  y se prueba (162, 386), a 22 pt del extremo izquierdo del campo. Se admite «cortexyz» completo
+  a la primera y se muestra «Sin resultados». Sin elegir un servicio ni guardar cambios.
+
+### P2 · Contraste del rótulo que sustituye a la pista
+
+Con la misma medida sRGB de P sobre los originales, el rótulo «Nombre o grupo» presenta los
+siguientes máximos de contraste observados en las tres superficies. Es una muestra del texto,
+no de todos los contornos ni de todos los estados del teclado.
+
+| Configuración | Zona normalizada | Texto y fondo | Contraste |
+|---|---|---|---|
+| 0 · Large claro ES | 7, 64, 58, 77 | #000002 y #FFFFFF | 20,98 a 1 |
+| 1 · XXX Large claro EN | 7, 64, 67, 76 | #101012 y #FFFFFF | 19,01 a 1 |
+| 2 · AX 5 oscuro ES | 7, 73, 155, 90 en las listas y 7, 42, 155, 61 en caja | #FFFFFF y #000000 | 21 a 1 |
+
+Las cuatro capturas directcheckout y directcompact corresponden al ajuste C3 y sustituyen las
+anteriores del selector para comprobar su campo y disposición. El rótulo se conserva.
+
+En Servicios con contraste aumentado, 21 a 1 en ambos recortes ES. La caja en iPhone 17e 27.2
+AX 5 conserva el rótulo y el campo en vertical. El contenido de la lista continúa por debajo
+del primer encuadre. Pendientes desplazamiento, ventana mínima y teclado con las ayudas reales.
+
+| Muestra · Xcode MCP 27.3 | Original local en RenderPreview |
+|---|---|
+| stableproducts0 | `productlistscreen-line-220-light-portrait-large-es-ipad-a16-2026-12-18-161308.png` |
+| stableproducts2 | `productlistscreen-line-220-dark-portrait-ax-5-es-ipad-a16-2026-12-18-161309.png` |
+| stableproducts1 | `productlistscreen-line-220-light-landscape-left-xxx-large-en-ipad-a16-2026-12-18-161315.png` |
+| stableservices0 | `servicelistscreen-line-167-light-portrait-large-es-ipad-a16-2026-12-18-161329.png` |
+| stableservices2 | `servicelistscreen-line-167-dark-portrait-ax-5-es-ipad-a16-2026-12-18-161330.png` |
+| stableservices1 | `servicelistscreen-line-167-light-landscape-left-xxx-large-en-ipad-a16-2026-12-18-161337.png` |
+| directcheckout0 | `service-selector-light-portrait-large-es-ipad-a16-2026-12-18-163019.png` |
+| directcheckout1 | `service-selector-light-landscape-left-xxx-large-en-ipad-a16-2026-12-18-163025.png` |
+| directcheckout2 | `service-selector-dark-portrait-ax-5-es-ipad-a16-2026-12-18-163031.png` |
+| directcompact2 | `service-selector-dark-portrait-ax-5-es-iphone-17e-2026-12-18-163057.png` |
+| stablecheckout0 | `service-selector-light-portrait-large-es-ipad-a16-2026-12-18-161350.png` |
+| stablecheckout2 | `service-selector-dark-portrait-ax-5-es-ipad-a16-2026-12-18-161351.png` |
+| stablecheckout1 | `service-selector-light-landscape-left-xxx-large-en-ipad-a16-2026-12-18-161358.png` |
+| stablefield0 | `category-search-light-portrait-large-es-ipad-a16-2026-12-18-161412.png` |
+| stablefield2 | `category-search-dark-portrait-ax-5-es-ipad-a16-2026-12-18-161413.png` |
+| stablefield1 | `category-search-light-landscape-left-xxx-large-en-ipad-a16-2026-12-18-161419.png` |
+| compactcheckout2 | `service-selector-dark-standard-contrast-portrait-ax-5-es-iphone-17e-2026-12-18-161521.png` |
+| contrastservices0 | `servicelistscreen-line-167-light-increased-contrast-portrait-large-es-ipad-a16-2026-12-18-161456.png` |
+| contrastservices2 | `servicelistscreen-line-167-dark-increased-contrast-portrait-ax-5-es-ipad-a16-2026-12-18-161458.png` |
+
+## Registro por criterio
+
+| ID | Aplicabilidad | Justificación | Resultado | Método y artefacto | Dispositivo/iOS/configuración/fecha | Hallazgo y disposición | Revisor |
+|---|---|---|---|---|---|---|---|
+| 1.1.1 | Aplicable | Etiqueta y botón de alta con texto. Marca decorativa asociada al estado seleccionado. | Limitado | C | E | Completar D | Equipo iOS |
+| 1.2.1 | N/A | No se reproduce audio ni vídeo. | — | Inspección C | E | Sin función asociada | Equipo iOS |
+| 1.2.2 | N/A | Sin vídeo pregrabado. | — | Inspección C | E | Sin función asociada | Equipo iOS |
+| 1.2.3 | N/A | Sin vídeo con información visual. | — | Inspección C | E | Sin función asociada | Equipo iOS |
+| 1.2.4 | N/A | No se emite contenido audiovisual en directo. | — | Inspección C | E | Sin función asociada | Equipo iOS |
+| 1.2.5 | N/A | Sin vídeo pregrabado. | — | Inspección C | E | Sin función asociada | Equipo iOS |
+| 1.3.1 | Aplicable | Secciones, campo, botones de pertenencia y grupo actual con texto. | Limitado | C | E | Completar D | Equipo iOS |
+| 1.3.2 | Aplicable | Revisar orden desde creación a selección, aviso de error y guardado. | Pendiente | C | E | Completar D | Equipo iOS |
+| 1.3.3 | Aplicable | Nombre del grupo y texto de pertenencia independientes de posición o forma. | Limitado | C | E | Completar D | Equipo iOS |
+| 1.3.4 | Aplicable | Comprobar ambas orientaciones y cambio durante edición en iPad. | Pendiente | C y P | E | Completar D | Equipo iOS |
+| 1.3.5 | N/A | No se recaban datos personales en los campos de nombre de grupo o búsqueda. | — | Inspección C | E | Sin función asociada | Equipo iOS |
+| 1.4.1 | Aplicable | Marca de selección y texto de grupo ocupado adicionales al color. | Limitado | C | E | Completar D | Equipo iOS |
+| 1.4.2 | N/A | Sin reproducción automática de audio. | — | Inspección C | E | Sin función asociada | Equipo iOS |
+| 1.4.3 | Aplicable | Falla histórica de la pista. Rótulos persistentes medidos en los tres buscadores. Comprobar el resto de estados. | Limitado | P y P2 | E | Completar D | Equipo iOS |
+| 1.4.4 | Aplicable | Texto escalable en detalles. Verificar títulos y campos dentro de la hoja real. | Limitado | C y P | E | Completar D | Equipo iOS |
+| 1.4.5 | N/A | Sin imágenes que sustituyan texto. | — | Inspección C | E | Sin función asociada | Equipo iOS |
+| 1.4.10 | Aplicable | Lista desplazable y nombres multilínea. Probar teclado y ventana estrecha. | Limitado | C y P | E | Completar D | Equipo iOS |
+| 1.4.11 | Aplicable | Medir contorno de selección y controles de barra en ambos temas. | Pendiente | C | E | Completar D | Equipo iOS |
+| 1.4.12 | N/A | SwiftUI nativo sin marcado que permita ajustar el espaciado. Revisar 1.4.4 y 1.4.10. | — | Inspección C | E | Sin función asociada | Equipo iOS |
+| 1.4.13 | Condicional | Comprobar ayuda nativa de botones al mantener el puntero o el foco. | Pendiente | C | E | Completar D | Equipo iOS |
+| 2.1.1 | Aplicable | Recorrer alta, selección, filtro y confirmación con teclado externo. | Pendiente | C | E | Completar D | Equipo iOS |
+| 2.1.2 | Aplicable | Probar salida de hoja, alerta de descarte y campos sin quedar atrapado. | Pendiente | C | E | Completar D | Equipo iOS |
+| 2.1.4 | N/A | Sin atajos propios de una letra. | — | Inspección C | E | Sin función asociada | Equipo iOS |
+| 2.2.1 | N/A | La edición de categorías no impone un límite de tiempo. | — | Inspección C | E | Sin función asociada | Equipo iOS |
+| 2.2.2 | Condicional | No se programa actualización periódica. Revisar cambios de catálogo en la lista de origen. | Limitado | C | E | Completar D | Equipo iOS |
+| 2.3.1 | Aplicable | Sin destellos propios. Revisar transiciones del sistema con movimiento reducido. | Limitado | C | E | Completar D | Equipo iOS |
+| 2.4.1 | Condicional | Verificar navegación por secciones y salto de listas largas. | Pendiente | C | E | Completar D | Equipo iOS |
+| 2.4.2 | Aplicable | Títulos distintos para productos y servicios. Revisar modo de edición y nombre existente. | Limitado | C y P | E | Completar D | Equipo iOS |
+| 2.4.3 | Aplicable | Se conserva foco de teclado al filtrar y borrar en las listas. Falta comprobar retornos y ayudas. | Limitado | C2 | E | Completar D | Equipo iOS |
+| 2.4.4 | Aplicable | Verificar destino de los controles de apertura en ambos catálogos. | Pendiente | C | E | Completar D | Equipo iOS |
+| 2.4.5 | Condicional | El gestor se abre en cada lista. Comprobar búsqueda y acceso por navegación. | Limitado | C | E | Completar D | Equipo iOS |
+| 2.4.6 | Aplicable | Encabezado de selección y campos con nombres explícitos. | Limitado | C | E | Completar D | Equipo iOS |
+| 2.4.7 | Aplicable | Revisar indicador visible con teclado completo y ayudas. | Pendiente | C | E | Completar D | Equipo iOS |
+| 2.4.11 | Aplicable | Probar si teclado, barra o alerta ocultan la fila o el error enfocados. | Pendiente | C | E | Completar D | Equipo iOS |
+| 2.5.1 | Aplicable | Acciones de un toque sin gestos complejos. Cerrar y cancelar visibles. | Limitado | C | E | Completar D | Equipo iOS |
+| 2.5.2 | Aplicable | Verificar cancelación al soltar fuera de una fila. | Pendiente | C | E | Completar D | Equipo iOS |
+| 2.5.3 | Aplicable | Probar nombres de botones y campos con Control por voz, incluidos homónimos. | Pendiente | C | E | Completar D | Equipo iOS |
+| 2.5.4 | N/A | Sin activación por movimiento del dispositivo. | — | Inspección C | E | Sin función asociada | Equipo iOS |
+| 2.5.7 | N/A | Sin acciones que exijan arrastrar. | — | Inspección C | E | Sin función asociada | Equipo iOS |
+| 2.5.8 | Aplicable | Lupa y borrado en los puntos ensayados. Quedan campos y barras del gestor y caja en dispositivo. | Limitado | R y C2 | E | Completar D | Equipo iOS |
+| 3.1.1 | Aplicable | Recursos de sistema y catálogo ES/EN. Verificar locución de ambos idiomas. | Limitado | C y P | E | Completar D | Equipo iOS |
+| 3.1.2 | Condicional | Probar pronunciación de marcas y precios junto al nombre de grupo libre. | Pendiente | C | E | Completar D | Equipo iOS |
+| 3.2.1 | Aplicable | Comprobar que enfocar una fila no cambia pertenencias. | Pendiente | C | E | Completar D | Equipo iOS |
+| 3.2.2 | Aplicable | Filtrar conserva marcados y el guardado exige pulsación expresa. | Limitado | C y T | E | Completar D | Equipo iOS |
+| 3.2.3 | Aplicable | Misma entrada y disposición del gestor desde ambas listas. | Limitado | C | E | Completar D | Equipo iOS |
+| 3.2.4 | Aplicable | Mismas acciones para guardar o cancelar en ambos ámbitos. | Limitado | C | E | Completar D | Equipo iOS |
+| 3.2.6 | Condicional | Revisar coherencia de ayuda del sistema si aparece. | Pendiente | C | E | Completar D | Equipo iOS |
+| 3.3.1 | Aplicable | Nombre vacío y duplicado, conflicto y fallo de persistencia con texto. | Limitado | C y T | E | Completar D | Equipo iOS |
+| 3.3.2 | Aplicable | Falla inicial corregida en los rótulos persistentes. Revisar ayuda de reasignación. | Limitado | P y R2 | E | Completar D | Equipo iOS |
+| 3.3.3 | Aplicable | Probar corrección de nombre y recuperación de catálogo cambiado. | Pendiente | C | E | Completar D | Equipo iOS |
+| 3.3.4 | Aplicable | Descarte con confirmación y reasignación explícita. Los cambios de grupo son reversibles, el alta no tiene borrado. | Limitado | C y T | E | Completar D | Equipo iOS |
+| 3.3.7 | Aplicable | Conservar selecciones al filtrar y tras fallo de escritura. | Limitado | C y T | E | Completar D | Equipo iOS |
+| 3.3.8 | N/A | El recorrido comienza con sesión autorizada. Sin reto nuevo de autenticación en estas pantallas. | — | Inspección C | E | Sin función asociada | Equipo iOS |
+| 4.1.2 | Aplicable | Revisar estado seleccionado, importe, tipo, inactivo, grupo ajeno y recuento en VoiceOver. | Pendiente | C | E | Completar D | Equipo iOS |
+| 4.1.3 | Aplicable | Revisar anuncios de error y guardado, ausencia de resultados y repeticiones. | Pendiente | C | E | Completar D | Equipo iOS |
+
+## Artefactos de las superficies afectadas
+
+PNG locales de ActionArtifacts/default/RenderPreview. iPad A16 27.2. Sufijos 0 Large ES claro
+vertical, 1 XXX Large EN claro apaisado y 2 AX 5 ES oscuro vertical. Los juegos finalnotice y
+finalcatalog conservan las muestras de esas vistas sin cambios posteriores. El resto usa ready
+tras corregir texto y contraste. El primer intento de readyshell0 agotó el tiempo de Xcode y se repitió.
+
+| Muestra | Original local |
+|---|---|
+| readyedit0 | `service-category-light-portrait-large-es-ipad-a16-2026-12-18-132752.png` |
+| readyedit2 | `service-category-dark-portrait-ax-5-es-ipad-a16-2026-12-18-132753.png` |
+| readyedit1 | `service-category-light-landscape-left-xxx-large-en-ipad-a16-2026-12-18-132759.png` |
+| readyempty0 | `empty-inventory-groups-light-portrait-large-es-ipad-a16-2026-12-18-132805.png` |
+| readyempty2 | `empty-inventory-groups-dark-portrait-ax-5-es-ipad-a16-2026-12-18-132806.png` |
+| readyempty1 | `empty-inventory-groups-light-landscape-left-xxx-large-en-ipad-a16-2026-12-18-132812.png` |
+| finalnotice0 | `category-lookup-unavailable-light-portrait-large-es-ipad-a16-2026-12-18-132500.png` |
+| finalnotice2 | `category-lookup-unavailable-dark-portrait-ax-5-es-ipad-a16-2026-12-18-132501.png` |
+| finalnotice1 | `category-lookup-unavailable-light-landscape-left-xxx-large-en-ipad-a16-2026-12-18-132508.png` |
+| readyproducts0 | `productlistscreen-line-217-light-portrait-large-es-ipad-a16-2026-12-18-132835.png` |
+| readyproducts2 | `productlistscreen-line-217-dark-portrait-ax-5-es-ipad-a16-2026-12-18-132836.png` |
+| readyproducts1 | `productlistscreen-line-217-light-landscape-left-xxx-large-en-ipad-a16-2026-12-18-132843.png` |
+| readyservices0 | `servicelistscreen-line-164-light-portrait-large-es-ipad-a16-2026-12-18-132856.png` |
+| readyservices2 | `servicelistscreen-line-164-dark-portrait-ax-5-es-ipad-a16-2026-12-18-132857.png` |
+| readyservices1 | `servicelistscreen-line-164-light-landscape-left-xxx-large-en-ipad-a16-2026-12-18-132903.png` |
+| readycheckout0 | `service-selector-light-portrait-large-es-ipad-a16-2026-12-18-132918.png` |
+| readycheckout2 | `service-selector-dark-portrait-ax-5-es-ipad-a16-2026-12-18-132920.png` |
+| readycheckout1 | `service-selector-light-landscape-left-xxx-large-en-ipad-a16-2026-12-18-132926.png` |
+| readyshell0 | `counter-light-portrait-large-es-ipad-a16-2026-12-18-133203.png` |
+| readyshell2 | `counter-dark-portrait-ax-5-es-ipad-a16-2026-12-18-133144.png` |
+| readyshell1 | `counter-light-landscape-left-xxx-large-en-ipad-a16-2026-12-18-133149.png` |
+| finalcatalog0 | `catalogue-light-portrait-large-es-ipad-a16-2026-12-18-132701.png` |
+| finalcatalog2 | `catalogue-dark-portrait-ax-5-es-ipad-a16-2026-12-18-132701.png` |
+| finalcatalog1 | `catalogue-light-landscape-left-xxx-large-en-ipad-a16-2026-12-18-132707.png` |

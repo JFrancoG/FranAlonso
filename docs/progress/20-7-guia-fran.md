@@ -1,0 +1,115 @@
+# Práctica de mostrador para Fran
+
+**Borrador para probar con Jesús y datos inventados.** No lo uses aún para ventas del salón.
+En este ensayo no muevas dinero, no uses el terminal ni escribas datos de clientes. Si al abrir ves
+**Jornada** o **Clientes**, estás en otra demostración. Pide a Jesús que prepare el mostrador de prueba.
+
+## Comprueba las existencias
+
+En **Inventario** busca *Champú Brisa 250 ml*. Comprueba el tamaño y el saldo. Para practicar,
+Jesús habrá preparado dos envases, el champú a 15,50 € y un corte a 24,20 €.
+
+1. Abre **Ajustar stock**, elige **Entrada**, escribe 4 y pon como motivo «Recepción de prueba».
+   Pulsa **Registrar** una vez y comprueba que quedan 6.
+2. Imagina que abres un envase y lo usas en varios lavados. Mientras quede producto, sigues teniendo 6.
+   Cuando se termine, elige **Salida** y registra 1 por «Uso en el salón». Deben quedar 5.
+   Para la venta del siguiente paso, la app descontará el producto al registrar el pago.
+
+## Crea un grupo y búscalo
+
+En **Nombre o grupo** puedes escribir el nombre de un artículo o el de una categoría. Para volver
+a ver la lista completa, toca la cruz del campo. Si el aviso indica que solo se busca por nombre,
+pulsa **Reintentar**. La búsqueda se conserva.
+
+En tu iPad de 9.ª generación usaremos el teclado. Para practicar, Jesús habrá preparado dos servicios
+de ejemplo, *Mechas* y *Baño de brillo*.
+
+1. Abre **Servicios** y toca **Categorías** (la etiqueta). Si no aparece, abre **Más** en la barra superior. Pulsa **Crear categoría**, escribe
+   *Color*, marca los dos servicios y pulsa **Guardar**. Cierra la ventana y busca *Color*.
+2. Comprueba que ves ambos. En una venta también puedes buscarlos por *Color*. Elegir un servicio
+   añade solo ese servicio. Los precios siguen iguales.
+3. En **Inventario** crea *Lavado* y marca el champú. Comprueba que puedes encontrarlo por *Lavado*
+   y que siguen quedando 5. Para moverlo, abre su categoría, desmárcalo y guarda antes de elegir otro grupo.
+
+## Practica dos ventas sin ficha
+
+1. En **Cobrar**, pulsa **Nueva venta** y **Crear borrador**. En **Añadir servicio o producto**,
+   elige el corte y un champú. Comprueba los precios. Inicia la venta e inicia y termina cada línea.
+2. Elige **Efectivo** y pulsa **Revisar pago**. Debes ver **39,70 €**. Cancela la revisión y comprueba
+   que siguen quedando 5 envases. Abre la misma venta, vuelve a elegir **Efectivo**, revisa el pago
+   y confirma una sola vez. Si necesitas quitar la elección antes de confirmar, pulsa **Sin método de pago**.
+3. Elige **Ticket** y pulsa **Guardar solicitud**. Quedarán 4 envases. La solicitud se puede consultar
+   en **Cobrar → Pagadas · Pendientes de documento**. Todavía no se emite el documento.
+4. Abre otra venta con dos champús. Completa las líneas como antes. Elige **Tarjeta** y revisa **31,00 €**.
+   La aplicación solo registra el pago. Para esta práctica imagina que el terminal ya lo ha aceptado.
+   Confirma una vez. Elige **Factura**, rellena los datos inventados y revísalos antes de guardar.
+   Si cambias a **Ticket**, se borran los datos del destinatario del borrador. Una vez guardada
+   la solicitud, no podrás cambiarlos aquí.
+
+Al terminar comprueba **2 envases**, **dos pagos que suman 70,70 €** y **dos solicitudes**.
+Puedes hacerlo todo a mano. Si pruebas el dictado donde esté disponible, revisa cada propuesta.
+Descártala y usa el teclado si hay ruido, falta permiso o algo no coincide.
+
+## Si algo se interrumpe
+
+- **El registro del pago ha dado error y la venta sigue abierta.** Si aparece **Reintentar registro del
+  pago**, pulsa esa opción sin cerrar la venta ni cambiar el método. Solo se reintenta el registro.
+  No repitas el cargo ni hagas una salida manual por los productos vendidos.
+- **Ya he cerrado la venta o se ha interrumpido la app.** Busca la misma venta en **Cobrar**. Si ya figura
+  pagada, continúa con el documento. Tras cerrar ya no se conserva la orden de reintento. Si no está claro
+  qué se guardó, detente y comprueba con Jesús el cobro, la venta y el saldo antes de repetir nada.
+  No crees otra venta.
+- **Falta un documento o el saldo no cuadra.** Detén esa operación. Apunta qué paso estabas haciendo
+  y avisa a Jesús sin enviar datos de clientes. Deja los pendientes como están.
+- **No se pudieron abrir los datos.** Pulsa **Reintentar** una vez. Si lees **Los datos siguen sin
+  abrirse** o el inventario aparece vacío cuando ya tenías productos, para y avisa a Jesús.
+  No reinstales la app. Si ya cobraste, no vuelvas a cobrar.
+- **No puedo entrar o he perdido el iPad.** No borres la aplicación ni empieces de cero con otra cuenta.
+  Avisa a Jesús. Todavía hay que probar la recuperación en otro dispositivo antes de usar datos del salón.
+
+## Prueba la copia temporal con Jesús
+
+Haz esta práctica por separado, con la demo que empieza con **8 champús y 2 mascarillas**.
+La copia de esta ventana es solo para ensayar. Al salir de la cuenta o cerrar la ventana de la app
+se pierde. Si guardas archivos aparte, esos archivos permanecen.
+
+1. Abre **Inventario** y toca **Copias de seguridad**, el disco con un reloj. Pulsa **Crear copia**
+   y fíjate en la hora. Cierra el panel con la cruz para volver al mostrador.
+2. En **Champú DEMO hidratante**, registra una entrada de 1 por «Prueba de copia». Comprueba que hay 9.
+3. Vuelve a **Copias de seguridad**. Toca **Actualizar copia** y luego **Cancelar**. Comprueba
+   que se conserva la hora anterior. Pulsa **Restaurar por separado**. Debes ver 8 champús y 2 mascarillas.
+4. Cierra el panel. En Inventario debe seguir habiendo 9 champús. Si vuelves al panel y ves los saldos,
+   pulsa **Volver a la copia**. Esta vez confirma **Actualizar copia**. Al restaurar por separado
+   deben aparecer 9 champús y 2 mascarillas. Si algo no cuadra, para y avisa a Jesús.
+
+## Ensaya el traslado a otro iPad con Jesús
+
+Usa solo los datos inventados de la prueba anterior. **No uses información del salón.** Jesús y tú
+todavía tenéis que acordar dónde se guardará la copia real, quién custodiará su llave y cómo
+comprobaréis que es la última.
+
+1. Después de guardar la copia de **9 champús y 2 mascarillas**, vuelve a la copia. Pulsa
+   **Guardar fuera del iPad** y **Elegir carpeta para la copia**. Selecciona una carpeta
+   de prueba que puedas abrir desde otro equipo. Si eliges «En mi iPad», la copia se quedará allí.
+2. Pulsa **Elegir carpeta para la llave**. Elige otro lugar protegido e independiente.
+   La llave de prueba está sin cifrar. No la envíes por mensaje ni la guardes junto a la copia.
+   Si cancelas el selector, vuelve a elegir carpeta en este mismo paso. Si abandonas el proceso
+   antes de guardar la llave, repítelo completo y conserva la última pareja que hayas verificado.
+3. En el otro iPad con la misma demo y cuenta de prueba, abre **Inventario → Copias de seguridad
+   → Restaurar desde archivos**. Primero elige el archivo que contiene `Fran-DEMO`.
+   La pantalla te muestra la referencia de ocho caracteres si se conserva el nombre original.
+   En la ubicación protegida elige el archivo `Key-DEMO` que empieza por esa misma referencia.
+   Cada vez que guardes la copia se creará una llave nueva. Si tienes dudas sobre la procedencia
+   de la llave, cancela.
+4. Comprueba la fecha y los saldos de **9 y 2**. Al volver al inventario del otro iPad debe seguir
+   habiendo **8 y 2** si acabas de abrir la demo. La restauración es para consultar. Si algo falla,
+   conserva el original, revisa la pareja con Jesús y no repitas ningún cobro.
+
+## Si alguien pide otra copia de un documento ya emitido
+
+Este paso se comprobará con Jesús cuando esté habilitado el envío de prueba. En **Histórico**,
+abre la venta cerrada y pulsa **Consultar documento**. Comprueba el importe, la fecha y el número.
+Solo si te piden una copia y aparece **Preparar correo**, revisa la dirección y el PDF adjunto antes
+de enviar desde Mail. Si cancelas, vuelve a abrir el mismo documento. Si dudas de si salió, revisa
+el buzón antes de repetir el envío. No emitas otro documento. Si falta el PDF o el botón, avisa a Jesús.
+En la práctica actual no envíes correos.
