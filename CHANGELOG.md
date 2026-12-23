@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-23 | ✨ feat(billing): read retained receipts and invoices
+
 - 2026-12-23 | ✨ feat(i18n): localize counter and recovery flows
 
 - 2026-12-23 | ✨ feat(dictation): interpret reviewed form input on device

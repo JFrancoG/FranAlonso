@@ -8,7 +8,12 @@ final class SaleDetailViewModel {
         case idle, loading, content(Sale, SaleCalculation), unavailable, failed, closed
     }
 
+    typealias ArchiveFactory = @MainActor (Sale, Locale) -> BillingArchiveViewModel?
+
     let destination: SaleDetailDestination
+    private let makeArchive: ArchiveFactory?
+    private(set) var archive: BillingArchiveViewModel?
+    private(set) var documentAccessFailed = false
     private(set) var state: State = .idle
     private(set) var lastError: (any Error)?
     private(set) var clientName: String?
@@ -23,6 +28,21 @@ final class SaleDetailViewModel {
         return sale
     }
 
+    var canOpenDocument: Bool { sale != nil && makeArchive != nil }
+
+    /// The child is bound to this exact historical snapshot, including a later compensation.
+    func openDocument(locale: Locale) {
+        guard archive == nil, let sale, let makeArchive else { return }
+        archive = makeArchive(sale, locale)
+        documentAccessFailed = archive == nil
+    }
+
+    func closeDocument() {
+        archive?.close()
+        archive = nil
+        documentAccessFailed = false
+    }
+
     var clientID: ClientID? { sale?.clientID }
 
     /// Reflects closure/compensation materialized by the local source, retaining presentation identity.
@@ -34,6 +54,7 @@ final class SaleDetailViewModel {
         observationGeneration = generation
         nameGeneration = nil
         clientName = nil
+        closeDocument()
         state = .loading
         lastError = nil
         do {
@@ -52,6 +73,7 @@ final class SaleDetailViewModel {
                         sale: sale,
                         currency: sale.lines.first?.unitPrice.currency ?? .eur
                     )
+                    if self.sale != sale { closeDocument() }
                     if clientID != sale.clientID {
                         nameGeneration = nil
                         clientName = nil
@@ -60,6 +82,7 @@ final class SaleDetailViewModel {
                 } else {
                     nameGeneration = nil
                     clientName = nil
+                    closeDocument()
                     state = .unavailable
                 }
             }
@@ -70,6 +93,7 @@ final class SaleDetailViewModel {
             }
         } catch {
             guard observationGeneration == generation else { return }
+            closeDocument()
             if error is CancellationError || Task.isCancelled {
                 state = .idle
             } else {
@@ -102,10 +126,17 @@ final class SaleDetailViewModel {
         nameGeneration = nil
         clientName = nil
         lastError = nil
+        closeDocument()
         state = .closed
     }
 
-    init(destination: SaleDetailDestination, observe: ObserveSalesUseCase, getClient: GetClientUseCase? = nil) {
+    init(
+        destination: SaleDetailDestination,
+        observe: ObserveSalesUseCase,
+        getClient: GetClientUseCase? = nil,
+        makeArchive: ArchiveFactory? = nil
+    ) {
+        self.makeArchive = makeArchive
         self.destination = destination
         observeSales = observe
         self.getClient = getClient
