@@ -809,7 +809,11 @@
     "transfer.saved",
     "transfer.savedAdvice",
     "transfer.working",
-    "transfer.writeFailure"
+    "transfer.writeFailure",
+    "upload.pending",
+    "upload.problem",
+    "upload.reported",
+    "upload.unknown"
   ],
   "InfoPlist": [
     "NSFaceIDUsageDescription",

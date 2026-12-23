@@ -49,7 +49,7 @@ struct CounterBackupScreen: View {
                     }
                 }
                 .onAppear {
-                    if model.automatic?.needsAttention == true {
+                    if model.automatic?.needsAttention == true || model.automatic?.phase == .active {
                         reader.scrollTo("automatic", anchor: .top)
                         automaticFocused = true
                     }
@@ -109,6 +109,14 @@ struct CounterBackupScreen: View {
                     .frame(maxWidth: .infinity)
                     .background(.background)
             }
+        }
+        .onChange(of: model.uploadNotice, initial: true) {
+            guard let upload = model.takeUploadAnnouncement() else { return }
+            var message = uploadMessage(upload)
+            message.locale = locale
+            var announcement = AttributedString(String(localized: message))
+            announcement.accessibilitySpeechAnnouncementPriority = .low
+            AccessibilityNotification.Announcement(announcement).post()
         }
         .task(id: model.requestID) {
             await model.perform()
@@ -222,7 +230,9 @@ struct CounterBackupScreen: View {
             case .active, .checking:
                 action(.automaticStop, perform: auto.stop)
                 Text(.automaticMode)
-                if auto.receipt != nil {
+                if auto.phase == .active, let receipt = auto.receipt {
+                    Text(uploadMessage(receipt.upload))
+                        .font(.headline)
                     Text(.automaticWarning)
                 }
             case .failed:
@@ -241,6 +251,15 @@ struct CounterBackupScreen: View {
             onCompletion: auto.selected,
             onCancellation: auto.cancelPicker
         )
+    }
+
+    private func uploadMessage(_ upload: CounterBackupUpload) -> LocalizedStringResource {
+        switch upload {
+        case .unknown: .uploadUnknown
+        case .pending: .uploadPending
+        case .problem: .uploadProblem
+        case .reported: .uploadReported
+        }
     }
 
     private func automaticTitle(_ phase: CounterAutomaticBackupViewModel.Phase) -> LocalizedStringResource {
@@ -547,5 +566,17 @@ struct CounterBackupScreen: View {
     let _ = model.transfer?.choose()
     let _ = model.transfer?.selected(.failure(CounterBackupFailure.invalid))
     CounterBackupScreen(model: model)
+}
+
+#Preview("Upload pending", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .active, upload: .pending))
+}
+
+#Preview("Upload issue", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .active, upload: .problem))
+}
+
+#Preview("Upload reported", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .active, upload: .reported))
 }
 #endif

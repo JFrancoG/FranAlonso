@@ -445,6 +445,68 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    @Test
+    func onlyTheCurrentUploadIsAnnouncedOnceAfterManualWork() async throws {
+        try await withFolders { session, _, copies, keys in
+            let snapshot = try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa")
+            let service = CounterBackupService(
+                principal: "qa",
+                authorized: { true },
+                read: { snapshot },
+                makeDestination: { try .inMemory(for: .franAlonso) }
+            )
+            var states = [CounterBackupUpload.pending, .problem, .pending, .problem, .reported, .problem].makeIterator()
+            let auto = CounterAutomaticBackupViewModel { _, _ in
+                CounterBackupCheck {
+                    CounterBackupReceipt(date: Date(), reference: "AB12AB12", upload: states.next() ?? .problem)
+                }
+            }
+            let panel = CounterBackupViewModel(
+                create: service.capture,
+                lookupCopy: service.lookupCopy,
+                automatic: auto
+            )
+            configure(auto, copies, keys)
+            await auto.check()
+            #expect(panel.takeUploadAnnouncement() == .pending)
+            panel.requestCreation()
+            await auto.check()
+            #expect(panel.takeUploadAnnouncement() == nil)
+            await panel.perform()
+            #expect(panel.takeUploadAnnouncement() == .problem)
+            #expect(panel.takeUploadAnnouncement() == nil)
+
+            panel.requestCreation()
+            await auto.check()
+            #expect(panel.takeUploadAnnouncement() == nil)
+            panel.cancelReplacement()
+            #expect(panel.takeUploadAnnouncement() == .pending)
+            panel.startLookup()
+            await auto.check()
+            #expect(panel.takeUploadAnnouncement() == nil)
+            await auto.check()
+            #expect(panel.takeUploadAnnouncement() == nil)
+            panel.endTransfer()
+            #expect(panel.takeUploadAnnouncement() == .reported)
+            #expect(panel.takeUploadAnnouncement() == nil)
+
+            panel.requestRestoration()
+            await auto.check()
+            #expect(panel.takeUploadAnnouncement() == nil)
+            auto.stop()
+            await panel.perform()
+            #expect(panel.takeUploadAnnouncement() == nil)
+            configure(auto, copies, keys)
+            await auto.check()
+            #expect(panel.takeUploadAnnouncement() == .problem)
+            auto.stop()
+            configure(auto, copies, keys)
+            await auto.check()
+            #expect(panel.takeUploadAnnouncement() == .problem)
+            #expect(panel.takeUploadAnnouncement() == nil)
+        }
+    }
+
     private func select(_ url: URL, in transfer: CounterTransferViewModel) async {
         transfer.choose()
         transfer.selected(.success([url]))

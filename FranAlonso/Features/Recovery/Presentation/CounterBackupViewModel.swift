@@ -21,6 +21,35 @@ final class CounterBackupViewModel {
     private let importCopy: CounterTransferAction?
     private(set) var transfer: CounterTransferViewModel?
 
+    struct UploadNotice: Equatable {
+        let cycle: UUID
+        let state: CounterBackupUpload
+        let blocked: Bool
+    }
+
+    private var announcedUpload: UploadNotice?
+
+    var uploadNotice: UploadNotice? {
+        guard status != .denied, let automatic, automatic.phase == .active,
+              let cycle = automatic.requestID, let receipt = automatic.receipt else { return nil }
+        return UploadNotice(
+            cycle: cycle,
+            state: receipt.upload,
+            blocked: isBusy || confirmsReplacement || transfer != nil
+        )
+    }
+
+    /// Keep only the live status while a manual action owns focus. Never replay a superseded alert.
+    func takeUploadAnnouncement() -> CounterBackupUpload? {
+        guard let notice = uploadNotice else {
+            announcedUpload = nil
+            return nil
+        }
+        guard !notice.blocked, notice != announcedUpload else { return nil }
+        announcedUpload = notice
+        return notice.state
+    }
+
     enum Origin { case export, files, lookup }
     private(set) var origin = Origin.files
     var canLookup: Bool { lookupCopy != nil }
@@ -169,7 +198,8 @@ extension CounterBackupViewModel {
 
     static func preview(
         _ status: Status,
-        automatic: CounterAutomaticBackupViewModel.Phase = .off
+        automatic: CounterAutomaticBackupViewModel.Phase = .off,
+        upload: CounterBackupUpload = .unknown
     ) -> CounterBackupViewModel {
         let report = CounterBackupReport(
             stock: [
@@ -197,7 +227,7 @@ extension CounterBackupViewModel {
             create: { point },
             importCopy: .openCopy { _ in throw CounterBackupFailure.invalid },
             lookupCopy: .trustedKey { _ in throw CounterBackupFailure.invalid },
-            automatic: .preview(automatic)
+            automatic: .preview(automatic, upload: upload)
         )
         model.status = status
         if status != .idle {

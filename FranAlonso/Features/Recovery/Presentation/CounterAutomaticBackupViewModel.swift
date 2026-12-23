@@ -27,14 +27,14 @@ final class CounterAutomaticBackupViewModel {
         self.make = make
     }
 
-    static func preview(_ phase: Phase) -> CounterAutomaticBackupViewModel {
+    static func preview(_ phase: Phase, upload: CounterBackupUpload = .unknown) -> CounterAutomaticBackupViewModel {
         let model = CounterAutomaticBackupViewModel { _, _ in
             CounterBackupCheck { throw CounterBackupFailure.invalid }
         }
         model.phase = phase
         if phase == .active || phase == .failed {
             let date = Date(timeIntervalSince1970: 1_790_640_000)
-            model.receipt = CounterBackupReceipt(date: date, reference: "C7A426F8")
+            model.receipt = CounterBackupReceipt(date: date, reference: "C7A426F8", upload: upload)
         }
         return model
     }

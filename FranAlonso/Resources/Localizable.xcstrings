@@ -11072,37 +11072,37 @@
       }
     },
     "automatic.verified" : {
-      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Última copia automática verificada",
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Última copia automática verificada en este iPad",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Última copia automática verificada"
+            "value" : "Última copia automática verificada en este iPad"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Last verified automatic backup"
+            "value" : "Last automatic backup verified on this iPad"
           }
         }
       }
     },
     "automatic.warning" : {
-      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Comprueba en otro iPad que la referencia y la fecha coincidan. Los archivos podrían estar solo en este dispositivo.",
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Guarda la llave de prueba por separado. Comprueba la referencia y la fecha en otro iPad.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comprueba en otro iPad que la referencia y la fecha coincidan. Los archivos podrían estar solo en este dispositivo."
+            "value" : "Guarda la llave de prueba por separado. Comprueba la referencia y la fecha en otro iPad."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check the reference and date on another iPad. The files might be on this device only."
+            "value" : "Keep the practice key separate. Check the reference and date on another iPad."
           }
         }
       }
@@ -11265,6 +11265,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose key file"
+          }
+        }
+      }
+    },
+    "upload.pending" : {
+      "comment" : "Comprobación de copias de ensayo. Subida a iCloud pendiente. Conserva este iPad hasta comprobar la copia en el otro.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subida a iCloud pendiente. Conserva este iPad hasta comprobar la copia en el otro."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud upload pending. Keep this iPad until you check the backup on the other one."
+          }
+        }
+      }
+    },
+    "upload.problem" : {
+      "comment" : "Comprobación de copias de ensayo. Hay un error o conflicto de iCloud. Conserva los archivos y revisa iCloud antes de cambiar de iPad.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay un error o conflicto de iCloud. Conserva los archivos y revisa iCloud antes de cambiar de iPad."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is an iCloud error or conflict. Keep the files and check iCloud before switching iPads."
+          }
+        }
+      }
+    },
+    "upload.reported" : {
+      "comment" : "Comprobación de copias de ensayo. iCloud indica que hay datos en la nube. Falta comprobar la versión.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud indica que hay datos en la nube. Falta comprobar la versión."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud reports data in the cloud. The version still needs to be checked."
+          }
+        }
+      }
+    },
+    "upload.unknown" : {
+      "comment" : "Comprobación de copias de ensayo. Este iPad ha leído la copia. No hay confirmación de subida.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este iPad ha leído la copia. No hay confirmación de subida."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This iPad has read the backup. Upload is unconfirmed."
           }
         }
       }
