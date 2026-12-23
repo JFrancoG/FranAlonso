@@ -1,6 +1,1482 @@
 {
   "sourceLanguage" : "es",
   "strings" : {
+    "archive.open": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultar documento"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View document"
+          }
+        }
+      }
+    },
+    "archive.title": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documento original"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original document"
+          }
+        }
+      }
+    },
+    "archive.invoice %@": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Factura n.º %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invoice No. %@"
+          }
+        }
+      }
+    },
+    "archive.ticket %@": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ticket n.º %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Receipt No. %@"
+          }
+        }
+      }
+    },
+    "archive.pending": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF guardado en este dispositivo. La subida sigue pendiente."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF saved on this device. Upload is pending."
+          }
+        }
+      }
+    },
+    "archive.uploaded": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF guardado y subida confirmada."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF saved and upload confirmed."
+          }
+        }
+      }
+    },
+    "archive.demo": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DEMO · Documento de muestra sin validez fiscal. Correo desactivado."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DEMO · Sample document with no fiscal validity. Email is disabled."
+          }
+        }
+      }
+    },
+    "archive.voided": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venta anulada. Este es el documento original. El correo está desactivado."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voided sale. This is the original document. Email is disabled."
+          }
+        }
+      }
+    },
+    "archive.reading": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando el documento en este dispositivo…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for the document on this device…"
+          }
+        }
+      }
+    },
+    "archive.refresh": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a consultar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check again"
+          }
+        }
+      }
+    },
+    "archive.absent": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontró el PDF original de esta venta en el dispositivo. Comprueba su disponibilidad antes de volver a consultar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This sale’s original PDF wasn’t found on this device. Check its availability before trying again."
+          }
+        }
+      }
+    },
+    "archive.failed": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo verificar el documento de esta venta. Vuelve a consultarlo sin repetir el cobro."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t verify this sale’s document. Check again without taking another payment."
+          }
+        }
+      }
+    },
+    "archive.denied": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El acceso al documento ya no está disponible. Cierra y comprueba la sesión."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access to the document is no longer available. Close and check your session."
+          }
+        }
+      }
+    },
+    "archive.mail": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparar correo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepare email"
+          }
+        }
+      }
+    },
+    "archive.address": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correo del destinatario"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recipient email"
+          }
+        }
+      }
+    },
+    "archive.explain": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo si te lo piden. Comprueba el destinatario y el PDF adjunto en Mail antes de enviar. La app no guarda esta dirección."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only on request. Check the recipient and attached PDF in Mail before sending. This app doesn’t save the address."
+          }
+        }
+      }
+    },
+    "archive.invalid": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe una sola dirección de correo válida."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a single valid email address."
+          }
+        }
+      }
+    },
+    "archive.native": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir en Mail"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in Mail"
+          }
+        }
+      }
+    },
+    "archive.cancel": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descartar dirección"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard address"
+          }
+        }
+      }
+    },
+    "archive.composing": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparando el correo con el PDF original…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing an email with the original PDF…"
+          }
+        }
+      }
+    },
+    "archive.unavailable": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo abrir Mail. Comprueba que tienes una cuenta configurada en Mail y vuelve a intentarlo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t open Mail. Check that you have an account set up in Mail and try again."
+          }
+        }
+      }
+    },
+    "archive.cancelled": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correo cancelado. Puedes corregir la dirección o descartarla."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email cancelled. You can edit or discard the address."
+          }
+        }
+      }
+    },
+    "archive.saved": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrador guardado en Mail. Sigue pendiente de envío."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draft saved in Mail. It hasn’t been sent yet."
+          }
+        }
+      }
+    },
+    "archive.queued": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail ha puesto el mensaje en la cola de salida. La entrega aún no está confirmada."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail queued the message. Delivery is still unconfirmed."
+          }
+        }
+      }
+    },
+    "archive.mailFailure": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail indicó un fallo. Comprueba la bandeja de salida antes de volver a intentarlo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail reported a failure. Check the outbox before trying again."
+          }
+        }
+      }
+    },
+    "archive.pdf": {
+      "comment": "History. View the original PDF and prepare an optional manual email.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF original"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original PDF"
+          }
+        }
+      }
+    },
+    "dictation.help.sale": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di una cantidad por concepto, hasta seis. Por ejemplo, «un corte y dos champús Brisa de 250». Los precios vienen del catálogo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say a quantity for each item, up to six. For example, “one haircut and two Brisa shampoos 250 ml”. Prices come from the catalogue."
+          }
+        }
+      }
+    },
+    "dictation.help.invoice": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes dictar por partes. Di el nombre y etiqueta los demás datos. Por ejemplo, «Estudio Ejemplo, calle de la Muestra, doce, código postal cero uno cero cero uno». Para el NIF, di «NIF» y deletréalo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can dictate in parts. Say the name and label the other fields. For example, “Example Studio, address 12 Sample Street, postal code zero one zero zero one”. Say “tax ID” and spell it out."
+          }
+        }
+      }
+    },
+    "dictation.sale.review": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marca los conceptos que quieras buscar. Después elegirás cada referencia del catálogo y comprobarás su precio."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark the items to look up. Next, choose each catalogue entry and check its price."
+          }
+        }
+      }
+    },
+    "dictation.invoice.review": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba cada carácter del NIF y del código postal. Solo se reemplazarán los campos que marques. Puedes corregirlos antes de guardar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check each character of the tax ID and postal code. Only checked fields will be replaced. You can edit them before saving."
+          }
+        }
+      }
+    },
+    "dictation.item %lld %@": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld × %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld × %2$@"
+          }
+        }
+      }
+    },
+    "dictation.search": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar en el catálogo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look up in catalogue"
+          }
+        }
+      }
+    },
+    "dictation.match.title": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar conceptos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review items"
+          }
+        }
+      }
+    },
+    "dictation.match.guide": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una referencia por concepto. Comprueba el precio por unidad y ajusta la cantidad antes de añadir a la venta."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose one catalogue entry per item. Check the unit price and adjust the quantity before adding to the sale."
+          }
+        }
+      }
+    },
+    "dictation.line %lld": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concepto %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item %lld"
+          }
+        }
+      }
+    },
+    "dictation.units %lld": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cantidad %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quantity %lld"
+          }
+        }
+      }
+    },
+    "dictation.units.decrease %lld": {
+      "extractionState": "manual",
+      "comment": "Accessible name of a quantity button. Identifies the sale item by name or the proposal by position.",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disminuir cantidad del concepto %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decrease quantity for item %lld"
+          }
+        }
+      }
+    },
+    "dictation.units.increase %lld": {
+      "extractionState": "manual",
+      "comment": "Accessible name of a quantity button. Identifies the sale item by name or the proposal by position.",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aumentar cantidad del concepto %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Increase quantity for item %lld"
+          }
+        }
+      }
+    },
+    "dictation.units.label %lld": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cantidad del concepto %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quantity for item %lld"
+          }
+        }
+      }
+    },
+    "dictation.query %lld": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar concepto %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search for item %lld"
+          }
+        }
+      }
+    },
+    "dictation.change %lld": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar referencia del concepto %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change entry for item %lld"
+          }
+        }
+      }
+    },
+    "dictation.choose %lld": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona esta referencia para el concepto %lld."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selects this entry for item %lld."
+          }
+        }
+      }
+    },
+    "dictation.same": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay referencias idénticas. Revisa el catálogo antes de añadirlas."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These entries look identical. Check the catalogue before adding them."
+          }
+        }
+      }
+    },
+    "dictation.changed": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La referencia ha cambiado o ya no está disponible. Vuelve a elegir."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This entry changed or is unavailable. Choose again."
+          }
+        }
+      }
+    },
+    "dictation.noMatch": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin coincidencias. Corrige el texto o acorta la búsqueda."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matches. Edit or shorten the search."
+          }
+        }
+      }
+    },
+    "dictation.add": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir a la venta"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to sale"
+          }
+        }
+      }
+    },
+    "dictation.discard": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descartar selección"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard selection"
+          }
+        }
+      }
+    },
+    "dictation.added": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selección añadida a la venta."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selection added to the sale."
+          }
+        }
+      }
+    },
+    "dictation.failed": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se añadió ningún concepto. Revisa la selección o vuelve a intentarlo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No items were added. Review the selection or try again."
+          }
+        }
+      }
+    },
+    "dictation.retry": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a añadir la selección"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry adding selection"
+          }
+        }
+      }
+    },
+    "dictation.pick": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir esta referencia"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose this entry"
+          }
+        }
+      }
+    },
+    "dictation.selected": {
+      "comment": "Optional local checkout dictation. Review fields before adding lines or saving invoice details.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Referencia elegida"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected entry"
+          }
+        }
+      }
+    },
+    "checkout.add": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir servicio o producto"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add service or product"
+          }
+        }
+      }
+    },
+    "checkout.payment": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por cobrar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready for payment"
+          }
+        }
+      }
+    },
+    "checkout.drafts": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borradores"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drafts"
+          }
+        }
+      }
+    },
+    "checkout.documents": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagadas · Pendientes de documento"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid · Awaiting document"
+          }
+        }
+      }
+    },
+    "checkout.documentHint": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la venta pagada para consultar o preparar su documento."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the paid sale to check or prepare its document."
+          }
+        }
+      }
+    },
+    "checkout.instructions": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige servicios o productos del catálogo. Puedes cobrar sin crear una ficha de cliente."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose services or products from the catalog. No client record is required."
+          }
+        }
+      }
+    },
+    "checkout.empty": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay ventas pendientes."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pending sales."
+          }
+        }
+      }
+    },
+    "checkout.unknown": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe no disponible"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount unavailable"
+          }
+        }
+      }
+    },
+    "checkout.emptyDraft": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin servicios ni productos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No services or products"
+          }
+        }
+      }
+    },
+    "checkout.item %lld %@": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld × %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld × %2$@"
+          }
+        }
+      }
+    },
+    "checkout.unit %@": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PVP por unidad · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unit price · %@"
+          }
+        }
+      }
+    },
+    "checkout.service": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicio · Sin cambios de stock"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service · No stock change"
+          }
+        }
+      }
+    },
+    "checkout.product": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Producto · Se descontará del stock"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Product · Deducted from stock on payment"
+          }
+        }
+      }
+    },
+    "checkout.review.title": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar pago"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review payment"
+          }
+        }
+      }
+    },
+    "checkout.review.cash": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efectivo. Confirma cuando hayas recibido el dinero."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cash. Confirm once you have received the money."
+          }
+        }
+      }
+    },
+    "checkout.review.card": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarjeta. Confirma solo si ya has cobrado en el terminal. La app no realiza el cargo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card. Confirm only after the terminal has taken payment. The app does not charge the card."
+          }
+        }
+      }
+    },
+    "checkout.document.instructions": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige ticket o factura. Los datos se guardan solo para esta venta. Revísalos antes de guardar porque después no podrás cambiarlos aquí. La emisión aún no está disponible."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a receipt or invoice. These details are only for this sale. Check them before saving. You cannot edit them here afterwards. Issuing is not available yet."
+          }
+        }
+      }
+    },
+    "checkout.document.save": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar solicitud"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save request"
+          }
+        }
+      }
+    },
+    "checkout.document.saved": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solicitud guardada para esta venta. Puedes volver a consultarla en Cobrar. La emisión aún no está disponible."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request saved for this sale. You can reopen it in Checkout. Issuing is not available yet."
+          }
+        }
+      }
+    },
+    "checkout.document.pending": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pago registrado. Falta emitir el documento. No vuelvas a cobrar esta venta."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment recorded. The document has not been issued. Do not collect payment again."
+          }
+        }
+      }
+    },
+    "checkout.document.unavailable": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cierra el formulario y vuelve a abrir la venta desde Cobrar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close the form and reopen the sale in Checkout."
+          }
+        }
+      }
+    },
+    "checkout.document.error": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se completó la operación. Vuelve a abrir la venta en Cobrar para comprobar la solicitud guardada."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The operation did not finish. Reopen the sale in Checkout to check the saved request."
+          }
+        }
+      }
+    },
+    "checkout.loading": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargando ventas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading sales"
+          }
+        }
+      }
+    },
+    "checkout.failed": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han podido cargar las ventas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t load sales"
+          }
+        }
+      }
+    },
+    "checkout.lines": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicios y productos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Services and products"
+          }
+        }
+      }
+    },
+    "checkout.sale": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venta"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sale"
+          }
+        }
+      }
+    },
+    "checkout.paid": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pago registrado"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment recorded"
+          }
+        }
+      }
+    },
+    "checkout.retry": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar registro del pago"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry recording payment"
+          }
+        }
+      }
+    },
+    "checkout.retry.message": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido confirmar el registro. Reintenta con el mismo método sin volver a cobrar al cliente."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment recording could not be confirmed. Retry with the same method without charging the customer again."
+          }
+        }
+      }
+    },
+    "checkout.document.saveError": {
+      "comment": "Counter checkout. Review the sale before recording payment and preparing the document.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido confirmar el guardado. Revisa los datos y vuelve a pulsar Guardar solicitud."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving could not be confirmed. Review the details and choose Save request again."
+          }
+        }
+      }
+    },
   "billing.demo.pdf.mark": {
     "comment": "Manual document generation and explicit local sale closure. Synthetic PDF marker is not a fiscal claim.",
     "extractionState": "manual",
@@ -505,6 +1981,24 @@
       }
     }
   },
+    "billing.selection.ticketNotice": {
+      "comment": "Guidance before changing a form selection.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasar de Factura a Ticket borra los datos del destinatario del borrador."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switching from Invoice to Receipt clears the draft recipient details."
+          }
+        }
+      }
+    },
   "billing.selection.kind": {
     "comment": "Paid sale document selection and fiscal-recipient form.",
     "extractionState": "manual",
@@ -1064,19 +2558,19 @@
     }
   },
   "sales.payment.chooseMethod": {
-    "comment": "Sale workflow and non-blocking stock confirmation.",
+    "comment": "Picker option for an unselected payment method. Selecting it clears the current choice.",
     "extractionState": "manual",
     "localizations": {
       "es": {
         "stringUnit": {
           "state": "translated",
-          "value": "Selecciona un método"
+          "value": "Sin método de pago"
         }
       },
       "en": {
         "stringUnit": {
           "state": "translated",
-          "value": "Choose a method"
+          "value": "No payment method selected"
         }
       }
     }
@@ -2169,13 +3663,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search services"
+            "value": "Name or group"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buscar servicios"
+            "value": "Nombre o grupo"
           }
         }
       }
@@ -2736,6 +4230,24 @@
         }
       }
     },
+    "sales.quantity.decrease %@": {
+      "extractionState": "manual",
+      "comment": "Accessible name of a quantity button. Identifies the sale item by name or the proposal by position.",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disminuir cantidad de %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decrease quantity of %@"
+          }
+        }
+      }
+    },
     "sales.quantity.for %@": {
       "extractionState": "manual",
       "comment": "Workday and accepted sale detail. Interpolated values are service names, quantities or a localized tax percentage.",
@@ -2750,6 +4262,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quantity of %@"
+          }
+        }
+      }
+    },
+    "sales.quantity.increase %@": {
+      "extractionState": "manual",
+      "comment": "Accessible name of a quantity button. Identifies the sale item by name or the proposal by position.",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aumentar cantidad de %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Increase quantity of %@"
           }
         }
       }
@@ -3793,13 +5323,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buscar servicios"
+            "value": "Nombre o grupo"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search services"
+            "value": "Name or group"
           }
         }
       }
@@ -4037,6 +5567,24 @@
         }
       }
     },
+    "services.form.unlinkNotice": {
+      "comment": "Guidance before changing a form selection.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasar de Producto a Profesional quita el vínculo del borrador."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switching from Product to Professional unlinks the product from this draft."
+          }
+        }
+      }
+    },
     "services.form.name": {
       "extractionState": "manual",
       "localizations": {
@@ -4067,6 +5615,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Service name"
+          }
+        }
+      }
+    },
+    "services.form.shortPrompt": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
           }
         }
       }
@@ -4497,6 +6062,582 @@
           "stringUnit": {
             "state": "translated",
             "value": "Product"
+          }
+        }
+      }
+    },
+    "categories.title": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categorías"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categories"
+          }
+        }
+      }
+    },
+    "categories.products": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categorías de productos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Product categories"
+          }
+        }
+      }
+    },
+    "categories.services": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categorías de servicios"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service categories"
+          }
+        }
+      }
+    },
+    "categories.create": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear categoría"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create category"
+          }
+        }
+      }
+    },
+    "categories.name": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre de la categoría"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category name"
+          }
+        }
+      }
+    },
+    "categories.find": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar por nombre"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search by name"
+          }
+        }
+      }
+    },
+    "categories.guidanceProducts": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrupa productos y búscalos en Inventario por el nombre de la categoría."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group products and find them in Inventory by category name."
+          }
+        }
+      }
+    },
+    "categories.guidanceServices": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrupa servicios y búscalos por categoría en Servicios y al cobrar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group services and search by category in Services and at checkout."
+          }
+        }
+      }
+    },
+    "categories.empty": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay categorías."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No categories yet."
+          }
+        }
+      }
+    },
+    "categories.none": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes guardar la categoría y añadir elementos más tarde."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can save the category and add items later."
+          }
+        }
+      }
+    },
+    "categories.noResults": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay resultados. Prueba con otro nombre."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No results. Try a different name."
+          }
+        }
+      }
+    },
+    "categories.assigned": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya pertenece a otra categoría"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already in another category"
+          }
+        }
+      }
+    },
+    "categories.transfer": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para cambiar de grupo, quita primero el elemento de su categoría actual y guarda los cambios."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To move an item, remove it from its current category and save first."
+          }
+        }
+      }
+    },
+    "categories.invalid": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe un nombre para la categoría."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a category name."
+          }
+        }
+      }
+    },
+    "categories.duplicate": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya existe una categoría con ese nombre. Elige otro."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A category with this name already exists. Choose another."
+          }
+        }
+      }
+    },
+    "categories.stale": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El catálogo ha cambiado. No se han guardado los cambios. Cancela la edición, revisa el catálogo y vuelve a intentarlo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The catalogue changed. Your changes were not saved. Cancel editing, review the catalogue and try again."
+          }
+        }
+      }
+    },
+    "categories.unavailable": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido acceder a las categorías. Vuelve a intentarlo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot access categories. Try again."
+          }
+        }
+      }
+    },
+    "categories.saved": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categoría guardada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category saved"
+          }
+        }
+      }
+    },
+    "categories.cancel": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "categories.close": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "categories.save": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "categories.retry": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry"
+          }
+        }
+      }
+    },
+    "categories.discardTitle": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Descartar los cambios de la categoría?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard category changes?"
+          }
+        }
+      }
+    },
+    "categories.discard": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descartar cambios"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard changes"
+          }
+        }
+      }
+    },
+    "categories.keepEditing": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguir editando"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep editing"
+          }
+        }
+      }
+    },
+    "categories.editHint": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite elegir qué elementos pertenecen a la categoría."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose which items belong to this category."
+          }
+        }
+      }
+    },
+    "categories.members": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona los elementos del grupo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select items for this group"
+          }
+        }
+      }
+    },
+    "categories.limited": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han cargado las categorías. Solo se busca por nombre."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categories could not be loaded. Only name search is available."
+          }
+        }
+      }
+    },
+    "categories.restored": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya puedes buscar por categoría."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category search is available again."
+          }
+        }
+      }
+    },
+    "categories.retrySearch": {
+      "comment": "Local category manager for products and services.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar la carga de categorías"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry loading categories"
+          }
+        }
+      }
+    },
+    "catalog.clearSearch": {
+      "comment": "Search products, services and sale offerings by name or group.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar búsqueda"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear search"
+          }
+        }
+      }
+    },
+    "catalog.focusSearch": {
+      "comment": "Search products, services and sale offerings by name or group.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
           }
         }
       }
@@ -4966,6 +7107,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "The stock balance is negative."
+          }
+        }
+      }
+    },
+    "stock.adjustment.sharedUse": {
+      "comment": "Guidance before changing a form selection.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si usas el envase en varios servicios, descuéntalo al terminarlo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For shared supplies, deduct one container when it’s empty."
           }
         }
       }
@@ -5546,6 +7705,798 @@
         }
       }
     },
+    "products.list.adjust %@": {
+      "comment": "Inventory list. products.list.adjust %@",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustar stock de %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjust stock for %@"
+          }
+        }
+      }
+    },
+    "products.list.balance %@": {
+      "comment": "Inventory list. products.list.balance %@",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Existencias · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In stock · %@"
+          }
+        }
+      }
+    },
+    "products.list.balance.error": {
+      "comment": "Inventory list. products.list.balance.error",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Existencias no disponibles"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stock unavailable"
+          }
+        }
+      }
+    },
+    "products.list.balance.loading": {
+      "comment": "Inventory list. products.list.balance.loading",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultando existencias…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking stock…"
+          }
+        }
+      }
+    },
+    "products.list.balance.retry %@": {
+      "comment": "Inventory list. products.list.balance.retry %@",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar la consulta de existencias de %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry stock lookup for %@"
+          }
+        }
+      }
+    },
+    "products.list.price %@": {
+      "comment": "Inventory list. products.list.price %@",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PVP %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Price %@"
+          }
+        }
+      }
+    },
+    "products.list.prices.error": {
+      "comment": "Inventory list. products.list.prices.error",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han podido consultar los precios de venta."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t load retail prices."
+          }
+        }
+      }
+    },
+    "products.list.prices.retry": {
+      "comment": "Inventory list. products.list.prices.retry",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar precios"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry prices"
+          }
+        }
+      }
+    },
+    "dictation.open": {
+      "comment": "Local dictation. dictation.open",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictar campos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictate fields"
+          }
+        }
+      }
+    },
+    "dictation.title": {
+      "comment": "Local dictation. dictation.title",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictado"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictation"
+          }
+        }
+      }
+    },
+    "dictation.privacy": {
+      "comment": "Local dictation. dictation.privacy",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El audio se procesa en este dispositivo. Evita grabar a otras personas. Puedes volver al teclado en cualquier momento."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio stays on this device. Avoid recording others. You can return to the keyboard at any time."
+          }
+        }
+      }
+    },
+    "dictation.help.product": {
+      "comment": "Local dictation. dictation.help.product",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di el nombre con la marca y el tamaño. El precio de venta se indica en Servicios."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say the name, brand and size. Set the retail price in Services."
+          }
+        }
+      }
+    },
+    "dictation.help.service": {
+      "comment": "Local dictation. dictation.help.service",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di el nombre y el precio con la moneda. Por ejemplo, «Corte, 24,20 euros». El tipo y el producto vinculado se eligen en la ficha."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say the name and price with currency. For example, “Haircut, 24.20 euros”. Choose the type and linked product on the form."
+          }
+        }
+      }
+    },
+    "dictation.help.stock": {
+      "comment": "Local dictation. dictation.help.stock",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di la entrada o salida de unidades enteras y el motivo. Por ejemplo, «Entran cuatro por recepción»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say in or out, whole units and the reason. For example, “In four for delivery”."
+          }
+        }
+      }
+    },
+    "dictation.start": {
+      "comment": "Local dictation. dictation.start",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar a dictar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start dictation"
+          }
+        }
+      }
+    },
+    "dictation.preparing": {
+      "comment": "Local dictation. dictation.preparing",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobando disponibilidad…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking availability…"
+          }
+        }
+      }
+    },
+    "dictation.listening": {
+      "comment": "Local dictation. dictation.listening",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuchando"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listening"
+          }
+        }
+      }
+    },
+    "dictation.elapsed %lld": {
+      "comment": "Local dictation. dictation.elapsed %lld",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de 20 segundos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of 20 seconds"
+          }
+        }
+      }
+    },
+    "dictation.stock.selection": {
+      "comment": "Required choices before applying a stock movement",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirma el producto y marca la entrada o salida. Copiar el motivo es opcional."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm the product and select the stock change. Copying the reason is optional."
+          }
+        }
+      }
+    },
+    "dictation.stop": {
+      "comment": "Local dictation. dictation.stop",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener y revisar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop and review"
+          }
+        }
+      }
+    },
+    "dictation.cancel": {
+      "comment": "Local dictation. dictation.cancel",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver al formulario"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to form"
+          }
+        }
+      }
+    },
+    "dictation.processing": {
+      "comment": "Local dictation. dictation.processing",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparando la propuesta…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing suggestions…"
+          }
+        }
+      }
+    },
+    "dictation.review": {
+      "comment": "Local dictation. dictation.review",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar propuesta"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review suggestions"
+          }
+        }
+      }
+    },
+    "dictation.selection": {
+      "comment": "Local dictation. dictation.selection",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige qué campos quieres copiar. Podrás corregirlos antes de guardar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose which fields to copy. You can edit them before saving."
+          }
+        }
+      }
+    },
+    "dictation.use": {
+      "comment": "Local dictation. dictation.use",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar al formulario"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy to form"
+          }
+        }
+      }
+    },
+    "dictation.name %@": {
+      "comment": "Local dictation. dictation.name %@",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name · %@"
+          }
+        }
+      }
+    },
+    "dictation.price %@": {
+      "comment": "Local dictation. dictation.price %@",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PVP · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retail price · %@"
+          }
+        }
+      }
+    },
+    "dictation.category %@": {
+      "comment": "Local dictation. dictation.category %@",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categoría mencionada · %@. Aún no se puede asignar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mentioned category · %@. Assignment is not available yet."
+          }
+        }
+      }
+    },
+    "dictation.entry %lld": {
+      "comment": "Local dictation. dictation.entry %lld",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrada · %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stock in · %lld"
+          }
+        }
+      }
+    },
+    "dictation.withdrawal %lld": {
+      "comment": "Local dictation. dictation.withdrawal %lld",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salida · %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stock out · %lld"
+          }
+        }
+      }
+    },
+    "dictation.reason %@": {
+      "comment": "Local dictation. dictation.reason %@",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motivo · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reason · %@"
+          }
+        }
+      }
+    },
+    "dictation.confirm %@": {
+      "comment": "Local dictation. dictation.confirm %@",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmo el producto · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I confirm the product · %@"
+          }
+        }
+      }
+    },
+    "dictation.error.permission": {
+      "comment": "Local dictation. dictation.error.permission",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El micrófono está desactivado. Puedes permitir su uso en Ajustes o seguir con el teclado."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microphone access is off. Allow it in Settings or use the keyboard."
+          }
+        }
+      }
+    },
+    "dictation.error.model": {
+      "comment": "Local dictation. dictation.error.model",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence no está disponible. Puedes rellenar el formulario con el teclado."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence is unavailable. Use the keyboard to fill in the form."
+          }
+        }
+      }
+    },
+    "dictation.error.language": {
+      "comment": "Local dictation. dictation.error.language",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El dictado de campos no está disponible en este idioma. Usa el teclado."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Form dictation is unavailable in this language. Use the keyboard."
+          }
+        }
+      }
+    },
+    "dictation.error.assets": {
+      "comment": "Local dictation. dictation.error.assets",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltan recursos de voz para este idioma en el dispositivo. Usa el teclado."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech resources for this language are missing on this device. Use the keyboard."
+          }
+        }
+      }
+    },
+    "dictation.error.busy": {
+      "comment": "Local dictation. dictation.error.busy",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay otro dictado en curso. Termínalo antes de intentarlo de nuevo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another dictation is active. Finish it before trying again."
+          }
+        }
+      }
+    },
+    "dictation.error.interrupted": {
+      "comment": "Local dictation. dictation.error.interrupted",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se ha interrumpido el dictado. Puedes volver a empezar. El formulario sigue igual."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictation was interrupted. You can start again. Your form is unchanged."
+          }
+        }
+      }
+    },
+    "dictation.error.long": {
+      "comment": "Local dictation. dictation.error.long",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se ha superado el límite. Prueba con una frase corta de menos de 20 segundos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit reached. Try a short phrase under 20 seconds."
+          }
+        }
+      }
+    },
+    "dictation.error.unclear": {
+      "comment": "Local dictation. dictation.error.unclear",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se distingue una propuesta clara. Repite una sola frase o usa el teclado."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No clear suggestion. Try a single phrase or use the keyboard."
+          }
+        }
+      }
+    },
+    "dictation.error.changed": {
+      "comment": "Local dictation. dictation.error.changed",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba la ficha y la referencia seleccionada. Vuelve al formulario antes de dictar de nuevo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the form and selected item. Return to the form before dictating again."
+          }
+        }
+      }
+    },
+    "dictation.error.unavailable": {
+      "comment": "Local dictation. dictation.error.unavailable",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El dictado local no está disponible. Puedes seguir con el teclado."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device dictation is unavailable. You can use the keyboard."
+          }
+        }
+      }
+    },
+    "dictation.again": {
+      "comment": "Local dictation. dictation.again",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictar de nuevo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictate again"
+          }
+        }
+      }
+    },
+    "dictation.limit": {
+      "comment": "Local dictation. dictation.limit",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasta 20 segundos. Pulsa «Detener y revisar» al terminar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to 20 seconds. Tap “Stop and review” when finished."
+          }
+        }
+      }
+    },
     "products.list.title": {
       "comment": "Product inventory screen: products.list.title",
       "extractionState": "manual",
@@ -5571,13 +8522,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buscar productos"
+            "value": "Nombre o grupo"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search products"
+            "value": "Name or group"
           }
         }
       }
@@ -7288,6 +10239,1086 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unable to prepare the preview."
+          }
+        }
+      }
+    },
+    "app.opening.failure.message" : {
+      "comment" : "Entrada al mostrador. No borres ni reinstales la app. Si ya cobraste, no vuelvas a cobrar. Si el problema continúa, pide ayuda.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No borres ni reinstales la app. Si ya cobraste, no vuelvas a cobrar. Si el problema continúa, pide ayuda."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the app installed. If you already took payment, don’t charge again. If the problem continues, get help."
+          }
+        }
+      }
+    },
+    "app.opening.failure.retryFailed" : {
+      "comment" : "Entrada al mostrador. Los datos siguen sin abrirse",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos siguen sin abrirse"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your data still won’t open"
+          }
+        }
+      }
+    },
+    "transfer.back" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Volver a Copias de seguridad",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a Copias de seguridad"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to Backups"
+          }
+        }
+      }
+    },
+    "transfer.copyAdvice" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Elige una carpeta fuera de este iPad. Si la guardas solo aquí, la perderás con el dispositivo. Después tendrás que guardar la llave por separado.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una carpeta fuera de este iPad. Si la guardas solo aquí, la perderás con el dispositivo. Después tendrás que guardar la llave por separado."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a folder outside this iPad. A local copy will be lost with the device. Next, save the key separately."
+          }
+        }
+      }
+    },
+    "transfer.copyFile" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Elegir archivo de copia",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir archivo de copia"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose backup file"
+          }
+        }
+      }
+    },
+    "transfer.copyFolder" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Elegir carpeta para la copia",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir carpeta para la copia"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose backup folder"
+          }
+        }
+      }
+    },
+    "transfer.date" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Fecha de la copia externa",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fecha de la copia externa"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "External backup date"
+          }
+        }
+      }
+    },
+    "transfer.export" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Guardar fuera del iPad",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar fuera del iPad"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save off iPad"
+          }
+        }
+      }
+    },
+    "transfer.import" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Restaurar desde archivos",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar desde archivos"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore from files"
+          }
+        }
+      }
+    },
+    "transfer.keyAdvice" : {
+      "comment" : "Traslado de prueba de copias del mostrador. La copia aún necesita su llave. La llave de prueba está sin cifrar. Guárdala en otro lugar protegido, separado de la copia. No la compartas. Si sales ahora, la exportación quedará incompleta.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La copia aún necesita su llave. La llave de prueba está sin cifrar. Guárdala en otro lugar protegido, separado de la copia. No la compartas. Si sales ahora, la exportación quedará incompleta."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The backup still needs its key. The practice key is unencrypted. Store it in a separate, protected location. Don’t share it. Leaving now will keep the export incomplete."
+          }
+        }
+      }
+    },
+    "transfer.keyFile" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Elegir llave y restaurar",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir llave y restaurar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose key and restore"
+          }
+        }
+      }
+    },
+    "transfer.keyFolder" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Elegir carpeta para la llave",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir carpeta para la llave"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose key folder"
+          }
+        }
+      }
+    },
+    "transfer.openAdvice" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Usa solo archivos de prueba de confianza. Elige el archivo Fran-DEMO. Podrás consultar la copia sin cambiar los datos del mostrador.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa solo archivos de prueba de confianza. Elige el archivo Fran-DEMO. Podrás consultar la copia sin cambiar los datos del mostrador."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use only trusted practice files. Select the Fran-DEMO file. You can review it without changing the counter."
+          }
+        }
+      }
+    },
+    "transfer.openCopy" : {
+      "comment" : "Traslado de prueba de copias del mostrador. 1 de 2. Elige la copia cifrada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 de 2. Elige la copia cifrada"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 of 2. Choose the encrypted backup"
+          }
+        }
+      }
+    },
+    "transfer.openKey" : {
+      "comment" : "Traslado de prueba de copias del mostrador. 2 de 2. Elige la llave de confianza",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 de 2. Elige la llave de confianza"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 of 2. Choose the trusted key"
+          }
+        }
+      }
+    },
+    "transfer.openKeyAdvice" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Busca el archivo Key-DEMO con la misma referencia al principio del nombre en la ubicación protegida. Si no reconoces su procedencia, cancela.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busca el archivo Key-DEMO con la misma referencia al principio del nombre en la ubicación protegida. Si no reconoces su procedencia, cancela."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find the Key-DEMO file with the same reference at the start of its name in the protected location. Cancel if you don’t know its source."
+          }
+        }
+      }
+    },
+    "transfer.readFailure" : {
+      "comment" : "Traslado de prueba de copias del mostrador. No se pudo restaurar. Comprueba que has elegido la copia y su llave de prueba. Puedes reintentarlo o cancelar para empezar de nuevo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo restaurar. Comprueba que has elegido la copia y su llave de prueba. Puedes reintentarlo o cancelar para empezar de nuevo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t restore. Check the backup and its practice key. Try again or cancel to start over."
+          }
+        }
+      }
+    },
+    "transfer.reference" : {
+      "comment" : "Identificador público que comparten los nombres de los dos archivos del ensayo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Referencia de la copia"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup reference"
+          }
+        }
+      }
+    },
+    "transfer.review" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Copia externa restaurada para consulta",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia externa restaurada para consulta"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "External backup restored for review"
+          }
+        }
+      }
+    },
+    "transfer.reviewAdvice" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Comprueba que sea la copia que esperabas. El mostrador sigue igual.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba que sea la copia que esperabas. El mostrador sigue igual."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check that this is the backup you expected. The counter is unchanged."
+          }
+        }
+      }
+    },
+    "transfer.sameFolder" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Es la carpeta de la copia. Elige otra ubicación protegida para la llave.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es la carpeta de la copia. Elige otra ubicación protegida para la llave."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is the backup folder. Choose a separate protected location for the key."
+          }
+        }
+      }
+    },
+    "transfer.saveCopy" : {
+      "comment" : "Traslado de prueba de copias del mostrador. 1 de 2. Guarda la copia cifrada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 de 2. Guarda la copia cifrada"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 of 2. Save the encrypted backup"
+          }
+        }
+      }
+    },
+    "transfer.saveKey" : {
+      "comment" : "Traslado de prueba de copias del mostrador. 2 de 2. Guarda la llave por separado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 de 2. Guarda la llave por separado"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 of 2. Save the key separately"
+          }
+        }
+      }
+    },
+    "transfer.saved" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Copia y llave guardadas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia y llave guardadas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup and key saved"
+          }
+        }
+      }
+    },
+    "transfer.savedAdvice" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Comprueba en otro iPad que puedes abrir la copia con su llave. Los dos nombres empiezan por la misma referencia. Guardarlos en carpetas distintas no garantiza que estén fuera de este dispositivo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba en otro iPad que puedes abrir la copia con su llave. Los dos nombres empiezan por la misma referencia. Guardarlos en carpetas distintas no garantiza que estén fuera de este dispositivo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check on another iPad that the key opens the backup. Both names start with the same reference. Different folders don’t guarantee storage off this device."
+          }
+        }
+      }
+    },
+    "transfer.working" : {
+      "comment" : "Traslado de prueba de copias del mostrador. Procesando archivo…",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procesando archivo…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Processing file…"
+          }
+        }
+      }
+    },
+    "transfer.writeFailure" : {
+      "comment" : "Traslado de prueba de copias del mostrador. No se pudo completar el guardado. Comprueba el espacio y los permisos de la carpeta e inténtalo de nuevo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo completar el guardado. Comprueba el espacio y los permisos de la carpeta e inténtalo de nuevo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t finish saving. Check folder permissions and available space, then try again."
+          }
+        }
+      }
+    },
+    "recovery.back" : {
+      "comment" : "Copia temporal del mostrador de prueba. Volver a la copia",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a la copia"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to backup"
+          }
+        }
+      }
+    },
+    "recovery.busy" : {
+      "comment" : "Copia temporal del mostrador de prueba. Creando la copia…",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creando la copia…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creating backup…"
+          }
+        }
+      }
+    },
+    "recovery.cancel" : {
+      "comment" : "Copia temporal del mostrador de prueba. Cancelar",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "recovery.close" : {
+      "comment" : "Copia temporal del mostrador de prueba. Volver al mostrador",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver al mostrador"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to counter"
+          }
+        }
+      }
+    },
+    "recovery.confirm" : {
+      "comment" : "Copia temporal del mostrador de prueba. ¿Sustituir la copia anterior?",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Sustituir la copia anterior?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace the previous backup?"
+          }
+        }
+      }
+    },
+    "recovery.create" : {
+      "comment" : "Copia temporal del mostrador de prueba. Crear copia",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear copia"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create backup"
+          }
+        }
+      }
+    },
+    "recovery.denied" : {
+      "comment" : "Copia temporal del mostrador de prueba. La sesión ha cambiado. Vuelve a entrar.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sesión ha cambiado. Vuelve a entrar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The session has changed. Sign in again."
+          }
+        }
+      }
+    },
+    "recovery.documents" : {
+      "comment" : "Copia temporal del mostrador de prueba. Documentos con PDF",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documentos con PDF"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documents with a PDF"
+          }
+        }
+      }
+    },
+    "recovery.empty" : {
+      "comment" : "Copia temporal del mostrador de prueba. La copia no contiene productos.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La copia no contiene productos."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are no products in this backup."
+          }
+        }
+      }
+    },
+    "recovery.failed" : {
+      "comment" : "Copia temporal del mostrador de prueba. No se pudo crear la copia. Vuelve a intentarlo cuando termines de guardar los cambios.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo crear la copia. Vuelve a intentarlo cuando termines de guardar los cambios."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t create the backup. Try again after saving your changes."
+          }
+        }
+      }
+    },
+    "recovery.groups" : {
+      "comment" : "Copia temporal del mostrador de prueba. Categorías",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Categorías"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Categories"
+          }
+        }
+      }
+    },
+    "recovery.inventory" : {
+      "comment" : "Copia temporal del mostrador de prueba. Existencias recuperadas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Existencias recuperadas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovered stock"
+          }
+        }
+      }
+    },
+    "recovery.kept" : {
+      "comment" : "Copia temporal del mostrador de prueba. Se conserva la copia anterior.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se conserva la copia anterior."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The previous backup is still available."
+          }
+        }
+      }
+    },
+    "recovery.movements" : {
+      "comment" : "Copia temporal del mostrador de prueba. Movimientos de stock",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimientos de stock"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stock movements"
+          }
+        }
+      }
+    },
+    "recovery.payments" : {
+      "comment" : "Copia temporal del mostrador de prueba. Pagos",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagos"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payments"
+          }
+        }
+      }
+    },
+    "recovery.pending" : {
+      "comment" : "Copia temporal del mostrador de prueba. Documentos pendientes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documentos pendientes"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pending documents"
+          }
+        }
+      }
+    },
+    "recovery.point" : {
+      "comment" : "Copia temporal del mostrador de prueba. Última copia de esta ventana",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última copia de esta ventana"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latest backup in this window"
+          }
+        }
+      }
+    },
+    "recovery.products" : {
+      "comment" : "Copia temporal del mostrador de prueba. Productos",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Productos"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Products"
+          }
+        }
+      }
+    },
+    "recovery.ready" : {
+      "comment" : "Copia temporal del mostrador de prueba. Copia creada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia creada"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup created"
+          }
+        }
+      }
+    },
+    "recovery.recovering" : {
+      "comment" : "Copia temporal del mostrador de prueba. Restaurando la copia…",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurando la copia…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restoring backup…"
+          }
+        }
+      }
+    },
+    "recovery.replace" : {
+      "comment" : "Copia temporal del mostrador de prueba. Actualizar copia",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizar copia"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update backup"
+          }
+        }
+      }
+    },
+    "recovery.replaceMessage" : {
+      "comment" : "Copia temporal del mostrador de prueba. Si se guarda la nueva copia, dejarás de poder recuperar la anterior.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si se guarda la nueva copia, dejarás de poder recuperar la anterior."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Once the new backup is saved, you can no longer restore the previous one."
+          }
+        }
+      }
+    },
+    "recovery.restore" : {
+      "comment" : "Copia temporal del mostrador de prueba. Restaurar por separado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar por separado"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore separately"
+          }
+        }
+      }
+    },
+    "recovery.restoreFailed" : {
+      "comment" : "Copia temporal del mostrador de prueba. No se pudo restaurar. La copia y el mostrador siguen intactos. Vuelve a intentarlo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo restaurar. La copia y el mostrador siguen intactos. Vuelve a intentarlo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t restore. The backup and counter are unchanged. Try again."
+          }
+        }
+      }
+    },
+    "recovery.restoreHint" : {
+      "comment" : "Copia temporal del mostrador de prueba. Puedes consultar los datos recuperados sin cambiar el mostrador actual.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puedes consultar los datos recuperados sin cambiar el mostrador actual."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can review the recovered data without changing the current counter."
+          }
+        }
+      }
+    },
+    "recovery.restored" : {
+      "comment" : "Copia temporal del mostrador de prueba. Datos restaurados para consulta",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos restaurados para consulta"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restored data for review"
+          }
+        }
+      }
+    },
+    "recovery.sales" : {
+      "comment" : "Copia temporal del mostrador de prueba. Ventas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sales"
+          }
+        }
+      }
+    },
+    "recovery.scope" : {
+      "comment" : "Copia temporal del mostrador de prueba. Solo para pruebas. La copia de esta ventana se pierde al salir de la cuenta o cerrar la app. Guarda los archivos por separado para recuperarla después.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo para pruebas. La copia de esta ventana se pierde al salir de la cuenta o cerrar la app. Guarda los archivos por separado para recuperarla después."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For practice only. The copy in this window is lost when you sign out or close the app. Save the files separately to recover it later."
+          }
+        }
+      }
+    },
+    "recovery.services" : {
+      "comment" : "Copia temporal del mostrador de prueba. Servicios",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicios"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Services"
+          }
+        }
+      }
+    },
+    "recovery.title" : {
+      "comment" : "Copia temporal del mostrador de prueba. Copias de seguridad",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copias de seguridad"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backups"
+          }
+        }
+      }
+    },
+    "app.opening.failure.title" : {
+      "comment" : "Entrada al mostrador. No se pudieron abrir los datos",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron abrir los datos"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t open your data"
+          }
+        }
+      }
+    },
+    "app.shell.tab.checkout" : {
+      "comment" : "Entrada al mostrador. Cobrar",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cobrar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checkout"
+          }
+        }
+      }
+    },
+    "app.shell.tab.inventory" : {
+      "comment" : "Entrada al mostrador. Inventario",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inventario"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inventory"
           }
         }
       }
