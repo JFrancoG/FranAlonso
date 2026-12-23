@@ -1,0 +1,192 @@
+#if FRANALONSO_AUTH_FIXTURE
+import Foundation
+import Observation
+
+@Observable @MainActor
+final class CounterBackupViewModel {
+    enum Status {
+        case idle, busy, ready, recovering, restored, failed, restoreFailed, denied
+    }
+
+    private let create: @MainActor () async throws -> CounterBackupPoint
+    private var point: CounterBackupPoint?
+    private var running: UUID?
+    private(set) var requestID: UUID?
+    private(set) var status = Status.idle
+    private(set) var confirmsReplacement = false
+    private(set) var recovered: CounterBackupReport?
+
+    private let importCopy: CounterTransferAction?
+    private(set) var transfer: CounterTransferViewModel?
+
+    private(set) var lastTransferWasExport = false
+
+    func startExport() {
+        guard let point, !isBusy, !confirmsReplacement, transfer == nil else { return }
+        lastTransferWasExport = true
+        transfer = CounterTransferViewModel(action: point.export)
+    }
+
+    func startImport() {
+        guard let importCopy, status != .denied, !isBusy, !confirmsReplacement, transfer == nil else { return }
+        lastTransferWasExport = false
+        transfer = CounterTransferViewModel(action: importCopy)
+    }
+
+    func endTransfer() {
+        guard let transfer else { return }
+        if transfer.step == .denied {
+            point = nil
+            recovered = nil
+            status = .denied
+        }
+        transfer.invalidate()
+        self.transfer = nil
+    }
+
+    var summary: CounterBackupReport? { point?.summary }
+    var date: Date? { point?.date }
+    var isBusy: Bool { requestID != nil }
+
+    init(
+        create: @escaping @MainActor () async throws -> CounterBackupPoint,
+        importCopy: CounterTransferAction? = nil
+    ) {
+        self.create = create
+        self.importCopy = importCopy
+    }
+
+    func requestCreation() {
+        guard !isBusy, status != .denied else { return }
+        if point != nil {
+            confirmsReplacement = true
+        } else {
+            start(.busy)
+        }
+    }
+
+    func confirmReplacement() {
+        guard confirmsReplacement, !isBusy else { return }
+        confirmsReplacement = false
+        start(.busy)
+    }
+
+    func cancelReplacement() {
+        confirmsReplacement = false
+    }
+
+    func requestRestoration() {
+        guard !isBusy, point != nil, !confirmsReplacement else { return }
+        start(.recovering)
+    }
+
+    func reviewPoint() {
+        guard !isBusy, point != nil else { return }
+        recovered = nil
+        status = .ready
+    }
+
+    func cancelWork() {
+        endTransfer()
+        confirmsReplacement = false
+        guard isBusy else { return }
+        requestID = nil
+        running = nil
+        status = point == nil ? .idle : .ready
+    }
+
+    /// The previous point remains usable until a new capture succeeds. Late completions cannot publish.
+    func perform() async {
+        guard let id = requestID, running == nil else { return }
+        running = id
+        defer {
+            if running == id {
+                running = nil
+                requestID = nil
+            }
+        }
+        do {
+            try Task.checkCancellation()
+            if status == .recovering, let point {
+                let report = try await point.restore()
+                try Task.checkCancellation()
+                guard requestID == id else { return }
+                recovered = report
+                status = .restored
+            } else {
+                let replacement = try await create()
+                try Task.checkCancellation()
+                guard requestID == id else { return }
+                point = replacement
+                status = .ready
+            }
+        } catch {
+            guard requestID == id else { return }
+            if case CounterBackupFailure.denied = error {
+                point = nil
+                recovered = nil
+                status = .denied
+            } else if error is CancellationError {
+                cancelWork()
+            } else {
+                status = status == .recovering ? .restoreFailed : .failed
+            }
+        }
+    }
+
+    private func start(_ operation: Status) {
+        recovered = nil
+        status = operation
+        requestID = UUID()
+    }
+}
+extension CounterBackupViewModel {
+    static func previewTransfer(_ action: CounterTransferAction?) -> CounterBackupViewModel {
+        let model = preview(.ready)
+        if let action {
+            model.transfer = CounterTransferViewModel(action: action)
+        } else if let point = model.point {
+            let review = CounterTransferReview(date: point.date, report: point.summary)
+            model.transfer = CounterTransferViewModel(action: .review(review))
+        }
+        return model
+    }
+
+    static func preview(_ status: Status) -> CounterBackupViewModel {
+        let report = CounterBackupReport(
+            stock: [
+                .init(
+                    id: ProductID(rawValue: UUID(uuid: (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1))),
+                    name: "Champú hidratante de uso profesional",
+                    units: 2
+                )
+            ],
+            services: 2,
+            groups: 2,
+            movements: 5,
+            sales: 2,
+            payments: 2,
+            documents: 2,
+            pending: 1
+        )
+        let point = CounterBackupPoint(
+            date: Date(timeIntervalSince1970: 1_790_640_000),
+            summary: report,
+            export: .saveCopy { _ in throw CounterBackupFailure.invalid },
+            restore: { report }
+        )
+        let model = CounterBackupViewModel(
+            create: { point },
+            importCopy: .openCopy { _ in throw CounterBackupFailure.invalid }
+        )
+        model.status = status
+        if status != .idle {
+            model.point = point
+        }
+        if status == .restored {
+            model.recovered = report
+        }
+        return model
+    }
+}
+#endif

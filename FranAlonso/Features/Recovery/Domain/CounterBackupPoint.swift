@@ -1,0 +1,51 @@
+#if FRANALONSO_AUTH_FIXTURE
+import Foundation
+
+enum CounterBackupFailure: Error {
+    case invalid
+    case denied
+    case sameFolder
+}
+
+/// A read-only reconciliation of an isolated counter checkpoint.
+struct CounterBackupReport: Equatable {
+    struct Balance: Equatable, Identifiable {
+        let id: ProductID
+        let name: String
+        let units: Int
+    }
+
+    let stock: [Balance]
+    let services: Int
+    let groups: Int
+    let movements: Int
+    let sales: Int
+    let payments: Int
+    let documents: Int
+    let pending: Int
+}
+
+/// Only the session that captured this point may request a separate reconstruction.
+struct CounterBackupPoint {
+    let date: Date
+    let summary: CounterBackupReport
+    let export: CounterTransferAction
+    let restore: @MainActor () async throws -> CounterBackupReport
+}
+
+/// A step selects exactly one folder or file. The next capability is issued only after success.
+enum CounterTransferAction {
+    case saveCopy(@MainActor (URL) async throws -> CounterTransferAction)
+    case saveKey(@MainActor (URL) async throws -> CounterTransferAction)
+    case openCopy(@MainActor (URL) async throws -> CounterTransferAction)
+    case openKey(reference: String?, @MainActor (URL) async throws -> CounterTransferAction)
+    case review(CounterTransferReview)
+    case saved
+    case denied
+}
+
+struct CounterTransferReview {
+    let date: Date
+    let report: CounterBackupReport
+}
+#endif

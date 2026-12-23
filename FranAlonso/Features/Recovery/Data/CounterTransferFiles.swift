@@ -1,0 +1,136 @@
+#if FRANALONSO_AUTH_FIXTURE
+import Foundation
+
+/// Coordinates one user selection at a time. Never persists provider URLs, bookmarks or errors.
+struct CounterTransferFiles {
+    private let name = String(UUID().uuidString.prefix(8))
+    private static let copySuffix = "-Fran-DEMO.bin"
+    private static let prefix = Data("FranAlonso.demo.v1\n".utf8)
+    private static let archiveLimit = CounterStoreImage.maximumBytes + 28
+    private static let keyLimit = 1024
+
+    /// Compare directory identity as well as path. Renaming a folder does not separate the key.
+    struct Location {
+        fileprivate let path: String
+        fileprivate let volume: UInt64
+        fileprivate let file: UInt64
+
+        fileprivate func sharesFolder(with other: Location) -> Bool {
+            path == other.path || (volume == other.volume && file == other.file)
+        }
+    }
+
+    /// A filename hint for the picker only. Never display arbitrary provider filenames or trust this for matching.
+    static func reference(for url: URL) -> String? {
+        let filename = url.lastPathComponent
+        let code = String(filename.prefix(8))
+        guard code.utf8.count == 8, filename == code + copySuffix,
+              code.utf8.allSatisfy({ (48...57).contains($0) || (65...70).contains($0) }) else { return nil }
+        return code
+    }
+
+    @concurrent
+    func writeCopy(_ archive: Data, to folder: URL) async throws -> Location {
+        guard archive.count <= Self.archiveLimit else { throw CounterBackupFailure.invalid }
+        return try Self.access(folder) {
+            let location = try Self.directory(folder)
+            try Self.write(Self.prefix + archive, at: folder.appending(component: name + Self.copySuffix))
+            return location
+        }
+    }
+
+    @concurrent
+    func writeKey(_ protection: ProtectedCounterBackup, to folder: URL, separateFrom copy: Location) async throws {
+        try Self.access(folder) {
+            let selected = try Self.directory(folder)
+            guard !selected.sharesFolder(with: copy) else { throw CounterBackupFailure.sameFolder }
+            let credential = try CounterTransferKey.encode(protection)
+            try Self.write(credential, at: folder.appending(component: "\(name)-Key-DEMO.bin"))
+        }
+    }
+
+    @concurrent
+    static func readCopy(_ url: URL) async throws -> Data {
+        let data = try read(url, limit: archiveLimit + prefix.count)
+        guard data.starts(with: prefix), data.count > prefix.count + 28 else { throw CounterBackupFailure.invalid }
+        return Data(data.dropFirst(prefix.count))
+    }
+
+    @concurrent
+    static func readKey(_ url: URL, principal: String) async throws -> ProtectedCounterBackup {
+        try CounterTransferKey.protection(from: read(url, limit: keyLimit), principal: principal)
+    }
+
+    private static func access<Value>(
+        _ url: URL,
+        operation: () throws -> Value
+    ) throws -> Value {
+        try Task.checkCancellation()
+        guard url.isFileURL else { throw CounterBackupFailure.invalid }
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer {
+            if scoped {
+                url.stopAccessingSecurityScopedResource()
+            }
+        }
+        let values = try url.resourceValues(forKeys: [.isSymbolicLinkKey])
+        guard values.isSymbolicLink != true else { throw CounterBackupFailure.invalid }
+        return try operation()
+    }
+
+    private static func directory(_ url: URL) throws -> Location {
+        guard try url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true else {
+            throw CounterBackupFailure.invalid
+        }
+        let path = url.resolvingSymlinksInPath().standardizedFileURL.path(percentEncoded: false)
+        let attributes = try FileManager.default.attributesOfItem(atPath: path)
+        guard let volume = attributes[.systemNumber] as? NSNumber,
+              let file = attributes[.systemFileNumber] as? NSNumber else {
+            throw CounterBackupFailure.invalid
+        }
+        return Location(path: path, volume: volume.uint64Value, file: file.uint64Value)
+    }
+
+    private static func write(_ data: Data, at url: URL) throws {
+        var error: NSError?
+        var outcome: Result<Void, any Error>?
+        NSFileCoordinator().coordinate(writingItemAt: url, error: &error) { destination in
+            outcome = Result {
+                try Task.checkCancellation()
+                try data.write(to: destination, options: [.withoutOverwriting, .completeFileProtection])
+            }
+        }
+        guard error == nil, let outcome else { throw CounterBackupFailure.invalid }
+        try outcome.get()
+    }
+
+    /// Check both declared and actual length. A provider can change the file during access.
+    private static func read(_ url: URL, limit: Int) throws -> Data {
+        try access(url) {
+            var error: NSError?
+            var outcome: Result<Data, any Error>?
+            NSFileCoordinator().coordinate(readingItemAt: url, error: &error) { source in
+                outcome = Result {
+                    let info = try source.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+                    guard info.isRegularFile == true, info.isSymbolicLink != true,
+                          let size = info.fileSize, (1...limit).contains(size) else {
+                        throw CounterBackupFailure.invalid
+                    }
+                    let file = try FileHandle(forReadingFrom: source)
+                    defer { try? file.close() }
+                    var data = Data()
+                    while let bytes = try file.read(upToCount: min(65_536, size + 1 - data.count)), !bytes.isEmpty {
+                        try Task.checkCancellation()
+                        data.append(bytes)
+                        guard data.count <= size else { throw CounterBackupFailure.invalid }
+                    }
+                    guard data.count == size else { throw CounterBackupFailure.invalid }
+                    return data
+                }
+            }
+            guard error == nil, let outcome else { throw CounterBackupFailure.invalid }
+            return try outcome.get()
+        }
+    }
+}
+#endif

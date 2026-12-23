@@ -1,0 +1,200 @@
+# 20.6 · Qué podemos recuperar hoy
+
+**Ensayo técnico del 17 al 19 de diciembre de 2026 con datos sintéticos.** El último punto probado es el cierre
+de las dos ventas con ambos PDF locales y el acuse de subida de la factura todavía pendiente. Se reabre una copia aislada
+en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. Hay un traslado de archivos para consulta en la demo.
+Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
+
+## Tres pruebas con objetivos distintos
+
+- **Desde Inventario, 20.7.** Ejecutar Debug-Develop con `--franalonso-demo-counter`, iniciar sesión
+  de prueba y seguir [la práctica de copia](20-7-guia-fran.md#prueba-la-copia-temporal-con-jesús).
+  Solo este perfil ofrece el botón. Se conserva un punto lógico cifrado en la memoria de cada ventana.
+  Solo incluye cambios guardados. Dos lecturas en contextos distintos, antes y después del cifrado,
+  deben coincidir. Si difieren, se rechaza la actualización y se conserva el punto anterior.
+  Esto detecta diferencias observables entre lecturas, sin garantía de aislamiento transaccional.
+  La aplicación vuelve a crear las filas en una base vacía en memoria y compara el contenido completo.
+  Muestra los recuentos y saldos de esa lectura y descarta la base auxiliar. No cambia la base activa.
+  El cifrado y la serialización se hacen fuera del actor principal. Medir el coste de lectura y
+  reconstrucción en iPad antes de contemplar volúmenes del salón.
+- **Archivos fuera del proceso, 20.7.** Desde el mismo perfil se puede conservar el punto
+  mediante dos escrituras explícitas en carpetas distintas y restaurarlo en otra sesión sin punto
+  previo. [Práctica guiada](20-7-guia-fran.md#ensaya-el-traslado-a-otro-ipad-con-jesús).
+  La fecha viaja cifrada con la imagen lógica. La llave de prueba contiene versión, referencia y
+  secreto en claro. No se guarda dentro de la copia ni acredita quién abre la app. Se usa el titular
+  de la sesión de destino. No se guardan permisos persistentes de Archivos. Solo se puede acreditar
+  la lectura externa probándola en otro dispositivo. Dos carpetas podrían compartir soporte o cuenta.
+  Los archivos persisten hasta que los elimine el operador o el proveedor. No hay rotación automática.
+- **Traslado del almacén cerrado, 20.6.** El resto de este ensayo documenta el traslado de los archivos
+  entre dos simuladores con ayuda de pruebas. Es un formato distinto. La pantalla no puede abrir esos
+  archivos ni continuar operando con el almacén reconstruido.
+
+## Qué ocurrió en la jornada
+
+Se usa el ejemplo económico de la [ficha de mostrador](20-1-counter-workflow.md). El catálogo de prueba
+contiene un producto, un concepto cobrable vinculado y un corte. Productos y Servicios tienen un grupo de prueba «Lavado» cada uno. No interviene el dictado ni se crean fichas.
+La [prueba de integración](../../FranAlonsoTests/CounterRecoveryTests.swift) trabaja con el esquema completo,
+el plan de migración de la app y contenedores distintos en disco. Las ventas parten de líneas terminadas.
+
+| Interrupción o repetición | Comprobación al continuar |
+|---|---|
+| Falla el guardado de una recepción de cuatro envases. | Quedan dos. Aceptar la entrada y repetirla conserva seis. Consumir uno deja cinco. |
+| Falla el guardado del pago de cada venta. | La venta sigue sin cobrar y el saldo no cambia. Aceptar y repetir el mismo pago descuenta una sola vez. |
+| Ticket en efectivo con corte y un envase. | 39,70 € con 6,89 € de impuesto. Quedan cuatro envases. |
+| Factura con registro de tarjeta por dos envases. | 31,00 € con 5,38 € de impuesto. Quedan dos envases. |
+| Se pierde la respuesta de la reserva de factura. | La solicitud durable sigue sin número local ni PDF. Al reabrir, dos llamadas con la misma petición recuperan una asignación simulada. Cada familia usa su serie. |
+| Se vuelve a abrir después de guardar el número. | El motor recupera la asignación y genera cada PDF una sola vez con la plantilla provisional. |
+| La subida falla antes de guardar el PDF remoto o se pierde la respuesta después de guardarlo. | En el primer caso falta la copia remota. En el segundo ya existe. Ambos conservan la factura original local al cerrar. |
+| Se abre el directorio duplicado y se reanuda la petición pendiente. | El segundo intento confirma la subida en ambos casos. Hay dos objetos remotos simulados. Al repetir, siguen idénticos los documentos, los recibos finales y los bytes. El origen conserva su pendiente. |
+
+**Resultado en ambos ensayos** — 2 unidades, 5 movimientos contando el saldo inicial, 2 pagos por 70,70 €,
+1 ticket y 1 factura consultables mediante la lectura de Historial, 0 fichas. Se comprueban los vínculos
+entre línea, producto, movimiento y pago, el catálogo y las operaciones locales pendientes de sincronización.
+Confirmar la subida del PDF no vacía las colas de catálogo, stock y ventas.
+
+## 20.7 · Catálogo y protección del arranque
+
+- Al buscar «Lavado» en la copia, Inventario encuentra el producto y Caja solo su concepto vinculado.
+  Se comprueban los dos ámbitos, identificadores, nombre, pertenencias codificadas, operación pendiente,
+  revisión y ausencia de marca de borrado. Se repite en el origen y en el destino tras el reintento.
+- Una copia con solo un grupo vacío rechaza tanto otra cuenta como la falta de vínculo. Tras dañar
+  las pertenencias en la copia, el índice da error al abrir y al reintentar. Intentar copiar encima
+  falla y se conservan los bytes dañados. Una nueva copia en otra carpeta recupera el grupo del origen.
+  Ningún ensayo propone autorizar una copia desconocida en función de su contenido.
+- [Arranque](../../FranAlonso/App/Persistence/ModelContainerFactory.swift) comprueba antes de abrir
+  un almacén persistente que el archivo, si existe, sea regular y de tamaño positivo. Si falta pero
+  hay restos con sufijo `-wal`, `-shm` o `-journal`, interrumpe la apertura. Los errores de consulta
+  se propagan. No elimina archivos ni reconstruye saldos. Un archivo no vacío sigue sometido a la
+  validación y migración de SwiftData. La comprobación no valida la integridad de una copia ni
+  detecta la pérdida de archivos auxiliares cuando existe el principal.
+- [Ensayo de entrada](../../FranAlonsoTests/CounterEntryTests.swift) con principal vacío, directorio
+  en su lugar o un auxiliar suelto. El fallo no habilita el mostrador ni escribe un sustituto.
+  En otro caso el test retiene el archivo original, simula vacío, devuelve el original y reintenta
+  expresamente. Reaparece el producto. Esta manipulación se limita a archivos temporales de prueba.
+
+## 20.7 · Traslado protegido entre simuladores
+
+El 18 de diciembre, con Xcode MCP y Swift Testing en Develop, el iPad Air de 13 pulgadas (M4)
+generó una copia de 770 621 bytes. El iPad mini (A17 Pro) abrió esa copia en una carpeta nueva.
+Ambos simulaban iPadOS 27.2 en el mismo Mac. Se comprobó que los modelos de origen y destino
+fueran diferentes. No fue una migración entre dispositivos físicos.
+
+1. Origen. Tras fallar la subida de la factura antes de guardar el objeto, cerrar los contenedores
+   sintéticos y usar [la protección de la imagen](../../FranAlonso/Features/Recovery/Data/ProtectedCounterBackup.swift).
+   El [adaptador de pruebas](../../FranAlonsoTests/CounterRecoveryStore.swift) admite un directorio
+   privado en reposo, con archivo principal y WAL si existe. El índice auxiliar de memoria compartida
+   no se transporta. Rechaza enlaces, archivos inesperados y diario de reversión. No usar con escritores
+   ni como copiador genérico de una carpeta de la app.
+2. Cifrar los datos con AES-GCM de CryptoKit y una clave aleatoria de 256 bits. Autenticar además
+   versión, punto esperado y titular opaco exacto, sin incluirlos como cabecera legible. La referencia
+   de ensayo contiene por separado la clave, el punto y las huellas SHA-256 de los dos registros de
+   entrega codificados con claves ordenadas, incluidos los PDF. Se usaron dos directorios temporales
+   privados en el mismo Mac. Esto permite el ensayo sin demostrar independencia de custodia.
+3. Destino. Comprobar el modelo distinto y rechazar un vínculo ajeno y la copia truncada antes
+   de crear la carpeta de destino. Con el vínculo de ensayo correcto, autenticar, decodificar y
+   escribir con nombres fijos y protección completa en un directorio nuevo. Un fallo de publicación
+   descarta solo la preparación propia. Reabrir con el plan de migración y el autorizador de la app
+   con Keychain simulado. Comprobar que otra sesión tampoco puede leer el contenido ya recuperado.
+4. Ambos registros coinciden con las huellas de origen. Se repite la conciliación de grupos,
+   saldos, pagos, series, PDF y colas. Reanudar solo la subida de factura. En el transporte simulado
+   nuevo se observa un objeto, cero solicitudes de numeración y cero generaciones de PDF. Queda
+   el mismo original con el segundo intento confirmado. Reabrir y conciliar otra vez.
+5. Se retiraron el archivo, la referencia con clave efímera y la instrumentación específica de
+   traspaso. Los [casos permanentes](../../FranAlonsoTests/CounterRecoveryTests.swift) usan el mismo
+   formato en contenedores separados del mismo simulador, incluidas las dos interrupciones de subida.
+   Para repetir el salto entre modelos se necesita preparar de nuevo el intercambio de ensayo.
+
+### 19 de diciembre · Traslado del contenido lógico
+
+Con Swift Testing en Develop, el iPad Air M4 de 13 pulgadas simuló una factura pendiente de
+subida. Se guardó la copia de 78 627 bytes y una llave separada de 121 bytes en directorios
+temporales privados del Mac fuera de ambos simuladores. Otra ejecución en iPad mini A17 Pro,
+también 27.2, verificó un modelo diferente y usó el titular de prueba procedente de un control
+independiente. Coincidieron 2 pagos, 2 documentos, 1 pendiente, 5 movimientos, 2 categorías,
+2 unidades y las huellas SHA-256 de los dos PDF. Se retiraron los archivos, el control y la
+instrumentación entre modelos. El caso permanente abre el par y compara toda la imagen en
+ambas interrupciones de facturación. El ensayo usa el adaptador de la app desde pruebas.
+El selector nativo y el traspaso entre simuladores se comprueban por separado.
+Las medidas entre modelos son anteriores a la corrección que renueva la llave en cada
+exportación. Se conserva el formato y se repite el ensayo permanente con la nueva emisión.
+
+### Próximo ensayo fuera del dispositivo · Pendiente
+
+Usar solo la demo y un destino de prueba acordado. Seguir la
+[guía para Fran](20-7-guia-fran.md#ensaya-el-traslado-a-otro-ipad-con-jesús). En esta variante,
+exportar también la primera captura de 8 y 2 antes de la entrada de producto. Anotar aparte
+las horas de ambas capturas y sus saldos. Conservar ambas parejas y el origen.
+
+| Comprobación | Resultado que se debe observar |
+|---|---|
+| Guardar con el proveedor sin conexión | Si el proveedor admite escrituras locales, mantener la copia sin verificar hasta confirmar su lectura desde el otro iPad. |
+| Desconectar el primer iPad después de sincronizar | Desde una instalación limpia, localizar la copia fuera del iPad y la llave en la ubicación independiente. Si hace falta el dispositivo de origen, el ensayo falla. |
+| Abrir sin llave, con la de otro intento y luego con la correcta | Solo el último intento muestra la fecha prevista y 9 y 2 unidades. El inventario del segundo iPad conserva 8 y 2. |
+| Comprobar una pareja anterior válida | La consulta puede abrirla. Detectar la fecha y el saldo anteriores con el control independiente. Detenerse ante cualquier duda sobre la vigencia. |
+| Cerrar y volver a abrir la demo de destino | Repetir la lectura sin crear un punto local y sin acceder al primer iPad. Dejar constancia del resultado y del tiempo transcurrido. |
+
+Si falla una comprobación, conservar la última pareja verificada. Un ensayo de consulta completo
+sigue dejando pendiente recuperar la operación del negocio y verificar los documentos.
+
+### Límites antes de una restauración real
+
+- El traslado de archivos en frío sigue separado del mostrador. No hay calendario
+  de copias ni restauración de datos del salón. El ensayo limita el origen a 8 MiB y el archivo
+  cifrado en memoria a 12 MiB. No se ha determinado la capacidad para una jornada real acumulada.
+- La última copia aceptable se identifica desde fuera del archivo. Cambiar solo el punto invalida
+  la apertura. Presentar juntos una referencia antigua y su copia anterior aún funcionaría. Hace
+  falta una referencia fiable del último punto y conciliación de los cambios posteriores. El cifrado
+  no acredita la consistencia de un origen ya dañado.
+- Jesús podría custodiar la clave si Fran y él lo acuerdan. Sigue pendiente. Acordar quién tiene la clave fuera del iPad,
+  cómo recuperarla y revocarla, cómo se acredita al titular en un equipo limpio, dónde guardar la
+  copia y qué hacer si falta la clave. No transmitir contraseñas ni claves en el cuestionario.
+  Antes de conectar la restauración, resolver el vínculo independiente del nuevo dispositivo,
+  interrumpir y recuperar la preparación, probar el volumen previsto y verificar ambas series.
+
+## Qué protege la prueba y qué falta en la app
+
+- El [ensayo de acceso](../../FranAlonsoTests/CounterRecoveryAccessTests.swift) exige que la copia de prueba
+  exista antes de abrirla. Rechaza una sesión diferente del vínculo y un almacén con una sola fila de
+  documento sin vínculo. Una versión desconocida del registro da error de lectura y conserva sus bytes.
+  El original permanece legible. Solo el ensayo exige que ya exista una base al reabrir. La app
+  permite un primer arranque sin archivos. No distingue todavía la pérdida completa del conjunto
+  de una instalación nueva. Queda por decidir cómo obtener esa certeza sin crear vínculos inseguros.
+- El [adaptador de autorización](../../FranAlonso/Features/Authentication/Data/Adapters/KeychainLocalPrincipalDataSource.swift)
+  usa un vínculo local. Simulamos un vínculo ya verificado para la prueba positiva. Según
+  [ADR 0021](../ADRs/0021-local-store-principal-authorization.md), si el vínculo falta y hay datos, incluso
+  el titular queda bloqueado. El vínculo de destino por sí solo tampoco prueba la procedencia de una copia.
+  Antes de importar habrá que autenticar la copia y al titular de origen y resolver un destino ya vinculado.
+  Nunca sustituir el almacén de otro usuario ni crear un vínculo por deducción.
+- Los casos de acceso anteriores del [entorno de prueba](../../FranAlonsoTests/CounterRecoveryStore.swift) duplican un directorio temporal
+  sintético sin escritores tras comprobar la liberación de los contenedores. No acredita una copia coherente
+  en caliente ni una recuperación tras pérdida física. No exporta Keychain. No se debe copiar manualmente
+  una base de producción. Se descartan los directorios temporales al terminar.
+- La prueba invoca explícitamente el motor de 13.10 tras el cierre. La [consulta de 20.5](20-5-ensayo-documentos.md)
+  solo relee. Falta integrar la reanudación autorizada en la app, recuperar originales ausentes y comprobar la
+  numeración y conservación remotas. No se contactó con Firebase, almacenamiento externo, correo ni banco.
+
+## Si hay una incidencia en el mostrador
+
+Guion para validar con Fran antes de usar datos reales.
+
+1. Si la app no abre o faltan datos, detener la operación afectada. Conservar el dispositivo y la instalación.
+   No borrar, reinstalar, empezar de cero ni cambiar de cuenta para intentar desbloquearla.
+2. Si el pago ya aparece registrado, comprobar la venta, el saldo y el estado del documento. No repetir el
+   cobro, la salida de stock ni la emisión. Si hay duda sobre el pago externo, cotejarlo antes de seguir.
+3. Si falta un acuse, conservar la solicitud y contrastar el estado remoto con quien dé soporte. Un PDF local
+   no prueba que exista una copia recuperable. Volver a consultar no inicia una subida.
+4. Si se pierde el iPad o el almacén sigue inaccesible, detener la emisión en la app, avisar al responsable
+   y usar el procedimiento de continuidad acordado previamente. Si hay discrepancias, no reanudar hasta conciliar.
+
+## Para poder entregar V1
+
+- Fran y Jesús deben acordar pérdida máxima de cambios, plazo de recuperación, quién ayuda, quién restaura
+  y cómo continuar durante el corte. Decidir qué ocurre con las operaciones posteriores a la última copia.
+- El equipo debe elegir y aprobar custodia, cifrado, acceso y recuperación de claves, política de conservación
+  y comprobación de integridad. Cubrir catálogo, grupos y pertenencias, vínculos y precios, movimientos, ventas y pagos, solicitudes,
+  originales y recibos, historial y colas. Contrastar ambas series con la autoridad antes de emitir de nuevo.
+- Hacer un ensayo autorizado en otro dispositivo limpio. Registrar fecha y último cambio cubierto, interrumpir
+  con y sin red, restaurar sin sobrescribir el origen, impedir acceso ajeno, detectar copia incompleta o antigua,
+  reanudar pendientes y comparar importes y documentos con el último estado conocido. Repetir con los formularios
+  dictados y revisados. Anotar solo resultados agregados, sin PDF, direcciones ni identificadores.
+- [Registro de validación](phase-20.md) · [Plan de entrega](20-plan-entrega-fran.md) · [Integración](../specs/17_sync_integration_hardening.md).

@@ -1,0 +1,91 @@
+#if FRANALONSO_AUTH_FIXTURE
+import CryptoKit
+import Foundation
+import SwiftData
+
+/// Captures only stable demo data and retains the private decryption capability for this shell lifetime.
+@MainActor
+struct CounterBackupService {
+    let principal: String
+    let authorized: @MainActor () -> Bool
+    let read: @MainActor () throws -> CounterBackupSnapshot
+    let makeDestination: @MainActor () throws -> ModelContainer
+
+    func capture() async throws -> CounterBackupPoint {
+        try requireAccess()
+        let snapshot = try read()
+        let date = Date()
+        let protection = freshProtection()
+        let archive = try await protection.sealSnapshot(CounterBackupPayload(date: date, snapshot: snapshot))
+        try requireAccess()
+        guard try read() == snapshot else { throw CounterBackupFailure.invalid }
+        let summary = try snapshot.report()
+        try requireAccess()
+        return CounterBackupPoint(
+            date: date,
+            summary: summary,
+            export: .saveCopy { folder in
+                try requireAccess()
+                let payload = try await protection.openSnapshot(archive)
+                try requireAccess()
+                let portable = freshProtection()
+                let encrypted = try await portable.sealSnapshot(payload)
+                try requireAccess()
+                let files = CounterTransferFiles()
+                let location = try await files.writeCopy(encrypted, to: folder)
+                try requireAccess()
+                return .saveKey { other in
+                    try requireAccess()
+                    try await files.writeKey(portable, to: other, separateFrom: location)
+                    try requireAccess()
+                    return .saved
+                }
+            },
+            restore: {
+                try await reconstruct(archive, using: protection).report
+            }
+        )
+    }
+
+    /// Requires a separately selected practice credential. Neither input can authorize a session.
+    var importCopy: CounterTransferAction {
+        .openCopy { url in
+            try requireAccess()
+            let archive = try await CounterTransferFiles.readCopy(url)
+            try requireAccess()
+            return .openKey(reference: CounterTransferFiles.reference(for: url)) { key in
+                try requireAccess()
+                let protection = try await CounterTransferFiles.readKey(key, principal: principal)
+                try requireAccess()
+                let review = try await reconstruct(archive, using: protection)
+                return .review(review)
+            }
+        }
+    }
+
+    private func reconstruct(
+        _ archive: Data,
+        using protection: ProtectedCounterBackup
+    ) async throws -> CounterTransferReview {
+        try requireAccess()
+        let payload = try await protection.openSnapshot(archive)
+        try requireAccess()
+        guard payload.date.timeIntervalSinceReferenceDate.isFinite else { throw CounterBackupFailure.invalid }
+        let destination = try makeDestination()
+        try requireAccess()
+        let report = try payload.snapshot.restore(into: destination, principal: principal)
+        try requireAccess()
+        return CounterTransferReview(date: payload.date, report: report)
+    }
+
+    /// Each export of the same snapshot needs its own key, even when the previous export was cancelled.
+    private func freshProtection() -> ProtectedCounterBackup {
+        ProtectedCounterBackup(key: SymmetricKey(size: .bits256), principal: principal, checkpoint: UUID())
+    }
+
+    private func requireAccess() throws {
+        try Task.checkCancellation()
+        guard authorized(), !principal.isEmpty else { throw CounterBackupFailure.denied }
+    }
+}
+#endif
