@@ -507,6 +507,97 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    @Test
+    func immediateCheckReusesThePairUntilStockChanges() async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            auto.checkNow()
+            #expect(auto.requestID == nil)
+            configure(auto, copies, keys)
+            let initial = try #require(auto.requestID)
+            let now = Date(timeIntervalSince1970: 1_790_641_200)
+            await auto.check(now: { now })
+            let first = try #require(auto.receipt)
+            auto.checkNow()
+            let next = try #require(auto.requestID)
+            #expect(next != initial && auto.phase == .checking)
+            auto.checkNow()
+            #expect(auto.requestID == next)
+            await auto.monitor(initial) {
+                Issue.record("An earlier timer should no longer run")
+            }
+            await auto.check(now: { now.addingTimeInterval(5) })
+            #expect(auto.checkedAt == now.addingTimeInterval(5))
+            #expect(auto.receipt == first)
+            #expect(try files(copies).count == 1)
+            try addUnit(in: session)
+            auto.checkNow()
+            let changed = try #require(auto.requestID)
+            await auto.monitor(changed) { throw CancellationError() }
+            let second = try #require(auto.receipt)
+            #expect(second.reference != first.reference)
+            #expect(try files(keys).count == 2)
+            let key = try #require(files(keys).first { $0.lastPathComponent.hasPrefix(second.reference) })
+            panel.startLookup()
+            let lookup = try #require(panel.transfer)
+            await select(key, in: lookup)
+            await select(copies, in: lookup)
+            #expect(lookup.review?.reference == second.reference)
+            #expect(lookup.review?.report.stock.contains { $0.units == 9 } == true)
+            auto.stop()
+            #expect(auto.checkedAt == nil)
+        }
+    }
+
+    @Test
+    func immediateRequestCannotInterruptAnActivePeriodicWrite() async throws {
+        let folder = FileManager.default.temporaryDirectory
+        weak var owner: CounterAutomaticBackupViewModel?
+        let auto = CounterAutomaticBackupViewModel { _, _ in
+            CounterBackupCheck {
+                owner?.checkNow()
+                return CounterBackupReceipt(date: .distantPast, reference: "AB12AB12")
+            }
+        }
+        owner = auto
+        configure(auto, folder, folder)
+        let id = try #require(auto.requestID)
+        await auto.check()
+        await auto.check()
+        #expect(auto.requestID == id)
+        #expect(auto.phase == .active)
+    }
+
+    @Test
+    func aChangeDuringReadBackDoesNotConfirmAnOutdatedPair() async throws {
+        try await withFolders { session, _, copies, keys in
+            let old = try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa")
+            try addUnit(in: session)
+            let new = try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa")
+            var reads = 0
+            let service = CounterBackupService(
+                principal: "qa",
+                authorized: { true },
+                read: {
+                    reads += 1
+                    return reads > 2 ? new : old
+                },
+                makeDestination: { throw CounterBackupFailure.invalid }
+            )
+            let auto = CounterAutomaticBackupViewModel(make: service.automaticCheck)
+            configure(auto, copies, keys)
+            await auto.check()
+            #expect(auto.phase == .failed)
+            #expect(auto.receipt == nil && auto.checkedAt == nil)
+            #expect(try files(copies).count == 1)
+            auto.retry()
+            await auto.check()
+            #expect(auto.phase == .active)
+            #expect(try files(copies).count == 2)
+            auto.stop()
+        }
+    }
+
     private func select(_ url: URL, in transfer: CounterTransferViewModel) async {
         transfer.choose()
         transfer.selected(.success([url]))

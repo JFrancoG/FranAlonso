@@ -74,6 +74,8 @@ final class CounterBackupSchedule {
         let (result, updated) = try await open(written, in: current)
         try requireAccess()
         guard result.snapshot == payload.snapshot else { throw CounterBackupFailure.invalid }
+        guard try service.read() == payload.snapshot else { throw CounterBackupFailure.invalid }
+        try requireAccess()
         last = written
         return updated
     }

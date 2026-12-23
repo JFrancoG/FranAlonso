@@ -11,6 +11,7 @@ final class CounterAutomaticBackupViewModel {
     private var copies: URL?
     private var awaitingSelection = false
     private var inFlight = false
+    private(set) var checkedAt: Date?
     private(set) var receipt: CounterBackupReceipt?
     private(set) var pauseID: UUID?
     private(set) var phase: Phase = .off {
@@ -89,8 +90,18 @@ final class CounterAutomaticBackupViewModel {
         operation?.cancel()
         operation = nil
         receipt = nil
+        checkedAt = nil
         copies = nil
         phase = .off
+    }
+
+    var canCheckNow: Bool { phase == .active && !inFlight }
+
+    /// Wake the existing scene monitor without cancelling an in-progress write or replacing its schedule.
+    func checkNow() {
+        guard canCheckNow else { return }
+        phase = .checking
+        requestID = UUID()
     }
 
     func retry() {
@@ -123,7 +134,9 @@ final class CounterAutomaticBackupViewModel {
         }
     }
 
-    func check() async {
+    func check(
+        now: () -> Date = Date.init
+    ) async {
         guard let id = requestID, let operation, !inFlight, !Task.isCancelled else { return }
         inFlight = true
         defer { inFlight = false }
@@ -131,6 +144,7 @@ final class CounterAutomaticBackupViewModel {
             let result = try await operation.perform()
             guard requestID == id, !Task.isCancelled else { return }
             receipt = result
+            checkedAt = now()
             copies = nil
             phase = .active
         } catch {

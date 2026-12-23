@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-23 | ✨ feat(recovery): check automatic backups on demand
+
 - 2026-12-23 | ✨ feat(a11y): announce backup upload status
 
 - 2026-12-23 | ✨ feat(recovery): find a backup by key
