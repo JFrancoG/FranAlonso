@@ -77,7 +77,7 @@ struct CounterTransferFiles {
 
     @concurrent
     static func readCopy(_ url: URL) async throws -> Data {
-        try decodeArchive(url)
+        try decodeArchive(url).data
     }
 
     /// Reacquire the original folder grants for the read-back, never a persisted bookmark.
@@ -86,30 +86,36 @@ struct CounterTransferFiles {
         copies: URL,
         keys: URL,
         principal: String,
-        expected: Folders
-    ) async throws -> (Data, ProtectedCounterBackup) {
+        expected: Folders,
+        inspectUpload: @Sendable (URL) -> CounterBackupUpload
+    ) async throws -> (Data, ProtectedCounterBackup, CounterBackupUpload) {
         let archive = try Self.access(copies) {
             guard try Self.directory(copies) == expected.copies else { throw CounterBackupFailure.invalid }
-            return try Self.decodeArchive(copies.appending(component: name + Self.copySuffix))
+            let url = copies.appending(component: name + Self.copySuffix)
+            return try Self.decodeArchive(url, inspectUpload: inspectUpload)
         }
         let protection = try Self.access(keys) {
             guard try Self.directory(keys) == expected.keys else { throw CounterBackupFailure.invalid }
             let url = keys.appending(component: "\(name)-Key-DEMO.bin")
-            return try CounterTransferKey.protection(from: Self.read(url, limit: Self.keyLimit), principal: principal)
+            let data = try Self.read(url, limit: Self.keyLimit).data
+            return try CounterTransferKey.protection(from: data, principal: principal)
         }
         guard protection.checkpoint == id else { throw CounterBackupFailure.invalid }
-        return (archive, protection)
+        return (archive.data, protection, archive.upload)
     }
 
-    private static func decodeArchive(_ url: URL) throws -> Data {
-        let data = try read(url, limit: archiveLimit + prefix.count)
+    private static func decodeArchive(
+        _ url: URL,
+        inspectUpload: @Sendable (URL) -> CounterBackupUpload = { _ in .unknown }
+    ) throws -> (data: Data, upload: CounterBackupUpload) {
+        let (data, upload) = try read(url, limit: archiveLimit + prefix.count, inspectUpload: inspectUpload)
         guard data.starts(with: prefix), data.count > prefix.count + 28 else { throw CounterBackupFailure.invalid }
-        return Data(data.dropFirst(prefix.count))
+        return (Data(data.dropFirst(prefix.count)), upload)
     }
 
     @concurrent
     static func readKey(_ url: URL, principal: String) async throws -> ProtectedCounterBackup {
-        try CounterTransferKey.protection(from: read(url, limit: keyLimit), principal: principal)
+        try CounterTransferKey.protection(from: read(url, limit: keyLimit).data, principal: principal)
     }
 
     private static func access<Value>(
@@ -156,10 +162,14 @@ struct CounterTransferFiles {
     }
 
     /// Check both declared and actual length. A provider can change the file during access.
-    private static func read(_ url: URL, limit: Int) throws -> Data {
+    private static func read(
+        _ url: URL,
+        limit: Int,
+        inspectUpload: @Sendable (URL) -> CounterBackupUpload = { _ in .unknown }
+    ) throws -> (data: Data, upload: CounterBackupUpload) {
         try access(url) {
             var error: NSError?
-            var outcome: Result<Data, any Error>?
+            var outcome: Result<(Data, CounterBackupUpload), any Error>?
             NSFileCoordinator().coordinate(readingItemAt: url, error: &error) { source in
                 outcome = Result {
                     let info = try source.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
@@ -176,7 +186,7 @@ struct CounterTransferFiles {
                         guard data.count <= size else { throw CounterBackupFailure.invalid }
                     }
                     guard data.count == size else { throw CounterBackupFailure.invalid }
-                    return data
+                    return (data, inspectUpload(source))
                 }
             }
             guard error == nil, let outcome else { throw CounterBackupFailure.invalid }

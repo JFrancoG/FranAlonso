@@ -308,6 +308,62 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    @Test
+    func providerEvidenceMustBeExplicitAndConsistent() {
+        var signals = CounterUploadSignals()
+        #expect(signals.state == .unknown)
+        signals.uploaded = true
+        #expect(signals.state == .unknown)
+        signals.ubiquitous = true
+        #expect(signals.state == .unknown)
+        signals.conflict = false
+        signals.uploading = false
+        #expect(signals.state == .reported)
+        signals.uploading = true
+        #expect(signals.state == .pending)
+        signals.uploaded = false
+        signals.uploading = false
+        #expect(signals.state == .pending)
+        signals.uploaded = true
+        signals.conflict = true
+        #expect(signals.state == .problem)
+        signals.conflict = false
+        signals.failed = true
+        #expect(signals.state == .problem)
+    }
+
+    @Test
+    func unchangedCopyRefreshesItsUploadStatusWithoutWritingAnotherPair() async throws {
+        try await withFolders { session, _, copies, keys in
+            let snapshot = try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa")
+            let service = CounterBackupService(
+                principal: "qa",
+                authorized: { true },
+                read: { snapshot },
+                makeDestination: { throw CounterBackupFailure.invalid }
+            )
+            let marker = copies.deletingLastPathComponent().appending(component: "uploaded")
+            let schedule = CounterBackupSchedule(
+                service: service,
+                copies: copies,
+                keys: keys,
+                inspectUpload: { url in
+                    guard url.lastPathComponent.hasSuffix("-Fran-DEMO.bin") else { return .problem }
+                    return FileManager.default.fileExists(atPath: marker.path()) ? .reported : .pending
+                }
+            )
+            let first = try await schedule.check()
+            #expect(first.upload == .pending)
+            try Data([1]).write(to: marker)
+            let next = try await schedule.check()
+            #expect(next.reference == first.reference)
+            #expect(next.date == first.date)
+            #expect(next.upload == .reported)
+            #expect(try files(copies).count == 1)
+            #expect(try files(keys).count == 1)
+        }
+    }
+
     private func configure(_ auto: CounterAutomaticBackupViewModel, _ copies: URL, _ keys: URL) {
         auto.start()
         for folder in [copies, keys] {

@@ -50,9 +50,15 @@ struct CounterTransferReview {
     var reference: String?
 }
 
+/// Provider metadata concerns the encrypted file alone. It never proves a remote restore.
+enum CounterBackupUpload: Equatable {
+    case unknown, pending, reported, problem
+}
+
 struct CounterBackupReceipt: Equatable {
     let date: Date
     let reference: String
+    var upload: CounterBackupUpload = .unknown
 }
 
 /// Stopping revokes subsequent steps even before SwiftUI delivers cancellation to the scene task.

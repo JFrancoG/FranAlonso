@@ -15,11 +15,18 @@ final class CounterBackupSchedule {
     private let service: CounterBackupService
     private let copies: URL
     private let keys: URL
+    private let inspectUpload: @Sendable (URL) -> CounterBackupUpload
     private var folders: CounterTransferFiles.Folders?
     private var last: Verified?
     private var stopped = false
 
-    init(service: CounterBackupService, copies: URL, keys: URL) {
+    init(
+        service: CounterBackupService,
+        copies: URL,
+        keys: URL,
+        inspectUpload: @escaping @Sendable (URL) -> CounterBackupUpload = CounterUploadSignals.read
+    ) {
+        self.inspectUpload = inspectUpload
         self.service = service
         self.copies = copies
         self.keys = keys
@@ -42,11 +49,11 @@ final class CounterBackupSchedule {
         guard folders == nil || folders == current else { throw CounterBackupFailure.invalid }
         folders = current
         if let last {
-            let previous = try await open(last, in: current)
+            let (previous, receipt) = try await open(last, in: current)
             try requireAccess()
             if try service.read() == previous.snapshot {
                 try requireAccess()
-                return last.receipt
+                return receipt
             }
         }
         let payload = try CounterBackupPayload(date: Date(), snapshot: service.read())
@@ -64,28 +71,31 @@ final class CounterBackupSchedule {
         try requireAccess()
         let receipt = CounterBackupReceipt(date: payload.date, reference: files.name)
         let written = Verified(files: files, digest: digest, receipt: receipt)
-        let result = try await open(written, in: current)
+        let (result, updated) = try await open(written, in: current)
         try requireAccess()
         guard result.snapshot == payload.snapshot else { throw CounterBackupFailure.invalid }
         last = written
-        return receipt
+        return updated
     }
 
     private func open(
         _ expected: Verified,
         in folders: CounterTransferFiles.Folders
-    ) async throws -> CounterBackupPayload {
-        let (archive, protection) = try await expected.files.readBack(
+    ) async throws -> (CounterBackupPayload, CounterBackupReceipt) {
+        let (archive, protection, upload) = try await expected.files.readBack(
             copies: copies,
             keys: keys,
             principal: service.principal,
-            expected: folders
+            expected: folders,
+            inspectUpload: inspectUpload
         )
         try requireAccess()
         guard try await fingerprint(archive) == expected.digest else { throw CounterBackupFailure.invalid }
         let payload = try await protection.openSnapshot(archive)
         guard payload.date == expected.receipt.date else { throw CounterBackupFailure.invalid }
-        return payload
+        var receipt = expected.receipt
+        receipt.upload = upload
+        return (payload, receipt)
     }
 
     @concurrent
