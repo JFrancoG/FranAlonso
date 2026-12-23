@@ -241,6 +241,8 @@ All notable changes to this project are documented in this file.
 
 ### Documentation
 
+- 2026-12-23 | 📝 docs(qa): record cross-device backup checks
+
 - 2026-12-23 | 📝 docs(qa): record counter checks and outstanding work
 
 - 2026-12-23 | 📝 docs(roadmap): prioritize inventory and manual billing

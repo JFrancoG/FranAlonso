@@ -105,6 +105,39 @@ comprobaréis que es la última.
    habiendo **8 y 2** si acabas de abrir la demo. La restauración es para consultar. Si algo falla,
    conserva el original, revisa la pareja con Jesús y no repitas ningún cobro.
 
+Si utilizas una pareja de una demo anterior, los ocho caracteres de los nombres pueden
+diferir de la referencia que aparece al abrirla. Los nombres ayudan a elegir los archivos.
+Por sí solos no demuestran su origen. Si no puedes comprobar la versión con Jesús,
+conserva el original y detén la prueba.
+
+## Prueba las copias automáticas con Jesús
+
+Haz esta práctica con datos inventados y dos carpetas de prueba vacías. La llave de
+ensayo se guarda sin cifrar. No utilices datos del salón ni envíes la llave por mensaje.
+
+1. En **Inventario → Copias de seguridad**, pulsa **Configurar copias automáticas**.
+   Elige la carpeta de copias. Después elige otra para las llaves. Una no puede estar
+   dentro de la otra. Seleccionar la segunda activa la primera copia.
+2. Espera a **Copias automáticas activadas**. Anota la hora y la referencia de ocho
+   caracteres que aparecen bajo **Última copia automática verificada**. La referencia
+   te ayuda a localizar los dos archivos. No es una contraseña.
+3. Pulsa **Volver al mostrador**. Con la demo recién abierta y 8 champús, registra una
+   entrada de 1. Deja la ventana activa durante algo más de 30 segundos y vuelve a Copias.
+   Debe aparecer otra referencia. La copia manual de esta ventana sigue siendo independiente.
+4. Si aparece **Revisar copias automáticas**, comprueba el espacio, las carpetas y los
+   permisos antes de reintentar. No borres la última pareja comprobada. Si has movido o
+   perdido un archivo, detén la automatización y vuelve a configurarla con carpetas nuevas.
+5. Pulsa **Detener copias automáticas**. Los archivos ya creados se conservan. Cerrar la
+   ventana o salir de la cuenta también detiene el ensayo. La app no guarda las carpetas
+   para el siguiente inicio. Cuando la ventana está inactiva se interrumpen las comprobaciones.
+6. Sigue los pasos de restauración del apartado anterior en el otro iPad. Compara la última
+   referencia anotada, la fecha y las existencias de 9 y 2. Abre también la primera pareja
+   y comprueba que recupera 8 y 2. Si no coinciden, detente y avisa a Jesús.
+
+La verificación en el primer dispositivo confirma que se han podido leer los dos archivos.
+Para saber si sobrevivirían a la pérdida de ese iPad, comprueba el acceso desde el segundo
+con el primero desconectado. Dos carpetas de «En mi iPad» se pierden con ese iPad.
+
 ## Si alguien pide otra copia de un documento ya emitido
 
 Este paso se comprobará con Jesús cuando esté habilitado el envío de prueba. En **Histórico**,

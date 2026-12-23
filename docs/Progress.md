@@ -2,7 +2,7 @@
 
 Última actualización: 2026-12-23
 
-**[20.7 · Calidad del mostrador](progress/20-7-calidad-candidato.md) en la rama `codex/plu-112-phase-20-counter`. Avance parcial.**
+**[20.7 · Calidad del mostrador](progress/20-7-calidad-candidato.md) en la [PR 63 en borrador](https://github.com/JFrancoG/FranAlonso/pull/63). Avance parcial.**
 [Aviso de apertura y reintento](accessibility/evidence/20-2-counter-entry.md) y [Búsqueda accesible](accessibility/evidence/20-3-categorias.md) en Inventario,
 Servicios y Caja con rótulos persistentes. En Caja se toca el campo directamente. [Práctica para Fran](progress/20-7-guia-fran.md).
 [20.3 · Categorías](progress/phase-20.md) con esquema 6, alta y asignación por ámbito.
@@ -10,7 +10,7 @@ Servicios y Caja con rótulos persistentes. En Caja se toca el campo directament
 simulado y títulos completos en las muestras AX 5. Se unificaron 28 comprobaciones de liberación de
 SwiftData. Probada la cancelación antes y durante la espera.
 [Formularios](accessibility/evidence/20-7-formularios.md) con títulos distintos, opciones en filas
-y avisos de consumo, vínculo y destinatario. El día 23 pasaron 3333/3333 pruebas Develop y 870 textos.
+y avisos de consumo, vínculo y destinatario. El día 23 pasaron 3341/3341 pruebas Develop y 891 textos.
 Ambos esquemas compilan para pruebas con dos avisos de AppIntents por registro.
 [Revisiones favorables al avance parcial](progress/phase-20.md).
 Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas de Fran, emisión y recuperación reales.
@@ -18,7 +18,7 @@ Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas 
 [20.6 · Recuperación](progress/20-6-ensayo-recuperacion.md) sigue parcial.
 Traslado cifrado entre iPad Air y mini simulados. Coinciden dos grupos, 2 envases,
 2 pagos por 70,70 €, ticket y factura. En [Inventario de demo](accessibility/evidence/20-7-copias.md)
-cada exportación guarda la copia y su propia llave de prueba por separado. Se pueden abrir tras reiniciar.
+hay copias manuales y automáticas en primer plano. El mini simulado abrió dos versiones del A16.
 Solo consulta. Pendientes custodia con Fran, titular verificado y recuperación operativa en otro iPad.
 [Evidencia](progress/phase-20.md) · [Plan](progress/20-plan-entrega-fran.md).
 

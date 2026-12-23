@@ -1,4 +1,113 @@
 # Fase transversal 20 — Registro de planificación y entrega
+## 2026-12-23 · Actualización del borrador de 20.7
+
+Jesús autoriza agrupar los cambios, hacer push a la rama existente y actualizar la
+[PR 63](https://github.com/JFrancoG/FranAlonso/pull/63) en borrador. Cuatro bloques sobre
+`c1fde6c` para el motor de copias, los controles y avisos accesibles, la prueba de
+liberación de SwiftData y el registro del ensayo. [PLU-112](https://linear.app/plusprojects/issue/PLU-112)
+y [PLU-25](https://linear.app/plusprojects/issue/PLU-25) siguen en curso.
+
+Se conserva la configuración de la rama para el nombre por entorno y los argumentos de
+demo. Quedan fuera tres cambios locales de proyecto, esquema Develop y catálogo de InfoPlist.
+La huella de las 1279 rutas coincide con el POST de E5 al descontar la nota posterior
+de esa revisión. Se reutilizan las compilaciones, 3341 pruebas y 38 renders del ensayo
+local registrado a continuación. No se atribuye una ejecución aislada de Xcode a los
+commits publicados. Para el registro y CHANGELOG adicionales, Xcode N/A por ser documentación.
+Sin cierre de fase, distribución ni activación real.
+
+## 2026-12-23 · 20.7 local · Copias periódicas y ensayo A16 a mini
+
+Continuación de [PLU-112](https://linear.app/plusprojects/issue/PLU-112) en
+`codex/plu-112-phase-20-counter` sobre `c1fde6c`. [Propuesta](20-7-automaticas-propuesta.md)
+y [guía de prueba](20-7-guia-fran.md). Solo Debug-Develop y mostrador con datos sintéticos.
+PR 63 en borrador sin actualizar. Se conservan sin cambios locales adicionales el proyecto,
+el esquema Develop y el catálogo de InfoPlist. La validación incluye esa configuración local.
+
+- PRE técnico independiente favorable condicionado a identidad y separación de directorios,
+  serialización y comprobación de la pareja completa. Huella idéntica antes y después en
+  1276 rutas, `013939d1ca1fe70d0c59c6c3aaba90f927618b77851e13e8100569cd5662e025`.
+- Elección explícita de dos destinos por ventana. Se comprueba al activar, volver al primer
+  plano y cada 30 segundos tras la comprobación anterior. Se vuelve a leer la última pareja
+  y se coteja su contenido. Si no hay cambios se conserva. Si cambia, se cifra con una llave
+  nueva, se escribe sin sustituir y se relee antes de mostrar la referencia y hora. Pausa ante
+  error con aviso y reintento. Detener revoca el ciclo y descarta las rutas. No revierte una
+  escritura iniciada. Pueden quedar archivos sueltos. Sin rotación ni borrado automáticos.
+- Swift Testing con Xcode MCP. RED por capacidad ausente en la compilación de descubrimiento
+  `4C6F8346-2FC7-42D0-8DB7-C5BC85D6D7CD.txt`. Tras implementar, 81/82 en
+  `99AE21E3-BE93-4F33-B64A-3D346784863F.txt`. Comparar componentes de ruta corrigió
+  el caso de las carpetas anidadas. 85/85 en `4F98DD1F-437C-4ADE-B3EF-E11974B08A46.txt`.
+  La prueba de Detener mostró una escritura tardía, 7/8 en
+  `0A7CABD4-9E95-4464-A1AA-5EB39B021C45.txt`. Revocación explícita de la operación.
+  Un resultado incompleto de Xcode se descarta. En mini, 86/86 en
+  `88E6AE41-9BAA-468E-AED2-BCC932967D65.txt`. Se añadió después el retorno desde Histórico
+  al aviso de pausa sin perder el punto de la ventana.
+- [Ensayo de recuperación](20-6-ensayo-recuperacion.md). Dos versiones automáticas
+  consultadas por la interfaz de otro simulador tras transporte manual por el Mac, sin
+  sustituir su almacén. Retirados los archivos de prueba. En Swift Testing se comprobó
+  por separado la igualdad de las capturas manual y automática en los dos cortes de facturación.
+- Primera compilación de pruebas en Air M4 de 13 pulgadas 27.2 en Develop y Production,
+  logs `BuildProject-Log-20261223-202024.txt` y `BuildProject-Log-20261223-202446.txt`.
+  87/87 en `RunSomeTests/BA6191B3-72F1-4DF9-8D29-BAF28128C0D8.txt`. Primera regresión
+  3339/3340, `RunAllTests/00B3F5DA-F519-4641-A3F4-E53312825EBA.txt`. Falló
+  `DiskStoreLifetimeTests.waitsForTheOwnerToReleaseBeforeReopening` por retención al
+  vencer el plazo. Dos repeticiones devolvieron paquetes de resultados incompletos.
+  No se atribuye la causa a la carga del equipo ni se cuentan como pruebas pasadas.
+- PRE incremental técnico favorable en 1279 rutas con huella idéntica antes y después,
+  `bf1d90551a5353f88aeb383b7c9a30ce72c8532ec956902a8b4c292bbb33a1b7`.
+  En ese caso de prueba el propietario ya no depende de que se programe otra tarea para
+  soltar el contenedor. [Inicio inmediato](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0472-task-start-synchronously-on-caller-context.md)
+  de la espera, referencia viva antes de soltar y nula al salir de la espera y al terminar.
+  Sin cambios en la app, la sonda o su límite de dos segundos.
+- Xcode MCP 27.3, iPad mini A17 Pro simulado, 27.2. Diagnóstico de los 13
+  Swift del cambio sin incidencias. Compilación para pruebas Develop
+  `BuildProject-Log-20261223-203259.txt` y Production `BuildProject-Log-20261223-203359.txt`.
+  Dos avisos del extractor de metadatos de AppIntents por registro. Selección de 92/92
+  en `RunSomeTests/4706F2AE-95AF-46C3-9733-65DF8AA8E899.txt`. Regresión Develop
+  **3340/3340** sin omisiones, `RunAllTests/7CE437B2-4CAA-41BE-A1DA-5B87B5877BF8.txt`.
+  Validador de 891 textos ES/EN, JSON sin claves duplicadas, gobernanza y espacios correctos.
+- [Copias P5, R6 y R7](../accessibility/evidence/20-7-copias.md) y
+  [barra y aviso de pausa](../accessibility/evidence/20-2-counter-entry.md). El equipo iOS
+  retomará [PLU-25](https://linear.app/plusprojects/issue/PLU-25) al estabilizar la ruta y
+  antes del primer candidato de uso real. Pendientes las ayudas en iPad físico, el foco de
+  retorno, las áreas de la barra y el recorrido completo. 20.7 y la fase siguen abiertas.
+- Pendientes también proveedor, conservación, custodia acordada con Fran, verificación del
+  titular, último punto fiable y recuperación operativa. Sin Release ni activación real.
+
+Primer POST técnico y accesible favorables para el avance parcial. Dos revisores
+independientes en solo lectura, 1279 rutas con huella idéntica antes y después,
+`88e4bf6bc53515be3be3fb32356d2cb382363262b8bfacdbd6356a196c784108`.
+Se revisaron 38 renders y las jerarquías del ensayo. El POST técnico pidió expandir
+tres bloques de prueba. Se aclaró en la guía el cotejo de parejas manuales de versiones
+anteriores que no compartían el identificador de archivo con el punto protegido.
+
+El POST accesible detectó la omisión de un anuncio si la copia fallaba durante una
+transferencia manual o confirmación. PRE incremental favorable sobre la misma huella,
+sin variación tras la revisión. [Anuncio de accesibilidad](https://developer.apple.com/documentation/accessibility/accessibilitynotification/announcement).
+Se mantiene el foco de la acción manual y se anuncia al terminar o al salir de la hoja.
+Cada pausa tiene identidad propia, incluso si el reintento falla en el mismo ciclo de UI.
+RED por ausencia de `backupPause` en `GetBuildLog/46104BDA-8D8D-4886-9D32-11164CAE8627.txt`.
+GREEN 8/8 en `RunSomeTests/B37CDC54-DD8E-4E56-B6C5-82500180861D.txt`. Véase E5.
+Se reutiliza la evidencia visual de ambos flujos, sin cambios de aspecto ni texto.
+
+Tras E5, diagnóstico limpio de los 13 Swift en Xcode MCP 27.3. iPad mini A17 Pro
+27.2 simulado, compilaciones para pruebas de Develop y Production
+`BuildProject-Log-20261223-204208.txt` y `BuildProject-Log-20261223-204250.txt`.
+Dos avisos de AppIntents por registro. Se interrumpió la primera regresión al superar
+el minuto un caso de SalesHistoryConcurrencyTests, sin completar la suite
+`RunAllTests/5DB1E241-D989-4548-8F9E-44585F3E7241.txt`. No se cambió Histórico ni el
+plazo. No se reprodujo al repetir el grupo con copias automáticas y liberación de
+SwiftData, 37/37 en `RunSomeTests/E28EBA48-78CC-4573-9691-7E4C84992F98.txt`.
+Vigilar la intermitencia en el candidato. Suite Develop **3341/3341** sin omisiones,
+`RunAllTests/9E1E259B-210F-468E-95A3-AF4EE1DC2995.txt`.
+
+POST incremental técnico y accesible favorables para demo local parcial, sin nuevos
+hallazgos. Corregidos el estilo señalado y la omisión estática de 4.1.3. Comprobar
+la escucha y el retorno del foco en PLU-25. Dos revisores independientes de solo lectura.
+Huella idéntica antes y después en 1279 rutas,
+`263efb29ead997bae1bb42bada24e3eeb28fee39e3c972e4b73ded377cf45b64`.
+Este registro posterior es solo documental. Xcode adicional N/A, sin cambios de código
+ni configuración tras la revisión. Sin publicación ni cambio de estado.
+
 ## 2026-12-23 · Preparación de la PR en borrador de 20.1–20.7
 
 Jesús autoriza crear rama, agrupar commits, hacer push y abrir la PR en borrador.

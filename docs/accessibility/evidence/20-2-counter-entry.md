@@ -74,6 +74,29 @@ y el regreso a la barra se documentan en [R3 y R4](20-7-copias.md). Aunque se so
 de teclado y accesibilidad en Copias tras cerrar, la jerarquía marca Cerrar sesión. Mantener
 2.4.3 pendiente y 2.5.8 limitado en PLU-25, equipo iOS, antes del candidato real.
 
+## 20.7 · Entrada y aviso de pausa del 23 de diciembre
+
+Xcode MCP 27.3. Previews del iPad A16 simulado con 27.2. `shell0` sin acceso de demo y
+`shell3` con aviso de pausa. Sufijos -0 Large ES claro vertical, -1 XXX Large EN claro
+horizontal, -2 AX 5 ES oscuro vertical. `shell2-0` invierte la disposición sin aviso.
+En horizontal aparece la barra lateral y en AX 5 vertical se mantiene el desbordamiento de
+pestañas. Revisar copias automáticas conserva el título completo en las tres muestras y
+en dos líneas en `shell3-2compact`, iPhone 17e 27.2 simulado. En esta última queda poco
+espacio para la lista. Verificar el desplazamiento del último producto y el foco en D.
+Contraste puntual del texto en los tres originales del iPad, con el método de la
+[matriz de Copias](20-7-copias.md), 20,36:1, 20,61:1 y 21:1 respectivamente.
+
+En R7 del mismo registro, la barra del mini simulado muestra Copias de seguridad
+(45,5 × 36 pt) antes de Cerrar sesión (44,5 × 36 pt). El árbol no indica el foco final.
+Pendientes la superficie efectiva de ambas acciones, el anuncio al pausar y el retorno
+con teclado y VoiceOver. Mantener 2.5.8 Limitado y 2.4.3 Pendiente en
+[PLU-25](https://linear.app/plusprojects/issue/PLU-25), equipo iOS, al estabilizar la ruta
+y antes del primer candidato de uso real.
+
+El aviso de pausa se difiere mientras la operación manual ocupa el panel.
+[Corrección y prueba de intención E5](20-7-copias.md). Las vistas conservan el diseño y los
+textos de las capturas anteriores. Sigue pendiente escuchar la salida con ayudas en D.
+
 ## Capturas locales de la sesión
 
 Nombres de los artefactos temporales en `ActionArtifacts/default/RenderPreview`. No son evidencia de uso físico.

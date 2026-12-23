@@ -5,6 +5,34 @@ de las dos ventas con ambos PDF locales y el acuse de subida de la factura todav
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. Hay un traslado de archivos para consulta en la demo.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
 
+## Dos copias automáticas en otro iPad simulado
+
+El 23 de diciembre de 2026 se activó la comprobación en el mostrador de prueba de un iPad
+A16 simulado. Se usaron dos carpetas locales independientes. La primera verificación fue a
+las 20:05:09. Tras registrar una entrada se verificó otra pareja a las 20:05:40, con el panel
+cerrado. Se detuvo el ciclo. Para simular un transporte externo se copiaron por separado los
+archivos a dos carpetas privadas temporales del Mac y de ahí al almacenamiento local de un
+iPad mini A17 Pro simulado. Ambos simuladores usaban 27.2. El traslado fue manual.
+
+En el mini se abrieron los archivos con el selector de la app sin crear un punto local.
+Se cotejaron la hora y la referencia de ambas versiones con el origen.
+[Secuencia en pantalla R6 y R7](../accessibility/evidence/20-7-copias.md).
+
+| Vista | Champú | Mascarilla | Movimientos |
+|---|---|---|---|
+| Destino antes de abrir | 8 | 2 | Sin consultar |
+| Copia reciente | 9 | 2 | 3 |
+| Copia anterior | 8 | 2 | 2 |
+| Destino tras salir | 8 | 2 | Sin consultar |
+
+La versión antigua también se puede abrir. La fecha y la referencia permiten cotejar los
+datos con el origen, sin demostrar que no haya otra copia posterior. Se comprobó igualdad
+de los archivos en las tres ubicaciones y se retiraron las seis carpetas de ensayo con sus
+doce archivos. Ninguna prueba acredita la sincronización de un proveedor, la recuperación
+ante pérdida del titular, el funcionamiento en segundo plano ni el reemplazo del almacén.
+Las pruebas de Swift Testing para las dos interrupciones de facturación verifican aparte
+el contenido completo recuperado, incluidos los documentos, sin usar datos de clientes.
+
 ## Tres pruebas con objetivos distintos
 
 - **Desde Inventario, 20.7.** Ejecutar Debug-Develop con `--franalonso-demo-counter`, iniciar sesión
@@ -118,7 +146,7 @@ El selector nativo y el traspaso entre simuladores se comprueban por separado.
 Las medidas entre modelos son anteriores a la corrección que renueva la llave en cada
 exportación. Se conserva el formato y se repite el ensayo permanente con la nueva emisión.
 
-### Próximo ensayo fuera del dispositivo · Pendiente
+### Próximo ensayo con proveedor externo e iPad físico · Pendiente
 
 Usar solo la demo y un destino de prueba acordado. Seguir la
 [guía para Fran](20-7-guia-fran.md#ensaya-el-traslado-a-otro-ipad-con-jesús). En esta variante,
@@ -127,7 +155,7 @@ las horas de ambas capturas y sus saldos. Conservar ambas parejas y el origen.
 
 | Comprobación | Resultado que se debe observar |
 |---|---|
-| Guardar con el proveedor sin conexión | Si el proveedor admite escrituras locales, mantener la copia sin verificar hasta confirmar su lectura desde el otro iPad. |
+| Guardar con el proveedor sin conexión | Si el proveedor admite escrituras locales, distinguir la verificación de lectura local del acceso externo pendiente hasta leer desde el otro iPad. |
 | Desconectar el primer iPad después de sincronizar | Desde una instalación limpia, localizar la copia fuera del iPad y la llave en la ubicación independiente. Si hace falta el dispositivo de origen, el ensayo falla. |
 | Abrir sin llave, con la de otro intento y luego con la correcta | Solo el último intento muestra la fecha prevista y 9 y 2 unidades. El inventario del segundo iPad conserva 8 y 2. |
 | Comprobar una pareja anterior válida | La consulta puede abrirla. Detectar la fecha y el saldo anteriores con el control independiente. Detenerse ante cualquier duda sobre la vigencia. |
@@ -138,8 +166,8 @@ sigue dejando pendiente recuperar la operación del negocio y verificar los docu
 
 ### Límites antes de una restauración real
 
-- El traslado de archivos en frío sigue separado del mostrador. No hay calendario
-  de copias ni restauración de datos del salón. El ensayo limita el origen a 8 MiB y el archivo
+- El traslado de archivos en frío sigue separado del mostrador. El ciclo de 30 segundos
+  solo existe en el ensayo. No hay calendario ni restauración de datos del salón. El ensayo limita el origen a 8 MiB y el archivo
   cifrado en memoria a 12 MiB. No se ha determinado la capacidad para una jornada real acumulada.
 - La última copia aceptable se identifica desde fuera del archivo. Cambiar solo el punto invalida
   la apertura. Presentar juntos una referencia antigua y su copia anterior aún funcionaría. Hace

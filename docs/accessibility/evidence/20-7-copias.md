@@ -136,6 +136,74 @@ Los botones principales miden 548 × 60 pt. Volver al mostrador figura con foco 
 36 × 36 pt. Pendientes el área táctil efectiva y el foco de VoiceOver. Retirados la pareja
 y los dos directorios de prueba. Se conservan las capturas locales `referencia` y `consulta`.
 
+**E4.** 23 de diciembre de 2026. [Propuesta](../../progress/20-7-automaticas-propuesta.md)
+y [pruebas](../../../FranAlonsoTests/CounterAutomaticBackupTests.swift). La ventana activa
+solo programa comprobaciones con consentimiento y dos destinos. Pausa al salir del primer
+plano. Detener, reintentar o salir de la cuenta sin esperar al temporizador. Error recuperable
+por texto y acción. Se anuncia la pausa fuera del panel y el paso solicita foco dentro de él.
+La revisión de otra sesión permite cotejar referencia y hora sin teclear la referencia.
+Sin límites de tiempo para completar la selección. Los criterios 2.2.1 y 2.2.2 deben considerar
+también el ciclo de actualización, que se puede detener sin perder la última pareja.
+
+**R6.** Xcode MCP 27.3, Fran Auto Source, iPad A16 27.2 simulado, castellano vertical.
+Apertura `20_03_46_760`, carpetas `20_03_50_148` y `20_04_32_954`. En la primera
+verificación `20_05_09_908` la referencia tiene un contraste de 17,82:1 y la acción
+Detener de 18,56:1. En el aviso sobre la llave, 19,02:1. Muestreo P3 de PNG original.
+Volver al mostrador pasa de la cruz de 36 × 36 en R5 a un botón de texto de 548 × 60 pt
+en esta muestra, 20,99:1. Funciona en `20_05_19_562`, con Focused en Cerrar sesión.
+Entrada +1 en `20_05_37_916`, saldos 9 y 2 en `20_05_42_593`. Se reabre el panel en
+`20_06_16_341`. Se ve la nueva referencia de las 20:05:40 tras la primera de las 20:05:09.
+Desplazar en `20_06_20_924` muestra Detener completo y separado del cierre. Se detiene en
+`20_06_25_865`. Después del ensayo se adelantó Detener por encima de las explicaciones
+y se situó la acción de Copias antes que Cerrar sesión en la barra del perfil de prueba.
+
+**R7.** Fran Auto Receive, iPad mini A17 Pro 27.2 simulado, vertical 744 × 1133 pt, ES.
+Se usa una instalación sin punto manual. La herramienta Copias figura primero en la barra
+en `20_10_13_541`. Restaurar desde archivos mide 548 × 60 pt en `20_10_17_791`.
+Tras el [traslado de dos parejas](../../progress/20-6-ensayo-recuperacion.md), se elige
+la copia reciente y su llave. La referencia y hora coinciden con R6 en `20_11_26_469`.
+Tras desplazar en `20_11_35_432`, saldos 9 y 2 y tres movimientos. Volver a Copias en
+`20_11_39_476`. Mismo recorrido para la anterior en `20_12_07_954`, `20_12_34_399` y
+`20_12_40_503`, con saldos 8 y 2 y dos movimientos. Los dos botones de vuelta miden
+548 × 60 pt cada uno a distintas alturas. Se recupera el mostrador con 8 y 2 en
+`20_12_45_284` y `20_12_49_805`. No aparece Focused en el árbol final. Comprobar
+retorno y locución con ayudas. El selector recuerda la última carpeta. Es necesario
+navegar a la otra en cada paso. No se acreditan tiempos ni manejo autónomo de Fran.
+
+**P5.** 23 de diciembre, Xcode MCP 27.3. iPad A16 27.2 simulado con variantes -0
+Large ES claro vertical, -1 XXX Large EN claro horizontal y -2 AX 5 ES oscuro vertical.
+Se revisan `a0` inicio, `a10` consulta externa, `a11` y `a12` carpetas, `a13` activación,
+`a14` pausa y `a15` solapamiento. El cierre queda separado al pie y las etiquetas visibles
+se ajustan. En horizontal hay que desplazar para completar la consulta. En AX 5 vertical
+se ve el aviso de la llave y la activación completa. Hace falta desplazar para Cancelar,
+ver los saldos, detener en el resumen y reintentar en pausa. En `a12-2compact`, iPhone
+17e 27.2, el cierre ocupa dos líneas y hay que desplazar ya para terminar de leer el aviso.
+Comprobar el alcance de la última acción con cada ayuda en D.
+
+Muestreo puntual según P. Texto del aviso de la llave en `a12` de 19,90:1, 19,78:1 y
+21:1. En `a12-0contrast` y `a12-2contrast` con contraste aumentado, Large ES sobre
+claro y oscuro, 21:1. Se descartó la primera captura clara porque mostraba el resumen.
+Detener en `a13-0` de 20,62:1 y error en `a14-2` de 21:1. Referencia en `a10-0` de
+19,66:1 y en las dos consultas de R7 tras desplazar de 17,56:1 y 17,81:1.
+[Acceso al panel desde el aviso de pausa](20-2-counter-entry.md).
+
+El resumen manual `a1` y la selección de llave `a8` se repitieron en iPad mini A17 Pro
+27.2 simulado con las tres variantes de P5 tras agotar el tiempo en A16 y Air al pedir
+el resumen. En AX 5 se ven la referencia y ambas acciones del selector de llave completas
+por encima del cierre. Para revisar el resumen y acceder a las acciones manuales se
+requiere desplazar en AX 5 y en XXX Large horizontal.
+
+**E5.** El POST detectó una omisión en 4.1.3. Si la comprobación fallaba durante
+una transferencia o confirmación, ni la barra ni la hoja anunciaban la pausa al regresar.
+Se aplaza el aviso por identificador de pausa hasta el fin de la operación manual o el cierre
+de la hoja. Si se está creando o restaurando una copia manual, su resultado conserva
+la solicitud de foco. Se evita repetir el anuncio al reabrir. Una pausa inmediatamente
+visible en la hoja sigue solicitando foco en el encabezado. La prueba
+`pauseAnnouncementWaitsForManualWorkAndIsNotRepeated` verifica las intenciones,
+sin acreditar el orden ni la audición. Reutilizar P5 y R7 para el diseño, que no cambió.
+En D comprobar especialmente la vuelta del selector, cancelar y confirmar, reintentar
+y cerrar directamente, incluida la locución del resultado manual sin interrupción.
+
 **D.** [PLU-25](https://linear.app/plusprojects/issue/PLU-25), equipo iOS. Tras estabilizar la ruta
 y antes del primer candidato de uso real, repetir en iPad con Inspector, VoiceOver, Control por voz,
 Control por botón, teclado completo, puntero, multitarea y preferencias de pantalla. Probar estados
@@ -145,58 +213,58 @@ Probar asimismo el selector nativo al guardar, cancelar, abrir y denegar permiso
 
 | ID | Aplicabilidad | Justificación | Resultado | Método y artefacto | Dispositivo/iOS/configuración/fecha | Hallazgo y disposición | Revisor |
 |---|---|---|---|---|---|---|---|
-| 1.1.1 | Aplicable | Botones de disco y cierre con texto localizado. Indicador redundante oculto. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
+| 1.1.1 | Aplicable | Botones de disco y cierre con texto localizado. Indicador redundante oculto. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 1.2.1 | N/A | Sin audio o vídeo grabado. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
 | 1.2.2 | N/A | Sin vídeo pregrabado. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
 | 1.2.3 | N/A | Sin vídeo con información visual. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
 | 1.2.4 | N/A | Sin emisiones en directo. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
 | 1.2.5 | N/A | Sin vídeo pregrabado. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
-| 1.3.1 | Aplicable | Encabezados y parejas etiqueta-valor agrupadas. Revisar árbol y rotor. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 1.3.2 | Aplicable | Verificar orden de aviso, estado, hora, resumen, existencias y acciones. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 1.3.3 | Aplicable | Instrucciones y confirmación sin depender de posición, forma o color. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 1.3.4 | Aplicable | Previews vertical y horizontal. Probar giro con confirmación y vista dividida. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
+| 1.3.1 | Aplicable | Encabezados y parejas etiqueta-valor agrupadas. Revisar árbol y rotor. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 1.3.2 | Aplicable | Verificar orden de aviso, estado, hora, resumen, existencias y acciones. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 1.3.3 | Aplicable | Instrucciones y confirmación sin depender de posición, forma o color. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 1.3.4 | Aplicable | Previews vertical y horizontal. Probar giro con confirmación y vista dividida. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 1.3.5 | N/A | El panel no solicita datos. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
-| 1.4.1 | Aplicable | Error, estado y sustitución expresados por texto. Probar sin color. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
+| 1.4.1 | Aplicable | Error, estado y sustitución expresados por texto. Probar sin color. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 1.4.2 | N/A | Sin reproducción automática de audio. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
 | 1.4.3 | Aplicable | Diálogo retirado tras contraste insuficiente. | Falla inicial, corrección parcial verificada | P2, R2, P3, P4 y R5 | E, E3 | Repetir en D con barra y cristal | Equipo iOS |
-| 1.4.4 | Aplicable | Comprobar hora, nombres largos y cantidades en AX 5 al desplazar. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
+| 1.4.4 | Aplicable | Comprobar hora, nombres largos y cantidades en AX 5 al desplazar. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 1.4.5 | N/A | Sin imágenes que sustituyan texto. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
-| 1.4.10 | Aplicable | Verificar desplazamiento vertical completo en ancho compacto y multitarea. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 1.4.11 | Aplicable | Revisar bordes, foco, icono de disco y cruz sobre sus fondos reales. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
+| 1.4.10 | Aplicable | Verificar desplazamiento vertical completo en ancho compacto y multitarea. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 1.4.11 | Aplicable | Revisar bordes, foco, icono de disco y cruz sobre sus fondos reales. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 1.4.12 | N/A | SwiftUI nativo sin marcado de espaciado modificable. Texto ampliado en 1.4.4. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
-| 1.4.13 | Condicional | Revisar información emergente sobre las herramientas. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 2.1.1 | Aplicable | Probar entrada desde barra, desplazamiento y todas las acciones por teclado. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 2.1.2 | Aplicable | Salir de la confirmación y del panel y recuperar el foco en Inventario. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
+| 1.4.13 | Condicional | Revisar información emergente sobre las herramientas. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 2.1.1 | Aplicable | Probar entrada desde barra, desplazamiento y todas las acciones por teclado. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 2.1.2 | Aplicable | Salir de la confirmación y del panel y recuperar el foco en Inventario. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 2.1.4 | N/A | Sin atajos propios de una letra. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
-| 2.2.1 | N/A | Sin límite por tiempo. El punto depende de la ventana y sesión de la app. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
-| 2.2.2 | Condicional | Indicador transitorio de trabajo. Verificar Reducir movimiento. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 2.3.1 | Aplicable | Sin destellos propios. Revisar transiciones del panel y confirmación. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 2.4.1 | Condicional | Probar rotor entre resultado y existencias con muchos productos. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 2.4.2 | Aplicable | Título del panel coincide con la herramienta de Inventario. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 2.4.3 | Aplicable | Verificar entrada y salida de Archivos, error, cancelación y retorno al botón correcto. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
+| 2.2.1 | N/A | No se exige responder en un plazo. El intervalo de comprobación no limita las acciones. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
+| 2.2.2 | Aplicable | La comprobación periódica se puede detener en R6. Revisar movimiento y anuncios al actualizar. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 2.3.1 | Aplicable | Sin destellos propios. Revisar transiciones del panel y confirmación. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 2.4.1 | Condicional | Probar rotor entre resultado y existencias con muchos productos. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 2.4.2 | Aplicable | Título del panel coincide con la herramienta de Inventario. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 2.4.3 | Aplicable | Verificar entrada y salida de Archivos, error, cancelación y retorno al botón correcto. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 2.4.4 | Aplicable | Distinguir consulta local, guardado externo, importación y los botones Volver por su nombre y contexto. | Pendiente | E, R y revisión manual | E | Validar en D | Equipo iOS |
 | 2.4.5 | Condicional | Comprobar navegación y búsqueda del selector de archivos en carpetas extensas. | Pendiente | E3, R3 | E3 | Validar en D | Equipo iOS |
-| 2.4.6 | Aplicable | Comprobar encabezados y diferencias entre volver a la copia y al mostrador. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 2.4.7 | Aplicable | Revisar foco de teclado en barra, acciones y confirmación. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 2.4.11 | Aplicable | Resultado desplazado al inicio. Verificar foco bajo las barras y al confirmar. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 2.5.1 | Aplicable | Acciones de un toque y botón para cerrar sin gesto. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 2.5.2 | Aplicable | Verificar cancelación al soltar fuera, incluida la confirmación. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 2.5.3 | Aplicable | Probar nombres de botones en ES y EN con Control por voz. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
+| 2.4.6 | Aplicable | Comprobar encabezados y diferencias entre volver a la copia y al mostrador. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 2.4.7 | Aplicable | Revisar foco de teclado en barra, acciones y confirmación. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 2.4.11 | Aplicable | Resultado desplazado al inicio. Verificar foco bajo las barras y al confirmar. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 2.5.1 | Aplicable | Acciones de un toque y botón para cerrar sin gesto. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 2.5.2 | Aplicable | Verificar cancelación al soltar fuera, incluida la confirmación. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 2.5.3 | Aplicable | Probar nombres de botones en ES y EN con Control por voz. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 2.5.4 | N/A | Sin activación por movimiento del dispositivo. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
 | 2.5.7 | N/A | Sin acciones que exijan arrastrar. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
-| 2.5.8 | Aplicable | Medidas R a R5. Cierre de 36 × 36 pt en el árbol. Verificar área efectiva en ambas orientaciones. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 3.1.1 | Aplicable | Catálogo ES/EN. Revisar pronunciación de la hora y de cantidades. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 3.1.2 | Condicional | Nombres del inventario conservados. Probar marcas en otro idioma. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 3.2.1 | Aplicable | El enfoque no crea, restaura ni confirma por sí solo. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 3.2.2 | Aplicable | Acciones explícitas. Revisar desplazamiento al cambiar el estado. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 3.2.3 | Aplicable | Acceso en Inventario y cierre estable. Comprobar desbordamiento de barra. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 3.2.4 | Aplicable | La confirmación reutiliza el nombre de la acción de actualizar. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
+| 2.5.8 | Aplicable | Cierre de 548 × 60 pt en R6 y R7. Acceso de 45,5 × 36 pt en barra. Verificar área efectiva en ambas orientaciones. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 3.1.1 | Aplicable | Catálogo ES/EN. Revisar pronunciación de la hora y de cantidades. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 3.1.2 | Condicional | Nombres del inventario conservados. Probar marcas en otro idioma. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 3.2.1 | Aplicable | El enfoque no crea, restaura ni confirma por sí solo. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 3.2.2 | Aplicable | Acciones explícitas. Revisar desplazamiento al cambiar el estado. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 3.2.3 | Aplicable | Acceso en Inventario y cierre estable. Comprobar desbordamiento de barra. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 3.2.4 | Aplicable | La confirmación reutiliza el nombre de la acción de actualizar. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 3.2.6 | N/A | Sin mecanismo de ayuda recurrente en el panel. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
-| 3.3.1 | Aplicable | Diferencia fallo al crear, guardar, abrir, usar la misma carpeta y sesión caducada. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 3.3.2 | Aplicable | Aviso sobre alcance temporal y consulta separada. Referencia común visible antes de elegir llave. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 3.3.3 | Aplicable | Revisar reintento con carpeta distinta, par correcto y espacio disponible. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 3.3.4 | Aplicable | Confirmación al sustituir, sin sobrescribir ficheros. Revisar aviso del secreto antes de guardar. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
+| 3.3.1 | Aplicable | Diferencia fallo al crear, guardar, abrir, usar la misma carpeta y sesión caducada. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 3.3.2 | Aplicable | Aviso sobre alcance temporal y consulta separada. Referencia común visible antes de elegir llave. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 3.3.3 | Aplicable | Revisar reintento con carpeta distinta, par correcto y espacio disponible. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 3.3.4 | Aplicable | Confirmación al sustituir, sin sobrescribir ficheros. Revisar aviso del secreto antes de guardar. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 3.3.7 | Aplicable | Repetir selección de llave tras fallo conserva la copia elegida. | Pendiente | E3, R3 | E3 | Validar en D | Equipo iOS |
-| 3.3.8 | Aplicable | Llave en archivo, sin transcribir la referencia. Probar autenticación del proveedor y de la app. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 4.1.2 | Aplicable | Revisar nombres, rol y valor en la barra, la confirmación y los recuentos. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
-| 4.1.3 | Aplicable | Escuchar inicio y resultado sin solapamiento, también en reintentos rápidos. | Pendiente | E, T, P, R y E3–R5 | E, E3 | Validar en D | Equipo iOS |
+| 3.3.8 | Aplicable | Llave en archivo, sin transcribir la referencia. Probar autenticación del proveedor y de la app. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 4.1.2 | Aplicable | Revisar nombres, rol y valor en la barra, la confirmación y los recuentos. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 4.1.3 | Aplicable | E5. Escuchar pausa diferida y resultado sin solapamiento, también en reintentos rápidos. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
