@@ -118,15 +118,22 @@ ensayo se guarda sin cifrar. No utilices datos del salón ni envíes la llave po
 1. En **Inventario → Copias de seguridad**, pulsa **Configurar copias automáticas**.
    Elige la carpeta de copias. Después elige otra para las llaves. Una no puede estar
    dentro de la otra. Seleccionar la segunda activa la primera copia.
-2. Espera a **Copias automáticas activadas**. Anota la hora y la referencia de ocho
-   caracteres que aparecen bajo **Última copia automática verificada en este iPad**. La referencia
-   te ayuda a localizar los dos archivos. No es una contraseña.
+2. Espera a **Copias automáticas activadas**. Anota la **Creación de la última copia
+   verificada** y la referencia de ocho caracteres. Te ayuda a localizar los dos archivos.
+   No es una contraseña.
 3. Pulsa **Volver al mostrador**. Con la demo recién abierta y 8 champús, registra una
-   entrada de 1. Deja la ventana activa durante algo más de 30 segundos y vuelve a Copias.
-   Debe aparecer otra referencia. La copia manual de esta ventana sigue siendo independiente.
+   entrada de 1. Vuelve a Copias y toca **Comprobar cambios ahora**. Deja la ventana
+   activa hasta que termine. Debe aparecer otra referencia. Anótala junto con la fecha
+   de creación. Si repites la comprobación sin cambios al cabo de unos segundos, avanza
+   la hora de **Última comprobación correcta en este iPad** y se conserva la referencia.
+   También se comprueba cada 30 segundos con la ventana activa. Crear copia es una
+   acción manual independiente.
 4. Si aparece **Revisar copias automáticas**, comprueba el espacio, las carpetas y los
    permisos antes de reintentar. No borres la última pareja comprobada. Si has movido o
    perdido un archivo, detén la automatización y vuelve a configurarla con carpetas nuevas.
+   Si iCloud no confirma la versión, conserva los originales. Revisa con Jesús si
+   Archivos muestra una descarga pendiente o un conflicto. No elijas qué versión
+   borrar. La hora que ves durante una pausa corresponde al último intento correcto.
 5. Pulsa **Detener copias automáticas**. Los archivos ya creados se conservan. Cerrar la
    ventana o salir de la cuenta también detiene el ensayo. La app no guarda las carpetas
    para el siguiente inicio. Cuando la ventana está inactiva se interrumpen las comprobaciones.
@@ -161,9 +168,13 @@ cifrado aunque no hayas cambiado las existencias. La llave se comprueba por sepa
    sin abrir ningún archivo. Si Archivos abre de nuevo la carpeta de llaves, vuelve atrás y
    elige la de copias. Puedes corregir la carpeta sin volver a elegir la llave. Si has
    elegido otra llave, cancela y empieza de nuevo.
-4. Comprueba la referencia, la fecha, los movimientos y los saldos con tus anotaciones.
+4. Si aparece un aviso de versión local de iCloud, comprueba el estado en Archivos.
+   Una vez terminada la descarga, repite el paso que falló. Si fue la carpeta, puedes
+   volver a elegirla sin buscar otra vez la llave. Ante un conflicto, detente y avisa
+   a Jesús. No sustituyas los originales.
+5. Comprueba la referencia, la **fecha de creación**, los movimientos y los saldos con tus anotaciones.
    También se puede abrir una versión antigua. Si falta la esperada, conserva los originales.
-5. Pulsa **Volver al mostrador** y comprueba que las existencias del destino siguen igual.
+6. Pulsa **Volver al mostrador** y comprueba que las existencias del destino siguen igual.
    Si el archivo cambió de nombre o se creó con una demo antigua, usa **Restaurar desde
    archivos** y elige los dos archivos como en el ensayo anterior.
 

@@ -1,5 +1,84 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-23 · 20.7 · Comprobación inmediata en el borrador
+
+Actualización autorizada de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)
+sobre `1a708dc` en cuatro bloques. Comprobación inmediata y estabilidad de la copia
+en `851dcc4`, control de la versión local de iCloud en `4edcde6`, controles accesibles
+y mensajes ES/EN en `32e3fcf`. El último bloque reúne la guía y las evidencias.
+PLU-112 y PLU-25 siguen en curso. La 20.7 y la fase 20 permanecen abiertas.
+
+Se reprodujo la huella de las 1283 rutas del POST incremental al descontar dos
+actualizaciones documentales posteriores. Se conservan las pruebas locales de Xcode
+registradas abajo, incluidas las 3352 pruebas de regresión y las 99 repetidas tras
+el ajuste de formato. Quedan fuera del envío los tres cambios locales de nombre de
+la app y de lanzamiento de la demo que intervinieron en esa validación. En cada
+bloque se comprueban por separado la gobernanza, la localización y el diff.
+Xcode N/A para el registro documental y CHANGELOG. Sin distribución ni activación real.
+
+## 2026-12-23 · 20.7 local · Comprobación inmediata y versión local de iCloud
+
+[PLU-112](https://linear.app/plusprojects/issue/PLU-112) y
+[PLU-25](https://linear.app/plusprojects/issue/PLU-25) en curso.
+[Propuesta](20-7-comprobacion-inmediata-propuesta.md), [ensayo](20-6-ensayo-recuperacion.md),
+[guía](20-7-guia-fran.md) y [accesibilidad](../accessibility/evidence/20-7-copias.md).
+Rama de la PR 63, sobre `1a708dc`. Se conservan los tres cambios locales del proyecto,
+esquema e InfoPlist. La validación incorpora esa configuración. Sin publicación ni activación real.
+
+- PRE técnico independiente favorable, 1282 rutas idénticas antes y después,
+  `85312c30b162585b49eecfc40580ebdb65e4aa76253c0dffac03cd383230decd`.
+- En Debug-Develop, Comprobar cambios ahora despierta la tarea de escena sobre los
+  dos destinos elegidos. Sin solapar escrituras ni duplicar archivos sin cambios.
+  Se coteja de nuevo el origen después de abrir la pareja recién escrita. Si ha
+  cambiado se pausa el ciclo y no se actualiza la verificación. Puede quedar una
+  pareja sin confirmar. No se borra ni se selecciona automáticamente. Al reintentar
+  se vuelve a leer el origen. Hora de creación y última comprobación local separadas.
+- Lectura coordinada de la copia y la llave en la verificación y en ambas vías de
+  consulta. Antes y después de leer los bytes se comprueba la descarga. Si se identifica
+  un archivo de iCloud se exige el estado actual conocido por ese dispositivo y que no
+  haya conflicto. Un indicio de error, descarga en curso o versión antigua impide continuar.
+  La ausencia de señales en otros proveedores no acredita su estado remoto.
+- Swift Testing con Xcode MCP 27.3. RED por falta de `checkNow` y de las señales de descarga en
+  `GetBuildLog/A1AE4B52-47CB-4BCB-B069-D4B32BD349BE.txt`. Se sustituyó una variable
+  capturada por la sesión de prueba real al comprobar la revocación. GREEN 19/19 en
+  `RunSomeTests/FCF0A80F-A63B-46EF-9F20-B414E7DF1655.txt`. La prueba temporal adicional
+  entre iPad Air M4 e iPad mini A17 Pro simulados pasó 1/1 en cada extremo. Se restauró
+  la fuente de tests por huella y se retiraron los archivos sintéticos.
+- E8 y P8, 22 muestras vigentes. En R10, iPad A16 simulado, se comprobó sin cambios
+  a los seis segundos y se conservó la misma pareja. Se corrigieron la posición del aviso con AX 5
+  y la presentación inicial de la comprobación en curso. El equipo iOS retomará
+  Inspector, ayudas, foco y contraste pendientes en PLU-25 al estabilizar la ruta,
+  antes del primer candidato de uso real.
+- 20.7 y la fase siguen abiertas. La automatización requiere una ventana activa,
+  la llave sintética se guarda en claro y la reconstrucción es de consulta. No se ha
+  usado iCloud real. Pendientes proveedor, custodia, conservación, titular verificado,
+  versión de confianza y reanudación operativa con el origen desconectado en dos iPad físicos.
+
+Xcode MCP 27.3, mini A17 Pro 27.2 simulado, Swift 6 estricto. Diagnósticos limpios
+en los diez Swift tras repetir la consulta de CounterTransferFiles. Compilación para
+pruebas correcta en Develop `BuildProject-Log-20261223-223953.txt` y Production
+`BuildProject-Log-20261223-224052.txt`. Dos avisos del extractor de metadatos de
+AppIntents por registro. Selección de 99/99 en `RunSomeTests/0CD61C4B-6D66-473B-8EFB-CF81FDDB336A.txt`.
+Regresión completa Develop **3352/3352** sin omisiones en
+`RunAllTests/E1AB298C-51BA-492E-BA30-BB867ADB50FB.txt`.
+Gobernanza, 908 textos ES/EN, claves únicas, enlaces y espacios correctos.
+Cuatro candidatos multilínea de estilo, tres históricos y la firma de comprobación
+con reloj inyectado de tipo función.
+
+POST técnico y de accesibilidad favorables para el avance parcial de la demo.
+Huella idéntica en las 1283 rutas antes y después,
+`41edc16b333773fe7a8b7ba6a81affc7093d0b64fa8e7360739fc901723de390`.
+Corregido un P3 de formato del condicional de descarga en CounterBackupScreen.
+La comprobación inversa en memoria reproduce la huella del archivo previo al
+cambiar solo espacios y saltos de línea. Se conservan la regresión y las vistas
+por identidad de comportamiento y presentación. POST técnico incremental favorable
+con huella de las 1283 rutas idéntica antes y después,
+`4df50ffa53515fbf90193febb03911dd492a97ac3a705ff9416446f9252a905b`.
+Diagnóstico final del archivo limpio y selección repetida en Develop, 99/99 en
+`RunSomeTests/6C26FEB1-A929-4A9C-9BD4-2B3FFF9E0381.txt`. Cerrada la sesión de
+interacción y el espacio temporal de Xcode MCP. El destino original del servicio
+no figuraba entre los disponibles al cerrar. Solo se ejecutó en simuladores.
+
 ## 2026-12-23 · 20.7 · Subida y recuperación por llave en el borrador
 
 Actualización autorizada de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)

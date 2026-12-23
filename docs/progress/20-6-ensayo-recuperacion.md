@@ -5,6 +5,31 @@ de las dos ventas con ambos PDF locales y el acuse de subida de la factura todav
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. Hay un traslado de archivos para consulta en la demo.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
 
+## Dos versiones con comprobación inmediata y reintento en el receptor
+
+El 23 de diciembre de 2026 se activó la tarea de comprobación de la demo en el
+iPad Air de 13 pulgadas M4 simulado, 27.2. Después de la primera escritura se añadió
+una unidad de ejemplo y se solicitó la comprobación inmediata. La segunda ejecución
+del monitor produjo una referencia distinta. Se conservaron dos archivos cifrados
+y dos llaves sintéticas en directorios privados separados del Mac. Se detuvo el ciclo
+y terminó la prueba de origen antes de iniciar la de destino.
+
+El iPad mini A17 Pro simulado, 27.2, consultó ambas versiones directamente desde el
+Mac con una sesión de prueba nueva. Para cada referencia se inyectó primero el estado
+de descarga antigua en la lectura de la copia. La app impidió la consulta y, al quitar
+esa señal, aceptó la misma carpeta sin pedir de nuevo la llave. La lectura normal
+desde la composición de la demo coincidió en ambas versiones. Primero 8 y 2 unidades,
+después 9 y 2. El receptor conservó 8 unidades del producto ajustado.
+
+Xcode MCP 27.3. Origen 1/1 en `RunSomeTests/77535E8C-B8E9-43D9-B0FA-62B8AE13A08D.txt`.
+Destino 1/1 en `RunSomeTests/125143FC-98FF-4B6B-B4A5-D59821E84154.txt`. Se retiraron
+las dos parejas, el índice efímero de referencias y la prueba con las rutas del Mac.
+Los tests permanentes de `CounterAutomaticBackupTests` cubren la orden inmediata y los
+estados de descarga por separado. El ensayo no mide tiempos de iCloud ni acredita
+custodia fuera del Mac. El siguiente paso físico requiere los originales de prueba
+por separado, el primer iPad desconectado y comprobar la fecha de creación y la
+referencia, incluidas las de la versión antigua. No usar información del salón.
+
 ## Copia automática directa al Mac y lectura en otro simulador
 
 El 23 de diciembre de 2026, Xcode MCP 27.3 y Swift Testing. El iPad Air de 13 pulgadas
