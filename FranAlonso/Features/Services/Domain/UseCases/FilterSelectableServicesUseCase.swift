@@ -9,7 +9,12 @@ struct FilterSelectableServicesUseCase {
 
     /// Retains active services of the requested type and matches their names case/diacritic-insensitively.
     /// Product linkage and stock availability are separate acceptance policies, not catalogue filters.
-    func callAsFunction(_ services: [Service], query: String, filter: Filter) -> [Service] {
+    func callAsFunction(
+        _ services: [Service],
+        query: String,
+        filter: Filter,
+        categories: [ServiceID: String] = [:]
+    ) -> [Service] {
         let eligible = services.filter { service in
             guard service.status == .active else { return false }
             switch filter {
@@ -18,6 +23,6 @@ struct FilterSelectableServicesUseCase {
             case .product: return service.type == .product
             }
         }
-        return SearchServicesUseCase()(eligible, query: query)
+        return SearchServicesUseCase()(eligible, query: query, categories: categories)
     }
 }

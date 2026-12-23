@@ -7,16 +7,17 @@ import Testing
 struct PhaseFiveSchemaMigrationPlanTests {
     @Test("The plan starts at the persisted 05.10c baseline")
     func planStartsAtPersistedBaseline() {
-        #expect(PhaseFiveSchemaMigrationPlan.schemas.count == 5)
+        #expect(PhaseFiveSchemaMigrationPlan.schemas.count == 6)
         #expect(PhaseFiveBaselineSchema.versionIdentifier == Schema.Version(1, 0, 0))
         #expect(PhaseFiveBaselineSchema.models.count == 28)
         #expect(ClientDocumentsSchema.models.count == 30)
         #expect(StockMovementsSchema.models.count == 31)
         #expect(StockSyncSchema.models.count == 35)
         #expect(BillingDocumentsSchema.models.count == 36)
-        #expect(PhaseFiveSchemaMigrationPlan.stages.count == 4)
+        #expect(CatalogueCategoriesSchema.models.count == 37)
+        #expect(PhaseFiveSchemaMigrationPlan.stages.count == 5)
         #expect(rawCurrentSchema.version == Schema.Version(1, 0, 0))
-        #expect(Schema.franAlonso.version == Schema.Version(5, 0, 0))
+        #expect(Schema.franAlonso.version == Schema.Version(6, 0, 0))
     }
 
     @Test("A raw 05.10c store adopts the plan with all 28 rows intact")

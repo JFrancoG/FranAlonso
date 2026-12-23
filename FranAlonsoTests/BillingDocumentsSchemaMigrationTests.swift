@@ -7,7 +7,7 @@ import Testing
 @Suite("Billing documents schema migration")
 @MainActor
 struct BillingDocumentsSchemaMigrationTests {
-    @Test(arguments: [1, 2, 3, 4])
+    @Test(arguments: [1, 2, 3, 4, 5])
     func `raw supported store preserves every historical payload across two billing reopens`(
         version: Int
     ) async throws {
@@ -27,21 +27,24 @@ struct BillingDocumentsSchemaMigrationTests {
             request: billingTransactionRequest(index: 1310),
             principalID: "billing-migration-principal"
         )
-        try withPhaseFiveMigrationStore { storeURL in
+        try await withRecoveryStore { storeURL in
             let fixture: PhaseFiveMigrationFixture
             let payloads: [String: ClientDocumentsMigrationPayload]
             let artifacts: BillingMigrationClientArtifacts?
             let ledger: [UUID: BillingMigrationLedgerRow]
             let sync: BillingMigrationStockMetadata?
             let billingBytes: Data
-            weak var releasedContainer: ModelContainer?
+            let originalBillingBytes: Data?
+            let categoryID = UUID()
+            let operationID = UUID()
+            let lifetime = DiskStoreLifetime()
             do {
                 let container = try billingMigrationContainer(
                     schema: billingMigrationRawSchema(version: version),
                     at: storeURL,
                     migrate: false
                 )
-                releasedContainer = container
+                lifetime.container = container
                 let context = ModelContext(container)
                 context.autosaveEnabled = false
                 fixture = try insertPhaseFiveMigrationRows(in: context, clientStatus: .active(consentReference: legacy))
@@ -60,19 +63,26 @@ struct BillingDocumentsSchemaMigrationTests {
                 if version >= 3 {
                     try insertBillingMigrationLedger(in: context, productID: fixture.product.value.id)
                 }
-                if version == 4 {
+                if version >= 4 {
                     try insertBillingMigrationStockMetadata(in: context)
+                }
+                if version == 5 {
+                    let envelope = try BillingDocumentDeliveryModel(delivery)
+                    originalBillingBytes = envelope.payload
+                    context.insert(envelope)
+                } else {
+                    originalBillingBytes = nil
                 }
                 try context.save()
                 payloads = try preservedPayloads(in: context)
                 artifacts = version >= 2 ? try billingMigrationClientArtifacts(in: context) : nil
                 ledger = version >= 3 ? try billingMigrationLedger(in: context) : [:]
-                sync = version == 4 ? try billingMigrationStockMetadata(in: context) : nil
+                sync = version >= 4 ? try billingMigrationStockMetadata(in: context) : nil
             }
-            try #require(releasedContainer == nil)
+            try await lifetime.requireRelease()
             do {
                 let container = try billingMigrationContainer(at: storeURL)
-                releasedContainer = container
+                lifetime.container = container
                 let context = ModelContext(container)
                 context.autosaveEnabled = false
                 try verifyBillingMigrationHistory(
@@ -83,10 +93,25 @@ struct BillingDocumentsSchemaMigrationTests {
                     ledger: ledger,
                     sync: sync
                 )
-                #expect(try context.fetchCount(FetchDescriptor<BillingDocumentDeliveryModel>()) == 0)
-                let model = try BillingDocumentDeliveryModel(delivery)
-                billingBytes = model.payload
-                context.insert(model)
+                let existing = try context.fetch(FetchDescriptor<BillingDocumentDeliveryModel>())
+                if version == 5 {
+                    billingBytes = try #require(originalBillingBytes)
+                    #expect(try #require(existing.first).payload == billingBytes)
+                } else {
+                    #expect(existing.isEmpty)
+                    let envelope = try BillingDocumentDeliveryModel(delivery)
+                    billingBytes = envelope.payload
+                    context.insert(envelope)
+                }
+                #expect(try context.fetchCount(FetchDescriptor<CatalogueCategoryModel>()) == 0)
+                let group = try CatalogueCategory(
+                    id: categoryID,
+                    scope: .products,
+                    name: "Lavado",
+                    members: [fixture.product.value.id.rawValue],
+                    operationID: operationID
+                )
+                context.insert(try CatalogueCategoryModel(group))
                 try context.save()
                 let independent = ModelContext(container)
                 independent.autosaveEnabled = false
@@ -94,10 +119,10 @@ struct BillingDocumentsSchemaMigrationTests {
                 try #require(rows.count == 1)
                 #expect(try #require(rows.first).toDomain() == delivery)
             }
-            try #require(releasedContainer == nil)
+            try await lifetime.requireRelease()
             do {
                 let container = try billingMigrationContainer(at: storeURL)
-                releasedContainer = container
+                lifetime.container = container
                 let context = ModelContext(container)
                 context.autosaveEnabled = false
                 try verifyBillingMigrationHistory(
@@ -108,13 +133,20 @@ struct BillingDocumentsSchemaMigrationTests {
                     ledger: ledger,
                     sync: sync
                 )
+                let groups = try context.fetch(FetchDescriptor<CatalogueCategoryModel>())
+                try #require(groups.count == 1)
+                let group = try #require(groups.first)
+                #expect(group.isPending)
+                #expect(group.id == categoryID)
+                #expect(group.operationID == operationID)
+                #expect(try group.toDomain().members == [fixture.product.value.id.rawValue])
                 let rows = try context.fetch(FetchDescriptor<BillingDocumentDeliveryModel>())
                 try #require(rows.count == 1)
                 let model = try #require(rows.first)
                 #expect(model.payload == billingBytes)
                 #expect(try model.toDomain() == delivery)
             }
-            try #require(releasedContainer == nil)
+            try await lifetime.requireRelease()
         }
     }
 
@@ -131,7 +163,7 @@ struct BillingDocumentsSchemaMigrationTests {
         let storeURL = directory.appending(path: "Migration.store")
         let origin = Schema([ProductModel.self])
         let product = Product(id: ProductID(rawValue: UUID()), name: "Must survive", status: .inactive)
-        weak var releasedContainer: ModelContainer?
+        let lifetime = DiskStoreLifetime()
         // Drain SwiftData bridge temporaries before proving each disk owner has been released.
         try autoreleasepool {
             try writeUnknownBillingMigrationOrigin(
@@ -139,41 +171,27 @@ struct BillingDocumentsSchemaMigrationTests {
                 at: storeURL,
                 product: product
             ) {
-                releasedContainer = $0
+                lifetime.container = $0
             }
         }
-        await allowBillingMigrationOwnerTeardown { releasedContainer == nil }
-        try #require(releasedContainer == nil)
+        try await lifetime.requireRelease()
         #expect(throws: (any Error).self) {
             try autoreleasepool {
                 let container = try billingMigrationContainer(at: storeURL)
-                releasedContainer = container
+                lifetime.container = container
             }
         }
-        await allowBillingMigrationOwnerTeardown { releasedContainer == nil }
-        try #require(releasedContainer == nil)
+        try await lifetime.requireRelease()
         try autoreleasepool {
             let restored = try readUnknownBillingMigrationOrigin(
                 schema: origin,
                 at: storeURL
             ) {
-                releasedContainer = $0
+                lifetime.container = $0
             }
             #expect(restored == product)
         }
-        await allowBillingMigrationOwnerTeardown { releasedContainer == nil }
-        try #require(releasedContainer == nil)
-    }
-}
-
-@MainActor
-private func allowBillingMigrationOwnerTeardown(
-    isReleased: () -> Bool
-) async {
-    // Teardown may be queued internally; the caller still requires actual release before every reopen.
-    for _ in 0..<128 {
-        guard !isReleased() else { return }
-        await Task.yield()
+        try await lifetime.requireRelease()
     }
 }
 
@@ -252,13 +270,14 @@ private func billingMigrationRawSchema(version: Int) -> Schema {
     case 1: models = PhaseFiveBaselineSchema.models
     case 2: models = ClientDocumentsSchema.models
     case 3: models = StockMovementsSchema.models
-    default: models = StockSyncSchema.models
+    case 4: models = StockSyncSchema.models
+    default: models = BillingDocumentsSchema.models
     }
     return Schema(models, version: Schema.Version(version, 0, 0))
 }
 
 private func billingMigrationContainer(
-    schema: Schema = Schema(versionedSchema: BillingDocumentsSchema.self),
+    schema: Schema = Schema(versionedSchema: CatalogueCategoriesSchema.self),
     at storeURL: URL,
     migrate: Bool = true
 ) throws -> ModelContainer {

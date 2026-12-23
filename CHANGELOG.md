@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-23 | ✨ feat(catalog): persist categories and search by group
+
 - 2026-10-04 | 📝 docs(billing): record series adjustment delivery
   Records merged PR62, verified functional PLU-111 completion and safe branch cleanup.
   Preserves exact validated sources, known tooling limits, accessibility debt and separate live gates.
