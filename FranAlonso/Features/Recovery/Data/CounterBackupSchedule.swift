@@ -2,11 +2,11 @@
 import CryptoKit
 import Foundation
 
-/// One foreground window owns the destinations and the identity of its last verified pair.
+/// One foreground window owns the destinations and the identities of verified and pending pairs.
 /// Backup contents, key material and scoped permissions are released after each check.
 @MainActor
 final class CounterBackupSchedule {
-    private struct Verified {
+    private struct WrittenPair {
         let files: CounterTransferFiles
         let digest: SHA256.Digest
         let receipt: CounterBackupReceipt
@@ -17,7 +17,8 @@ final class CounterBackupSchedule {
     private let keys: URL
     private let inspectUpload: @Sendable (URL) -> CounterBackupUpload
     private var folders: CounterTransferFiles.Folders?
-    private var last: Verified?
+    private var last: WrittenPair?
+    private var pending: WrittenPair?
     private var stopped = false
 
     init(
@@ -34,6 +35,8 @@ final class CounterBackupSchedule {
 
     func cancel() {
         stopped = true
+        pending = nil
+        last = nil
     }
 
     private func requireAccess() throws {
@@ -48,13 +51,28 @@ final class CounterBackupSchedule {
         try requireAccess()
         guard folders == nil || folders == current else { throw CounterBackupFailure.invalid }
         folders = current
+        let previous: (CounterBackupPayload, CounterBackupReceipt)?
         if let last {
-            let (previous, receipt) = try await open(last, in: current)
+            previous = try await open(last, in: current)
             try requireAccess()
-            if try service.read() == previous.snapshot {
-                try requireAccess()
+        } else {
+            previous = nil
+        }
+        // Verify both identities even if the current data matches the older receipt again.
+        if let pending {
+            let (recovered, receipt) = try await open(pending, in: current)
+            try requireAccess()
+            let matches = try service.read() == recovered.snapshot
+            try requireAccess()
+            self.pending = nil
+            if matches {
+                last = pending
                 return receipt
             }
+        }
+        if let (prior, receipt) = previous, try service.read() == prior.snapshot {
+            try requireAccess()
+            return receipt
         }
         let payload = try CounterBackupPayload(date: Date(), snapshot: service.read())
         _ = try payload.snapshot.report()
@@ -68,20 +86,23 @@ final class CounterBackupSchedule {
         let location = try await files.writeCopy(bytes, to: copies, expected: current.copies)
         try requireAccess()
         try await files.writeKey(protection, to: keys, separateFrom: location, expected: current.keys)
-        try requireAccess()
+        guard !stopped else { throw CancellationError() }
         let receipt = CounterBackupReceipt(date: payload.date, reference: files.name)
-        let written = Verified(files: files, digest: digest, receipt: receipt)
+        let written = WrittenPair(files: files, digest: digest, receipt: receipt)
+        pending = written
+        try requireAccess()
         let (result, updated) = try await open(written, in: current)
         try requireAccess()
         guard result.snapshot == payload.snapshot else { throw CounterBackupFailure.invalid }
         guard try service.read() == payload.snapshot else { throw CounterBackupFailure.invalid }
         try requireAccess()
+        pending = nil
         last = written
         return updated
     }
 
     private func open(
-        _ expected: Verified,
+        _ expected: WrittenPair,
         in folders: CounterTransferFiles.Folders
     ) async throws -> (CounterBackupPayload, CounterBackupReceipt) {
         let (archive, protection, upload) = try await expected.files.readBack(

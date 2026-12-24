@@ -683,6 +683,89 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    @Test(arguments: [true, false])
+    func retryVerifiesTheAlreadyWrittenPairWithoutWritingAgain(keyBlocked: Bool) async throws {
+        try await withFolders { session, _, copies, keys in
+            let snapshot = try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa")
+            let marker = copies.deletingLastPathComponent().appending(component: "stale")
+            try Data([1]).write(to: marker)
+            var service = CounterBackupService(
+                principal: "qa",
+                authorized: { true },
+                read: { snapshot },
+                makeDestination: { throw CounterBackupFailure.invalid }
+            )
+            service.inspectDownload = { url in
+                let blocked = url.lastPathComponent.contains("-Key-") == keyBlocked
+                    && FileManager.default.fileExists(atPath: marker.path())
+                return CounterDownloadSignals(
+                    ubiquitous: true,
+                    status: blocked ? .downloaded : .current,
+                    conflict: false
+                )
+            }
+            let auto = CounterAutomaticBackupViewModel(make: service.automaticCheck)
+            configure(auto, copies, keys)
+            await auto.check()
+            let copy = try #require(files(copies).first)
+            let key = try #require(files(keys).first)
+            #expect(auto.phase == .failed && auto.downloadBlocked && auto.receipt == nil)
+            auto.retry()
+            await auto.check()
+            #expect(auto.phase == .failed && auto.downloadBlocked && auto.receipt == nil)
+            try FileManager.default.removeItem(at: marker)
+            auto.retry()
+            await auto.check()
+            #expect(auto.phase == .active)
+            #expect(auto.receipt?.reference == String(copy.lastPathComponent.prefix(8)))
+            #expect(try files(copies) == [copy])
+            #expect(try files(keys) == [key])
+            auto.stop()
+        }
+    }
+
+    @Test
+    func revertingStockDoesNotHideAReplacedPendingCopy() async throws {
+        try await withFolders { session, _, copies, keys in
+            let old = try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa")
+            try addUnit(in: session)
+            let new = try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa")
+            let marker = copies.deletingLastPathComponent().appending(component: "changed")
+            var service = CounterBackupService(
+                principal: "qa",
+                authorized: { true },
+                read: { FileManager.default.fileExists(atPath: marker.path()) ? new : old },
+                makeDestination: { throw CounterBackupFailure.invalid }
+            )
+            service.inspectDownload = { url in
+                let previous = try? String(contentsOf: marker, encoding: .utf8)
+                let blocked = previous.map { !url.lastPathComponent.hasPrefix($0) } ?? false
+                return CounterDownloadSignals(
+                    ubiquitous: true,
+                    status: blocked ? .downloaded : .current,
+                    conflict: false
+                )
+            }
+            let auto = CounterAutomaticBackupViewModel(make: service.automaticCheck)
+            configure(auto, copies, keys)
+            await auto.check()
+            let receipt = try #require(auto.receipt)
+            let original = try #require(files(copies).first)
+            try Data(receipt.reference.utf8).write(to: marker)
+            await auto.check()
+            #expect(auto.phase == .failed && auto.receipt == receipt && auto.downloadBlocked)
+            let pending = try #require(files(copies).first { $0 != original })
+            try Data(contentsOf: original).write(to: pending)
+            try FileManager.default.removeItem(at: marker)
+            auto.retry()
+            await auto.check()
+            #expect(auto.phase == .failed && auto.receipt == receipt && !auto.downloadBlocked)
+            #expect(try files(copies).count == 2)
+            #expect(try files(keys).count == 2)
+            auto.stop()
+        }
+    }
+
     private func select(_ url: URL, in transfer: CounterTransferViewModel) async {
         transfer.choose()
         transfer.selected(.success([url]))
