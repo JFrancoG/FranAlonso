@@ -12475,20 +12475,74 @@
         }
       }
     },
-    "records.verified" : {
-      "comment" : "Comprobación de copias de ensayo. Comprobante automático leído en este iPad. Comprueba en el otro iPad que puedes abrir esta versión.",
+    "records.uploadPending" : {
+      "comment" : "Comprobación de copias de ensayo. Comprobante leído aquí. Pendiente de subir a iCloud. Conserva este iPad.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comprobante automático leído en este iPad. Comprueba en el otro iPad que puedes abrir esta versión."
+            "value" : "Comprobante leído aquí. Pendiente de subir a iCloud. Conserva este iPad."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Automatic record read on this iPad. Check that you can open this version on the other iPad."
+            "value" : "Record read here. Upload to iCloud pending. Keep this iPad."
+          }
+        }
+      }
+    },
+    "records.uploadProblem" : {
+      "comment" : "Comprobación de copias de ensayo. Comprobante leído aquí. Hay un problema de subida. Conserva el archivo y revisa iCloud.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobante leído aquí. Hay un problema de subida. Conserva el archivo y revisa iCloud."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record read here. Upload problem. Keep the file and check iCloud."
+          }
+        }
+      }
+    },
+    "records.uploadReported" : {
+      "comment" : "Comprobación de copias de ensayo. Comprobante leído aquí. iCloud indica que se ha subido. Compruébalo en el otro iPad.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobante leído aquí. iCloud indica que se ha subido. Compruébalo en el otro iPad."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record read here. iCloud reports it was uploaded. Check it on the other iPad."
+          }
+        }
+      }
+    },
+    "records.verified" : {
+      "comment" : "Comprobación de copias de ensayo. Comprobante leído aquí. Subida sin confirmar. Compruébalo en el otro iPad.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobante leído aquí. Subida sin confirmar. Compruébalo en el otro iPad."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record read here. Upload unconfirmed. Check it on the other iPad."
           }
         }
       }

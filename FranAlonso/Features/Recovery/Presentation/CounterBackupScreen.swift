@@ -150,7 +150,11 @@ struct CounterBackupScreen: View {
         }
         .onChange(of: model.uploadNotice, initial: true) {
             guard let upload = model.takeUploadAnnouncement() else { return }
-            announce(uploadMessage(upload.state), keyMessage(upload.keyState))
+            if let record = upload.recordUpload {
+                announce(uploadMessage(upload.state), keyMessage(upload.keyState), recordMessage(record))
+            } else {
+                announce(uploadMessage(upload.state), keyMessage(upload.keyState))
+            }
         }
         .task(id: model.requestID) {
             await model.perform()
@@ -333,8 +337,8 @@ struct CounterBackupScreen: View {
                 action(.proofSave, perform: model.startProofExport)
                     .accessibilityFocused($saveProofFocused)
                     .id("saveProof")
-                if auto.recordState == .verified {
-                    Text(.recordsVerified)
+                if let record = auto.recordUpload {
+                    Text(recordMessage(record))
                         .font(.headline)
                         .accessibilityFocused($recordResultFocused)
                         .id("recordResult")
@@ -380,6 +384,15 @@ struct CounterBackupScreen: View {
         case .pending: .uploadPending
         case .problem: .uploadProblem
         case .reported: .uploadReported
+        }
+    }
+
+    private func recordMessage(_ upload: CounterBackupUpload) -> LocalizedStringResource {
+        switch upload {
+        case .unknown: .recordsVerified
+        case .pending: .recordsUploadPending
+        case .reported: .recordsUploadReported
+        case .problem: .recordsUploadProblem
         }
     }
 
@@ -983,5 +996,35 @@ struct CounterBackupScreen: View {
 
 #Preview("Automatic record unavailable", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .preview(.idle, automatic: .active, recordState: .unavailable))
+}
+
+#Preview("Record upload pending", traits: .modifier(CounterPreviewModifier())) {
+    let model = CounterBackupViewModel.preview(
+        .idle,
+        automatic: .active,
+        recordState: .verified,
+        recordUpload: .pending
+    )
+    CounterBackupScreen(model: model)
+}
+
+#Preview("Record upload reported", traits: .modifier(CounterPreviewModifier())) {
+    let model = CounterBackupViewModel.preview(
+        .idle,
+        automatic: .active,
+        recordState: .verified,
+        recordUpload: .reported
+    )
+    CounterBackupScreen(model: model)
+}
+
+#Preview("Record upload problem", traits: .modifier(CounterPreviewModifier())) {
+    let model = CounterBackupViewModel.preview(
+        .idle,
+        automatic: .active,
+        recordState: .verified,
+        recordUpload: .problem
+    )
+    CounterBackupScreen(model: model)
 }
 #endif

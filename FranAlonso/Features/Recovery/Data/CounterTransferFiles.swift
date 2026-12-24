@@ -92,8 +92,9 @@ struct CounterTransferFiles {
         keys: URL,
         expected: Folders,
         automatic: RecordDestination? = nil,
-        inspectDownload: CounterDownloadSignals.Inspect
-    ) async throws {
+        inspectDownload: CounterDownloadSignals.Inspect,
+        inspectUpload: @Sendable (URL) -> CounterBackupUpload = { _ in .unknown }
+    ) async throws -> CounterBackupUpload {
         try access(folder) {
             let location = try directory(folder)
             if let automatic, automatic.location != location {
@@ -122,9 +123,14 @@ struct CounterTransferFiles {
                     guard automatic != nil else { throw error }
                 }
             }
-            guard try read(url, limit: 1024, inspectDownload: inspectDownload).data == bytes else {
-                throw CounterBackupFailure.invalid
-            }
+            let (stored, upload) = try read(
+                url,
+                limit: 1024,
+                inspectDownload: inspectDownload,
+                inspectUpload: inspectUpload
+            )
+            guard stored == bytes else { throw CounterBackupFailure.invalid }
+            return upload
         }
     }
 

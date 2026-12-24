@@ -33,6 +33,7 @@ final class CounterBackupViewModel {
         let cycle: UUID
         let state: CounterBackupUpload
         let keyState: CounterBackupUpload
+        let recordUpload: CounterBackupUpload?
         let blocked: Bool
     }
 
@@ -59,6 +60,7 @@ final class CounterBackupViewModel {
             cycle: cycle,
             state: receipt.upload,
             keyState: receipt.keyUpload,
+            recordUpload: automatic.recordUpload,
             blocked: isBusy || confirmsReplacement || transfer != nil
         )
     }
@@ -70,7 +72,12 @@ final class CounterBackupViewModel {
             return nil
         }
         guard !notice.blocked, notice != announcedUpload else { return nil }
+        let previous = announcedUpload
         announcedUpload = notice
+        if let previous, previous.cycle == notice.cycle, previous.state == notice.state,
+           previous.keyState == notice.keyState, notice.recordUpload == nil {
+            return nil
+        }
         return notice
     }
 
@@ -270,7 +277,8 @@ extension CounterBackupViewModel {
         upload: CounterBackupUpload = .unknown,
         keyUpload: CounterBackupUpload = .unknown,
         pauseReason: CounterAutomaticBackupViewModel.PauseReason? = nil,
-        recordState: CounterAutomaticBackupViewModel.RecordState = .off
+        recordState: CounterAutomaticBackupViewModel.RecordState = .off,
+        recordUpload: CounterBackupUpload = .unknown
     ) -> CounterBackupViewModel {
         let report = CounterBackupReport(
             stock: [
@@ -302,7 +310,8 @@ extension CounterBackupViewModel {
                 upload: upload,
                 keyUpload: keyUpload,
                 pauseReason: pauseReason,
-                recordState: recordState
+                recordState: recordState,
+                recordUpload: recordUpload
             )
         )
         model.status = status

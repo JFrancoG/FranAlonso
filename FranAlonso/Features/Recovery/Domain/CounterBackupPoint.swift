@@ -89,7 +89,7 @@ struct CounterTransferReview {
     var matchedProof = false
 }
 
-/// Metadata for one file. Even two positive signals cannot prove a remote restore.
+/// Provider metadata for one file. Positive signals cannot prove a remote restore.
 enum CounterBackupUpload: Equatable {
     case unknown, pending, reported, problem
 }
@@ -106,7 +106,7 @@ struct CounterBackupReceipt: Equatable {
 
 /// One explicitly chosen record directory. Each call refers to a verified pair from the same window.
 struct CounterRecordCheck {
-    let perform: @MainActor (CounterBackupReceipt) async throws -> Void
+    let perform: @MainActor (CounterBackupReceipt) async throws -> CounterBackupUpload
 }
 
 /// Stopping revokes subsequent steps even before SwiftUI delivers cancellation to the scene task.

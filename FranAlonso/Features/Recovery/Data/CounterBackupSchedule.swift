@@ -53,19 +53,21 @@ final class CounterBackupSchedule {
                 throw CounterBackupFailure.staleProof
             }
             let proof = CounterTransferFiles.Proof(version: 1, checkpoint: last.files.id, digest: Data(last.digest))
+            let upload: CounterBackupUpload
             do {
                 if destination == nil {
                     destination = try await CounterTransferFiles.recordDestination(folder)
                 }
                 try requireAccess()
-                try await CounterTransferFiles.writeProof(
+                upload = try await CounterTransferFiles.writeProof(
                     proof,
                     to: folder,
                     copies: copies,
                     keys: keys,
                     expected: folders,
                     automatic: destination,
-                    inspectDownload: service.inspectDownload
+                    inspectDownload: service.inspectDownload,
+                    inspectUpload: inspectUpload
                 )
             } catch {
                 try requireAccess()
@@ -73,6 +75,7 @@ final class CounterBackupSchedule {
             }
             try requireAccess()
             destination?.confirmed = proof.checkpoint
+            return upload
         }
     }
 
@@ -83,7 +86,7 @@ final class CounterBackupSchedule {
         return .saveProof(pair.receipt) { [self] folder in
             try requireAccess()
             guard last?.files.id == proof.checkpoint else { throw CounterBackupFailure.staleProof }
-            try await CounterTransferFiles.writeProof(
+            _ = try await CounterTransferFiles.writeProof(
                 proof,
                 to: folder,
                 copies: copies,

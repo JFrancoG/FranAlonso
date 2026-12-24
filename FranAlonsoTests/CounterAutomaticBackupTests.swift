@@ -1992,6 +1992,7 @@ struct CounterAutomaticBackupTests {
                 makeRecords: { _ in
                     CounterRecordCheck { receipt in
                         recorded = receipt
+                        return .unknown
                     }
                 },
                 perform: {
@@ -2029,6 +2030,55 @@ struct CounterAutomaticBackupTests {
             #expect(auto.receipt == next && recorded == next)
         }
         auto.stop()
+    }
+
+    @Test
+    func changingOnlyTheRecordUploadRefreshesTheNoticeWithoutWritingAnotherFile() async throws {
+        try await withFolders { session, _, copies, keys in
+            let folder = try recordFolder(beside: copies)
+            let marker = copies.deletingLastPathComponent().appending(component: "signal")
+            let service = try practiceService(session) { _ in CounterDownloadSignals() }
+            let schedule = CounterBackupSchedule(service: service, copies: copies, keys: keys) { url in
+                guard url.lastPathComponent.contains("-Check-") else { return .reported }
+                switch try? Data(contentsOf: marker).first {
+                case 1: return .pending
+                case 2: return .reported
+                case 3: return .problem
+                default: return .unknown
+                }
+            }
+            let auto = CounterAutomaticBackupViewModel { _, _ in
+                CounterBackupCheck(cancel: schedule.cancel, makeRecords: schedule.records, perform: schedule.check)
+            }
+            let panel = CounterBackupViewModel(create: service.capture, importCopy: service.importCopy, automatic: auto)
+            configure(auto, copies, keys)
+            await auto.check()
+            let first = try #require(auto.receipt)
+            #expect(panel.takeUploadAnnouncement()?.recordUpload == nil)
+            auto.chooseRecords()
+            auto.selected(.success([folder]))
+            await auto.check()
+            #expect(panel.takeUploadAnnouncement()?.recordUpload == .unknown)
+            panel.startImport()
+            try Data([1]).write(to: marker)
+            await auto.check()
+            #expect(auto.recordUpload == .pending && panel.takeUploadAnnouncement() == nil)
+            try Data([2]).write(to: marker)
+            await auto.check()
+            panel.endTransfer()
+            #expect(panel.takeUploadAnnouncement()?.recordUpload == .reported)
+            await auto.check()
+            #expect(panel.takeUploadAnnouncement() == nil)
+            try Data([3]).write(to: marker)
+            await auto.check()
+            #expect(panel.takeUploadAnnouncement()?.recordUpload == .problem)
+            #expect(auto.receipt == first && auto.recordState == .verified)
+            #expect(try files(folder).count == 1)
+            auto.stopRecords()
+            #expect(auto.recordUpload == nil && panel.uploadNotice?.recordUpload == nil)
+            #expect(panel.takeUploadAnnouncement() == nil)
+            auto.stop()
+        }
     }
 
     private func practiceService(

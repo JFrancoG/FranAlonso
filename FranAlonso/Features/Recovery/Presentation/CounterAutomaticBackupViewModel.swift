@@ -31,8 +31,12 @@ final class CounterAutomaticBackupViewModel {
     private var records: CounterRecordCheck?
     private var selectingRecords = false
     private var recordIssueID: UUID?
+    private(set) var recordUpload: CounterBackupUpload?
     private(set) var recordState = RecordState.off {
         didSet {
+            if recordState != .verified {
+                recordUpload = nil
+            }
             if recordState != oldValue || recordState.failed {
                 recordIssueID = recordState.failed ? UUID() : nil
             }
@@ -73,7 +77,8 @@ final class CounterAutomaticBackupViewModel {
         upload: CounterBackupUpload = .unknown,
         keyUpload: CounterBackupUpload = .unknown,
         pauseReason: PauseReason? = nil,
-        recordState: RecordState = .off
+        recordState: RecordState = .off,
+        recordUpload: CounterBackupUpload = .unknown
     ) -> CounterAutomaticBackupViewModel {
         let model = CounterAutomaticBackupViewModel { _, _ in
             CounterBackupCheck { throw CounterBackupFailure.invalid }
@@ -88,6 +93,7 @@ final class CounterAutomaticBackupViewModel {
         model.phase = phase
         model.pauseReason = pauseReason
         model.recordState = recordState
+        model.recordUpload = recordState == .verified ? recordUpload : nil
         if phase == .active || phase == .failed || phase == .waiting {
             let date = Date(timeIntervalSince1970: 1_790_640_000)
             model.checkedAt = date.addingTimeInterval(95)
@@ -251,18 +257,18 @@ final class CounterAutomaticBackupViewModel {
     private func checkRecord(
         _ receipt: CounterBackupReceipt,
         using records: CounterRecordCheck
-    ) async throws -> RecordState {
+    ) async throws -> (state: RecordState, upload: CounterBackupUpload?) {
         do {
-            try await records.perform(receipt)
-            return .verified
+            let upload = try await records.perform(receipt)
+            return (.verified, upload)
         } catch {
             try Task.checkCancellation()
             switch error {
             // A provider can cancel its read without cancelling the foreground monitor.
             case CounterBackupFailure.denied: throw error
-            case CounterBackupFailure.sameFolder: return .overlap
-            case CounterBackupFailure.conflict: return .conflict
-            default: return .unavailable
+            case CounterBackupFailure.sameFolder: return (.overlap, nil)
+            case CounterBackupFailure.conflict: return (.conflict, nil)
+            default: return (.unavailable, nil)
             }
         }
     }
@@ -277,12 +283,13 @@ final class CounterAutomaticBackupViewModel {
             let result = try await operation.perform()
             guard requestID == id, !Task.isCancelled else { return }
             if let records {
-                let state = try await checkRecord(result, using: records)
+                let (state, upload) = try await checkRecord(result, using: records)
                 guard requestID == id, !Task.isCancelled else { return }
                 if state.failed {
                     self.records = nil
                 }
                 recordState = state
+                recordUpload = upload
             }
             downloadWaits = 0
             receipt = result
