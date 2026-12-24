@@ -5,6 +5,31 @@ de las dos ventas con ambos PDF locales y el acuse de subida de la factura todav
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. Hay un traslado de archivos para consulta en la demo.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
 
+## Comprobar la versión con el origen desconectado
+
+24 de diciembre de 2026. [Propuesta](20-7-comprobante-propuesta.md). En Xcode MCP
+se usaron dos simuladores 27.2 y tres carpetas privadas del mismo Mac.
+
+1. El Air M4 de 13 pulgadas generó dos parejas automáticas con una unidad de
+   diferencia. Se guardó el comprobante de la segunda y se detuvo el ciclo.
+   La sesión de origen se cerró antes de abrir la consulta en el mini A17 Pro.
+2. En la instalación de destino, la primera llave se rechazó al compararla con el
+   comprobante, antes de mostrar saldos. Con la segunda, tanto la búsqueda en la
+   carpeta como la selección individual dieron coincidencia y saldos de 9 y 2.
+   El producto local conservó 8 unidades después de cada consulta.
+3. Sonda temporal de Swift Testing, Air `FAA768E8` y mini `FE9B683C`, 1/1 cada uno.
+   Se retiró y se verificó la huella previa del archivo de pruebas. Eliminados
+   los cinco archivos sintéticos. Sin selector nativo ni red en esta prueba.
+
+El archivo Check-DEMO guarda solo versión de formato, identificador completo y
+huella de la copia cifrada. Se genera a petición durante una sesión automática
+activa. No hace falta conservar el iPad de origen si ya se tienen los tres archivos.
+Conservar el comprobante por una vía independiente y de confianza es esencial.
+No se detecta el reemplazo del conjunto ni se descarta que exista otra versión.
+Las rutas sin comprobante siguen disponibles por separado y carecen de este cotejo.
+La llave de ensayo sigue sin cifrar. Pendientes custodia, proveedor, titular real,
+prueba física y recuperación operativa.
+
 ## Llave pendiente y copia con nombre cambiado
 
 24 de diciembre de 2026. [Propuesta](20-7-llave-externa-propuesta.md). Con Xcode MCP

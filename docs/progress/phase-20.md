@@ -1,5 +1,60 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-24 · 20.7 · Comprobante y restauración en el borrador
+
+Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)
+sobre `8e1c74d`. El guardado del comprobante de una pareja automática se
+incorpora en `1af8087` y la consulta de la versión esperada en `92a271f`.
+Cada bloque incluye sus pruebas, controles accesibles y textos ES/EN.
+
+Se reutilizan las validaciones de Xcode MCP y las revisiones del apartado
+siguiente tras cotejar las 1291 rutas del cierre local
+(`af82e9c437c660b0af33c23e37aa02912a28a43752966a94c61c5b367f5040fc`).
+Los ajustes locales de proyecto, esquema e InfoPlist estaban presentes durante
+las pruebas y quedan fuera de la PR. Se comprueban gobernanza y catálogos
+en una copia aislada de cada bloque. Xcode N/A para la anotación documental.
+Siguen abiertas 20.7 y la fase 20. PLU-112 y PLU-25 continúan en curso.
+
+## 2026-12-24 · 20.7 local · Comprobante de una copia automática
+
+[Propuesta](20-7-comprobante-propuesta.md) sobre `8e1c74d` de la PR 63.
+Avance de demo con datos sintéticos. PLU-112 y PLU-25 en curso, sin cambiar
+estados ni entrega. PRE técnico independiente favorable, solo lectura y
+1291 rutas idénticas antes y después (`3f42d9dc…f8145c3`).
+
+- El ciclo conserva el identificador de la pareja reconstruida. A petición,
+  guarda en una tercera carpeta un comprobante acotado y lo relee. La fecha
+  y referencia se refieren al punto elegido. Si ya hay otro al volver del
+  selector se exige volver al panel. El comprobante se renueva manualmente.
+- La vía opcional exige comprobante independiente, llave y carpeta o archivo.
+  Verifica el identificador completo y la huella de la copia cifrada antes
+  de la reconstrucción en memoria. Si cambia un archivo previo se reinicia
+  sin pasar a la consulta normal. No demuestra vigencia global ni detecta
+  sustitución conjunta. [Ensayo Air y mini](20-6-ensayo-recuperacion.md),
+  [guía](20-7-guia-fran.md) y [control de entrega](20-7-calidad-candidato.md).
+- Xcode MCP en iPad mini A17 Pro 27.2 simulado, salvo el origen del traslado.
+  RED de compilación `93A3D317` por faltar las intenciones y pasos nuevos.
+  GREEN `F4374ADE` 61/61, después `5BCFA22F` 143/143. Ampliado a 145/145
+  en diez suites (`22036ED5`), incluido el reintento tras una descarga con
+  comprobante perdido o en conflicto. Diagnósticos limpios en 10/10 Swift.
+  Develop completo `7AEF8F9E` 3398/3398. Builds para pruebas Develop `124325`
+  y Production `124405` con dos avisos conocidos por registro de extracción de
+  metadatos de AppIntents sin dependencia del framework.
+  Catálogos ES/EN 970 entradas. Cinco candidatos de formato anteriores.
+- [E15 y P15](../accessibility/evidence/20-7-copias.md). 44 muestras vigentes.
+  Ajuste de guardado para ver la acción completa en AX 5. PLU-25 queda a cargo
+  de iOS al estabilizar el flujo con Fran y antes del candidato real. Faltan
+  Inspector, ayudas, foco, teclado y pruebas físicas. Pendientes custodia,
+  proveedor, titular real y restauración operativa. Sin Release ni activación.
+  Proyecto, esquema e InfoPlist locales ajenos fuera del cambio.
+
+POST técnico y de accesibilidad independientes favorables para demo parcial,
+sin hallazgos. Solo lectura operacional, 1291 rutas idénticas antes y después
+(`9a24f0442ab1a09af1e1f45c0caada86bb185bbcc64e6f7a8d3ffb7036a3e6f3`).
+Los 55 criterios mantienen aplicabilidad y resultado. Gobernanza, enlaces,
+catálogos y espacios comprobados. Xcode N/A para esta anotación documental.
+Siguen abiertas la subfase 20.7 y la fase 20.
+
 ## 2026-12-24 · 20.7 · Estado de la llave y consulta por archivo en el borrador
 
 Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)

@@ -181,6 +181,26 @@ Mantén la llave en un lugar protegido e independiente. No la subas para cambiar
 el aviso. Si aparece en iCloud sin que lo esperases, detén las copias automáticas
 y revisa con Jesús los permisos de la carpeta. Detenerlas no retira lo ya guardado.
 
+## Comprueba una versión sin el iPad de origen
+
+Solo para el ensayo con datos de prueba. Haz el primer paso antes de detener
+las copias automáticas, cuando veas la fecha y la referencia que quieres conservar.
+
+1. Pulsa **Guardar comprobante de esta copia**. Revisa la fecha y la referencia.
+   Elige una tercera carpeta de confianza, fuera del iPad y separada de las otras dos.
+   Guarda allí el archivo **Check-DEMO**. Si la copia cambia mientras eliges la
+   carpeta, cancela y revisa la nueva fecha. El comprobante se guarda a petición.
+   Para comprobar otra versión necesitas guardar su propio comprobante.
+2. En el otro iPad abre **Copias de seguridad** y pulsa **Restaurar con comprobante**.
+   Elige el **Check-DEMO** que guardaste por separado. Después elige su **Key-DEMO**.
+3. Pulsa **Elegir carpeta y buscar copia**. Si la copia cambió de nombre, pulsa
+   **Buscar por archivo** y elige la copia cifrada. Si la llave o la copia no
+   coinciden, revisa la versión con Jesús. Si el comprobante o la llave cambian,
+   empieza de nuevo por el comprobante. No borres ningún archivo para corregirlo.
+4. Busca **La copia coincide con el comprobante**. Revisa la fecha, los saldos
+   y los pagos. El mostrador del segundo iPad sigue igual. Una versión antigua
+   también puede coincidir con su propio comprobante.
+
 ## Busca una copia con la llave en otro iPad
 
 1. En la misma demo y cuenta de prueba, abre **Inventario → Copias de seguridad →
