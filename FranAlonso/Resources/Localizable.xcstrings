@@ -11881,6 +11881,78 @@
         }
       }
     },
+    "proof.advice" : {
+      "comment" : "Comprobación de copias de ensayo. Usa el archivo Check-DEMO que guardaste por separado para la versión que esperas. Si dudas de su origen, cancela. También puede coincidir una versión antigua.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa el archivo Check-DEMO que guardaste por separado para la versión que esperas. Si dudas de su origen, cancela. También puede coincidir una versión antigua."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the Check-DEMO file you kept separately for the expected version. Cancel if you are unsure of its source. An older version can also match."
+          }
+        }
+      }
+    },
+    "proof.begin" : {
+      "comment" : "Comprobación de copias de ensayo. Restaurar con comprobante",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar con comprobante"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore with a backup record"
+          }
+        }
+      }
+    },
+    "proof.changed" : {
+      "comment" : "Comprobación de copias de ensayo. El comprobante o la llave cambió o dejó de estar disponible. Vuelve a empezar por el comprobante.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El comprobante o la llave cambió o dejó de estar disponible. Vuelve a empezar por el comprobante."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The record or key changed or is no longer available. Start again with the backup record."
+          }
+        }
+      }
+    },
+    "proof.download" : {
+      "comment" : "Comprobación de copias de ensayo. Espera a que termine la descarga del comprobante y la llave. Vuelve a empezar por el comprobante.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espera a que termine la descarga del comprobante y la llave. Vuelve a empezar por el comprobante."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wait for the record and key to finish downloading. Start again with the backup record."
+          }
+        }
+      }
+    },
     "proof.export" : {
       "comment" : "Comprobación de copias de ensayo. Guarda el comprobante",
       "extractionState" : "manual",
@@ -11917,6 +11989,24 @@
         }
       }
     },
+    "proof.file" : {
+      "comment" : "Comprobación de copias de ensayo. 3 de 3. Elige la copia cifrada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 de 3. Elige la copia cifrada"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 of 3. Choose the encrypted backup"
+          }
+        }
+      }
+    },
     "proof.folder" : {
       "comment" : "Comprobación de copias de ensayo. Elegir carpeta para el comprobante",
       "extractionState" : "manual",
@@ -11935,6 +12025,42 @@
         }
       }
     },
+    "proof.key" : {
+      "comment" : "Comprobación de copias de ensayo. 2 de 3. Elige la llave de confianza",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 de 3. Elige la llave de confianza"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 of 3. Choose the trusted key"
+          }
+        }
+      }
+    },
+    "proof.locate" : {
+      "comment" : "Comprobación de copias de ensayo. 3 de 3. Localiza la copia",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 de 3. Localiza la copia"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 of 3. Locate the backup"
+          }
+        }
+      }
+    },
     "proof.location" : {
       "comment" : "Comprobación de copias de ensayo. Usa una tercera carpeta de confianza fuera del iPad.",
       "extractionState" : "manual",
@@ -11949,6 +12075,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Use a third trusted folder outside this iPad."
+          }
+        }
+      }
+    },
+    "proof.match" : {
+      "comment" : "Comprobación de copias de ensayo. La copia coincide con el comprobante. Podría haber una versión posterior.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La copia coincide con el comprobante. Podría haber una versión posterior."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The backup matches the record. A newer version may exist."
+          }
+        }
+      }
+    },
+    "proof.open" : {
+      "comment" : "Comprobación de copias de ensayo. 1 de 3. Elige el comprobante",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 de 3. Elige el comprobante"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 of 3. Choose the backup record"
+          }
+        }
+      }
+    },
+    "proof.pick" : {
+      "comment" : "Comprobación de copias de ensayo. Elegir comprobante",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir comprobante"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose backup record"
+          }
+        }
+      }
+    },
+    "proof.readFailure" : {
+      "comment" : "Comprobación de copias de ensayo. No se pudo leer el comprobante. Elige un archivo Check-DEMO de confianza.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo leer el comprobante. Elige un archivo Check-DEMO de confianza."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not read the backup record. Choose a trusted Check-DEMO file."
           }
         }
       }
@@ -12057,6 +12255,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Could not verify the saved record. Check the third folder, permissions and connection before saving again."
+          }
+        }
+      }
+    },
+    "proof.wrongCopy" : {
+      "comment" : "Comprobación de copias de ensayo. La copia no coincide con el comprobante. Busca la versión que guardaste o cancela.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La copia no coincide con el comprobante. Busca la versión que guardaste o cancela."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The backup does not match the record. Look for the version you saved or cancel."
+          }
+        }
+      }
+    },
+    "proof.wrongKey" : {
+      "comment" : "Comprobación de copias de ensayo. La llave no corresponde al comprobante. Elige la llave de esa versión o cancela.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La llave no corresponde al comprobante. Elige la llave de esa versión o cancela."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The key does not match the record. Choose the key for that version or cancel."
           }
         }
       }

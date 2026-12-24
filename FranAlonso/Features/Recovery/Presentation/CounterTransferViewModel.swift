@@ -7,9 +7,9 @@ import Observation
 final class CounterTransferViewModel {
     enum Step {
         case saveCopy, saveKey, saved, openCopy, openKey, trustedKey, copyFolder, copyFile, review, denied
-        case saveProof, proofSaved
+        case saveProof, proofSaved, openProof
     }
-    enum Failure { case sameFolder, changed, download, conflict, unavailable, staleProof }
+    enum Failure { case sameFolder, changed, download, conflict, unavailable, proofMismatch, staleProof }
 
     private var action: CounterTransferAction
     private var restart: CounterTransferAction?
@@ -24,7 +24,7 @@ final class CounterTransferViewModel {
     init(action: CounterTransferAction) {
         self.action = action
         switch action {
-        case .openCopy, .trustedKey: restart = action
+        case .openCopy, .trustedKey, .openProof: restart = action
         default: break
         }
     }
@@ -34,6 +34,8 @@ final class CounterTransferViewModel {
         if step == .saveProof {
             let receipt = CounterBackupReceipt(date: Date(timeIntervalSince1970: 1_790_640_000), reference: "C7A426F8")
             model = CounterTransferViewModel(action: .saveProof(receipt) { _ in throw CounterBackupFailure.invalid })
+        } else if step == .openProof {
+            model = CounterTransferViewModel(action: .openProof { _ in throw CounterBackupFailure.invalid })
         } else if step == .saveKey {
             model = CounterTransferViewModel(action: .saveKey { _ in throw CounterBackupFailure.invalid })
         } else if step == .trustedKey {
@@ -49,24 +51,38 @@ final class CounterTransferViewModel {
                 model.retryFolder = FileManager.default.temporaryDirectory
             }
         }
+        if failure == .proofMismatch {
+            model.restart = .openProof { _ in throw CounterBackupFailure.invalid }
+            if step == .trustedKey {
+                model.action = .proofKey(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
+            }
+        }
         model.failure = failure
         return model
     }
 
     var step: Step {
         switch action {
+        case .openProof: .openProof
         case .saveProof: .saveProof
         case .proofSaved: .proofSaved
         case .saveCopy: .saveCopy
         case .saveKey: .saveKey
         case .openCopy: .openCopy
         case .openKey: .openKey
-        case .trustedKey: .trustedKey
+        case .trustedKey, .proofKey: .trustedKey
         case .lookup: usesFile ? .copyFile : .copyFolder
         case .review: .review
         case .saved: .saved
         case .denied: .denied
         }
+    }
+
+    var requiresProof: Bool {
+        if case .openProof? = restart {
+            return true
+        }
+        return false
     }
 
     var proofReceipt: CounterBackupReceipt? {
@@ -86,7 +102,7 @@ final class CounterTransferViewModel {
     var reference: String? {
         switch action {
         case let .openKey(reference, _): reference
-        case let .lookup(reference, _): reference
+        case let .lookup(reference, _), let .proofKey(reference, _): reference
         default: nil
         }
     }
@@ -167,7 +183,7 @@ final class CounterTransferViewModel {
             switch action {
             case let .lookup(_, run):
                 next = try await run(usesFile ? .file(url) : .folder(url))
-            case let .trustedKey(run), let .saveProof(_, run):
+            case let .trustedKey(run), let .proofKey(_, run), let .openProof(run), let .saveProof(_, run):
                 next = try await run(url)
             case let .saveCopy(run), let .saveKey(run), let .openCopy(run), let .openKey(_, run):
                 next = try await run(url)
@@ -196,6 +212,7 @@ final class CounterTransferViewModel {
                 case .download: .download
                 case .conflict: .conflict
                 }
+            case CounterBackupFailure.proofMismatch: failure = .proofMismatch
             case CounterBackupFailure.staleProof: failure = .staleProof
             case CounterBackupFailure.denied: invalidate()
             case CounterBackupFailure.conflict: failure = .conflict

@@ -72,6 +72,7 @@ struct DevelopDemoComposition {
                     create: backup.capture,
                     importCopy: backup.importCopy,
                     lookupCopy: backup.lookupCopy,
+                    checkedLookup: backup.checkedLookup,
                     automatic: automatic
                 )
             }

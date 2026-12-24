@@ -14,6 +14,7 @@ struct CounterBackupScreen: View {
     @AccessibilityFocusState private var failureFocused: Bool
     @AccessibilityFocusState private var exportFocused: Bool
     @AccessibilityFocusState private var saveProofFocused: Bool
+    @AccessibilityFocusState private var compareFocused: Bool
     @AccessibilityFocusState private var lookupFocused: Bool
     @AccessibilityFocusState private var importFocused: Bool
     @AccessibilityFocusState private var automaticFocused: Bool
@@ -65,6 +66,9 @@ struct CounterBackupScreen: View {
                         transferFocused = step
                     } else if model.status != .denied {
                         switch model.origin {
+                        case .checkedLookup:
+                            reader.scrollTo("compare")
+                            compareFocused = true
                         case .proofExport:
                             if model.automatic?.proofExport != nil {
                                 reader.scrollTo("saveProof")
@@ -213,6 +217,11 @@ struct CounterBackupScreen: View {
                     .id("update")
             } else {
                 action(.recoveryCreate, perform: model.requestCreation)
+            }
+            if model.canCompare {
+                action(.proofBegin, perform: model.startCheckedLookup)
+                    .accessibilityFocused($compareFocused)
+                    .id("compare")
             }
             if model.canLookup {
                 action(.lookupBegin, perform: model.startLookup)
@@ -450,6 +459,17 @@ struct CounterBackupScreen: View {
         if failure == .staleProof {
             return .proofStale
         }
+        if failure == .proofMismatch {
+            return step == .trustedKey ? .proofWrongKey : .proofWrongCopy
+        }
+        if step == .openProof {
+            switch failure {
+            case .download: return .proofDownload
+            case .conflict: return .transferConflict
+            case .changed: return .proofChanged
+            default: return .proofReadFailure
+            }
+        }
         if step == .saveProof {
             switch failure {
             case .sameFolder: return .proofSameFolder
@@ -486,15 +506,17 @@ struct CounterBackupScreen: View {
     }
 
     private func transferTitle(_ step: CounterTransferViewModel.Step) -> LocalizedStringResource {
-        switch step {
+        let checked = model.transfer?.requiresProof == true
+        return switch step {
         case .saveProof: .proofExport
         case .proofSaved: .proofSaved
+        case .openProof: .proofOpen
         case .saveCopy: .transferSaveCopy
         case .saveKey: .transferSaveKey
         case .saved: .transferSaved
-        case .trustedKey: .lookupKey
-        case .copyFolder: .lookupFolder
-        case .copyFile: .lookupFile
+        case .trustedKey: checked ? .proofKey : .lookupKey
+        case .copyFolder: checked ? .proofLocate : .lookupFolder
+        case .copyFile: checked ? .proofFile : .lookupFile
         case .openCopy: .transferOpenCopy
         case .openKey: .transferOpenKey
         case .review: model.isEarlierReview ? .transferEarlierReview : .transferReview
@@ -505,6 +527,8 @@ struct CounterBackupScreen: View {
     @ViewBuilder
     private func transferControls(_ transfer: CounterTransferViewModel) -> some View {
         switch transfer.step {
+        case .openProof:
+            fileChoice(transfer, advice: .proofAdvice, title: .proofPick)
         case .saveProof, .proofSaved:
             if transfer.step == .saveProof, let failure = transfer.failure, failure != .staleProof {
                 action(.proofFolder, perform: transfer.choose)
@@ -560,10 +584,16 @@ struct CounterBackupScreen: View {
         case .review:
             if let review = transfer.review {
                 Text(model.isEarlierReview ? LocalizedStringResource.transferEarlierAdvice : .transferReviewAdvice)
+                if review.matchedProof {
+                    Text(.proofMatch)
+                        .font(.headline)
+                }
                 pointDate(.transferDate, review.date)
                 if let code = review.reference {
                     reference(.automaticReview, code)
-                    Text(.automaticCompare)
+                    if !review.matchedProof {
+                        Text(.automaticCompare)
+                    }
                 }
                 CounterBackupBillingSummary(title: .recoveryExternalBilling, billing: review.report.billing)
                 metrics(review.report)
@@ -853,9 +883,35 @@ struct CounterBackupScreen: View {
     CounterBackupScreen(model: model)
 }
 
+#Preview("Choose backup record", traits: .modifier(CounterPreviewModifier())) {
+    let model = CounterBackupViewModel.preview(.idle)
+    let _ = model.startCheckedLookup()
+    CounterBackupScreen(model: model)
+}
+
+#Preview("Different checkpoint", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.proofMismatch, step: .trustedKey))
+}
+
+#Preview("Different archive", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.proofMismatch))
+}
+
+#Preview("Record matched", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewTransfer(nil, matchedProof: true))
+}
+
+#Preview("Record replaced", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.changed, step: .openProof))
+}
+
 #Preview("Record saved", traits: .modifier(CounterPreviewModifier())) {
     let receipt = CounterBackupReceipt(date: Date(timeIntervalSince1970: 1_790_640_000), reference: "C7A426F8")
     CounterBackupScreen(model: .previewTransfer(.proofSaved(receipt)))
+}
+
+#Preview("Different file", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.proofMismatch, step: .copyFile))
 }
 
 #Preview("Record needs a separate folder", traits: .modifier(CounterPreviewModifier())) {

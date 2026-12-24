@@ -17,6 +17,7 @@ final class CounterBackupViewModel {
     private(set) var recovered: CounterBackupReport?
 
     let automatic: CounterAutomaticBackupViewModel?
+    private let checkedLookup: CounterTransferAction?
     private let lookupCopy: CounterTransferAction?
     private let importCopy: CounterTransferAction?
     private(set) var transfer: CounterTransferViewModel?
@@ -73,9 +74,17 @@ final class CounterBackupViewModel {
         return notice
     }
 
-    enum Origin { case export, files, lookup, proofExport }
+    enum Origin { case export, files, lookup, proofExport, checkedLookup }
     private(set) var origin = Origin.files
     var canLookup: Bool { lookupCopy != nil }
+
+    var canCompare: Bool { checkedLookup != nil }
+
+    func startCheckedLookup() {
+        guard let checkedLookup, status != .denied, !isBusy, !confirmsReplacement, transfer == nil else { return }
+        origin = .checkedLookup
+        transfer = CounterTransferViewModel(action: checkedLookup)
+    }
 
     func startProofExport() {
         guard status != .denied, !isBusy, !confirmsReplacement, transfer == nil,
@@ -124,11 +133,13 @@ final class CounterBackupViewModel {
         create: @escaping @MainActor () async throws -> CounterBackupPoint,
         importCopy: CounterTransferAction? = nil,
         lookupCopy: CounterTransferAction? = nil,
+        checkedLookup: CounterTransferAction? = nil,
         automatic: CounterAutomaticBackupViewModel? = nil
     ) {
         self.create = create
         self.importCopy = importCopy
         self.lookupCopy = lookupCopy
+        self.checkedLookup = checkedLookup
         self.automatic = automatic
     }
 
@@ -234,12 +245,20 @@ extension CounterBackupViewModel {
         return model
     }
 
-    static func previewTransfer(_ action: CounterTransferAction?) -> CounterBackupViewModel {
+    static func previewTransfer(
+        _ action: CounterTransferAction?,
+        matchedProof: Bool = false
+    ) -> CounterBackupViewModel {
         let model = preview(.ready)
         if let action {
             model.transfer = CounterTransferViewModel(action: action)
         } else if let point = model.point {
-            let review = CounterTransferReview(date: point.date, report: point.summary, reference: "C7A426F8")
+            let review = CounterTransferReview(
+                date: point.date,
+                report: point.summary,
+                reference: "C7A426F8",
+                matchedProof: matchedProof
+            )
             model.transfer = CounterTransferViewModel(action: .review(review))
         }
         return model
@@ -276,6 +295,7 @@ extension CounterBackupViewModel {
             create: { point },
             importCopy: .openCopy { _ in throw CounterBackupFailure.invalid },
             lookupCopy: .trustedKey { _ in throw CounterBackupFailure.invalid },
+            checkedLookup: .openProof { _ in throw CounterBackupFailure.invalid },
             automatic: .preview(
                 automatic,
                 upload: upload,

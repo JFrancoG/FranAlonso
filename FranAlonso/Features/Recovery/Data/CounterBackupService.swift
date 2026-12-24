@@ -84,37 +84,69 @@ struct CounterBackupService {
     /// The key determines a lookup hint only. Authentication still covers the full checkpoint and principal.
     var lookupCopy: CounterTransferAction {
         .trustedKey { key in
+            try await lookup(key, expected: nil)
+        }
+    }
+
+    var checkedLookup: CounterTransferAction {
+        .openProof { url in
             try requireAccess()
-            let selected = try await CounterTransferFiles.selectKey(
-                key,
-                principal: principal,
-                inspectDownload: inspectDownload
-            )
+            let expected = try await CounterTransferFiles.selectProof(url, inspectDownload: inspectDownload)
             try requireAccess()
-            let reference = String(selected.checkpoint.uuidString.prefix(8))
-            return .lookup(reference: reference) { selection in
-                try requireAccess()
-                let archive: Data
-                switch selection {
-                case let .folder(folder):
-                    archive = try await CounterTransferFiles.locateCopy(
-                        in: folder,
-                        checkpoint: selected.checkpoint,
-                        inspectDownload: inspectDownload
-                    )
-                case let .file(file):
-                    archive = try await CounterTransferFiles.readCopy(file, inspectDownload: inspectDownload)
-                }
-                let protection = try await recheck {
-                    try await CounterTransferFiles.readKey(
-                        key,
-                        principal: principal,
-                        inspectDownload: inspectDownload,
-                        matching: selected.digest
-                    )
-                }
-                return try await .review(reconstruct(archive, using: protection))
+            return .proofKey(reference: expected.proof.reference) { key in
+                try await lookup(key, expected: expected)
             }
+        }
+    }
+
+    private func lookup(
+        _ key: URL,
+        expected: CounterTransferFiles.SelectedProof?
+    ) async throws -> CounterTransferAction {
+        try requireAccess()
+        let selected = try await CounterTransferFiles.selectKey(
+            key,
+            principal: principal,
+            inspectDownload: inspectDownload
+        )
+        try requireAccess()
+        if let expected, selected.checkpoint != expected.proof.checkpoint {
+            throw CounterBackupFailure.proofMismatch
+        }
+        let reference = String(selected.checkpoint.uuidString.prefix(8))
+        return .lookup(reference: reference) { selection in
+            try requireAccess()
+            let archive: Data
+            switch selection {
+            case let .folder(folder):
+                archive = try await CounterTransferFiles.locateCopy(
+                    in: folder,
+                    checkpoint: selected.checkpoint,
+                    inspectDownload: inspectDownload
+                )
+            case let .file(file):
+                archive = try await CounterTransferFiles.readCopy(file, inspectDownload: inspectDownload)
+            }
+            let protection = try await recheck {
+                try await CounterTransferFiles.readKey(
+                    key,
+                    principal: principal,
+                    inspectDownload: inspectDownload,
+                    matching: selected.digest
+                )
+            }
+            if let expected {
+                let current = try await recheck {
+                    try await CounterTransferFiles.selectProof(expected.url, inspectDownload: inspectDownload)
+                }
+                guard current.fingerprint == expected.fingerprint else { throw CounterSelectionFailure.changed }
+                let matches = try await expected.proof.matches(archive)
+                try requireAccess()
+                guard matches else { throw CounterBackupFailure.proofMismatch }
+            }
+            var review = try await reconstruct(archive, using: protection)
+            review.matchedProof = expected != nil
+            return .review(review)
         }
     }
 

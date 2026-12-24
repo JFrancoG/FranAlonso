@@ -47,6 +47,28 @@ struct CounterTransferFiles {
         let digest: Data
 
         var reference: String { String(checkpoint.uuidString.prefix(8)) }
+
+        @concurrent
+        func matches(_ archive: Data) async throws -> Bool {
+            try Task.checkCancellation()
+            return Data(SHA256.hash(data: archive)) == digest
+        }
+    }
+
+    struct SelectedProof {
+        let url: URL
+        let proof: Proof
+        let fingerprint: SHA256.Digest
+    }
+
+    @concurrent
+    static func selectProof(_ url: URL, inspectDownload: CounterDownloadSignals.Inspect) async throws -> SelectedProof {
+        let bytes = try read(url, limit: 1024, inspectDownload: inspectDownload).data
+        let proof = try JSONDecoder().decode(Proof.self, from: bytes)
+        guard proof.version == 1, proof.digest.count == SHA256.Digest.byteCount else {
+            throw CounterBackupFailure.invalid
+        }
+        return SelectedProof(url: url, proof: proof, fingerprint: SHA256.hash(data: bytes))
     }
 
     @concurrent

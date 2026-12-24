@@ -1484,6 +1484,41 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    @Test(arguments: [true, false])
+    func independentlyHeldProofRejectsAValidEarlierPairBeforeReview(byFile: Bool) async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let oldKey = try #require(files(keys).first)
+            let oldCopy = try #require(files(copies).first)
+            try addUnit(in: session)
+            await auto.check()
+            let latest = try #require(auto.receipt)
+            let proof = try await exportProof(panel, beside: copies)
+            auto.stop()
+            let key = try #require(files(keys).first { $0 != oldKey })
+            let copy = try #require(files(copies).first { $0 != oldCopy })
+            panel.startCheckedLookup()
+            let transfer = try #require(panel.transfer)
+            try #require(transfer.step == .openProof)
+            await select(proof, in: transfer)
+            #expect(transfer.reference == latest.reference)
+            await select(oldKey, in: transfer)
+            #expect(transfer.failure == .proofMismatch && transfer.review == nil)
+            await select(key, in: transfer)
+            try #require(transfer.step == .copyFolder && transfer.requiresProof)
+            if byFile {
+                transfer.switchLookupMode()
+                await select(oldCopy, in: transfer)
+                #expect(transfer.failure == .proofMismatch && transfer.review == nil)
+            }
+            await select(byFile ? copy : copies, in: transfer)
+            #expect(transfer.review?.matchedProof == true)
+            #expect(transfer.review?.report.stock.map(\.units).sorted() == [2, 9])
+        }
+    }
+
     private func exportProof(_ panel: CounterBackupViewModel, beside copies: URL) async throws -> URL {
         let folder = copies.deletingLastPathComponent().appending(component: "proofs", directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
@@ -1536,6 +1571,114 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    @Test
+    func checkedLookupComparesTheEntireIdentifierAndEncryptedContent() async throws {
+        try await withFolders { _, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let key = try #require(files(keys).first)
+            let proof = try await exportProof(panel, beside: copies)
+            auto.stop()
+            typealias Proof = CounterTransferFiles.Proof
+            let original = try JSONDecoder().decode(Proof.self, from: Data(contentsOf: proof))
+            var uuid = original.checkpoint.uuid
+            uuid.15 ^= 1
+            let other = Proof(version: 1, checkpoint: UUID(uuid: uuid), digest: original.digest)
+            try #require(other.reference == original.reference)
+            try JSONEncoder().encode(other).write(to: proof)
+            panel.startCheckedLookup()
+            let transfer = try #require(panel.transfer)
+            await select(proof, in: transfer)
+            await select(key, in: transfer)
+            #expect(transfer.failure == .proofMismatch && transfer.step == .trustedKey)
+            panel.endTransfer()
+            var digest = original.digest
+            digest[31] ^= 1
+            let wrong = Proof(version: 1, checkpoint: original.checkpoint, digest: digest)
+            try JSONEncoder().encode(wrong).write(to: proof)
+            panel.startCheckedLookup()
+            let mismatch = try #require(panel.transfer)
+            await select(proof, in: mismatch)
+            await select(key, in: mismatch)
+            await select(copies, in: mismatch)
+            #expect(mismatch.failure == .proofMismatch && mismatch.review == nil)
+        }
+    }
+
+    @Test(arguments: [true, false])
+    func lostOrReplacedRecordRestartsAtTheFirstStep(changeKey: Bool) async throws {
+        try await withFolders { _, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let key = try #require(files(keys).first)
+            let proof = try await exportProof(panel, beside: copies)
+            auto.stop()
+            panel.startCheckedLookup()
+            let transfer = try #require(panel.transfer)
+            await select(proof, in: transfer)
+            await select(key, in: transfer)
+            let target = changeKey ? key : proof
+            let saved = try Data(contentsOf: target)
+            try (saved + Data([32])).write(to: target)
+            await select(copies, in: transfer)
+            #expect(transfer.failure == .changed && transfer.step == .openProof && transfer.review == nil)
+            try saved.write(to: target)
+            await select(proof, in: transfer)
+            await select(key, in: transfer)
+            try FileManager.default.removeItem(at: target)
+            transfer.switchLookupMode()
+            let file = try #require(files(copies).first)
+            await select(file, in: transfer)
+            #expect(transfer.step == .openProof && transfer.failure == .changed && transfer.reference == nil)
+            try saved.write(to: target)
+            await select(proof, in: transfer)
+            await select(key, in: transfer)
+            await select(copies, in: transfer)
+            #expect(transfer.review?.matchedProof == true)
+        }
+    }
+
+    @Test
+    func invalidRecordsCancellationAndRevocationDoNotDowngradeToPlainLookup() async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let key = try #require(files(keys).first)
+            let proof = try await exportProof(panel, beside: copies)
+            let bytes = try Data(contentsOf: proof)
+            let decoded = try JSONDecoder().decode(CounterTransferFiles.Proof.self, from: bytes)
+            panel.startCheckedLookup()
+            let transfer = try #require(panel.transfer)
+            for record in [
+                CounterTransferFiles.Proof(version: 2, checkpoint: decoded.checkpoint, digest: decoded.digest),
+                CounterTransferFiles.Proof(version: 1, checkpoint: decoded.checkpoint, digest: Data())
+            ] {
+                try JSONEncoder().encode(record).write(to: proof)
+                await select(proof, in: transfer)
+                #expect(transfer.failure == .unavailable && transfer.step == .openProof)
+            }
+            try (bytes + Data(repeating: 32, count: 1024)).write(to: proof)
+            await select(proof, in: transfer)
+            #expect(transfer.failure == .unavailable && transfer.step == .openProof)
+            try bytes.write(to: proof)
+            await select(proof, in: transfer)
+            transfer.choose()
+            transfer.cancelPicker()
+            panel.startLookup()
+            #expect(panel.transfer === transfer && transfer.requiresProof)
+            await select(key, in: transfer)
+            await session.signOut()
+            await select(copies, in: transfer)
+            #expect(transfer.review == nil && transfer.step == .denied)
+            panel.endTransfer()
+            panel.startCheckedLookup()
+            #expect(panel.transfer == nil && panel.status == .denied)
+        }
+    }
+
     @Test(arguments: [true, false])
     func stopOrSignOutDuringProofPickerPreventsWriting(stop: Bool) async throws {
         try await withFolders { session, panel, copies, keys in
@@ -1556,6 +1699,52 @@ struct CounterAutomaticBackupTests {
             await transfer.perform()
             #expect(transfer.step != .proofSaved)
             #expect(try files(folder).isEmpty)
+        }
+    }
+
+    @Test(arguments: [true, false])
+    func folderRetryRechecksTheRecordForChangesAndConflicts(conflict: Bool) async throws {
+        try await withFolders { session, _, copies, keys in
+            let root = copies.deletingLastPathComponent()
+            let pending = root.appending(component: "pending")
+            let blocked = root.appending(component: "blocked")
+            let service = try practiceService(session) { url in
+                if url.lastPathComponent.contains("-Fran-"), FileManager.default.fileExists(atPath: pending.path()) {
+                    return CounterDownloadSignals(ubiquitous: true, status: .downloaded, conflict: false)
+                }
+                if url.lastPathComponent.contains("-Check-"), FileManager.default.fileExists(atPath: blocked.path()) {
+                    return CounterDownloadSignals(ubiquitous: true, status: .current, conflict: true)
+                }
+                return CounterDownloadSignals()
+            }
+            let auto = CounterAutomaticBackupViewModel(make: service.automaticCheck)
+            let panel = CounterBackupViewModel(
+                create: service.capture,
+                checkedLookup: service.checkedLookup,
+                automatic: auto
+            )
+            configure(auto, copies, keys)
+            await auto.check()
+            let proof = try await exportProof(panel, beside: copies)
+            auto.stop()
+            let key = try #require(files(keys).first)
+            panel.startCheckedLookup()
+            let transfer = try #require(panel.transfer)
+            await select(proof, in: transfer)
+            await select(key, in: transfer)
+            try Data([1]).write(to: pending)
+            await select(copies, in: transfer)
+            try #require(transfer.canRetryFolder)
+            try FileManager.default.removeItem(at: pending)
+            if conflict {
+                try Data([1]).write(to: blocked)
+            } else {
+                try FileManager.default.removeItem(at: proof)
+            }
+            transfer.retryInFolder()
+            await transfer.perform()
+            #expect(transfer.step == .openProof && transfer.review == nil && !transfer.canRetryFolder)
+            #expect(transfer.failure == (conflict ? .conflict : .changed))
         }
     }
 

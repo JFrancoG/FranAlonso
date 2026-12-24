@@ -10,6 +10,7 @@ enum CounterBackupFailure: Error {
     case invalid
     case denied
     case sameFolder
+    case proofMismatch
     case staleProof
 }
 
@@ -68,6 +69,8 @@ enum CounterCopySelection {
 enum CounterTransferAction {
     case saveProof(CounterBackupReceipt, @MainActor (URL) async throws -> CounterTransferAction)
     case proofSaved(CounterBackupReceipt)
+    case openProof(@MainActor (URL) async throws -> CounterTransferAction)
+    case proofKey(reference: String, @MainActor (URL) async throws -> CounterTransferAction)
     case saveCopy(@MainActor (URL) async throws -> CounterTransferAction)
     case saveKey(@MainActor (URL) async throws -> CounterTransferAction)
     case trustedKey(@MainActor (URL) async throws -> CounterTransferAction)
@@ -83,6 +86,7 @@ struct CounterTransferReview {
     let date: Date
     let report: CounterBackupReport
     var reference: String?
+    var matchedProof = false
 }
 
 /// Metadata for one file. Even two positive signals cannot prove a remote restore.
