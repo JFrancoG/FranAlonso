@@ -95,6 +95,37 @@ struct CounterTransferReview {
     var reference: String?
     var matchedProof = false
     var resumption = CounterBackupResumption.unavailable
+    var practice: CounterInventoryPractice?
+}
+
+/// A verified isolated destination. The source store and its billing operations are never exposed.
+struct CounterInventoryPractice {
+    let resume: @MainActor () -> CounterBackupCheck
+    let finish: @MainActor (CounterBackupReport.Balance, String) throws -> Void
+}
+
+extension CounterBackupReport.Balance {
+    /// Product names are immutable during a rehearsal. Index ambiguous choices once for the list.
+    static func ambiguousIDs(in stock: [Self]) -> Set<ProductID> {
+        let groups = Dictionary(grouping: stock, by: \.selectionName)
+        var result: Set<ProductID> = []
+        for group in groups.values where group.count > 1 {
+            result.formUnion(group.map(\.id))
+        }
+        return result
+    }
+
+    /// This rehearsal selects by visible name. Do not guess between homonyms or allow an overdraft.
+    func canFinish(in stock: [Self]) -> Bool {
+        guard units > 0 else { return false }
+        let matches = stock.filter { $0.selectionName == selectionName }
+        return matches == [self]
+    }
+
+    private var selectionName: String {
+        name.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+            .folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+    }
 }
 
 /// Provider metadata for one file. Positive signals cannot prove a remote restore.

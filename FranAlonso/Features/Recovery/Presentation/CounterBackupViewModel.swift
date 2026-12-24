@@ -22,6 +22,39 @@ final class CounterBackupViewModel {
     private let importCopy: CounterTransferAction?
     private(set) var transfer: CounterTransferViewModel?
     private var latestReviewDate: Date?
+    private(set) var inventory: CounterInventoryPracticeViewModel?
+
+    var canOpenInventory: Bool {
+        guard inventory == nil, automatic?.phase == .off, !isBusy, !confirmsReplacement,
+              !isEarlierReview, status != .denied, let review = transfer?.review else { return false }
+        return review.matchedProof && review.practice != nil
+    }
+
+    /// Adopt only the isolated destination. The first cycle reauthenticates it without writing.
+    func openInventory() {
+        guard canOpenInventory, let review = transfer?.review, let practice = review.practice,
+              let automatic else { return }
+        inventory = CounterInventoryPracticeViewModel(review: review, practice: practice, automatic: automatic)
+        origin = .resume
+        endTransfer()
+    }
+
+    /// Keep a newer checkpoint as a warning against opening an earlier version in this window.
+    func discardInventory() {
+        guard let inventory else { return }
+        if let date = automatic?.receipt?.date {
+            latestReviewDate = max(latestReviewDate ?? date, date)
+        }
+        let denied = inventory.state == .denied
+        inventory.invalidate()
+        self.inventory = nil
+        endTransfer()
+        if denied {
+            status = .denied
+            point = nil
+            recovered = nil
+        }
+    }
     private(set) var stoppedEarlierResume = false
 
     /// A comparison within this authorized window, never proof of which checkpoint is current.
@@ -123,7 +156,8 @@ final class CounterBackupViewModel {
     }
 
     func startCheckedLookup() {
-        guard let checkedLookup, status != .denied, !isBusy, !confirmsReplacement, transfer == nil else { return }
+        guard inventory == nil, let checkedLookup, status != .denied,
+              !isBusy, !confirmsReplacement, transfer == nil else { return }
         origin = .checkedLookup
         transfer = reader(checkedLookup)
     }
@@ -136,19 +170,21 @@ final class CounterBackupViewModel {
     }
 
     func startLookup() {
-        guard let lookupCopy, status != .denied, !isBusy, !confirmsReplacement, transfer == nil else { return }
+        guard inventory == nil, let lookupCopy, status != .denied,
+              !isBusy, !confirmsReplacement, transfer == nil else { return }
         origin = .lookup
         transfer = reader(lookupCopy)
     }
 
     func startExport() {
-        guard let point, !isBusy, !confirmsReplacement, transfer == nil else { return }
+        guard inventory == nil, let point, !isBusy, !confirmsReplacement, transfer == nil else { return }
         origin = .export
         transfer = CounterTransferViewModel(action: point.export)
     }
 
     func startImport() {
-        guard let importCopy, status != .denied, !isBusy, !confirmsReplacement, transfer == nil else { return }
+        guard inventory == nil, let importCopy, status != .denied,
+              !isBusy, !confirmsReplacement, transfer == nil else { return }
         origin = .files
         transfer = reader(importCopy)
     }
@@ -156,6 +192,8 @@ final class CounterBackupViewModel {
     func endTransfer() {
         guard let transfer else { return }
         if transfer.step == .denied {
+            inventory?.invalidate()
+            inventory = nil
             point = nil
             recovered = nil
             latestReviewDate = nil
@@ -187,7 +225,7 @@ final class CounterBackupViewModel {
     }
 
     func requestCreation() {
-        guard !isBusy, status != .denied else { return }
+        guard inventory == nil, !isBusy, status != .denied else { return }
         if point != nil {
             confirmsReplacement = true
         } else {
@@ -206,12 +244,12 @@ final class CounterBackupViewModel {
     }
 
     func requestRestoration() {
-        guard !isBusy, point != nil, !confirmsReplacement else { return }
+        guard inventory == nil, !isBusy, point != nil, !confirmsReplacement else { return }
         start(.recovering)
     }
 
     func reviewPoint() {
-        guard !isBusy, point != nil else { return }
+        guard inventory == nil, !isBusy, point != nil else { return }
         recovered = nil
         status = .ready
     }

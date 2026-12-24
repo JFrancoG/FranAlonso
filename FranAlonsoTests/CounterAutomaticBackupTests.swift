@@ -2390,9 +2390,10 @@ struct CounterAutomaticBackupTests {
             let record = try await exportProof(panel, beside: copies)
             let request = try #require(auto.requestID)
             try await reviewFolders(panel, proof: record, keys: keys, copies: copies)
-            #expect(!panel.canResumeCopies)
+            #expect(!panel.canResumeCopies && !panel.canOpenInventory)
+            panel.openInventory()
             panel.resumeCopies()
-            #expect(auto.requestID == request && panel.transfer?.review != nil)
+            #expect(auto.requestID == request && panel.transfer?.review != nil && panel.inventory == nil)
             panel.endTransfer()
             auto.stop()
             for byFile in [true, false] {
@@ -2411,6 +2412,9 @@ struct CounterAutomaticBackupTests {
                     await select(copy, in: transfer)
                 }
                 #expect(transfer.review?.matchedProof == true && !panel.canResumeCopies)
+                #expect(!panel.canOpenInventory)
+                panel.openInventory()
+                #expect(panel.inventory == nil)
                 panel.resumeCopies()
                 #expect(auto.phase == .off)
                 panel.endTransfer()
@@ -2514,6 +2518,147 @@ struct CounterAutomaticBackupTests {
             #expect(auto.receipt == (state == "active" ? receipt : nil))
             #expect(try files(copies).count == 2)
             auto.stop()
+        }
+    }
+
+    @Test
+    func cleanCounterUsesOnlyRecoveredStockAndExportsItsNextCheckpoint() async throws {
+        try await withFolders { first, source, copies, keys in
+            try addUnit(in: first)
+            let original = try #require(source.automatic)
+            configure(original, copies, keys)
+            await original.check()
+            let record = try await exportProof(source, beside: copies)
+            original.stop()
+            await first.signOut()
+            let clean = try await DemoTestSession.make(configuration: .counter)
+            defer { clean.observation.cancel() }
+            let panel = try #require(clean.composition.dependencies.makeCounterBackup?())
+            let local = try #require(panel.automatic)
+            let before = try CounterBackupSnapshot.read(from: clean.composition.modelContainer, principal: "qa")
+            try await reviewFolders(panel, proof: record, keys: keys, copies: copies)
+            try #require(panel.resumeMismatch && panel.canOpenInventory)
+            let reviewed = try #require(panel.transfer?.review?.report)
+            panel.openInventory()
+            let work = try #require(panel.inventory)
+            let id = DevelopDemoProductScenario.primaryProductID
+            work.select(id)
+            #expect(work.selected == nil && local.phase == .checking)
+            await local.check()
+            try #require(work.state == .ready && work.report == reviewed)
+            #expect(try files(copies).count == 1)
+            work.select(id)
+            #expect(work.selected?.units == 9 && work.remaining == 8)
+            work.cancelSelection()
+            #expect(work.remaining == nil && !work.canConfirm)
+            work.confirm()
+            #expect(work.report == reviewed)
+            work.select(id)
+            work.confirm()
+            work.confirm()
+            #expect(work.state == .pending && local.phase == .checking && work.changePending)
+            panel.startCheckedLookup()
+            panel.startProofExport()
+            panel.requestCreation()
+            #expect(panel.transfer == nil && !panel.isBusy)
+            #expect(work.report.stock.map(\.units).sorted() == [2, 8])
+            #expect(work.report.movements == reviewed.movements + 1)
+            #expect(work.report.billing == reviewed.billing)
+            await local.check()
+            await local.check()
+            try #require(work.state == .saved)
+            #expect(try files(copies).count == 2)
+            #expect(try files(keys).count == 2)
+            let folder = record.deletingLastPathComponent()
+            panel.startProofExport()
+            let export = try #require(panel.transfer)
+            await select(folder, in: export)
+            try #require(export.step == .proofSaved)
+            panel.endTransfer()
+            let latest = try #require(files(folder).first { $0.lastPathComponent != record.lastPathComponent })
+            panel.discardInventory()
+            #expect(panel.inventory == nil && local.phase == .off)
+            try await reviewFolders(panel, proof: record, keys: keys, copies: copies)
+            #expect(panel.isEarlierReview && !panel.canOpenInventory)
+            panel.endTransfer()
+            #expect(try CounterBackupSnapshot.read(from: clean.composition.modelContainer, principal: "qa") == before)
+            let third = try await DemoTestSession.make(configuration: .counter)
+            defer { third.observation.cancel() }
+            let next = try #require(third.composition.dependencies.makeCounterBackup?())
+            try await reviewFolders(next, proof: latest, keys: keys, copies: copies)
+            #expect(next.transfer?.review?.report == work.report)
+            next.openInventory()
+            await next.automatic?.check()
+            #expect(next.inventory?.state == .ready)
+            next.discardInventory()
+        }
+    }
+
+    @Test(arguments: ["proof", "session", "cancel", "retry"])
+    func recoveredInventoryRequiresValidGrantsForEveryStage(change: String) async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let record = try await exportProof(panel, beside: copies)
+            auto.stop()
+            try await reviewFolders(panel, proof: record, keys: keys, copies: copies)
+            panel.openInventory()
+            let work = try #require(panel.inventory)
+            if change == "proof" {
+                try FileManager.default.removeItem(at: record)
+            }
+            await auto.check()
+            let id = DevelopDemoProductScenario.primaryProductID
+            let original = work.report
+            work.select(id)
+            if change == "session" {
+                await session.signOut()
+            } else if change == "cancel" {
+                panel.discardInventory()
+            } else if change == "retry" {
+                let key = try #require(files(keys).first)
+                let bytes = try Data(contentsOf: key)
+                try FileManager.default.removeItem(at: key)
+                work.confirm()
+                await auto.check()
+                #expect(work.state == .paused && auto.proofExport == nil)
+                work.select(id)
+                work.confirm()
+                try bytes.write(to: key)
+                auto.retry()
+                await auto.check()
+                #expect(work.state == .saved && work.report.movements == original.movements + 1)
+                #expect(try files(copies).count == 2)
+                panel.discardInventory()
+                return
+            }
+            work.confirm()
+            await auto.check()
+            #expect(work.report == original)
+            #expect(try files(copies).count == 1)
+            if change == "proof" {
+                #expect(work.state == .paused && auto.receipt == nil)
+            } else if change == "session" {
+                #expect(work.state == .denied)
+            }
+            panel.discardInventory()
+        }
+    }
+
+    @Test
+    func recoveredConsumptionRequiresOneAvailableUnambiguousProduct() {
+        let id = DevelopDemoProductScenario.primaryProductID
+        let first = CounterBackupReport.Balance(id: id, name: "Gel", units: 1)
+        let other = CounterBackupReport.Balance(id: ProductID(rawValue: viewModelUUID(555)), name: " GEL ", units: 3)
+        let third = CounterBackupReport.Balance(id: ProductID(rawValue: viewModelUUID(556)), name: "Gel A", units: 1)
+        let ambiguous = CounterBackupReport.Balance.ambiguousIDs(in: [first, other, third])
+        #expect(ambiguous == Set([first.id, other.id]))
+        #expect(first.canFinish(in: [first]))
+        #expect(!first.canFinish(in: [first, other]))
+        for units in [0, -1] {
+            let empty = CounterBackupReport.Balance(id: id, name: "Gel", units: units)
+            #expect(!empty.canFinish(in: [empty]))
         }
     }
 

@@ -131,7 +131,7 @@ struct CounterBackupService {
         return .lookup(reference: reference) { selection in
             try requireAccess()
             let archive: Data
-            var resume: (@MainActor () -> CounterBackupCheck)?
+            var resume: (@MainActor (CounterBackupService) -> CounterBackupCheck)?
             switch selection {
             case let .folder(folder):
                 let located = try await CounterTransferFiles.locateCopy(
@@ -146,7 +146,7 @@ struct CounterBackupService {
                         record: expected,
                         keyDigest: selected.digest
                     )
-                    resume = { automaticCheck(copies: folder, keys: keys.url, reopening: point) }
+                    resume = { $0.automaticCheck(copies: folder, keys: keys.url, reopening: point) }
                 }
             case let .file(file):
                 archive = try await CounterTransferFiles.readCopy(file, inspectDownload: inspectDownload)
@@ -195,11 +195,11 @@ struct CounterBackupService {
     private func reconstruct(
         _ archive: Data,
         using protection: ProtectedCounterBackup,
-        resume: (@MainActor () -> CounterBackupCheck)? = nil
+        resume: (@MainActor (CounterBackupService) -> CounterBackupCheck)? = nil
     ) async throws -> CounterTransferReview {
         try requireAccess()
         let payload = try await protection.openSnapshot(archive)
-        let report = try rebuild(payload, checking: requireAccess)
+        let (report, destination) = try restoredStore(payload, checking: requireAccess)
         var review = CounterTransferReview(
             date: payload.date,
             report: report,
@@ -207,11 +207,37 @@ struct CounterBackupService {
         )
         if let resume {
             if let local = try? read() {
-                review.resumption = local == payload.snapshot ? .ready(resume) : .different
+                review.resumption = local == payload.snapshot ? .ready { resume(self) } : .different
             }
             try requireAccess()
+            let isolated = CounterBackupService(
+                principal: principal,
+                authorized: authorized,
+                read: { try CounterBackupSnapshot.read(from: destination, principal: principal) },
+                makeDestination: makeDestination,
+                inspectDownload: inspectDownload
+            )
+            review.practice = CounterInventoryPractice(
+                resume: { resume(isolated) },
+                finish: { try isolated.finish($0, reason: $1, in: destination) }
+            )
         }
         return review
+    }
+
+    /// Accept exactly one finished unit against the selected balance, without suspending before commit.
+    private func finish(_ balance: CounterBackupReport.Balance, reason: String, in destination: ModelContainer) throws {
+        try requireAccess()
+        guard try balance.canFinish(in: read().report().stock) else { throw CounterBackupFailure.invalid }
+        let movement = try PrepareStockAdjustmentUseCase()(
+            id: StockMovementID(rawValue: UUID()),
+            productID: balance.id,
+            quantityDelta: -1,
+            reason: reason,
+            occurredAt: Date()
+        )
+        try requireAccess()
+        _ = try StockLocalDataSource().append(movement, in: ModelContext(destination))
     }
 
     /// Rebuild the opened payload into a fresh in-memory store and read it back in full.
@@ -219,13 +245,20 @@ struct CounterBackupService {
         _ payload: CounterBackupPayload,
         checking checkAccess: @MainActor () throws -> Void
     ) throws -> CounterBackupReport {
+        try restoredStore(payload, checking: checkAccess).0
+    }
+
+    private func restoredStore(
+        _ payload: CounterBackupPayload,
+        checking checkAccess: @MainActor () throws -> Void
+    ) throws -> (CounterBackupReport, ModelContainer) {
         try checkAccess()
         guard payload.date.timeIntervalSinceReferenceDate.isFinite else { throw CounterBackupFailure.invalid }
         let destination = try makeDestination()
         try checkAccess()
         let report = try payload.snapshot.restore(into: destination, principal: principal)
         try checkAccess()
-        return report
+        return (report, destination)
     }
 
     /// Each export of the same snapshot needs its own key, even when the previous export was cancelled.

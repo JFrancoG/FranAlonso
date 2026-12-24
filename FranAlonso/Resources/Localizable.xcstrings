@@ -16289,6 +16289,24 @@
           }
         }
       }
+    },
+    "practice.reason" : {
+      "comment" : "Inventario recuperado de práctica. Producto terminado en el ensayo de recuperación",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Producto terminado en el ensayo de recuperación"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Product finished during recovery practice"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

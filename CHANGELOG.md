@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-24 | ✨ feat(restore): resume isolated stock updates
+
 - 2026-12-24 | ✨ feat(a11y): guide backup resumption
 
 - 2026-12-24 | ✨ feat(backup): resume from a verified pair
