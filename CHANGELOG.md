@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-24 | ✨ feat(recovery): verify backups by rebuilding them
+
 - 2026-12-24 | ✨ feat(a11y): retry backup from the same folder
 
 - 2026-12-23 | ✨ feat(a11y): show backup checks and retry guidance

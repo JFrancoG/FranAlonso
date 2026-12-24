@@ -104,17 +104,26 @@ struct CounterBackupService {
     ) async throws -> CounterTransferReview {
         try requireAccess()
         let payload = try await protection.openSnapshot(archive)
-        try requireAccess()
-        guard payload.date.timeIntervalSinceReferenceDate.isFinite else { throw CounterBackupFailure.invalid }
-        let destination = try makeDestination()
-        try requireAccess()
-        let report = try payload.snapshot.restore(into: destination, principal: principal)
-        try requireAccess()
+        let report = try rebuild(payload, checking: requireAccess)
         return CounterTransferReview(
             date: payload.date,
             report: report,
             reference: String(protection.checkpoint.uuidString.prefix(8))
         )
+    }
+
+    /// Rebuild the opened payload into a fresh in-memory store and read it back in full.
+    func rebuild(
+        _ payload: CounterBackupPayload,
+        checking checkAccess: @MainActor () throws -> Void
+    ) throws -> CounterBackupReport {
+        try checkAccess()
+        guard payload.date.timeIntervalSinceReferenceDate.isFinite else { throw CounterBackupFailure.invalid }
+        let destination = try makeDestination()
+        try checkAccess()
+        let report = try payload.snapshot.restore(into: destination, principal: principal)
+        try checkAccess()
+        return report
     }
 
     /// Each export of the same snapshot needs its own key, even when the previous export was cancelled.

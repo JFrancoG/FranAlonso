@@ -10981,6 +10981,24 @@
         }
       }
     },
+    "automatic.rebuildFailure" : {
+      "comment" : "Comprobación de copias de ensayo. No se pudo reconstruir la copia. Conserva los archivos y reintenta.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo reconstruir la copia. Conserva los archivos y reintenta."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t rebuild the backup. Keep the files and retry."
+          }
+        }
+      }
+    },
     "automatic.retry" : {
       "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Reintentar",
       "extractionState" : "manual",
@@ -11108,19 +11126,19 @@
       }
     },
     "automatic.downloadFailure" : {
-      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. iCloud no ha confirmado la versión local de la copia o la llave. Conserva los archivos. Revisa las descargas y los conflictos en Archivos y vuelve a intentarlo.",
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. iCloud no confirmó la versión local. Reintenta tras la descarga. Si hay conflicto, detente y conserva las versiones.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud no ha confirmado la versión local de la copia o la llave. Conserva los archivos. Revisa las descargas y los conflictos en Archivos y vuelve a intentarlo."
+            "value" : "iCloud no confirmó la versión local. Reintenta tras la descarga. Si hay conflicto, detente y conserva las versiones."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud couldn’t confirm the local version of the backup or key. Keep the files. Check downloads and conflicts in Files, then retry."
+            "value" : "iCloud couldn’t confirm the local version. Retry after the download. If there’s a conflict, stop and keep all versions."
           }
         }
       }
@@ -11162,19 +11180,19 @@
       }
     },
     "automatic.warning" : {
-      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Guarda la llave de prueba por separado. Comprueba la referencia y la fecha en otro iPad.",
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. La copia se pudo reconstruir en este iPad. Guarda la llave de prueba por separado y comprueba la referencia y la fecha en otro iPad.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guarda la llave de prueba por separado. Comprueba la referencia y la fecha en otro iPad."
+            "value" : "La copia se pudo reconstruir en este iPad. Guarda la llave de prueba por separado y comprueba la referencia y la fecha en otro iPad."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep the practice key separate. Check the reference and date on another iPad."
+            "value" : "The backup was rebuilt on this iPad. Keep the practice key separate and check the reference and date on another iPad."
           }
         }
       }

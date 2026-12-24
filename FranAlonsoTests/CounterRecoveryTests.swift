@@ -137,8 +137,17 @@ struct CounterRecoveryTests {
         let fromFiles = try CounterBackupSnapshot.read(from: fresh, principal: first.principalID)
         #expect(fromFiles == logical)
 
-        let schedule = CounterBackupSchedule(service: service, copies: copyFolder, keys: keyFolder)
+        let rehearsal = try ModelContainer.inMemory(for: .franAlonso)
+        let writer = CounterBackupService(
+            principal: first.principalID,
+            authorized: { true },
+            read: { logical },
+            makeDestination: { rehearsal }
+        )
+        let schedule = CounterBackupSchedule(service: writer, copies: copyFolder, keys: keyFolder)
         let automatic = try await schedule.check()
+        let reopened = try CounterBackupSnapshot.read(from: rehearsal, principal: first.principalID)
+        #expect(reopened == logical)
         let next = try await schedule.check()
         #expect(next == automatic)
         let isolated = try ModelContainer.inMemory(for: .franAlonso)

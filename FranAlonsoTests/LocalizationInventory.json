@@ -110,6 +110,7 @@
     "automatic.keyHint",
     "automatic.mode",
     "automatic.pause",
+    "automatic.rebuildFailure",
     "automatic.retry",
     "automatic.review",
     "automatic.separate",

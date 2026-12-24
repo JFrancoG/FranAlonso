@@ -206,7 +206,7 @@ extension CounterBackupViewModel {
         _ status: Status,
         automatic: CounterAutomaticBackupViewModel.Phase = .off,
         upload: CounterBackupUpload = .unknown,
-        downloadBlocked: Bool = false
+        pauseReason: CounterAutomaticBackupViewModel.PauseReason? = nil
     ) -> CounterBackupViewModel {
         let report = CounterBackupReport(
             stock: [
@@ -234,7 +234,7 @@ extension CounterBackupViewModel {
             create: { point },
             importCopy: .openCopy { _ in throw CounterBackupFailure.invalid },
             lookupCopy: .trustedKey { _ in throw CounterBackupFailure.invalid },
-            automatic: .preview(automatic, upload: upload, downloadBlocked: downloadBlocked)
+            automatic: .preview(automatic, upload: upload, pauseReason: pauseReason)
         )
         model.status = status
         if status != .idle {

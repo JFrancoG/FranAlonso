@@ -225,7 +225,6 @@ struct CounterBackupScreen: View {
                 action(.automaticActivate, perform: auto.choose)
                 action(.recoveryCancel, role: .cancel, perform: auto.stop)
             case .active, .checking:
-                verifiedCopy(auto)
                 if auto.phase == .active, let receipt = auto.receipt {
                     Text(uploadMessage(receipt.upload))
                         .font(.headline)
@@ -233,12 +232,13 @@ struct CounterBackupScreen: View {
                         .disabled(!auto.canCheckNow)
                 }
                 action(.automaticStop, perform: auto.stop)
+                verifiedCopy(auto)
                 if auto.phase == .active {
                     Text(.automaticWarning)
                 }
                 Text(.automaticMode)
             case .failed:
-                Text(auto.downloadBlocked ? LocalizedStringResource.automaticDownloadFailure : .automaticFailure)
+                Text(pauseMessage(auto.pauseReason))
                     .font(.headline)
                 action(.automaticRetry, perform: auto.retry)
                 action(.automaticStop, perform: auto.stop)
@@ -265,6 +265,14 @@ struct CounterBackupScreen: View {
             }
             pointDate(.automaticVerified, last.date)
             reference(.transferReference, last.reference)
+        }
+    }
+
+    private func pauseMessage(_ reason: CounterAutomaticBackupViewModel.PauseReason?) -> LocalizedStringResource {
+        switch reason {
+        case .download: .automaticDownloadFailure
+        case .reconstruction: .automaticRebuildFailure
+        case nil: .automaticFailure
         }
     }
 
@@ -614,7 +622,7 @@ struct CounterBackupScreen: View {
 }
 
 #Preview("Automatic download unavailable", traits: .modifier(CounterPreviewModifier())) {
-    CounterBackupScreen(model: .preview(.idle, automatic: .failed, downloadBlocked: true))
+    CounterBackupScreen(model: .preview(.idle, automatic: .failed, pauseReason: .download))
 }
 
 #Preview("Lookup download unavailable", traits: .modifier(CounterPreviewModifier())) {
@@ -623,5 +631,9 @@ struct CounterBackupScreen: View {
 
 #Preview("Checking automatic backup", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .preview(.idle, automatic: .checking))
+}
+
+#Preview("Rebuild failed", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .failed, pauseReason: .reconstruction))
 }
 #endif

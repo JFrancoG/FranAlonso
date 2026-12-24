@@ -3,6 +3,7 @@ import Foundation
 
 enum CounterBackupFailure: Error {
     case download
+    case reconstruction
     case invalid
     case denied
     case sameFolder

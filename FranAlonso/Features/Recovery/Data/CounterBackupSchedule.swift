@@ -62,13 +62,11 @@ final class CounterBackupSchedule {
         if let pending {
             let (recovered, receipt) = try await open(pending, in: current)
             try requireAccess()
-            let matches = try service.read() == recovered.snapshot
+            if try service.read() == recovered.snapshot {
+                return try confirm(pending, payload: recovered, receipt: receipt)
+            }
             try requireAccess()
             self.pending = nil
-            if matches {
-                last = pending
-                return receipt
-            }
         }
         if let (prior, receipt) = previous, try service.read() == prior.snapshot {
             try requireAccess()
@@ -94,11 +92,31 @@ final class CounterBackupSchedule {
         let (result, updated) = try await open(written, in: current)
         try requireAccess()
         guard result.snapshot == payload.snapshot else { throw CounterBackupFailure.invalid }
+        return try confirm(written, payload: result, receipt: updated)
+    }
+
+    /// Rehearse only when promoting a pair. Subsequent checks still authenticate both files.
+    private func confirm(
+        _ written: WrittenPair,
+        payload: CounterBackupPayload,
+        receipt: CounterBackupReceipt
+    ) throws -> CounterBackupReceipt {
+        try requireAccess()
+        do {
+            _ = try service.rebuild(payload, checking: requireAccess)
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch CounterBackupFailure.denied {
+            throw CounterBackupFailure.denied
+        } catch {
+            try requireAccess()
+            throw CounterBackupFailure.reconstruction
+        }
         guard try service.read() == payload.snapshot else { throw CounterBackupFailure.invalid }
         try requireAccess()
         pending = nil
         last = written
-        return updated
+        return receipt
     }
 
     private func open(

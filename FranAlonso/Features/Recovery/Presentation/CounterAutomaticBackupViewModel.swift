@@ -6,13 +6,15 @@ import Observation
 @MainActor @Observable
 final class CounterAutomaticBackupViewModel {
     enum Phase { case off, copy, key, checking, active, failed, sameFolder, denied }
+    enum PauseReason { case download, reconstruction }
+
     private let make: @MainActor (URL, URL) -> CounterBackupCheck
     private var operation: CounterBackupCheck?
     private var copies: URL?
     private var awaitingSelection = false
     private var inFlight = false
     private(set) var checkedAt: Date?
-    private(set) var downloadBlocked = false
+    private(set) var pauseReason: PauseReason?
     private(set) var receipt: CounterBackupReceipt?
     private(set) var pauseID: UUID?
     private(set) var phase: Phase = .off {
@@ -32,13 +34,13 @@ final class CounterAutomaticBackupViewModel {
     static func preview(
         _ phase: Phase,
         upload: CounterBackupUpload = .unknown,
-        downloadBlocked: Bool = false
+        pauseReason: PauseReason? = nil
     ) -> CounterAutomaticBackupViewModel {
         let model = CounterAutomaticBackupViewModel { _, _ in
             CounterBackupCheck { throw CounterBackupFailure.invalid }
         }
         model.phase = phase
-        model.downloadBlocked = downloadBlocked
+        model.pauseReason = pauseReason
         if phase == .active || phase == .failed {
             let date = Date(timeIntervalSince1970: 1_790_640_000)
             model.checkedAt = date.addingTimeInterval(95)
@@ -98,7 +100,7 @@ final class CounterAutomaticBackupViewModel {
         operation = nil
         receipt = nil
         checkedAt = nil
-        downloadBlocked = false
+        pauseReason = nil
         copies = nil
         phase = .off
     }
@@ -114,7 +116,7 @@ final class CounterAutomaticBackupViewModel {
 
     func retry() {
         guard phase == .failed else { return }
-        downloadBlocked = false
+        pauseReason = nil
         guard operation != nil else {
             phase = .copy
             return
@@ -161,7 +163,10 @@ final class CounterAutomaticBackupViewModel {
             requestID = nil
             switch error {
             case CounterBackupFailure.download:
-                downloadBlocked = true
+                pauseReason = .download
+                phase = .failed
+            case CounterBackupFailure.reconstruction:
+                pauseReason = .reconstruction
                 phase = .failed
             case CounterBackupFailure.denied:
                 stop()
