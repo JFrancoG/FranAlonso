@@ -11,6 +11,22 @@ enum CounterBackupFailure: Error {
     case sameFolder
 }
 
+/// Counts saved payment records (including voids) and document requests independently.
+/// A sale awaiting closure can already have a numbered document or a confirmed PDF.
+struct CounterBackupBilling: Equatable {
+    let payments: Int
+    let voided: Int
+    let withoutRequest: Int
+    let withRequest: Int
+    let documents: Int
+    let numbering: Int
+    let rendering: Int
+    let unconfirmedUploads: Int
+
+    var pending: Int { numbering + rendering + unconfirmedUploads }
+    var isEmpty: Bool { payments == 0 && documents == 0 && pending == 0 }
+}
+
 /// A read-only reconciliation of an isolated counter checkpoint.
 struct CounterBackupReport: Equatable {
     struct Balance: Equatable, Identifiable {
@@ -24,9 +40,7 @@ struct CounterBackupReport: Equatable {
     let groups: Int
     let movements: Int
     let sales: Int
-    let payments: Int
-    let documents: Int
-    let pending: Int
+    let billing: CounterBackupBilling
 }
 
 /// Only the session that captured this point may request a separate reconstruction.

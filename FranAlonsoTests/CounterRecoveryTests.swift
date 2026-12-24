@@ -96,9 +96,11 @@ struct CounterRecoveryTests {
         )
         let point = try await service.capture()
         let report = try await point.restore()
-        #expect(report.payments == 2)
-        #expect(report.documents == 2)
-        #expect(report.pending == 1)
+        #expect(report.billing.payments == 2 && report.billing.voided == 0)
+        #expect(report.billing.withoutRequest == 0 && report.billing.withRequest == 0)
+        #expect(report.billing.documents == 2)
+        #expect(report.billing.pending == 1 && report.billing.unconfirmedUploads == 1)
+        #expect(report.billing.numbering == 0 && report.billing.rendering == 0)
         #expect(report.movements == 5)
         #expect(report.groups == 2)
         #expect(report.stock.first?.units == 2)
@@ -191,6 +193,44 @@ struct CounterRecoveryTests {
     }
 
 #if FRANALONSO_AUTH_FIXTURE
+    @Test
+    func billingCountsVoidsAndLinksOnlyTheRequestedSale() throws {
+        let order = try practiceTicket()
+        var requested = order.unpaid
+        try requested.registerPayment(id: order.paymentID, method: order.method, paidAt: order.paidAt)
+        let request = try order.request(for: requested)
+        let delivery = try BillingDocumentDelivery(request: request, principalID: "principal-A")
+        let unrequested = try saleStockFixture(saleOrdinal: 2, paymentID: PaymentID(rawValue: viewModelUUID(2160)))
+        let voided = try saleReversalVoidedFixture(saleReversalClosedFixture())
+        let image = CounterBackupSnapshot(
+            products: [],
+            services: [],
+            groups: [],
+            movements: [],
+            sales: [voided, requested, unrequested],
+            deliveries: [delivery],
+            productQueue: [],
+            serviceQueue: [],
+            saleQueue: []
+        )
+        let billing = try image.report().billing
+        #expect(billing.payments == 3 && billing.voided == 1)
+        #expect(billing.withRequest == 1 && billing.withoutRequest == 1)
+        #expect(billing.pending == 1 && billing.numbering == 1)
+        #expect(!billing.isEmpty)
+    }
+
+    private func practiceTicket() throws -> RecoveryCheckout {
+        let cut = try makeService(name: "Corte", priceAmount: 24.20, discountPercentage: nil)
+        let wash = try makeService(
+            id: viewModelUUID(2050),
+            name: "Lavado",
+            priceAmount: 15.50,
+            discountPercentage: nil
+        )
+        return try RecoveryCheckout.make(kind: .ticket, cut: cut, shampoo: wash)
+    }
+
     private func verifyKeyLookup(
         service: CounterBackupService,
         folders: (copies: URL, keys: URL),

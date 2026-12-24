@@ -11593,6 +11593,24 @@
         }
       }
     },
+    "recovery.automaticBilling" : {
+      "comment" : "Comprobación de copias de ensayo. Pagos de la última copia verificada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagos de la última copia verificada"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payments in the last verified backup"
+          }
+        }
+      }
+    },
     "recovery.back" : {
       "comment" : "Copia temporal del mostrador de prueba. Volver a la copia",
       "extractionState" : "manual",
@@ -11607,6 +11625,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back to backup"
+          }
+        }
+      }
+    },
+    "recovery.billingAdvice" : {
+      "comment" : "Comprobación de copias de ensayo. Compara estas cifras con las de la copia esperada. No repitas el cobro ni la emisión.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compara estas cifras con las de la copia esperada. No repitas el cobro ni la emisión."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare these counts with the expected backup. Do not charge again or issue another document."
+          }
+        }
+      }
+    },
+    "recovery.billingEmpty" : {
+      "comment" : "Comprobación de copias de ensayo. Esta copia no contiene pagos ni solicitudes de documento.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta copia no contiene pagos ni solicitudes de documento."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This backup contains no payments or document requests."
+          }
+        }
+      }
+    },
+    "recovery.billingNote" : {
+      "comment" : "Comprobación de copias de ensayo. Una misma venta puede figurar en ambos grupos. Un PDF guardado puede seguir pendiente de confirmación.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una misma venta puede figurar en ambos grupos. Un PDF guardado puede seguir pendiente de confirmación."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A sale can appear in both groups. A saved PDF may still be awaiting upload confirmation."
+          }
+        }
+      }
+    },
+    "recovery.billingRequests" : {
+      "comment" : "Comprobación de copias de ensayo. Solicitudes de documento",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solicitudes de documento"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Document requests"
           }
         }
       }
@@ -11755,6 +11845,24 @@
         }
       }
     },
+    "recovery.externalBilling" : {
+      "comment" : "Comprobación de copias de ensayo. Pagos de la copia externa",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagos de la copia externa"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payments in the external backup"
+          }
+        }
+      }
+    },
     "recovery.failed" : {
       "comment" : "Copia temporal del mostrador de prueba. No se pudo crear la copia. Vuelve a intentarlo cuando termines de guardar los cambios.",
       "extractionState" : "manual",
@@ -11827,6 +11935,24 @@
         }
       }
     },
+    "recovery.localBilling" : {
+      "comment" : "Comprobación de copias de ensayo. Pagos de la copia temporal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagos de la copia temporal"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payments in the temporary backup"
+          }
+        }
+      }
+    },
     "recovery.movements" : {
       "comment" : "Copia temporal del mostrador de prueba. Movimientos de stock",
       "extractionState" : "manual",
@@ -11841,6 +11967,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stock movements"
+          }
+        }
+      }
+    },
+    "recovery.noRequest" : {
+      "comment" : "Comprobación de copias de ensayo. Ventas cobradas sin solicitud de documento",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventas cobradas sin solicitud de documento"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paid sales without a document request"
+          }
+        }
+      }
+    },
+    "recovery.numbering" : {
+      "comment" : "Comprobación de copias de ensayo. Pendientes de número",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendientes de número"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Awaiting a number"
           }
         }
       }
@@ -11864,19 +12026,19 @@
       }
     },
     "recovery.pending" : {
-      "comment" : "Copia temporal del mostrador de prueba. Documentos pendientes",
+      "comment" : "Copia temporal del mostrador de prueba. Solicitudes pendientes",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Documentos pendientes"
+            "value" : "Solicitudes pendientes"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pending documents"
+            "value" : "Pending requests"
           }
         }
       }
@@ -11949,6 +12111,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Restoring backup…"
+          }
+        }
+      }
+    },
+    "recovery.rendering" : {
+      "comment" : "Comprobación de copias de ensayo. Con número y sin PDF",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con número y sin PDF"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Numbered but missing a PDF"
           }
         }
       }
@@ -12129,6 +12309,60 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Backups"
+          }
+        }
+      }
+    },
+    "recovery.unconfirmed" : {
+      "comment" : "Comprobación de copias de ensayo. PDF sin confirmación de subida",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF sin confirmación de subida"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDFs without upload confirmation"
+          }
+        }
+      }
+    },
+    "recovery.voided" : {
+      "comment" : "Comprobación de copias de ensayo. Pagos de ventas anuladas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagos de ventas anuladas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payments on voided sales"
+          }
+        }
+      }
+    },
+    "recovery.withRequest" : {
+      "comment" : "Comprobación de copias de ensayo. Ventas sin cerrar con solicitud",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventas sin cerrar con solicitud"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open paid sales with a request"
           }
         }
       }

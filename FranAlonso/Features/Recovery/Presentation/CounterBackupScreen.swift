@@ -210,6 +210,9 @@ struct CounterBackupScreen: View {
                 .accessibilityFocused($importFocused)
                 .id("import")
         }
+        if let report = model.recovered ?? model.summary {
+            CounterBackupBillingSummary(title: .recoveryLocalBilling, billing: report.billing)
+        }
     }
 
     private func automation(_ auto: CounterAutomaticBackupViewModel) -> some View {
@@ -338,9 +341,6 @@ struct CounterBackupScreen: View {
             metric(.recoveryServices, report.services)
             metric(.recoveryMovements, report.movements)
             metric(.recoverySales, report.sales)
-            metric(.recoveryPayments, report.payments)
-            metric(.recoveryDocuments, report.documents)
-            metric(.recoveryPending, report.pending)
         }
     }
 
@@ -481,6 +481,7 @@ struct CounterBackupScreen: View {
                     reference(.automaticReview, code)
                     Text(.automaticCompare)
                 }
+                CounterBackupBillingSummary(title: .recoveryExternalBilling, billing: review.report.billing)
                 metrics(review.report)
                 balances(review.report)
             }

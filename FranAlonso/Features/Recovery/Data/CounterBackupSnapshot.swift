@@ -101,21 +101,51 @@ struct CounterBackupSnapshot: Codable, Equatable {
                 units: try StockQuantityPolicy().quantity(deltas: deltas)
             )
         }
-        let payments = sales.count { sale in
-            switch sale.status {
-            case .awaitingDocument, .closed, .voided: true
-            default: false
-            }
-        }
         return CounterBackupReport(
             stock: stock.sorted { $0.name < $1.name },
             services: services.count,
             groups: groups.count,
             movements: movements.count,
             sales: sales.count,
+            billing: billing
+        )
+    }
+
+    /// Match sales by identity, not by counts. Final deliveries still report the upload phase.
+    private var billing: CounterBackupBilling {
+        let requested = Set(deliveries.map { $0.request.saleID })
+        var payments = 0
+        var voided = 0
+        var withoutRequest = 0
+        var withRequest = 0
+        for sale in sales {
+            switch sale.status {
+            case .awaitingDocument:
+                payments += 1
+                if requested.contains(sale.id) {
+                    withRequest += 1
+                } else {
+                    withoutRequest += 1
+                }
+            case .closed:
+                payments += 1
+            case .voided:
+                payments += 1
+                voided += 1
+            case .draft, .inProgress, .awaitingPayment:
+                break
+            }
+        }
+        let unfinished = deliveries.filter { !$0.isFinal }
+        return CounterBackupBilling(
             payments: payments,
+            voided: voided,
+            withoutRequest: withoutRequest,
+            withRequest: withRequest,
             documents: deliveries.count { $0.pdf != nil },
-            pending: deliveries.count { !$0.isFinal }
+            numbering: unfinished.count { $0.phase == .numbering },
+            rendering: unfinished.count { $0.phase == .rendering },
+            unconfirmedUploads: unfinished.count { $0.phase == .upload }
         )
     }
 

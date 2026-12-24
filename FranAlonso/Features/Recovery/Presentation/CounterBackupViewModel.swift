@@ -254,9 +254,7 @@ extension CounterBackupViewModel {
             groups: 2,
             movements: 5,
             sales: 2,
-            payments: 2,
-            documents: 2,
-            pending: 1
+            billing: .preview
         )
         let point = CounterBackupPoint(
             date: Date(timeIntervalSince1970: 1_790_640_000),
