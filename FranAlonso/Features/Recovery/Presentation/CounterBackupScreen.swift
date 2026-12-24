@@ -13,6 +13,8 @@ struct CounterBackupScreen: View {
     @AccessibilityFocusState private var transferFocused: CounterTransferViewModel.Step?
     @AccessibilityFocusState private var failureFocused: Bool
     @AccessibilityFocusState private var exportFocused: Bool
+    @AccessibilityFocusState private var recordResultFocused: Bool
+    @AccessibilityFocusState private var recordsFocused: Bool
     @AccessibilityFocusState private var saveProofFocused: Bool
     @AccessibilityFocusState private var compareFocused: Bool
     @AccessibilityFocusState private var lookupFocused: Bool
@@ -40,10 +42,16 @@ struct CounterBackupScreen: View {
                     .padding()
                     .frame(maxWidth: .infinity)
                 }
-                .onChange(of: model.automatic?.phase) { previous, phase in
-                    guard phase != nil, model.transfer == nil, !model.confirmsReplacement, !model.isBusy else { return }
-                    guard phase != .waiting, !(previous == .waiting && phase == .active) else { return }
-                    if phase == .off {
+                .onChange(of: model.automatic?.panelState) { previous, current in
+                    guard let current, model.transfer == nil, !model.confirmsReplacement, !model.isBusy else { return }
+                    if current.showsNewRecord(after: previous) {
+                        reader.scrollTo("recordResult", anchor: .top)
+                        recordResultFocused = true
+                        return
+                    }
+                    guard current.phase != previous?.phase, current.phase != .waiting,
+                          !(previous?.phase == .waiting && current.phase == .active) else { return }
+                    if current.phase == .off {
                         reader.scrollTo("setup")
                         setupFocused = true
                     } else {
@@ -57,6 +65,15 @@ struct CounterBackupScreen: View {
                        auto.phase == .checking || auto.phase == .waiting {
                         reader.scrollTo("automatic", anchor: .top)
                         automaticFocused = true
+                    }
+                }
+                .onChange(of: model.automatic?.recordState) { previous, state in
+                    guard model.automatic?.phase == .active, model.transfer == nil,
+                          !model.confirmsReplacement, !model.isBusy else { return }
+                    if state == .off, previous != .off {
+                        reader.scrollTo("records")
+                        recordsFocused = true
+                        announce(.recordsStopped)
                     }
                 }
                 .onChange(of: model.transfer?.step) {
@@ -240,7 +257,7 @@ struct CounterBackupScreen: View {
     private func automation(_ auto: CounterAutomaticBackupViewModel) -> some View {
         @Bindable var auto = auto
         return VStack(alignment: .leading, spacing: 14) {
-            Text(automaticTitle(auto.phase))
+            Text(auto.recordAttention ? .recordsIssue : automaticTitle(auto.phase))
                 .font(.title2.bold())
                 .accessibilityHeading(.h2)
                 .accessibilityFocused($automaticFocused)
@@ -263,6 +280,9 @@ struct CounterBackupScreen: View {
                 if auto.phase == .waiting {
                     Text(.automaticWaitAdvice)
                         .font(.headline)
+                }
+                if auto.recordAttention {
+                    recordProblem(auto)
                 }
                 if auto.phase == .active, let receipt = auto.receipt {
                     Text(uploadMessage(receipt.upload))
@@ -313,8 +333,35 @@ struct CounterBackupScreen: View {
                 action(.proofSave, perform: model.startProofExport)
                     .accessibilityFocused($saveProofFocused)
                     .id("saveProof")
+                if auto.recordState == .verified {
+                    Text(.recordsVerified)
+                        .font(.headline)
+                        .accessibilityFocused($recordResultFocused)
+                        .id("recordResult")
+                    action(.recordsStop, perform: auto.stopRecords)
+                        .disabled(!auto.canStopRecords)
+                } else if auto.recordState == .off {
+                    Text(.recordsAdvice)
+                    action(.recordsBegin, perform: auto.chooseRecords)
+                        .disabled(!auto.canChooseRecords)
+                        .accessibilityFocused($recordsFocused)
+                        .id("records")
+                }
             }
         }
+    }
+
+    @ViewBuilder
+    private func recordProblem(_ auto: CounterAutomaticBackupViewModel) -> some View {
+        switch auto.recordState {
+        case .conflict: Text(.recordsConflict)
+        case .overlap: Text(.recordsOverlap)
+        default: Text(.recordsUnavailable)
+        }
+        action(.recordsChange, perform: auto.chooseRecords)
+            .disabled(!auto.canChooseRecords)
+        action(.recordsStop, perform: auto.stopRecords)
+            .disabled(!auto.canStopRecords)
     }
 
     private func pauseMessage(_ reason: CounterAutomaticBackupViewModel.PauseReason?) -> LocalizedStringResource {
@@ -920,5 +967,21 @@ struct CounterBackupScreen: View {
 
 #Preview("Checkpoint changed during selection", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .previewFileFailure(.staleProof, step: .saveProof))
+}
+
+#Preview("Automatic record verified", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .active, recordState: .verified))
+}
+
+#Preview("Record folder overlaps", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .active, recordState: .overlap))
+}
+
+#Preview("Automatic record conflict", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .active, recordState: .conflict))
+}
+
+#Preview("Automatic record unavailable", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .active, recordState: .unavailable))
 }
 #endif

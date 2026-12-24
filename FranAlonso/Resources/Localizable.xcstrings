@@ -11972,19 +11972,19 @@
       }
     },
     "proof.exportAdvice" : {
-      "comment" : "Comprobación de copias de ensayo. El comprobante Check-DEMO identifica esta versión. No contiene la llave ni sustituye a la copia. Si se crea otra versión, guarda otro comprobante.",
+      "comment" : "Comprobación de copias de ensayo. El comprobante Check-DEMO identifica esta versión. No contiene la llave ni sustituye a la copia. Cada versión necesita su propio comprobante.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El comprobante Check-DEMO identifica esta versión. No contiene la llave ni sustituye a la copia. Si se crea otra versión, guarda otro comprobante."
+            "value" : "El comprobante Check-DEMO identifica esta versión. No contiene la llave ni sustituye a la copia. Cada versión necesita su propio comprobante."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The Check-DEMO record identifies this version. It contains no key and cannot replace the backup. Save a new record for each new version."
+            "value" : "The Check-DEMO record identifies this version. It contains no key and cannot replace the backup. Each version needs its own record."
           }
         }
       }
@@ -12291,6 +12291,204 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The key does not match the record. Choose the key for that version or cancel."
+          }
+        }
+      }
+    },
+    "records.advice" : {
+      "comment" : "Comprobación de copias de ensayo. Elige una tercera carpeta de confianza fuera del iPad. Mientras esta ventana esté activa se guardará un Check-DEMO por versión verificada.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una tercera carpeta de confianza fuera del iPad. Mientras esta ventana esté activa se guardará un Check-DEMO por versión verificada."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a third trusted folder outside this iPad. Each verified version gets a Check-DEMO file while this window is active."
+          }
+        }
+      }
+    },
+    "records.begin" : {
+      "comment" : "Comprobación de copias de ensayo. Automatizar comprobantes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatizar comprobantes"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on automatic records"
+          }
+        }
+      }
+    },
+    "records.change" : {
+      "comment" : "Comprobación de copias de ensayo. Elegir carpeta de comprobantes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir carpeta de comprobantes"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a records folder"
+          }
+        }
+      }
+    },
+    "records.conflict" : {
+      "comment" : "Comprobación de copias de ensayo. Hay varias versiones del comprobante. Consérvalas y pide ayuda antes de volver a elegir la carpeta.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay varias versiones del comprobante. Consérvalas y pide ayuda antes de volver a elegir la carpeta."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The record has conflicting versions. Keep them all and get help before choosing the folder again."
+          }
+        }
+      }
+    },
+    "records.issue" : {
+      "comment" : "Comprobación de copias de ensayo. Copias activas. Comprobantes en pausa",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copias activas. Comprobantes en pausa"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backups on. Records paused"
+          }
+        }
+      }
+    },
+    "records.overlap" : {
+      "comment" : "Comprobación de copias de ensayo. Elige una tercera carpeta. Ninguna de las tres puede contener a otra.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una tercera carpeta. Ninguna de las tres puede contener a otra."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use a third folder that neither contains nor sits inside the backup or key folder."
+          }
+        }
+      }
+    },
+    "records.review" : {
+      "comment" : "Comprobación de copias de ensayo. Revisar comprobantes en pausa",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar comprobantes en pausa"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review paused records"
+          }
+        }
+      }
+    },
+    "records.stop" : {
+      "comment" : "Comprobación de copias de ensayo. Desactivar solo los comprobantes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivar solo los comprobantes"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn off records only"
+          }
+        }
+      }
+    },
+    "records.stopped" : {
+      "comment" : "Comprobación de copias de ensayo. Comprobantes automáticos desactivados. Las copias siguen activas.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobantes automáticos desactivados. Las copias siguen activas."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic records off. Backups are still on."
+          }
+        }
+      }
+    },
+    "records.unavailable" : {
+      "comment" : "Comprobación de copias de ensayo. No se pudo verificar el comprobante. Revisa los archivos y vuelve a elegir una carpeta de confianza.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo verificar el comprobante. Revisa los archivos y vuelve a elegir una carpeta de confianza."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not verify the record. Check the files and choose a trusted folder again."
+          }
+        }
+      }
+    },
+    "records.verified" : {
+      "comment" : "Comprobación de copias de ensayo. Comprobante automático leído en este iPad. Comprueba en el otro iPad que puedes abrir esta versión.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobante automático leído en este iPad. Comprueba en el otro iPad que puedes abrir esta versión."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic record read on this iPad. Check that you can open this version on the other iPad."
           }
         }
       }

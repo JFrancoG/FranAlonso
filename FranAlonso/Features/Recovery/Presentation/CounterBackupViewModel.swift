@@ -269,7 +269,8 @@ extension CounterBackupViewModel {
         automatic: CounterAutomaticBackupViewModel.Phase = .off,
         upload: CounterBackupUpload = .unknown,
         keyUpload: CounterBackupUpload = .unknown,
-        pauseReason: CounterAutomaticBackupViewModel.PauseReason? = nil
+        pauseReason: CounterAutomaticBackupViewModel.PauseReason? = nil,
+        recordState: CounterAutomaticBackupViewModel.RecordState = .off
     ) -> CounterBackupViewModel {
         let report = CounterBackupReport(
             stock: [
@@ -300,7 +301,8 @@ extension CounterBackupViewModel {
                 automatic,
                 upload: upload,
                 keyUpload: keyUpload,
-                pauseReason: pauseReason
+                pauseReason: pauseReason,
+                recordState: recordState
             )
         )
         model.status = status

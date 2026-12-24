@@ -1839,6 +1839,51 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    @Test(arguments: [true, false])
+    func aMissingOrChangedRecordAlertsOnceAndNeverBlocksNewPairs(missing: Bool) async throws {
+        try await withFolders { session, panel, copies, keys in
+            let shell = AppShellViewModel(profile: .counter)
+            shell.presentBackup { panel }
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let folder = try recordFolder(beside: copies)
+            auto.chooseRecords()
+            auto.selected(.success([folder]))
+            await auto.check()
+            let proof = try #require(files(folder).first)
+            if missing {
+                try FileManager.default.removeItem(at: proof)
+            } else {
+                try Data([1]).write(to: proof)
+            }
+            panel.startImport()
+            await auto.check()
+            #expect(auto.recordState == .unavailable && auto.phase == .active)
+            #expect(!shell.takePauseAnnouncement())
+            panel.endTransfer()
+            #expect(shell.takePauseAnnouncement())
+            let id = try #require(auto.pauseID)
+            try addUnit(in: session)
+            await auto.check()
+            #expect(auto.pauseID == id && !shell.takePauseAnnouncement())
+            #expect(try files(copies).count == 2)
+            #expect(try files(keys).count == 2)
+            if missing {
+                #expect(try files(folder).isEmpty)
+            } else {
+                #expect(try Data(contentsOf: proof) == Data([1]))
+            }
+            let key = try #require(files(keys).first { $0.lastPathComponent.hasPrefix(auto.receipt?.reference ?? "") })
+            try FileManager.default.removeItem(at: key)
+            await auto.check()
+            #expect(auto.phase == .failed && auto.needsAttention && !auto.recordAttention)
+            #expect(auto.pauseID != id)
+            auto.stop()
+            #expect(auto.recordState == .off && auto.pauseID == nil)
+        }
+    }
+
     @Test
     func replacedRecordDirectoryCannotReceiveNewVersions() async throws {
         try await withFolders { session, panel, copies, keys in

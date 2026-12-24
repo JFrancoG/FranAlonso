@@ -66,7 +66,9 @@ struct AppShellScreen: View {
         }
         .onChange(of: viewModel.backupPause) {
             if viewModel.takePauseAnnouncement() {
-                var message = LocalizedStringResource.automaticPause
+                var message: LocalizedStringResource = automatic?.recordAttention == true
+                    ? .recordsIssue
+                    : .automaticPause
                 message.locale = locale
                 AccessibilityNotification.Announcement(String(localized: message)).post()
             }
@@ -76,7 +78,11 @@ struct AppShellScreen: View {
                 Button {
                     viewModel.reviewAutomaticBackups(using: make)
                 } label: {
-                    Text(.automaticAttention)
+                    Text(
+                        automatic?.recordAttention == true
+                            ? LocalizedStringResource.recordsReview
+                            : .automaticAttention
+                    )
                         .font(.headline)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, minHeight: 44)
@@ -236,6 +242,14 @@ extension AppShellScreen {
 
 #Preview("Automatic backups paused", traits: .modifier(CounterPreviewModifier())) {
     let backup = CounterBackupViewModel.preview(.idle, automatic: .failed)
+    AppShellScreen(previewWith: backup)
+        .transformEnvironment(\.appDependencies) { dependencies in
+            dependencies.makeCounterBackup = { backup }
+        }
+}
+
+#Preview("Automatic records paused", traits: .modifier(CounterPreviewModifier())) {
+    let backup = CounterBackupViewModel.preview(.idle, automatic: .active, recordState: .unavailable)
     AppShellScreen(previewWith: backup)
         .transformEnvironment(\.appDependencies) { dependencies in
             dependencies.makeCounterBackup = { backup }

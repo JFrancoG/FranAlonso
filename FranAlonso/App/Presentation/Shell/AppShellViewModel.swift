@@ -39,7 +39,7 @@ final class AppShellViewModel {
         previousPause = current
         guard let current, current.id != handledPauseID, current.location != .blocked else { return false }
         handledPauseID = current.id
-        return current.location == .outside || previous != nil
+        return current.location == .outside || previous != nil || backup?.automatic?.recordAttention == true
     }
 
     func reviewAutomaticBackups(
