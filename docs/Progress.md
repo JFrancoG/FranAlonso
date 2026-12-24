@@ -15,10 +15,10 @@ Ambos esquemas compilan para pruebas con dos avisos de AppIntents por registro.
 Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas de Fran, emisión y recuperación reales.
 
 [20.6 · Recuperación](progress/20-6-ensayo-recuperacion.md) sigue parcial.
-En [Copias de demo](accessibility/evidence/20-7-copias.md) se reconstruye cada pareja
-nueva antes de confirmarla. Hay espera acotada y bloqueo por conflicto. El mini simulado
-abrió dos versiones del Air. El [cotejo local](progress/20-7-cotejo-propuesta.md)
-distingue el pago sin solicitud y el PDF sin confirmación de subida.
+[Copias de demo](accessibility/evidence/20-7-copias.md) reconstruye cada pareja.
+La [relectura](progress/20-7-relectura-propuesta.md) detecta cambios de llave.
+El mini simulado exigió reelegir el archivo retirado antes de abrir la copia del Air.
+El [cotejo](progress/20-7-cotejo-propuesta.md) distingue pagos sin solicitud y PDF sin acuse.
 Solo consulta. Pendientes custodia con Fran, titular verificado y recuperación operativa en otro iPad.
 [Evidencia](progress/phase-20.md) · [Plan](progress/20-plan-entrega-fran.md).
 

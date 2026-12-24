@@ -5,6 +5,31 @@ de las dos ventas con ambos PDF locales y el acuse de subida de la factura todav
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. Hay un traslado de archivos para consulta en la demo.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
 
+## Pérdida del primer archivo entre selecciones
+
+24 de diciembre de 2026. [Relectura](20-7-relectura-propuesta.md) con Xcode MCP.
+Sonda temporal de Swift Testing sobre la demo y la sesión de mostrador, con dos
+carpetas privadas del Mac. Sin usar el selector nativo ni un proveedor remoto.
+
+1. Un iPad Air de 13 pulgadas M4 simulado con 27.2 añadió una unidad, escribió
+   y verificó la pareja automática. Se detuvieron las copias y se cerró la sesión.
+2. En un iPad mini A17 Pro simulado con 27.2 se eligió la llave y se retiró su
+   archivo antes de elegir la carpeta. Se repitió el caso con la copia primero
+   y la llave después, retirando esta vez el archivo de la copia.
+3. En ambos recorridos se bloqueó la consulta y se volvió a la primera selección.
+   Tras devolver el archivo, se eligieron de nuevo los dos elementos. Coincidieron
+   la referencia y las existencias de 2 y 9. El producto del destino conservó 8.
+   Se retiraron la sonda y los archivos sintéticos.
+
+En las pruebas permanentes se sustituyó el contenido de la llave sin cambiar
+el identificador durante una comprobación automática. Se conservó el comprobante
+anterior. Al recuperar el archivo y reintentar, se verificó la pareja pendiente sin
+duplicarla. También se ensayó la revocación del acceso durante la segunda lectura.
+
+Ambos simuladores comparten el Mac. Quedan pendientes los permisos en Archivos,
+el proveedor externo y el acceso independiente con el origen fuera de servicio.
+Una modificación posterior a la última lectura puede pasar inadvertida.
+
 ## Un cobro en dos puntos de recuperación
 
 24 de diciembre de 2026. [Propuesta](20-7-cotejo-propuesta.md). Con Swift Testing

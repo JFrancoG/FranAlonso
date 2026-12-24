@@ -143,6 +143,9 @@ ensayo se guarda sin cifrar. No utilices datos del salón ni envíes la llave po
    cuando se resuelva la descarga. La app vuelve a comprobarlos. Si los datos siguen
    iguales y ambos archivos son válidos, conserva la misma pareja. Si solo se llegó a
    guardar un archivo, consérvalo y pide ayuda a Jesús.
+   Si ves **La llave cambió o dejó de estar disponible**, conserva los archivos.
+   Revisa con Jesús qué ocurrió antes de pulsar **Reintentar**. La referencia
+   anterior sigue siendo la de la última copia comprobada.
    Si ves **No se pudo reconstruir la copia**, conserva ambos archivos y pulsa
    **Reintentar**. La fecha anterior sigue siendo la de la última comprobación
    correcta. Si el fallo se repite, avisa a Jesús antes de seguir.
@@ -183,12 +186,12 @@ cifrado aunque no hayas cambiado las existencias. La llave se comprueba por sepa
    aún falta comprobar la copia.
 3. Pulsa **Elegir carpeta y buscar copia**. Selecciona la carpeta que contiene las copias,
    sin abrir ningún archivo. Si Archivos abre de nuevo la carpeta de llaves, vuelve atrás y
-   elige la de copias. Puedes corregir la carpeta sin volver a elegir la llave. Si has
-   elegido otra llave, cancela y empieza de nuevo.
+   elige la de copias. Puedes corregir la carpeta mientras la llave siga disponible
+   y sin cambios. Si has elegido otra llave, cancela y empieza de nuevo.
 4. Si aparece un aviso de versión local de iCloud, comprueba el estado en Archivos.
    Cuando termine la descarga de la copia, pulsa **Reintentar en esta carpeta**.
    Si te equivocaste de carpeta, pulsa **Elegir otra carpeta**. En ambos casos se
-   mantiene la llave elegida. Si falló la descarga de la llave, vuelve a elegirla
+   vuelve a comprobar la llave elegida. Si falló la descarga de la llave, vuelve a elegirla
    al terminar. Si ves **Hay versiones en conflicto**, detente y avisa a Jesús.
    Conserva todas las versiones. La app no escoge una ni reintenta por su cuenta.
    Una vez resuelto, pulsa **Elegir carpeta y buscar copia** si falló la copia.
@@ -200,6 +203,12 @@ cifrado aunque no hayas cambiado las existencias. La llave se comprueba por sepa
 6. Pulsa **Volver al mostrador** y comprueba que las existencias del destino siguen igual.
    Si el archivo cambió de nombre o se creó con una demo antigua, usa **Restaurar desde
    archivos** y elige los dos archivos como en el ensayo anterior.
+
+Si al elegir el segundo archivo o la carpeta la app vuelve al primer paso,
+lee qué archivo indica el aviso. Si cambió o ya no está disponible, conserva
+todas las versiones y revisa con Jesús cuál corresponde a la anotación.
+En **Buscar copia con la llave**, elige de nuevo la llave y después la carpeta.
+En **Restaurar desde archivos**, elige de nuevo la copia y después su llave.
 
 Esta consulta no activa el negocio en el segundo iPad. No repitas un cobro ni emitas otro
 documento como parte de la comprobación.

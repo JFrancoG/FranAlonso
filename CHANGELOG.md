@@ -273,6 +273,8 @@ All notable changes to this project are documented in this file.
 
 ### Documentation
 
+- 2026-12-24 | 📝 docs(qa): record backup revalidation trials
+
 - 2026-12-24 | 📝 docs(qa): record payment recovery trials
 
 - 2026-12-24 | 📝 docs(qa): record backup conflict trials

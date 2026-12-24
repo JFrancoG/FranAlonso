@@ -1,5 +1,80 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-24 · 20.7 · Relectura en el borrador
+
+Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)
+sobre `0c1e26c`. En `6c0d4d2` la comprobación automática detecta si cambia la
+llave al leer la copia y permite verificar la pareja pendiente sin duplicarla.
+En `3be7e06` ambas vías de consulta vuelven a comprobar la primera selección
+y guían al usuario hasta el archivo que debe elegir de nuevo.
+
+Se reutilizan Xcode MCP y las revisiones del registro siguiente tras cotejar las
+1289 rutas del cierre local (`21496b4e0802e8db5d80003a1f83ae2c3b820175b6037c3aef95becbc0756447`).
+Los ajustes locales de proyecto, esquema e InfoPlist quedan fuera de la PR.
+Gobernanza y catálogos se validan en una copia aislada de cada bloque.
+Xcode N/A para esta anotación documental. PLU-112 y PLU-25 siguen en curso
+según consulta en Linear. La 20.7 y la fase 20 continúan abiertas.
+
+## 2026-12-24 · 20.7 local · Relectura al reunir la copia y la llave
+
+[PLU-112](https://linear.app/plusprojects/issue/PLU-112) y
+[PLU-25](https://linear.app/plusprojects/issue/PLU-25) en curso según consulta.
+[Propuesta](20-7-relectura-propuesta.md) sobre `0c1e26c` de la PR 63.
+PRE independiente favorable. Huella idéntica en las 1289 rutas antes y después
+`06a75ff8b4dc47a98049e37c409e360986cf1846aa55856d2aa28564d7435f62`.
+Se mantienen los cambios previos del proyecto, esquema e InfoPlist sin editarlos.
+
+- Solo demo Debug-Develop. Se vuelve a leer el primer archivo tras el segundo,
+  incluso al reintentar en la carpeta. Entre pasos quedan URL efímera y huella
+  SHA-256, además del identificador si se busca por llave. Sin conservar la llave
+  abierta ni la copia en el selector. Si cambia o falta el primer archivo se pide
+  elegirlo de nuevo y se descarta la referencia. Si falla solo el segundo se
+  conserva el paso. La automática comprueba la llave antes y después de leer
+  la copia, valida la carpeta y mantiene el último comprobante ante cambios.
+  Comprobaciones puntuales, sin exclusividad entre proveedores.
+- Swift Testing con Xcode MCP. RED `E17F3D96` con seis casos válidos de consulta,
+  retirada, sustitución y reintento con descarga o conflicto. El séptimo usaba
+  una captura fija y no llegaba a escribir la segunda pareja. Corregido el doble,
+  RED `D2D3C163` con la lectura automática anterior ante bytes distintos de la
+  misma llave y punto. GREEN `43D861EB` 129/129 en diez suites con dos casos
+  adicionales de revocación durante la relectura, con y sin conflicto.
+- [Traslado](20-6-ensayo-recuperacion.md) con archivos privados del Mac.
+  48/48 con sonda temporal en Air M4 de 13 pulgadas (`2F24EF1E`) y 48/48
+  en mini A17 Pro (`BC0FFEEF`), ambos simulados con 27.2. En las dos vías,
+  bloqueo al retirar el primer archivo y consulta tras reelegir, sin cambiar
+  el inventario del receptor. Sonda retirada, huella del test restituida
+  y archivos sintéticos eliminados antes de la validación del código final.
+- Xcode MCP en mini A17 Pro 27.2 simulado, 8/8 Swift sin diagnósticos.
+  Builds para pruebas Develop `112209` y Production `112302` correctas. En cada
+  registro solo los dos avisos conocidos de extracción de metadatos de AppIntents
+  sin dependencia. Develop completo `08FC84EC` 3382/3382. Estilo auditado en ocho
+  Swift, cuatro candidatos multilínea preexistentes. 938 entradas ES/EN.
+- [Guía de Fran](20-7-guia-fran.md) y [control de entrega](20-7-calidad-candidato.md)
+  actualizados. [E13 y P13](../accessibility/evidence/20-7-copias.md) distinguen
+  el archivo que requiere atención. Se prioriza el foco del aviso al cambiar
+  de paso. Equipo iOS en PLU-25 tras estabilizar con Fran y antes del candidato
+  real. Pendientes Inspector, ayudas, foco, anuncios y dispositivo.
+
+POST independientes en solo lectura operacional, 1289 rutas con huella idéntica
+antes y después de cada revisión. Accesibilidad favorable para demo parcial,
+27 previews y 55 criterios con el resultado previo. En el primer POST técnico,
+P3 por formato de la firma de `recheck`. Huella de ambos dictámenes
+`699c8156246e9bfe52fa82998684e5aa8642ce873d733be2721a85fa24391766`.
+
+Solo se ajustaron los saltos de línea de esa firma en Data. Se reprodujo
+la huella anterior invirtiendo el formato en memoria. Xcode MCP sin diagnósticos
+en el archivo, 129/129 (`383C6CC4`), builds de pruebas Develop `112834` y
+Production `112932` correctas con los mismos dos avisos por registro.
+P3 resuelto y POST técnico incremental favorable para demo parcial sobre
+`546fd1e097c6b448c22a2fb99abe86f627adc0e7857df07a6a4e9e950c1c139f`.
+Se conserva la evidencia anterior de UI y suite completa. Gobernanza, catálogos
+y diff comprobados. Xcode N/A para esta anotación documental.
+
+20.7 y fase 20 abiertas. La consulta en memoria no activa el mostrador restaurado.
+Sin proveedor real ni copias en segundo plano. Pendientes custodia con Fran, titular
+verificado, acceso independiente y recuperación operativa en otro iPad. Sin activación,
+publicación ni cambios en Linear.
+
 ## 2026-12-24 · 20.7 · Cotejo de pagos en el borrador
 
 Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)
