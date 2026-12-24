@@ -134,6 +134,10 @@ ensayo se guarda sin cifrar. No utilices datos del salón ni envíes la llave po
    Si iCloud no confirma la versión, conserva los originales. Revisa con Jesús si
    Archivos muestra una descarga pendiente o un conflicto. No elijas qué versión
    borrar. La hora que ves durante una pausa corresponde al último intento correcto.
+   Si se completó la escritura de los dos archivos, deja la ventana abierta y reintenta
+   cuando se resuelva la descarga. La app vuelve a comprobarlos. Si los datos siguen
+   iguales y ambos archivos son válidos, conserva la misma pareja. Si solo se llegó a
+   guardar un archivo, consérvalo y pide ayuda a Jesús.
 5. Pulsa **Detener copias automáticas**. Los archivos ya creados se conservan. Cerrar la
    ventana o salir de la cuenta también detiene el ensayo. La app no guarda las carpetas
    para el siguiente inicio. Cuando la ventana está inactiva se interrumpen las comprobaciones.
@@ -163,15 +167,18 @@ cifrado aunque no hayas cambiado las existencias. La llave se comprueba por sepa
 1. En la misma demo y cuenta de prueba, abre **Inventario → Copias de seguridad →
    Buscar copia con la llave**. No hace falta crear una copia en el segundo iPad.
 2. Pulsa **Elegir archivo de llave**. Elige la llave de confianza de la versión que quieras
-   consultar. La app buscará el archivo correspondiente sin pedirte que escribas un código.
+   consultar. Compara los ocho caracteres de **Referencia de la llave sin verificar**
+   con tu anotación. Si difieren, cancela y revisa la llave con Jesús. Si coinciden,
+   aún falta comprobar la copia.
 3. Pulsa **Elegir carpeta y buscar copia**. Selecciona la carpeta que contiene las copias,
    sin abrir ningún archivo. Si Archivos abre de nuevo la carpeta de llaves, vuelve atrás y
    elige la de copias. Puedes corregir la carpeta sin volver a elegir la llave. Si has
    elegido otra llave, cancela y empieza de nuevo.
 4. Si aparece un aviso de versión local de iCloud, comprueba el estado en Archivos.
-   Una vez terminada la descarga, repite el paso que falló. Si fue la carpeta, puedes
-   volver a elegirla sin buscar otra vez la llave. Ante un conflicto, detente y avisa
-   a Jesús. No sustituyas los originales.
+   Cuando termine la descarga de la copia, pulsa **Reintentar en esta carpeta**.
+   Si te equivocaste de carpeta, pulsa **Elegir otra carpeta**. En ambos casos se
+   mantiene la llave elegida. Si falló la descarga de la llave, vuelve a elegirla
+   al terminar. Ante un conflicto, detente y avisa a Jesús. No sustituyas los originales.
 5. Comprueba la referencia, la **fecha de creación**, los movimientos y los saldos con tus anotaciones.
    También se puede abrir una versión antigua. Si falta la esperada, conserva los originales.
 6. Pulsa **Volver al mostrador** y comprueba que las existencias del destino siguen igual.

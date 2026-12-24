@@ -257,6 +257,8 @@ All notable changes to this project are documented in this file.
 
 ### Documentation
 
+- 2026-12-24 | 📝 docs(qa): record backup retry checks
+
 - 2026-12-23 | 📝 docs(qa): record backup checks and recovery trials
 
 - 2026-12-23 | 📝 docs(qa): record automatic recovery checks

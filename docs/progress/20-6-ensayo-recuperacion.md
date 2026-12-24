@@ -5,6 +5,30 @@ de las dos ventas con ambos PDF locales y el acuse de subida de la factura todav
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. Hay un traslado de archivos para consulta en la demo.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
 
+## Reintento sin duplicados al escribir y sin volver al selector al leer
+
+El 23 de diciembre de 2026 se repitió el traslado con Xcode MCP 27.3 entre un
+iPad Air de 13 pulgadas M4 y un iPad mini A17 Pro simulados, ambos 27.2.
+El monitor del Air escribió una copia cifrada y su llave de prueba en dos
+directorios privados del Mac. Una señal inyectada de descarga antigua impidió
+comprobar la pareja. El comprobante quedó vacío. Al retirar esa señal y reintentar,
+el monitor verificó el mismo archivo y seguía habiendo una sola llave. Tras añadir
+una unidad y comprobar de nuevo se obtuvieron dos parejas con referencias distintas.
+Se detuvo el monitor. Origen 1/1 en `RunSomeTests/EB18E2C1-C79C-4B76-90F6-E3E19F8AF485.txt`.
+
+En una sesión nueva del mini se cotejó la pista de cada llave antes de seleccionar
+la carpeta. Se bloqueó por separado cada consulta con la misma señal de descarga.
+Tras retirarla se llamó a la acción de reintento sin pasar otra URL. Se reconstruyeron
+en memoria las versiones de 8 y 2 y de 9 y 2 unidades. La vía habitual de la demo
+también abrió ambas. El inventario propio del mini seguía con 8 unidades del producto
+ajustado. Destino 1/1 en `RunSomeTests/A90B6234-E218-485F-9BFE-185D9A43A45A.txt`.
+
+Se retiraron el índice temporal, las copias, las llaves y la prueba de intercambio.
+Se comprobó la huella del archivo de tests restaurado. Los casos permanentes están
+en CounterAutomaticBackupTests. El ensayo usa el modelo de presentación y archivos
+locales. Faltan el selector de un proveedor externo, sus permisos y sincronización,
+custodia independiente, dos dispositivos físicos y la recuperación para seguir trabajando.
+
 ## Dos versiones con comprobación inmediata y reintento en el receptor
 
 El 23 de diciembre de 2026 se activó la tarea de comprobación de la demo en el

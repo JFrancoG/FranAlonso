@@ -1,5 +1,96 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-24 · 20.7 · Reintentos en el borrador
+
+Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63) sobre
+`48329b9`. El bloque `ac6826a` verifica la pareja pendiente en origen. El bloque
+`e5f4763` permite reintentar en la carpeta elegida en destino y distingue en ES/EN
+la descarga de un conflicto. Cada bloque incluye sus pruebas. El tercero reúne la
+[guía](20-7-guia-fran.md), el [ensayo](20-6-ensayo-recuperacion.md) y las evidencias.
+
+Se reprodujo la huella de las 1284 rutas del POST incremental al descontar el
+registro documental de ese dictamen. Se reutilizan las validaciones locales de
+Xcode descritas a continuación, incluidas 104 pruebas específicas y 3357 de
+regresión. Quedan fuera del envío los tres cambios locales de nombre y lanzamiento
+de la demo presentes en esa ejecución. Gobernanza, localización y diff por bloque.
+Xcode N/A para esta actualización documental y el historial de cambios.
+
+La PR sigue en borrador. PLU-112 y PLU-25 permanecen en curso. Siguen abiertas
+la 20.7 y la fase 20. Sin distribución ni activación de servicios.
+
+## 2026-12-23 y 24 · 20.7 local · Reintento de verificación y consulta
+
+[PLU-112](https://linear.app/plusprojects/issue/PLU-112) y
+[PLU-25](https://linear.app/plusprojects/issue/PLU-25) en curso. Avance local de demo
+sobre `48329b9` de la PR 63. [Propuesta](20-7-reintento-de-pareja-propuesta.md),
+[ensayo](20-6-ensayo-recuperacion.md), [guía](20-7-guia-fran.md) y
+[matriz](../accessibility/evidence/20-7-copias.md). Se mantienen sin editar tres cambios
+locales de proyecto, esquema e InfoPlist que intervienen en la validación.
+
+- PRE técnico independiente favorable, 1284 rutas idénticas antes y después,
+  `5ed7adb10c69da4257495473ccdc306960fa5ea5cd427ce0cbe4a2f3c0cfcda8`.
+  Se incluyó la vuelta al saldo inicial con una copia pendiente sustituida.
+- En la misma ventana de Debug-Develop, tras escribir ambos archivos se retienen
+  en memoria identificador, huella y comprobante provisional. Se comprueba la última
+  pareja verificada y luego la pendiente, incluso al volver al inventario anterior.
+  Un fallo conserva el comprobante válido. Si el origen coincide y la reapertura
+  completa tiene éxito se aprovecha la pareja existente. Si varía, se comprueba
+  si sirve la anterior antes de generar otra. No se eliminan archivos ni se completan
+  escrituras parciales. Detener descarta el seguimiento de la pareja pendiente.
+- En la consulta por llave se muestra una pista provisional de ocho caracteres. Tras
+  un fallo de descarga al consultar la carpeta, se puede reintentar sin selector.
+  Solo durante ese paso se reutiliza la URL en memoria, con nuevo acceso acotado y
+  todas las comprobaciones. Se puede corregir la carpeta o cancelar.
+- Swift Testing con Xcode MCP 27.3. RED por duplicados y sustitución en
+  `RunSomeTests/5FB858CA-3C09-4256-8FAE-F2A18E876D1D.txt`. Tras corregirlos, RED
+  por falta de referencia de la llave renombrada en
+  `RunSomeTests/ACD09A99-8F3E-4DBE-9314-205887CC8D3C.txt`. GREEN 23/23 en
+  `RunSomeTests/B6F02D5A-CA8D-4A94-9A63-A9A59C551A3B.txt`. Prueba temporal de
+  dos versiones sobre el Mac con bloqueo de descarga inyectado. 1/1 en cada extremo,
+  origen Air M4 y destino mini A17 Pro simulados, 27.2. Retirada verificada.
+- E9 y P9. Once previews finales, incluida la corrección del orden tras un error
+  de carpeta en AX 5. El equipo iOS retomará PLU-25 tras estabilizar el flujo y
+  antes del primer candidato de uso real. Pendientes ayudas, foco, barra, áreas
+  táctiles, desplazamiento y contraste integral en iPad físico.
+- 20.7 y la fase 20 siguen abiertas. La automatización requiere primer plano.
+  Llave de práctica sin cifrar y reconstrucción aislada para consulta. Faltan
+  custodia acordada con Fran, proveedor, conservación, titular verificado, versión
+  fiable y restauración operativa con el origen desconectado en dos iPad físicos.
+  Sin publicación, activación de servicios ni datos reales.
+
+Xcode MCP 27.3, Swift 6 estricto, iPad mini A17 Pro 27.2 simulado. Diagnósticos limpios
+en los seis Swift. 103/103 pruebas específicas de diez suites en
+`RunSomeTests/FC3F9117-A101-458A-9055-37839344E28F.txt`.
+Compilación para pruebas correcta con Develop y Production en
+`BuildProject-Log-20261223-235813.txt` y `BuildProject-Log-20261223-235907.txt`.
+Sin avisos Swift. En cada registro figuran dos avisos conocidos por omitir la extracción
+de metadatos de AppIntents al no enlazar ese framework. Regresión completa Develop
+3356/3356, sin omisiones en `RunAllTests/A291A495-22C2-4855-846E-6C058E595B3D.txt`.
+912 entradas ES/EN. Gobernanza, enlaces y diff revisados. Xcode N/A para las notas
+posteriores a las pruebas, sin cambios de código ni configuración.
+
+POST técnico inicial favorable para demo. POST de accesibilidad con dos hallazgos.
+Ambas revisiones independientes, 1284 rutas idénticas antes y después,
+`00416e5e272d6f12bd64d13f74cef7db2bc07cdedf5801704a4c98a925a16a2b`.
+El mensaje ES/EN distingue esperar la descarga de detenerse y conservar las versiones
+ante conflicto. Al elegir se limpia el error previo salvo si permite recuperar la
+carpeta al cancelar. RED al repetir un fallo del selector en
+`RunSomeTests/71BF4CD2-D6E9-466C-8435-2FE060AB2901.txt`.
+GREEN 104/104 específicas en `RunSomeTests/DC474542-81B4-4EE0-A1DB-6F6EEF8130DA.txt`
+y 3357/3357 Develop en `RunAllTests/D3C672A4-B716-4841-9ED5-741394534C0F.txt`.
+Mismo mini, sin omisiones. Seis diagnósticos de archivo limpios. Compilaciones
+para pruebas de ambos esquemas en `BuildProject-Log-20261224-000345.txt` y
+`BuildProject-Log-20261224-000438.txt`, mismos dos avisos de AppIntents por registro.
+Repetidas ocho previews de error. Se conserva el ensayo de traslado, sin cambios de
+escritura, autorización, lectura ni reconstrucción desde el primer POST.
+
+POST incrementales técnico y de accesibilidad favorables al avance de demo,
+P2 de instrucciones y P3 de foco corregidos. Verificación antes y después en
+1284 rutas con huella idéntica
+`597ff7d88af875c21cdd4337355aeea551f1b4d8d7973d549a420997537e9232`.
+Solo se añade después este registro documental. La comprobación de foco es de
+estado observable. Falta escuchar la locución y probar el flujo físico en PLU-25.
+
 ## 2026-12-23 · 20.7 · Comprobación inmediata en el borrador
 
 Actualización autorizada de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)
