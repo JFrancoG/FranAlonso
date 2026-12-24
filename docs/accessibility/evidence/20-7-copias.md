@@ -429,6 +429,40 @@ y trazo 18,06:1. En ambos estados con contraste aumentado (sufijos 3 y 4 en
 Large claro y oscuro), las tres muestras dan 21:1. En AX 5 los avisos de 28,
 29 y 32 y el rótulo de la acción de 30 dan 21:1. No acredita mínimos globales.
 
+**E12.** 24 de diciembre de 2026. [Cotejo](../../progress/20-7-cotejo-propuesta.md)
+y [un cobro en dos puntos](../../progress/20-6-ensayo-recuperacion.md).
+Un componente común distingue por título la copia temporal, la última automática
+verificada y la externa. Encabezado de nivel dos para pagos y de nivel tres para
+solicitudes. Cada fila combina rótulo y cifra como un elemento. El aviso previo
+pide no repetir cobro ni emisión. Se aclara la coexistencia de PDF y falta de acuse.
+Sin pagos ni documentos, una frase evita recorrer nueve filas de ceros.
+En el panel local las acciones preceden al detalle. En origen se conserva la referencia
+antes del desglose, en destino la advertencia de versión anterior. Sin temporizador,
+nuevo control, cambio de foco ni anuncio adicional para cada cifra.
+
+**P12.** Xcode MCP, iPad mini A17 Pro 27.2 simulado, carpeta local
+`FranAlonso-20.7-cotejo`, 20 muestras vigentes. Sufijos 0 Large ES claro vertical,
+1 XXX Large EN claro horizontal y 2 AX 5 ES oscuro vertical. Los sufijos 3 y 4
+son Large ES con contraste aumentado en claro y oscuro.
+
+- `c0` en las cinco variantes con dos pagos, dos PDF y una subida sin acuse.
+  `c1` en los tres tamaños sin pagos. En AX 5 se ven completos el aviso inicial
+  y las cuatro filas de pagos. La sección de solicitudes continúa al desplazar.
+  El mensaje de copia sin pagos se ve completo también en AX 5.
+- `d1` punto creado, `d13` automática activa y `d10` consulta externa en los tres
+  tamaños. En AX 5 se ven Comprobar y Detener en la automática, y en el receptor
+  se ven fecha y referencia antes del detalle. Se necesita desplazamiento para
+  las acciones del punto temporal y para el resumen completo con texto grande.
+  También se revisaron `d2-0` consulta temporal, `d14-0` pausa con comprobante y
+  `d26-0` versión anterior. Se conserva el aviso previo al desglose.
+
+Muestreo sRGB según P. En `c0-0` el rótulo de venta sin solicitud da 20,36:1 y la
+cifra de PDF sin acuse 19,15:1. En `c0-3` y `c0-4` ambas muestras dan 21:1.
+En `c0-2` la etiqueta y cifra de venta sin solicitud y en `c1-2` el texto de
+ausencia de pagos dan 21:1. No acredita mínimos globales. Pendientes en D
+lectura con rotor, orden, desplazamiento hasta el final, barra inferior, teclado
+y comprobación de que un nuevo ciclo no interrumpe la lectura.
+
 **D.** [PLU-25](https://linear.app/plusprojects/issue/PLU-25), equipo iOS. Tras estabilizar la ruta
 y antes del primer candidato de uso real, repetir en iPad con Inspector, VoiceOver, Control por voz,
 Control por botón, teclado completo, puntero, multitarea y preferencias de pantalla. Probar estados
@@ -444,17 +478,17 @@ Probar asimismo el selector nativo al guardar, cancelar, abrir y denegar permiso
 | 1.2.3 | N/A | Sin vídeo con información visual. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
 | 1.2.4 | N/A | Sin emisiones en directo. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
 | 1.2.5 | N/A | Sin vídeo pregrabado. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
-| 1.3.1 | Aplicable | Encabezados y parejas etiqueta-valor agrupadas. Revisar árbol y rotor. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
-| 1.3.2 | Aplicable | Verificar orden de aviso, estado, hora, resumen, existencias y acciones. E10 antepone acciones a fechas y guía tras fallo. Acción tras conflicto en P11. | Pendiente | E, T, P, R y E3–R7, E10 y P10, E11 y P11 | E, E3, E4, E10, E11 | Validar en D | Equipo iOS |
+| 1.3.1 | Aplicable | Encabezados y parejas etiqueta-valor agrupadas. Revisar árbol y rotor. E12 agrupa cada cifra y distingue solicitudes. | Pendiente | E, T, P, R y E3–R7, E12 y P12 | E, E3, E4, E12 | Validar en D | Equipo iOS |
+| 1.3.2 | Aplicable | Verificar orden de aviso, estado, hora, resumen, existencias y acciones. E10 antepone acciones a fechas y guía tras fallo. Acción tras conflicto en P11. Comprobar el orden del cotejo en E12. | Pendiente | E, T, P, R y E3–R7, E10 y P10, E11 y P11, E12 y P12 | E, E3, E4, E10, E11, E12 | Validar en D | Equipo iOS |
 | 1.3.3 | Aplicable | Instrucciones y confirmación sin depender de posición, forma o color. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 1.3.4 | Aplicable | Previews vertical y horizontal. Probar giro con confirmación y vista dividida. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 1.3.5 | N/A | El panel no solicita datos. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
 | 1.4.1 | Aplicable | Error, estado y sustitución expresados por texto. Probar sin color. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 1.4.2 | N/A | Sin reproducción automática de audio. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
-| 1.4.3 | Aplicable | Diálogo retirado tras contraste insuficiente. Muestras adicionales en P9. P10 añade reconstrucción y antigüedad. Muestras de espera y conflicto en P11. | Falla inicial, corrección parcial verificada | P2, R2, P3, P4 y R5, E9 y P9, E10 y P10, E11 y P11 | E, E3, E9, E10, E11 | Repetir en D con barra y cristal | Equipo iOS |
-| 1.4.4 | Aplicable | Comprobar hora, nombres largos y cantidades en AX 5 al desplazar. P10 muestra acciones de comprobación en AX 5. P11 cubre cinco avisos. | Pendiente | E, T, P, R y E3–R7, E10 y P10, E11 y P11 | E, E3, E4, E10, E11 | Validar en D | Equipo iOS |
+| 1.4.3 | Aplicable | Diálogo retirado tras contraste insuficiente. Muestras adicionales en P9. P10 añade reconstrucción y antigüedad. Muestras de espera y conflicto en P11. Muestras de etiquetas y valores en P12. | Falla inicial, corrección parcial verificada | P2, R2, P3, P4 y R5, E9 y P9, E10 y P10, E11 y P11, E12 y P12 | E, E3, E9, E10, E11, E12 | Repetir en D con barra y cristal | Equipo iOS |
+| 1.4.4 | Aplicable | Comprobar hora, nombres largos y cantidades en AX 5 al desplazar. P10 muestra acciones de comprobación en AX 5. P11 cubre cinco avisos. Comprobar las últimas filas de E12. | Pendiente | E, T, P, R y E3–R7, E10 y P10, E11 y P11, E12 y P12 | E, E3, E4, E10, E11, E12 | Validar en D | Equipo iOS |
 | 1.4.5 | N/A | Sin imágenes que sustituyan texto. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
-| 1.4.10 | Aplicable | Verificar desplazamiento vertical completo en ancho compacto y multitarea. P9 muestra el reintento antes de la guía. P10 conserva desplazamiento para las fechas. Revisar el final de la guía en P11. | Pendiente | E, T, P, R y E3–R7, E9 y P9, E10 y P10, E11 y P11 | E, E3, E4, E9, E10, E11 | Validar en D | Equipo iOS |
+| 1.4.10 | Aplicable | Verificar desplazamiento vertical completo en ancho compacto y multitarea. P9 muestra el reintento antes de la guía. P10 conserva desplazamiento para las fechas. Revisar el final de la guía en P11. Desplazar el desglose de P12. | Pendiente | E, T, P, R y E3–R7, E9 y P9, E10 y P10, E11 y P11, E12 y P12 | E, E3, E4, E9, E10, E11, E12 | Validar en D | Equipo iOS |
 | 1.4.11 | Aplicable | Revisar bordes, foco, icono de disco y cruz sobre sus fondos reales. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 1.4.12 | N/A | SwiftUI nativo sin marcado de espaciado modificable. Texto ampliado en 1.4.4. | — | Inspección del alcance | E | Sin función asociada | Equipo iOS |
 | 1.4.13 | Condicional | Revisar información emergente sobre las herramientas. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
@@ -466,10 +500,10 @@ Probar asimismo el selector nativo al guardar, cancelar, abrir y denegar permiso
 | 2.3.1 | Aplicable | Sin destellos propios. Revisar transiciones del panel y confirmación. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 2.4.1 | Condicional | Probar rotor entre resultado y existencias con muchos productos. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 2.4.2 | Aplicable | Título del panel coincide con la herramienta de Inventario. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
-| 2.4.3 | Aplicable | E8 y R10. Verificar entrada y salida de Archivos, error, cancelación y retorno a la acción correcta. E9 añade reintento sin selector. Probar el cambio a consulta anterior en E10. Comprobar la espera sin salto en E11. | Pendiente | E, T, P, R y E3–R7, E9 y P9, E10 y P10, E11 y P11 | E, E3, E4, E9, E10, E11 | Validar en D | Equipo iOS |
+| 2.4.3 | Aplicable | E8 y R10. Verificar entrada y salida de Archivos, error, cancelación y retorno a la acción correcta. E9 añade reintento sin selector. Probar el cambio a consulta anterior en E10. Comprobar la espera sin salto en E11. Verificar la lectura ante un ciclo nuevo en E12. | Pendiente | E, T, P, R y E3–R7, E9 y P9, E10 y P10, E11 y P11, E12 y P12 | E, E3, E4, E9, E10, E11, E12 | Validar en D | Equipo iOS |
 | 2.4.4 | Aplicable | Distinguir consulta local, guardado externo, importación y los botones Volver por su nombre y contexto. | Pendiente | E, R y revisión manual | E | Validar en D | Equipo iOS |
 | 2.4.5 | Condicional | Comprobar navegación y búsqueda del selector de archivos en carpetas extensas. | Pendiente | E3, R3 | E3 | Validar en D | Equipo iOS |
-| 2.4.6 | Aplicable | Comprobar encabezados y diferencias entre volver a la copia y al mostrador. Acciones diferenciadas en P9. El encabezado de E10 distingue una versión anterior. Revisar espera y conflicto en P11. | Pendiente | E, T, P, R y E3–R7, E9 y P9, E10 y P10, E11 y P11 | E, E3, E4, E9, E10, E11 | Validar en D | Equipo iOS |
+| 2.4.6 | Aplicable | Comprobar encabezados y diferencias entre volver a la copia y al mostrador. Acciones diferenciadas en P9. El encabezado de E10 distingue una versión anterior. Revisar espera y conflicto en P11. Los títulos de E12 identifican el origen. | Pendiente | E, T, P, R y E3–R7, E9 y P9, E10 y P10, E11 y P11, E12 y P12 | E, E3, E4, E9, E10, E11, E12 | Validar en D | Equipo iOS |
 | 2.4.7 | Aplicable | Revisar foco de teclado en barra, acciones y confirmación. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 2.4.11 | Aplicable | Resultado desplazado al inicio. Verificar foco bajo las barras y al confirmar. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 2.5.1 | Aplicable | Acciones de un toque y botón para cerrar sin gesto. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
@@ -491,5 +525,5 @@ Probar asimismo el selector nativo al guardar, cancelar, abrir y denegar permiso
 | 3.3.4 | Aplicable | Confirmación al sustituir, sin sobrescribir ficheros. Revisar aviso del secreto antes de guardar. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
 | 3.3.7 | Aplicable | Se conserva la copia al repetir la llave o la llave al repetir la carpeta. En E9 se conserva también la carpeta tras fallo de descarga. | Pendiente | E3, R3, E6, P6, R8, E9 y P9 | E3, E6, E9 | Validar en D | Equipo iOS |
 | 3.3.8 | Aplicable | Llave en archivo, sin transcribir la referencia. Probar autenticación del proveedor y de la app. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
-| 4.1.2 | Aplicable | Revisar nombres, rol y valor en la barra, la confirmación y los recuentos. | Pendiente | E, T, P, R y E3–R7 | E, E3, E4 | Validar en D | Equipo iOS |
+| 4.1.2 | Aplicable | Revisar nombres, rol y valor en la barra, la confirmación y los recuentos. Leer cada cifra de E12 con su rótulo. | Pendiente | E, T, P, R y E3–R7, E12 y P12 | E, E3, E4, E12 | Validar en D | Equipo iOS |
 | 4.1.3 | Aplicable | E5–E8. Escuchar comprobación, pausa y subida diferidas, errores y resultado sin solapamiento. Repetir tras dos fallos seguidos en E9. Escuchar la pausa y el aviso temporal de E10. Escuchar una sola espera en E11. | Pendiente | E, T, P, R y E3–R7, E9 y P9, E10 y P10, E11 y P11 | E, E3, E4, E9, E10, E11 | Validar en D | Equipo iOS |

@@ -1,5 +1,67 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-24 · 20.7 · Cotejo de pagos en el borrador
+
+Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)
+sobre `280b1cd`. En `80a319c` las consultas local y externa distinguen los pagos
+de las solicitudes de documento. En `1f3dbb4` la copia automática incorpora al
+comprobante los recuentos de la reconstrucción verificada. Si falla el siguiente
+intento, conserva las cifras del último éxito. La [guía](20-7-guia-fran.md)
+y el [ensayo](20-6-ensayo-recuperacion.md) explican cómo cotejarlas en otro iPad.
+
+Se reutilizan los resultados de Xcode y las auditorías del registro siguiente.
+Se comprobaron las huellas de las 1288 rutas del dictamen y del cierre local.
+Los ajustes locales de nombre y lanzamiento presentes en Xcode quedan fuera de
+la PR. Se verifican gobernanza y localización en una copia aislada de cada bloque.
+Xcode N/A para esta anotación documental. La 20.7, PLU-112 y PLU-25 siguen abiertas.
+
+## 2026-12-24 · 20.7 local · Pagos y solicitudes de la copia verificada
+
+[PLU-112](https://linear.app/plusprojects/issue/PLU-112) y
+[PLU-25](https://linear.app/plusprojects/issue/PLU-25) en curso, cotejados con Linear.
+[Propuesta](20-7-cotejo-propuesta.md) sobre `280b1cd` de la PR 63. PRE independiente
+favorable en 1287 rutas, huella idéntica antes y después
+`ecaaf66385f1014f1421011ba8c4a49c8aa829019cb6ecd3a535b3cbc8d355a6`.
+Proyecto, esquema e InfoPlist locales presentes durante la validación y sin editar.
+
+- Debug-Develop. Se distingue cada venta pagada sin cerrar con o sin solicitud
+  y cada entrega pendiente según le falte número, PDF o acuse. Una venta anulada
+  conserva su pago registrado. No se infieren ingresos ni el estado de un servicio.
+  La automática recoge solo cifras del ensayo de reconstrucción tras cotejar de
+  nuevo el origen. En pausa se mantiene el último comprobante. Mismo desglose al
+  consultar la copia temporal y al abrir archivos en un destino aislado.
+- Swift Testing con Xcode MCP. RED por ausencia del desglose en
+  `GetBuildLog/977A08C3-D8C2-4918-88F0-4967A56D821C.txt`. Se completaron tres
+  claves del catálogo y se sustituyó una captura mutable de ensayo por el fallo
+  en la tercera reconstrucción. GREEN 57/57 en
+  `RunSomeTests/6A82D9B2-5F0B-4C18-99AB-936C4481FF03.txt`. Para el resumen
+  vacío y la venta anulada, RED por falta de isEmpty en
+  `GetBuildLog/AF811E5A-559B-4440-8EF2-69F6DED9C45F.txt` y GREEN 58/58 en
+  `RunSomeTests/5C974860-72EC-445F-A56F-3AEF911792AE.txt`.
+- [Cotejo entre simuladores 27.2](20-6-ensayo-recuperacion.md) con dos parejas
+  creadas en carpetas privadas del Mac, respuesta de subida perdida en un doble
+  y dos vías de consulta. 4/4 con la sonda en cada destino. Air M4
+  `B7954F46-3480-4215-9EA8-734348DD110F.txt` y mini A17 Pro
+  `9F8992FA-CB59-4A08-9549-7B2A7ECE43A4.txt`. Sonda retirada por hash y
+  archivos de prueba eliminados. Posteriormente se compactó la vista sin pagos.
+- Ocho Swift sin diagnósticos en mini simulado 27.2. Compilación para pruebas
+  Develop y Production en `20261224-105506` y `20261224-105600`. Dos avisos del
+  extractor de AppIntents por registro, sin avisos Swift ni Clang.
+  120/120 en `RunSomeTests/EDD2E5D6-B6AF-4C65-A97E-11199932781E.txt`.
+  Develop 3373/3373 en `RunAllTests/11B4483F-883E-4F78-857A-5869614EEA21.txt`.
+- [Guía de Fran](20-7-guia-fran.md), [matriz E12 y P12](../accessibility/evidence/20-7-copias.md)
+  y [calidad](20-7-calidad-candidato.md). 20 muestras vigentes. 931 entradas ES/EN.
+  La 20.7 sigue abierta. Pendientes ayudas y recorrido físico, titular, custodia,
+  proveedor, vigencia de la versión, restauración operativa y Release. Sin cambios
+  de formato ni esquema, sin activar servicios ni reanudar operaciones.
+
+POST independientes técnico y de accesibilidad favorables para la demo parcial,
+sin hallazgos. Huella idéntica en las 1288 rutas antes y después de las revisiones,
+`eef50fb7fc53c459ac63f8d5d0d913cc80f26551f7312f0b98e996557a643350`.
+Gobernanza, enlaces, localización y diff correctos. Xcode N/A para esta anotación
+documental. PLU-25 sigue a cargo del equipo iOS al estabilizar el flujo con Fran
+y antes del primer candidato de uso real.
+
 ## 2026-12-24 · 20.7 · Carpetas separadas y conflictos en el borrador
 
 Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)

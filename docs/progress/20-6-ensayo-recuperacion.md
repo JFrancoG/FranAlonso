@@ -5,6 +5,31 @@ de las dos ventas con ambos PDF locales y el acuse de subida de la factura todav
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. Hay un traslado de archivos para consulta en la demo.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
 
+## Un cobro en dos puntos de recuperación
+
+24 de diciembre de 2026. [Propuesta](20-7-cotejo-propuesta.md). Con Swift Testing
+en Xcode MCP, el Air M4 simulado escribió dos parejas automáticas en dos carpetas
+privadas del Mac. Se detuvo el monitor y terminó la ejecución de origen. El mini
+A17 Pro simulado leyó primero la segunda pareja y después la primera, con la llave
+y la carpeta y también eligiendo los dos archivos. Ambos usaron 27.2 y datos sintéticos.
+
+| Punto | Pagos | Sin solicitud | Con solicitud sin cerrar | PDF locales | Sin acuse de subida |
+|---|---:|---:|---:|---:|---:|
+| Tras registrar el cobro | 1 | 1 | 0 | 0 | 0 |
+| Tras perder la respuesta de subida | 1 | 0 | 1 | 1 | 1 |
+
+La respuesta perdida procede del doble de almacenamiento. Las dos vías devolvieron
+el mismo informe por punto, con su referencia. El almacén de destino conservó cero
+ventas y cero entregas. Se retiraron las parejas, las referencias y la sonda temporal.
+Los archivos se leyeron fuera del simulador de origen. Ambos simuladores compartían
+el mismo Mac. Esto deja pendientes el proveedor real, la custodia independiente,
+la identificación de la versión vigente y la reanudación del trabajo en otro iPad.
+
+Las pruebas permanentes cubren también el corte tras pedir número, el número ya
+asignado sin PDF, la reconstrucción fallida, la venta cerrada con subida pendiente,
+la confirmación final y una venta anulada. En la copia solo se consulta el estado
+guardado. No se repiten ni la emisión ni los cobros.
+
 ## Espera en origen y conflicto en destino
 
 24 de diciembre de 2026. [Propuesta](20-7-espera-propuesta.md). Con Xcode MCP,

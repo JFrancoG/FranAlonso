@@ -204,6 +204,27 @@ cifrado aunque no hayas cambiado las existencias. La llave se comprueba por sepa
 Esta consulta no activa el negocio en el segundo iPad. No repitas un cobro ni emitas otro
 documento como parte de la comprobación.
 
+## Comprueba qué quedó pendiente antes del cambio de iPad
+
+Usa solo datos de ensayo. En el primer iPad, busca **Pagos de la última copia
+verificada** debajo de la referencia automática. Si la comprobación está en pausa,
+esas cifras corresponden a la última copia que se pudo verificar. Anótalas con
+la fecha y la referencia. En el segundo, abre esa misma versión y comprueba
+**Pagos de la copia externa**. Si no había pagos ni solicitudes verás una sola frase.
+
+| Qué ves | Cómo interpretarlo |
+|---|---|
+| Pagos | Incluye los pagos de ventas anuladas. No sirve para calcular los ingresos. |
+| Ventas cobradas sin solicitud de documento | El pago está guardado. Aún no se registró la solicitud de ticket o factura. |
+| Ventas sin cerrar con solicitud | Ya se pidió el documento. No vuelvas a solicitarlo. |
+| Solicitudes pendientes | Comprueba cuántas esperan número, cuántas tienen número pero les falta el PDF y cuántos PDF siguen sin confirmación de subida. |
+
+Una venta puede aparecer en las dos secciones. **No sumes ventas y solicitudes.**
+Un PDF sin confirmación podría haber llegado a su destino. No repitas el cobro,
+la emisión ni la subida desde esta consulta. Si las cifras no coinciden, detente,
+conserva los archivos y revisa la referencia con Jesús. Aunque coincidan, comprueba
+la fecha y las existencias antes de dar por bueno el ensayo.
+
 ## Si alguien pide otra copia de un documento ya emitido
 
 Este paso se comprobará con Jesús cuando esté habilitado el envío de prueba. En **Histórico**,
