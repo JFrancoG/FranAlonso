@@ -18,6 +18,17 @@ struct CounterDownloadSignals {
         return status == .current && conflict == false
     }
 
+    /// Only a confirmed transfer without an error or conflict qualifies for automatic rechecking.
+    func requireReadable() throws {
+        if conflict == true {
+            throw CounterBackupFailure.conflict
+        }
+        if ubiquitous == true, downloading == true, conflict == false, !failed {
+            throw CounterBackupFailure.downloading
+        }
+        guard canRead else { throw CounterBackupFailure.download }
+    }
+
     /// Fetch fresh provider evidence inside the coordinated read, for both the copy and the key.
     static func read(_ source: URL) throws -> CounterDownloadSignals {
         var url = source

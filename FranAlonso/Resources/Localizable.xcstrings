@@ -10297,6 +10297,24 @@
         }
       }
     },
+    "transfer.conflict" : {
+      "comment" : "Comprobación de copias de ensayo. Hay versiones en conflicto. Consérvalas todas. Pide ayuda antes de elegir una versión y vuelve a intentarlo cuando se resuelva el conflicto.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay versiones en conflicto. Consérvalas todas. Pide ayuda antes de elegir una versión y vuelve a intentarlo cuando se resuelva el conflicto."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are conflicting versions. Keep them all. Get help before choosing a version and try again once the conflict is resolved."
+          }
+        }
+      }
+    },
     "transfer.copyAdvice" : {
       "comment" : "Traslado de prueba de copias del mostrador. Elige una carpeta fuera de este iPad. Si la guardas solo aquí, la perderás con el dispositivo. Después tendrás que guardar la llave por separado.",
       "extractionState" : "manual",
@@ -11211,6 +11229,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Last verified backup created"
+          }
+        }
+      }
+    },
+    "automatic.waitAdvice" : {
+      "comment" : "Comprobación de copias de ensayo. iCloud está descargando un archivo. La app volverá a comprobarlo hasta dos veces antes de pausar las copias.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud está descargando un archivo. La app volverá a comprobarlo hasta dos veces antes de pausar las copias."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud is downloading a file. The app will check again up to twice before pausing backups."
+          }
+        }
+      }
+    },
+    "automatic.waiting" : {
+      "comment" : "Comprobación de copias de ensayo. Esperando la descarga",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando la descarga"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for download"
           }
         }
       }

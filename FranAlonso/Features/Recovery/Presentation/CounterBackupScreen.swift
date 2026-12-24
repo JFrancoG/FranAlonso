@@ -38,8 +38,9 @@ struct CounterBackupScreen: View {
                     .padding()
                     .frame(maxWidth: .infinity)
                 }
-                .onChange(of: model.automatic?.phase) { _, phase in
+                .onChange(of: model.automatic?.phase) { previous, phase in
                     guard phase != nil, model.transfer == nil, !model.confirmsReplacement, !model.isBusy else { return }
+                    guard phase != .waiting, !(previous == .waiting && phase == .active) else { return }
                     if phase == .off {
                         reader.scrollTo("setup")
                         setupFocused = true
@@ -50,7 +51,8 @@ struct CounterBackupScreen: View {
                 }
                 .onAppear {
                     if let auto = model.automatic,
-                       auto.needsAttention || auto.phase == .active || auto.phase == .checking {
+                       auto.needsAttention || auto.phase == .active ||
+                       auto.phase == .checking || auto.phase == .waiting {
                         reader.scrollTo("automatic", anchor: .top)
                         automaticFocused = true
                     }
@@ -111,13 +113,13 @@ struct CounterBackupScreen: View {
                     .background(.background)
             }
         }
+        .onChange(of: model.waitNotice) {
+            guard model.takeWaitAnnouncement() else { return }
+            announce(.automaticWaitAdvice)
+        }
         .onChange(of: model.uploadNotice, initial: true) {
             guard let upload = model.takeUploadAnnouncement() else { return }
-            var message = uploadMessage(upload)
-            message.locale = locale
-            var announcement = AttributedString(String(localized: message))
-            announcement.accessibilitySpeechAnnouncementPriority = .low
-            AccessibilityNotification.Announcement(announcement).post()
+            announce(uploadMessage(upload))
         }
         .task(id: model.requestID) {
             await model.perform()
@@ -125,6 +127,14 @@ struct CounterBackupScreen: View {
         .onDisappear {
             model.cancelWork()
         }
+    }
+
+    private func announce(_ resource: LocalizedStringResource) {
+        var message = resource
+        message.locale = locale
+        var announcement = AttributedString(String(localized: message))
+        announcement.accessibilitySpeechAnnouncementPriority = .low
+        AccessibilityNotification.Announcement(announcement).post()
     }
 
     @ViewBuilder
@@ -224,7 +234,11 @@ struct CounterBackupScreen: View {
                 Text(.automaticKeyHint)
                 action(.automaticActivate, perform: auto.choose)
                 action(.recoveryCancel, role: .cancel, perform: auto.stop)
-            case .active, .checking:
+            case .active, .checking, .waiting:
+                if auto.phase == .waiting {
+                    Text(.automaticWaitAdvice)
+                        .font(.headline)
+                }
                 if auto.phase == .active, let receipt = auto.receipt {
                     Text(uploadMessage(receipt.upload))
                         .font(.headline)
@@ -270,6 +284,7 @@ struct CounterBackupScreen: View {
 
     private func pauseMessage(_ reason: CounterAutomaticBackupViewModel.PauseReason?) -> LocalizedStringResource {
         switch reason {
+        case .conflict: .transferConflict
         case .download: .automaticDownloadFailure
         case .reconstruction: .automaticRebuildFailure
         case nil: .automaticFailure
@@ -291,6 +306,7 @@ struct CounterBackupScreen: View {
         case .copy: .automaticCopy
         case .key: .automaticKey
         case .sameFolder: .automaticSeparate
+        case .waiting: .automaticWaiting
         case .checking: .automaticChecking
         case .active: .automaticActive
         case .failed, .denied: .automaticPause
@@ -398,6 +414,9 @@ struct CounterBackupScreen: View {
         _ failure: CounterTransferViewModel.Failure,
         step: CounterTransferViewModel.Step
     ) -> LocalizedStringResource {
+        if failure == .conflict {
+            return .transferConflict
+        }
         if failure == .download {
             return step == .copyFolder ? .lookupDownload : .transferDownloadFailure
         }
@@ -439,7 +458,7 @@ struct CounterBackupScreen: View {
                 action(.lookupRetry, perform: transfer.retryInFolder)
             }
             if transfer.failure != nil {
-                action(.lookupAnother, perform: transfer.choose)
+                action(transfer.failure == .conflict ? .lookupFind : .lookupAnother, perform: transfer.choose)
             }
             if let code = transfer.reference {
                 reference(.lookupReference, code)
@@ -637,7 +656,7 @@ struct CounterBackupScreen: View {
 }
 
 #Preview("Lookup download unavailable", traits: .modifier(CounterPreviewModifier())) {
-    CounterBackupScreen(model: .previewDownloadFailure())
+    CounterBackupScreen(model: .previewFileFailure(.download))
 }
 
 #Preview("Checking automatic backup", traits: .modifier(CounterPreviewModifier())) {
@@ -653,6 +672,26 @@ struct CounterBackupScreen: View {
 }
 
 #Preview("File download unavailable", traits: .modifier(CounterPreviewModifier())) {
-    CounterBackupScreen(model: .previewDownloadFailure(file: true))
+    CounterBackupScreen(model: .previewFileFailure(.download, file: true))
+}
+
+#Preview("Automatic download in progress", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .waiting))
+}
+
+#Preview("Automatic conflict", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .failed, pauseReason: .conflict))
+}
+
+#Preview("Folder conflict", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.conflict))
+}
+
+#Preview("File conflict", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.conflict, file: true))
+}
+
+#Preview("Nested key folder", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.sameFolder))
 }
 #endif

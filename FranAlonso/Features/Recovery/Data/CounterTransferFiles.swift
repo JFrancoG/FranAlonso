@@ -210,7 +210,7 @@ struct CounterTransferFiles {
             NSFileCoordinator().coordinate(readingItemAt: url, error: &error) { source in
                 outcome = Result {
                     try Task.checkCancellation()
-                    guard try inspectDownload(source).canRead else { throw CounterBackupFailure.download }
+                    try inspectDownload(source).requireReadable()
                     let info = try source.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
                     guard info.isRegularFile == true, info.isSymbolicLink != true,
                           let size = info.fileSize, (1...limit).contains(size) else {
@@ -225,7 +225,7 @@ struct CounterTransferFiles {
                         guard data.count <= size else { throw CounterBackupFailure.invalid }
                     }
                     guard data.count == size else { throw CounterBackupFailure.invalid }
-                    guard try inspectDownload(source).canRead else { throw CounterBackupFailure.download }
+                    try inspectDownload(source).requireReadable()
                     return (data, inspectUpload(source))
                 }
             }

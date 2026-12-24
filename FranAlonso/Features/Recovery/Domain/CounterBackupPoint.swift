@@ -3,6 +3,8 @@ import Foundation
 
 enum CounterBackupFailure: Error {
     case download
+    case downloading
+    case conflict
     case reconstruction
     case invalid
     case denied

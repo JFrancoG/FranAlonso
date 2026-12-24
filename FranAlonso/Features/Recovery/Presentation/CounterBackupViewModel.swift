@@ -36,6 +36,20 @@ final class CounterBackupViewModel {
 
     private var announcedUpload: UploadNotice?
 
+    private var announcedWait: UUID?
+
+    var waitNotice: UUID? {
+        guard status != .denied, !isBusy, !confirmsReplacement, transfer == nil else { return nil }
+        return automatic?.waitID
+    }
+
+    /// Announce only a live wait, once per episode even if the manual panel opens again.
+    func takeWaitAnnouncement() -> Bool {
+        guard let waitNotice, waitNotice != announcedWait else { return false }
+        announcedWait = waitNotice
+        return true
+    }
+
     var uploadNotice: UploadNotice? {
         guard status != .denied, let automatic, automatic.phase == .active,
               let cycle = automatic.requestID, let receipt = automatic.receipt else { return nil }
@@ -196,9 +210,12 @@ final class CounterBackupViewModel {
     }
 }
 extension CounterBackupViewModel {
-    static func previewDownloadFailure(file: Bool = false) -> CounterBackupViewModel {
+    static func previewFileFailure(
+        _ failure: CounterTransferViewModel.Failure,
+        file: Bool = false
+    ) -> CounterBackupViewModel {
         let model = preview(.ready)
-        model.transfer = .previewDownloadFailure(file: file)
+        model.transfer = .previewFileFailure(failure, file: file)
         return model
     }
 

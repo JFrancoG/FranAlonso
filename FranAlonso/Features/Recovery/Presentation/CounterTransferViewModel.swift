@@ -6,7 +6,7 @@ import Observation
 @MainActor @Observable
 final class CounterTransferViewModel {
     enum Step { case saveCopy, saveKey, saved, openCopy, openKey, trustedKey, copyFolder, review, denied }
-    enum Failure { case sameFolder, download, unavailable }
+    enum Failure { case sameFolder, download, conflict, unavailable }
 
     private var action: CounterTransferAction
     private var awaitingSelection = false
@@ -20,17 +20,19 @@ final class CounterTransferViewModel {
         self.action = action
     }
 
-    static func previewDownloadFailure(file: Bool) -> CounterTransferViewModel {
+    static func previewFileFailure(_ failure: Failure, file: Bool) -> CounterTransferViewModel {
         let model: CounterTransferViewModel
-        if file {
+        if failure == .sameFolder {
+            model = CounterTransferViewModel(action: .saveKey { _ in throw CounterBackupFailure.invalid })
+        } else if file {
             model = CounterTransferViewModel(action: .openCopy { _ in throw CounterBackupFailure.invalid })
         } else {
             model = CounterTransferViewModel(
                 action: .copyFolder(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
             )
-            model.retryFolder = FileManager.default.temporaryDirectory
+            model.retryFolder = failure == .download ? FileManager.default.temporaryDirectory : nil
         }
-        model.failure = .download
+        model.failure = failure
         return model
     }
 
@@ -140,7 +142,8 @@ final class CounterTransferViewModel {
             guard requestID == id else { return }
             switch error {
             case CounterBackupFailure.denied: invalidate()
-            case CounterBackupFailure.download:
+            case CounterBackupFailure.conflict: failure = .conflict
+            case CounterBackupFailure.downloading, CounterBackupFailure.download:
                 if step == .copyFolder {
                     retryFolder = url
                 }

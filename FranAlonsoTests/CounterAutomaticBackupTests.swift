@@ -997,6 +997,81 @@ struct CounterAutomaticBackupTests {
     }
 
     @Test(arguments: [true, false])
+    func activeCloudDownloadResumesWithoutWritingAnotherPair(keyBlocked: Bool) async throws {
+        try await withFolders { session, _, copies, keys in
+            let marker = copies.deletingLastPathComponent().appending(component: "downloading")
+            try Data([1]).write(to: marker)
+            let service = try practiceService(session) { url in
+                let busy = url.lastPathComponent.contains("-Key-") == keyBlocked
+                    && FileManager.default.fileExists(atPath: marker.path())
+                return CounterDownloadSignals(
+                    ubiquitous: true,
+                    status: busy ? .downloaded : .current,
+                    conflict: false,
+                    downloading: busy
+                )
+            }
+            let auto = CounterAutomaticBackupViewModel(make: service.automaticCheck)
+            configure(auto, copies, keys)
+            let id = try #require(auto.requestID)
+            await auto.monitor(id) { throw CancellationError() }
+            #expect(auto.requestID == id && !auto.needsAttention && auto.receipt == nil)
+            let copy = try #require(files(copies).first)
+            let key = try #require(files(keys).first)
+            try FileManager.default.removeItem(at: marker)
+            await auto.monitor(id) { throw CancellationError() }
+            #expect(auto.phase == .active)
+            #expect(auto.receipt?.reference == String(copy.lastPathComponent.prefix(8)))
+            #expect(try files(copies) == [copy])
+            #expect(try files(keys) == [key])
+            auto.stop()
+        }
+    }
+
+    @Test(arguments: [true, false])
+    func conflictAfterReadingStopsBothRestoreRoutesAndAutomaticVerification(keyBlocked: Bool) async throws {
+        try await withFolders { session, _, copies, keys in
+            let marker = copies.deletingLastPathComponent().appending(component: "checked")
+            let service = try practiceService(session) { url in
+                guard url.lastPathComponent.contains("-Key-") == keyBlocked else { return CounterDownloadSignals() }
+                let conflict = FileManager.default.fileExists(atPath: marker.path())
+                try Data([1]).write(to: marker)
+                return CounterDownloadSignals(
+                    ubiquitous: true,
+                    status: .current,
+                    conflict: conflict,
+                    downloading: conflict
+                )
+            }
+            let auto = CounterAutomaticBackupViewModel(make: service.automaticCheck)
+            configure(auto, copies, keys)
+            await auto.check()
+            #expect(auto.phase == .failed && auto.requestID == nil && auto.receipt == nil)
+            #expect(auto.pauseReason == .conflict)
+            let copy = try #require(files(copies).first)
+            let key = try #require(files(keys).first)
+            let manual = CounterTransferViewModel(action: service.importCopy)
+            let lookup = CounterTransferViewModel(action: service.lookupCopy)
+            for route in [manual, lookup] {
+                try FileManager.default.removeItem(at: marker)
+                if route === manual {
+                    await select(copy, in: route)
+                    if keyBlocked {
+                        await select(key, in: route)
+                    }
+                } else {
+                    await select(key, in: route)
+                    if !keyBlocked {
+                        await select(copies, in: route)
+                    }
+                }
+                #expect(route.failure == .conflict && !route.canRetryFolder && route.review == nil)
+            }
+            auto.stop()
+        }
+    }
+
+    @Test(arguments: [true, false])
     func exportingAKeyRefusesParentAndChildFolders(keyInside: Bool) async throws {
         try await withFolders { _, model, copies, keys in
             let child = copies.appending(component: "child")
@@ -1016,6 +1091,77 @@ struct CounterAutomaticBackupTests {
     }
 
     @Test
+    func waitingBudgetSurvivesForegroundChangesAndStopsAfterTwoRechecks() async throws {
+        try await withFolders { _, _, copies, keys in
+            let receipt = CounterBackupReceipt(date: Date(timeIntervalSince1970: 100), reference: "AB12AB12")
+            var downloading = false
+            var checks = 0
+            let auto = CounterAutomaticBackupViewModel { _, _ in
+                CounterBackupCheck {
+                    checks += 1
+                    if downloading {
+                        throw CounterBackupFailure.downloading
+                    }
+                    return receipt
+                }
+            }
+            let panel = CounterBackupViewModel(
+                create: { throw CounterBackupFailure.invalid },
+                importCopy: .openCopy { _ in throw CounterBackupFailure.invalid },
+                automatic: auto
+            )
+            configure(auto, copies, keys)
+            await auto.check()
+            let checked = try #require(auto.checkedAt)
+            let id = try #require(auto.requestID)
+            downloading = true
+            panel.startImport()
+            await auto.monitor(id) { throw CancellationError() }
+            #expect(auto.phase == .waiting && !auto.canCheckNow && auto.pauseID == nil)
+            #expect(!panel.takeWaitAnnouncement())
+            panel.endTransfer()
+            #expect(panel.takeWaitAnnouncement())
+            await auto.monitor(id) { throw CancellationError() }
+            #expect(auto.phase == .waiting && !panel.takeWaitAnnouncement())
+            await auto.monitor(id) { throw CancellationError() }
+            #expect(auto.phase == .failed && auto.pauseReason == .download && auto.requestID == nil)
+            #expect(auto.receipt == receipt && auto.checkedAt == checked && !panel.takeWaitAnnouncement())
+            await auto.monitor(id) { throw CancellationError() }
+            #expect(checks == 4)
+            auto.retry()
+            let next = try #require(auto.requestID)
+            await auto.check()
+            #expect(auto.phase == .waiting && panel.takeWaitAnnouncement())
+            downloading = false
+            await auto.check()
+            #expect(auto.phase == .active)
+            downloading = true
+            await auto.check()
+            await auto.check()
+            #expect(auto.phase == .waiting && panel.takeWaitAnnouncement())
+            auto.stop()
+            await auto.monitor(next) { throw CancellationError() }
+            #expect(checks == 8 && auto.phase == .off && auto.receipt == nil && !panel.takeWaitAnnouncement())
+        }
+    }
+
+    @Test
+    func uncertainOrFailedCloudSignalsCannotStartAnAutomaticWait() {
+        var signals = CounterDownloadSignals(ubiquitous: true, conflict: false, downloading: true)
+        #expect(throws: CounterBackupFailure.downloading) { try signals.requireReadable() }
+        signals.failed = true
+        #expect(throws: CounterBackupFailure.download) { try signals.requireReadable() }
+        signals.conflict = true
+        #expect(throws: CounterBackupFailure.conflict) { try signals.requireReadable() }
+        signals.failed = false
+        signals.conflict = nil
+        #expect(throws: CounterBackupFailure.download) { try signals.requireReadable() }
+        signals.conflict = false
+        signals.ubiquitous = nil
+        #expect(throws: CounterBackupFailure.download) { try signals.requireReadable() }
+    }
+
+    @Test
     func manualKeyWriteRechecksTheFirstFolderWhenItsPathIsReused() async throws {
         try await withFolders { _, model, copies, keys in
             model.requestCreation()
@@ -1031,6 +1177,20 @@ struct CounterAutomaticBackupTests {
             #expect(try files(keys).count == 1)
             #expect(try files(moved).count == 1)
         }
+    }
+
+    private func practiceService(
+        _ session: DemoTestSession,
+        inspect: @escaping CounterDownloadSignals.Inspect
+    ) throws -> CounterBackupService {
+        let snapshot = try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa")
+        return CounterBackupService(
+            principal: "qa",
+            authorized: { true },
+            read: { snapshot },
+            makeDestination: { try .inMemory(for: .franAlonso) },
+            inspectDownload: inspect
+        )
     }
 
     private func select(_ url: URL, in transfer: CounterTransferViewModel) async {

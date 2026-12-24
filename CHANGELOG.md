@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-24 | ✨ feat(recovery): handle downloads and conflicts
+
 - 2026-12-24 | ✨ feat(a11y): flag older backups during review
 
 - 2026-12-24 | ✨ feat(recovery): verify backups by rebuilding them

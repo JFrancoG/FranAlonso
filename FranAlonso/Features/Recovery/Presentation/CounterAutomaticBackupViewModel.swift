@@ -5,20 +5,27 @@ import Observation
 /// Owns the opt-in, folder selection and lifetime of automatic practice copies for one window.
 @MainActor @Observable
 final class CounterAutomaticBackupViewModel {
-    enum Phase { case off, copy, key, checking, active, failed, sameFolder, denied }
-    enum PauseReason { case download, reconstruction }
+    enum Phase { case off, copy, key, checking, waiting, active, failed, sameFolder, denied }
+    enum PauseReason { case download, conflict, reconstruction }
 
     private let make: @MainActor (URL, URL) -> CounterBackupCheck
     private var operation: CounterBackupCheck?
     private var copies: URL?
     private var awaitingSelection = false
     private var inFlight = false
+    private var downloadWaits = 0
+    private(set) var waitID: UUID?
     private(set) var checkedAt: Date?
     private(set) var pauseReason: PauseReason?
     private(set) var receipt: CounterBackupReceipt?
     private(set) var pauseID: UUID?
     private(set) var phase: Phase = .off {
         didSet {
+            if phase != .waiting {
+                waitID = nil
+            } else if oldValue != .waiting {
+                waitID = UUID()
+            }
             pauseID = needsAttention ? UUID() : nil
         }
     }
@@ -41,7 +48,7 @@ final class CounterAutomaticBackupViewModel {
         }
         model.phase = phase
         model.pauseReason = pauseReason
-        if phase == .active || phase == .failed {
+        if phase == .active || phase == .failed || phase == .waiting {
             let date = Date(timeIntervalSince1970: 1_790_640_000)
             model.checkedAt = date.addingTimeInterval(95)
             model.receipt = CounterBackupReceipt(date: date, reference: "C7A426F8", upload: upload)
@@ -98,6 +105,7 @@ final class CounterAutomaticBackupViewModel {
         requestID = nil
         operation?.cancel()
         operation = nil
+        downloadWaits = 0
         receipt = nil
         checkedAt = nil
         pauseReason = nil
@@ -116,6 +124,7 @@ final class CounterAutomaticBackupViewModel {
 
     func retry() {
         guard phase == .failed else { return }
+        downloadWaits = 0
         pauseReason = nil
         guard operation != nil else {
             phase = .copy
@@ -154,15 +163,25 @@ final class CounterAutomaticBackupViewModel {
         do {
             let result = try await operation.perform()
             guard requestID == id, !Task.isCancelled else { return }
+            downloadWaits = 0
             receipt = result
             checkedAt = now()
             copies = nil
             phase = .active
         } catch {
             guard requestID == id, !Task.isCancelled else { return }
+            // Keep the same monitor and budget across foreground transitions.
+            if case CounterBackupFailure.downloading = error, downloadWaits < 2 {
+                downloadWaits += 1
+                phase = .waiting
+                return
+            }
             requestID = nil
             switch error {
-            case CounterBackupFailure.download:
+            case CounterBackupFailure.conflict:
+                pauseReason = .conflict
+                phase = .failed
+            case CounterBackupFailure.downloading, CounterBackupFailure.download:
                 pauseReason = .download
                 phase = .failed
             case CounterBackupFailure.reconstruction:
