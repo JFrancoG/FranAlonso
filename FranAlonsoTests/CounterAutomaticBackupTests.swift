@@ -388,6 +388,7 @@ struct CounterAutomaticBackupTests {
             let transfer = try #require(panel.transfer)
             #expect(transfer.step == .trustedKey)
             await select(renamed, in: transfer)
+            #expect(transfer.reference == receipt.reference)
             #expect(transfer.step == .copyFolder)
             #expect(transfer.selectsFolder)
             transfer.choose()
@@ -666,6 +667,17 @@ struct CounterAutomaticBackupTests {
             }
             #expect(manual.failure == .download && manual.review == nil)
             #expect(lookup.failure == .download && lookup.review == nil)
+            #expect(!manual.canRetryFolder)
+            #expect(lookup.canRetryFolder == !keyBlocked)
+            if !keyBlocked {
+                lookup.retryInFolder()
+                let id = try #require(lookup.requestID)
+                lookup.retryInFolder()
+                lookup.choose()
+                #expect(lookup.requestID == id && !lookup.showsPicker)
+                await lookup.perform()
+                #expect(lookup.canRetryFolder && lookup.failure == .download)
+            }
             try FileManager.default.removeItem(at: marker)
             auto.retry()
             await auto.check()
@@ -673,10 +685,26 @@ struct CounterAutomaticBackupTests {
             #expect(auto.receipt == receipt)
             if keyBlocked {
                 await select(key, in: lookup)
+                await select(copies, in: lookup)
+            } else {
+                lookup.retryInFolder()
+                await lookup.perform()
             }
-            await select(copies, in: lookup)
             #expect(lookup.review?.reference == receipt.reference)
-            await session.signOut()
+            #expect(!lookup.canRetryFolder)
+            if !keyBlocked {
+                let revoked = CounterTransferViewModel(action: service.lookupCopy)
+                await select(key, in: revoked)
+                try Data([1]).write(to: marker)
+                await select(copies, in: revoked)
+                #expect(revoked.canRetryFolder)
+                await session.signOut()
+                revoked.retryInFolder()
+                await revoked.perform()
+                #expect(revoked.step == .denied && !revoked.canRetryFolder && revoked.reference == nil)
+            } else {
+                await session.signOut()
+            }
             await select(keyBlocked ? key : copy, in: manual)
             #expect(manual.step == .denied)
             auto.stop()
@@ -763,6 +791,47 @@ struct CounterAutomaticBackupTests {
             #expect(try files(copies).count == 2)
             #expect(try files(keys).count == 2)
             auto.stop()
+        }
+    }
+
+    @Test
+    func folderRetryCannotOutliveTheSelectionOrTransfer() async throws {
+        try await withFolders { _, _, copies, keys in
+            let model = CounterTransferViewModel(
+                action: .copyFolder(reference: "C7A426F8") { folder in
+                    guard folder == copies else { throw CounterBackupFailure.invalid }
+                    throw CounterBackupFailure.download
+                }
+            )
+            await select(copies, in: model)
+            #expect(model.canRetryFolder)
+            model.choose()
+            #expect(!model.canRetryFolder)
+            model.cancelPicker()
+            #expect(model.canRetryFolder)
+            await select(keys, in: model)
+            model.retryInFolder()
+            #expect(model.failure == .unavailable && !model.canRetryFolder && model.requestID == nil)
+            await select(copies, in: model)
+            model.retryInFolder()
+            #expect(model.requestID != nil)
+            model.invalidate()
+            await model.perform()
+            model.retryInFolder()
+            #expect(model.step == .denied && model.requestID == nil && !model.canRetryFolder)
+        }
+    }
+
+    @Test
+    func repeatedPickerFailuresEachExposeANewErrorForFocus() {
+        let model = CounterTransferViewModel(
+            action: .copyFolder(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
+        )
+        for _ in 0..<2 {
+            model.choose()
+            #expect(model.showsPicker && model.failure == nil)
+            model.selected(.failure(CounterBackupFailure.invalid))
+            #expect(model.failure == .unavailable && !model.canRetryFolder)
         }
     }
 

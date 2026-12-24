@@ -11179,6 +11179,24 @@
         }
       }
     },
+    "lookup.another" : {
+      "comment" : "Comprobación de copias de ensayo. Elegir otra carpeta",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir otra carpeta"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose another folder"
+          }
+        }
+      }
+    },
     "lookup.begin" : {
       "comment" : "Comprobación de copias de ensayo. Buscar copia con la llave",
       "extractionState" : "manual",
@@ -11193,6 +11211,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Find backup using a key"
+          }
+        }
+      }
+    },
+    "lookup.download" : {
+      "comment" : "Comprobación de copias de ensayo. Reintenta tras la descarga. Si hay conflicto, detente y conserva las versiones.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintenta tras la descarga. Si hay conflicto, detente y conserva las versiones."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry after the download. If there’s a conflict, stop and keep all versions."
           }
         }
       }
@@ -11319,6 +11355,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Could not open the backup. Check the folder and connection. If the file was renamed or is from an earlier demo, cancel and use Restore from files."
+          }
+        }
+      }
+    },
+    "lookup.reference" : {
+      "comment" : "Comprobación de copias de ensayo. Referencia de la llave sin verificar",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Referencia de la llave sin verificar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unverified key reference"
+          }
+        }
+      }
+    },
+    "lookup.retry" : {
+      "comment" : "Comprobación de copias de ensayo. Reintentar en esta carpeta",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar en esta carpeta"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry in this folder"
           }
         }
       }

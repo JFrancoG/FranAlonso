@@ -391,7 +391,7 @@ struct CounterBackupScreen: View {
         step: CounterTransferViewModel.Step
     ) -> LocalizedStringResource {
         if failure == .download {
-            return .transferDownloadFailure
+            return step == .copyFolder ? .lookupDownload : .transferDownloadFailure
         }
         guard failure != .sameFolder else { return .transferSameFolder }
         switch step {
@@ -429,8 +429,19 @@ struct CounterBackupScreen: View {
             Text(.lookupKeyAdvice)
             action(.lookupSelectKey, perform: transfer.choose)
         case .copyFolder:
+            if transfer.canRetryFolder {
+                action(.lookupRetry, perform: transfer.retryInFolder)
+            }
+            if transfer.failure != nil {
+                action(.lookupAnother, perform: transfer.choose)
+            }
+            if let code = transfer.reference {
+                reference(.lookupReference, code)
+            }
             Text(.lookupFolderAdvice)
-            action(.lookupFind, perform: transfer.choose)
+            if transfer.failure == nil {
+                action(.lookupFind, perform: transfer.choose)
+            }
         case .openCopy:
             Text(.transferOpenAdvice)
             action(.transferCopyFile, perform: transfer.choose)
@@ -578,11 +589,13 @@ struct CounterBackupScreen: View {
 }
 
 #Preview("Lookup folder", traits: .modifier(CounterPreviewModifier())) {
-    CounterBackupScreen(model: .previewTransfer(.copyFolder { _ in throw CounterBackupFailure.invalid }))
+    let action = CounterTransferAction.copyFolder(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
+    CounterBackupScreen(model: .previewTransfer(action))
 }
 
 #Preview("Lookup unavailable", traits: .modifier(CounterPreviewModifier())) {
-    let model = CounterBackupViewModel.previewTransfer(.copyFolder { _ in throw CounterBackupFailure.invalid })
+    let action = CounterTransferAction.copyFolder(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
+    let model = CounterBackupViewModel.previewTransfer(action)
     let _ = model.transfer?.choose()
     let _ = model.transfer?.selected(.failure(CounterBackupFailure.invalid))
     CounterBackupScreen(model: model)

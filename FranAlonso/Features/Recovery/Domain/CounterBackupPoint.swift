@@ -39,7 +39,7 @@ enum CounterTransferAction {
     case saveCopy(@MainActor (URL) async throws -> CounterTransferAction)
     case saveKey(@MainActor (URL) async throws -> CounterTransferAction)
     case trustedKey(@MainActor (URL) async throws -> CounterTransferAction)
-    case copyFolder(@MainActor (URL) async throws -> CounterTransferAction)
+    case copyFolder(reference: String, @MainActor (URL) async throws -> CounterTransferAction)
     case openCopy(@MainActor (URL) async throws -> CounterTransferAction)
     case openKey(reference: String?, @MainActor (URL) async throws -> CounterTransferAction)
     case review(CounterTransferReview)

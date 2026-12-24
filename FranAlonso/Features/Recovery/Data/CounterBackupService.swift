@@ -84,7 +84,8 @@ struct CounterBackupService {
                 inspectDownload: inspectDownload
             )
             try requireAccess()
-            return .copyFolder { folder in
+            let reference = String(protection.checkpoint.uuidString.prefix(8))
+            return .copyFolder(reference: reference) { folder in
                 try requireAccess()
                 let archive = try await CounterTransferFiles.locateCopy(
                     in: folder,

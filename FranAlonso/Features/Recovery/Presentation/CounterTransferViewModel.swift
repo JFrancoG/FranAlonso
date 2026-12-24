@@ -11,6 +11,7 @@ final class CounterTransferViewModel {
     private var action: CounterTransferAction
     private var awaitingSelection = false
     private var selection: URL?
+    private var retryFolder: URL?
     private(set) var requestID: UUID?
     private(set) var failure: Failure?
     var showsPicker = false
@@ -20,7 +21,10 @@ final class CounterTransferViewModel {
     }
 
     static func previewDownloadFailure() -> CounterTransferViewModel {
-        let model = CounterTransferViewModel(action: .copyFolder { _ in throw CounterBackupFailure.invalid })
+        let model = CounterTransferViewModel(
+            action: .copyFolder(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
+        )
+        model.retryFolder = FileManager.default.temporaryDirectory
         model.failure = .download
         return model
     }
@@ -45,15 +49,36 @@ final class CounterTransferViewModel {
     }
 
     var reference: String? {
-        guard case let .openKey(reference, _) = action else { return nil }
-        return reference
+        switch action {
+        case let .openKey(reference, _): reference
+        case let .copyFolder(reference, _): reference
+        default: nil
+        }
     }
 
     var selectsFolder: Bool { step == .saveCopy || step == .saveKey || step == .copyFolder }
 
+    var canRetryFolder: Bool {
+        step == .copyFolder && failure == .download && retryFolder != nil && requestID == nil && !awaitingSelection
+    }
+
+    func retryInFolder() {
+        guard canRetryFolder, let retryFolder else { return }
+        begin(retryFolder)
+    }
+
+    private func begin(_ url: URL) {
+        retryFolder = nil
+        failure = nil
+        selection = url
+        requestID = UUID()
+    }
+
     func choose() {
         guard !awaitingSelection, requestID == nil, step != .denied, step != .review, step != .saved else { return }
-        failure = nil
+        if !canRetryFolder {
+            failure = nil
+        }
         awaitingSelection = true
         showsPicker = true
     }
@@ -67,11 +92,11 @@ final class CounterTransferViewModel {
         guard awaitingSelection else { return }
         cancelPicker()
         guard case let .success(urls) = result, urls.count == 1, let url = urls.first else {
+            retryFolder = nil
             failure = .unavailable
             return
         }
-        selection = url
-        requestID = UUID()
+        begin(url)
     }
 
     /// Closing the panel invalidates late callbacks and releases intermediate data and permissions.
@@ -79,6 +104,7 @@ final class CounterTransferViewModel {
         cancelPicker()
         requestID = nil
         selection = nil
+        retryFolder = nil
         action = .denied
         failure = nil
     }
@@ -95,7 +121,7 @@ final class CounterTransferViewModel {
             try Task.checkCancellation()
             let next: CounterTransferAction
             switch action {
-            case let .trustedKey(run), let .copyFolder(run):
+            case let .trustedKey(run), let .copyFolder(_, run):
                 next = try await run(url)
             case let .saveCopy(run), let .saveKey(run), let .openCopy(run), let .openKey(_, run):
                 next = try await run(url)
@@ -109,7 +135,11 @@ final class CounterTransferViewModel {
             guard requestID == id else { return }
             switch error {
             case CounterBackupFailure.denied: invalidate()
-            case CounterBackupFailure.download: failure = .download
+            case CounterBackupFailure.download:
+                if step == .copyFolder {
+                    retryFolder = url
+                }
+                failure = .download
             case CounterBackupFailure.sameFolder: failure = .sameFolder
             default: failure = .unavailable
             }
