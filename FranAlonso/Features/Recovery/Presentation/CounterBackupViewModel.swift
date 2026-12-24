@@ -31,6 +31,7 @@ final class CounterBackupViewModel {
     struct UploadNotice: Equatable {
         let cycle: UUID
         let state: CounterBackupUpload
+        let keyState: CounterBackupUpload
         let blocked: Bool
     }
 
@@ -56,19 +57,20 @@ final class CounterBackupViewModel {
         return UploadNotice(
             cycle: cycle,
             state: receipt.upload,
+            keyState: receipt.keyUpload,
             blocked: isBusy || confirmsReplacement || transfer != nil
         )
     }
 
     /// Keep only the live status while a manual action owns focus. Never replay a superseded alert.
-    func takeUploadAnnouncement() -> CounterBackupUpload? {
+    func takeUploadAnnouncement() -> UploadNotice? {
         guard let notice = uploadNotice else {
             announcedUpload = nil
             return nil
         }
         guard !notice.blocked, notice != announcedUpload else { return nil }
         announcedUpload = notice
-        return notice.state
+        return notice
     }
 
     enum Origin { case export, files, lookup }
@@ -240,6 +242,7 @@ extension CounterBackupViewModel {
         _ status: Status,
         automatic: CounterAutomaticBackupViewModel.Phase = .off,
         upload: CounterBackupUpload = .unknown,
+        keyUpload: CounterBackupUpload = .unknown,
         pauseReason: CounterAutomaticBackupViewModel.PauseReason? = nil
     ) -> CounterBackupViewModel {
         let report = CounterBackupReport(
@@ -266,7 +269,12 @@ extension CounterBackupViewModel {
             create: { point },
             importCopy: .openCopy { _ in throw CounterBackupFailure.invalid },
             lookupCopy: .trustedKey { _ in throw CounterBackupFailure.invalid },
-            automatic: .preview(automatic, upload: upload, pauseReason: pauseReason)
+            automatic: .preview(
+                automatic,
+                upload: upload,
+                keyUpload: keyUpload,
+                pauseReason: pauseReason
+            )
         )
         model.status = status
         if status != .idle {

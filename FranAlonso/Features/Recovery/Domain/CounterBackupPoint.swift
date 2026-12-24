@@ -76,7 +76,7 @@ struct CounterTransferReview {
     var reference: String?
 }
 
-/// Provider metadata concerns the encrypted file alone. It never proves a remote restore.
+/// Metadata for one file. Even two positive signals cannot prove a remote restore.
 enum CounterBackupUpload: Equatable {
     case unknown, pending, reported, problem
 }
@@ -85,6 +85,7 @@ struct CounterBackupReceipt: Equatable {
     let date: Date
     let reference: String
     var upload: CounterBackupUpload = .unknown
+    var keyUpload: CounterBackupUpload = .unknown
     /// Set only after the isolated rebuild and final check of the source.
     var billing: CounterBackupBilling?
 }

@@ -469,26 +469,26 @@ struct CounterAutomaticBackupTests {
             )
             configure(auto, copies, keys)
             await auto.check()
-            #expect(panel.takeUploadAnnouncement() == .pending)
+            #expect(panel.takeUploadAnnouncement()?.state == .pending)
             panel.requestCreation()
             await auto.check()
             #expect(panel.takeUploadAnnouncement() == nil)
             await panel.perform()
-            #expect(panel.takeUploadAnnouncement() == .problem)
+            #expect(panel.takeUploadAnnouncement()?.state == .problem)
             #expect(panel.takeUploadAnnouncement() == nil)
 
             panel.requestCreation()
             await auto.check()
             #expect(panel.takeUploadAnnouncement() == nil)
             panel.cancelReplacement()
-            #expect(panel.takeUploadAnnouncement() == .pending)
+            #expect(panel.takeUploadAnnouncement()?.state == .pending)
             panel.startLookup()
             await auto.check()
             #expect(panel.takeUploadAnnouncement() == nil)
             await auto.check()
             #expect(panel.takeUploadAnnouncement() == nil)
             panel.endTransfer()
-            #expect(panel.takeUploadAnnouncement() == .reported)
+            #expect(panel.takeUploadAnnouncement()?.state == .reported)
             #expect(panel.takeUploadAnnouncement() == nil)
 
             panel.requestRestoration()
@@ -499,11 +499,11 @@ struct CounterAutomaticBackupTests {
             #expect(panel.takeUploadAnnouncement() == nil)
             configure(auto, copies, keys)
             await auto.check()
-            #expect(panel.takeUploadAnnouncement() == .problem)
+            #expect(panel.takeUploadAnnouncement()?.state == .problem)
             auto.stop()
             configure(auto, copies, keys)
             await auto.check()
-            #expect(panel.takeUploadAnnouncement() == .problem)
+            #expect(panel.takeUploadAnnouncement()?.state == .problem)
             #expect(panel.takeUploadAnnouncement() == nil)
         }
     }
@@ -1262,6 +1262,7 @@ struct CounterAutomaticBackupTests {
                 copies: copies,
                 keys: keys,
                 inspectUpload: { url in
+                    guard url.lastPathComponent.contains("-Fran-") else { return .unknown }
                     let code = String(url.lastPathComponent.prefix(8))
                     let key = keys.appending(component: code + "-Key-DEMO.bin")
                     if let skip = try? Data(contentsOf: marker), skip != Data(code.utf8),
@@ -1333,6 +1334,56 @@ struct CounterAutomaticBackupTests {
             #expect(lookup.step == .denied && lookup.review == nil && lookup.failure == nil)
             #expect(lookup.reference == nil && !lookup.canRetryFolder)
             #expect(builds == 1)
+        }
+    }
+
+    @Test
+    func refreshesKeySignalsWithoutWritingOrReplayingAnAnnouncement() async throws {
+        try await withFolders { session, _, copies, keys in
+            let marker = copies.deletingLastPathComponent().appending(component: "key-inspected")
+            let service = try practiceService(session) { _ in CounterDownloadSignals() }
+            let schedule = CounterBackupSchedule(
+                service: service,
+                copies: copies,
+                keys: keys,
+                inspectUpload: { url in
+                    guard url.lastPathComponent.contains("-Key-") else { return .reported }
+                    guard let signal = try? Data(contentsOf: marker) else { return .pending }
+                    if signal == Data([1]) {
+                        return .problem
+                    }
+                    return signal == Data([2]) ? .reported : .unknown
+                }
+            )
+            let auto = CounterAutomaticBackupViewModel { _, _ in
+                CounterBackupCheck(cancel: schedule.cancel, perform: schedule.check)
+            }
+            let panel = CounterBackupViewModel(create: service.capture, lookupCopy: service.lookupCopy, automatic: auto)
+            configure(auto, copies, keys)
+            await auto.check()
+            let first = try #require(auto.receipt)
+            #expect(first.upload == .reported)
+            #expect(first.keyUpload == .pending)
+            #expect(panel.takeUploadAnnouncement()?.keyState == .pending)
+            panel.startLookup()
+            try Data([1]).write(to: marker)
+            await auto.check()
+            #expect(panel.takeUploadAnnouncement() == nil)
+            panel.endTransfer()
+            #expect(panel.takeUploadAnnouncement()?.keyState == .problem)
+            #expect(auto.receipt?.upload == .reported)
+            await auto.check()
+            #expect(panel.takeUploadAnnouncement() == nil)
+            try Data([2]).write(to: marker)
+            await auto.check()
+            #expect(panel.takeUploadAnnouncement()?.keyState == .reported)
+            try Data([3]).write(to: marker)
+            await auto.check()
+            #expect(panel.takeUploadAnnouncement()?.keyState == .unknown)
+            #expect(auto.receipt?.reference == first.reference)
+            #expect(try files(copies).count == 1)
+            #expect(try files(keys).count == 1)
+            auto.stop()
         }
     }
 

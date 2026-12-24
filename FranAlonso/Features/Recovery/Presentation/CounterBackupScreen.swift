@@ -120,7 +120,7 @@ struct CounterBackupScreen: View {
         }
         .onChange(of: model.uploadNotice, initial: true) {
             guard let upload = model.takeUploadAnnouncement() else { return }
-            announce(uploadMessage(upload))
+            announce(uploadMessage(upload.state), keyMessage(upload.keyState))
         }
         .task(id: model.requestID) {
             await model.perform()
@@ -130,10 +130,13 @@ struct CounterBackupScreen: View {
         }
     }
 
-    private func announce(_ resource: LocalizedStringResource) {
-        var message = resource
-        message.locale = locale
-        var announcement = AttributedString(String(localized: message))
+    private func announce(_ resources: LocalizedStringResource...) {
+        let messages = resources.map { resource in
+            var message = resource
+            message.locale = locale
+            return String(localized: message)
+        }
+        var announcement = AttributedString(messages.joined(separator: " "))
         announcement.accessibilitySpeechAnnouncementPriority = .low
         AccessibilityNotification.Announcement(announcement).post()
     }
@@ -246,6 +249,8 @@ struct CounterBackupScreen: View {
                 if auto.phase == .active, let receipt = auto.receipt {
                     Text(uploadMessage(receipt.upload))
                         .font(.headline)
+                    Text(keyMessage(receipt.keyUpload))
+                        .font(.headline)
                     action(.automaticCheckNow, perform: auto.checkNow)
                         .disabled(!auto.canCheckNow)
                 }
@@ -305,6 +310,15 @@ struct CounterBackupScreen: View {
         case .pending: .uploadPending
         case .problem: .uploadProblem
         case .reported: .uploadReported
+        }
+    }
+
+    private func keyMessage(_ upload: CounterBackupUpload) -> LocalizedStringResource {
+        switch upload {
+        case .unknown: .uploadKeyUnknown
+        case .pending: .uploadKeyPending
+        case .problem: .uploadKeyProblem
+        case .reported: .uploadKeyReported
         }
     }
 
@@ -658,15 +672,33 @@ struct CounterBackupScreen: View {
 }
 
 #Preview("Upload pending", traits: .modifier(CounterPreviewModifier())) {
-    CounterBackupScreen(model: .preview(.idle, automatic: .active, upload: .pending))
+    let model = CounterBackupViewModel.preview(
+        .idle,
+        automatic: .active,
+        upload: .pending,
+        keyUpload: .reported
+    )
+    CounterBackupScreen(model: model)
 }
 
 #Preview("Upload issue", traits: .modifier(CounterPreviewModifier())) {
-    CounterBackupScreen(model: .preview(.idle, automatic: .active, upload: .problem))
+    let model = CounterBackupViewModel.preview(
+        .idle,
+        automatic: .active,
+        upload: .problem,
+        keyUpload: .problem
+    )
+    CounterBackupScreen(model: model)
 }
 
 #Preview("Upload reported", traits: .modifier(CounterPreviewModifier())) {
-    CounterBackupScreen(model: .preview(.idle, automatic: .active, upload: .reported))
+    let model = CounterBackupViewModel.preview(
+        .idle,
+        automatic: .active,
+        upload: .reported,
+        keyUpload: .pending
+    )
+    CounterBackupScreen(model: model)
 }
 
 #Preview("Automatic download unavailable", traits: .modifier(CounterPreviewModifier())) {
@@ -731,5 +763,15 @@ struct CounterBackupScreen: View {
 
 #Preview("Key download unavailable", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .previewFileFailure(.download, step: .trustedKey))
+}
+
+#Preview("Both files reported", traits: .modifier(CounterPreviewModifier())) {
+    let model = CounterBackupViewModel.preview(
+        .idle,
+        automatic: .active,
+        upload: .reported,
+        keyUpload: .reported
+    )
+    CounterBackupScreen(model: model)
 }
 #endif

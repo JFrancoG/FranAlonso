@@ -125,12 +125,19 @@ struct CounterTransferFiles {
         expected: Folders,
         inspectDownload: CounterDownloadSignals.Inspect,
         inspectUpload: @Sendable (URL) -> CounterBackupUpload
-    ) async throws -> (Data, ProtectedCounterBackup, CounterBackupUpload) {
-        func checkedKey() throws -> (protection: ProtectedCounterBackup, digest: SHA256.Digest) {
+    ) async throws -> (Data, ProtectedCounterBackup, CounterBackupUpload, CounterBackupUpload) {
+        func checkedKey(
+            inspect: @Sendable (URL) -> CounterBackupUpload = { _ in .unknown }
+        ) throws -> (protection: ProtectedCounterBackup, digest: SHA256.Digest, upload: CounterBackupUpload) {
             try Self.access(keys) {
                 guard try Self.directory(keys) == expected.keys else { throw CounterBackupFailure.invalid }
                 let url = keys.appending(component: "\(name)-Key-DEMO.bin")
-                let key = try Self.credential(url, principal: principal, inspectDownload: inspectDownload)
+                let key = try Self.credential(
+                    url,
+                    principal: principal,
+                    inspectDownload: inspectDownload,
+                    inspectUpload: inspect
+                )
                 guard key.protection.checkpoint == id else { throw CounterBackupFailure.invalid }
                 return key
             }
@@ -142,9 +149,9 @@ struct CounterTransferFiles {
             return try Self.decodeArchive(url, inspectDownload: inspectDownload, inspectUpload: inspectUpload)
         }
         do {
-            let current = try checkedKey()
+            let current = try checkedKey(inspect: inspectUpload)
             guard current.digest == original else { throw CounterBackupFailure.keyChanged }
-            return (archive.data, current.protection, archive.upload)
+            return (archive.data, current.protection, archive.upload, current.upload)
         } catch is CancellationError {
             throw CancellationError()
         } catch CounterBackupFailure.invalid {
@@ -175,10 +182,16 @@ struct CounterTransferFiles {
     private static func credential(
         _ url: URL,
         principal: String,
-        inspectDownload: CounterDownloadSignals.Inspect
-    ) throws -> (protection: ProtectedCounterBackup, digest: SHA256.Digest) {
-        let data = try read(url, limit: keyLimit, inspectDownload: inspectDownload).data
-        return (try CounterTransferKey.protection(from: data, principal: principal), SHA256.hash(data: data))
+        inspectDownload: CounterDownloadSignals.Inspect,
+        inspectUpload: @Sendable (URL) -> CounterBackupUpload = { _ in .unknown }
+    ) throws -> (protection: ProtectedCounterBackup, digest: SHA256.Digest, upload: CounterBackupUpload) {
+        let (data, upload) = try read(
+            url,
+            limit: keyLimit,
+            inspectDownload: inspectDownload,
+            inspectUpload: inspectUpload
+        )
+        return (try CounterTransferKey.protection(from: data, principal: principal), SHA256.hash(data: data), upload)
     }
 
     @concurrent

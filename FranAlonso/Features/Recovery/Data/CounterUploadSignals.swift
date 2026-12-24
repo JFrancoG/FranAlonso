@@ -21,7 +21,7 @@ struct CounterUploadSignals {
         return .reported
     }
 
-    /// Called only inside the coordinated archive read. A missing signal cannot invalidate a readable file.
+    /// Called only inside the coordinated read of each file. A missing signal cannot invalidate a readable file.
     static func read(_ source: URL) -> CounterBackupUpload {
         var url = source
         url.removeAllCachedResourceValues()

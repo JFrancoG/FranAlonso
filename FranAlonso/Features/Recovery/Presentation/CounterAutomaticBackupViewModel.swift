@@ -41,6 +41,7 @@ final class CounterAutomaticBackupViewModel {
     static func preview(
         _ phase: Phase,
         upload: CounterBackupUpload = .unknown,
+        keyUpload: CounterBackupUpload = .unknown,
         pauseReason: PauseReason? = nil
     ) -> CounterAutomaticBackupViewModel {
         let model = CounterAutomaticBackupViewModel { _, _ in
@@ -55,6 +56,7 @@ final class CounterAutomaticBackupViewModel {
                 date: date,
                 reference: "C7A426F8",
                 upload: upload,
+                keyUpload: keyUpload,
                 billing: .preview
             )
         }

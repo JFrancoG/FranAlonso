@@ -132,7 +132,7 @@ final class CounterBackupSchedule {
         _ expected: WrittenPair,
         in folders: CounterTransferFiles.Folders
     ) async throws -> (CounterBackupPayload, CounterBackupReceipt) {
-        let (archive, protection, upload) = try await expected.files.readBack(
+        let (archive, protection, upload, keyUpload) = try await expected.files.readBack(
             copies: copies,
             keys: keys,
             principal: service.principal,
@@ -146,6 +146,7 @@ final class CounterBackupSchedule {
         guard payload.date == expected.receipt.date else { throw CounterBackupFailure.invalid }
         var receipt = expected.receipt
         receipt.upload = upload
+        receipt.keyUpload = keyUpload
         return (payload, receipt)
     }
 

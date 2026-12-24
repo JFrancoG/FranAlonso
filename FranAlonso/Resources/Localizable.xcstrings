@@ -11647,74 +11647,146 @@
         }
       }
     },
-    "upload.pending" : {
-      "comment" : "Comprobación de copias de ensayo. Subida a iCloud pendiente. Conserva este iPad hasta comprobar la copia en el otro.",
+    "upload.keyPending" : {
+      "comment" : "Comprobación de copias de ensayo. Llave sin cifrar pendiente de subir a iCloud. Revisa el acceso.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Subida a iCloud pendiente. Conserva este iPad hasta comprobar la copia en el otro."
+            "value" : "Llave sin cifrar pendiente de subir a iCloud. Revisa el acceso."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud upload pending. Keep this iPad until you check the backup on the other one."
+            "value" : "Practice key upload to iCloud pending. The key is unencrypted. Check who has access."
+          }
+        }
+      }
+    },
+    "upload.keyProblem" : {
+      "comment" : "Comprobación de copias de ensayo. Llave con error o conflicto en iCloud. Conserva cada versión.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llave con error o conflicto en iCloud. Conserva cada versión."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key error or conflict in iCloud. Keep all versions and check access."
+          }
+        }
+      }
+    },
+    "upload.keyReported" : {
+      "comment" : "Comprobación de copias de ensayo. Hay datos de la llave sin cifrar en iCloud. Revisa el acceso.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay datos de la llave sin cifrar en iCloud. Revisa el acceso."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud reports practice key data. The key is unencrypted. Check who has access."
+          }
+        }
+      }
+    },
+    "upload.keyUnknown" : {
+      "comment" : "Comprobación de copias de ensayo. Llave sin confirmación de subida. Comprueba que puedes acceder a ella por separado.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llave sin confirmación de subida. Comprueba que puedes acceder a ella por separado."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key upload unconfirmed. Check that you can access it separately."
+          }
+        }
+      }
+    },
+    "upload.pending" : {
+      "comment" : "Comprobación de copias de ensayo. Copia pendiente de subir a iCloud.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia pendiente de subir a iCloud."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encrypted backup upload to iCloud pending."
           }
         }
       }
     },
     "upload.problem" : {
-      "comment" : "Comprobación de copias de ensayo. Hay un error o conflicto de iCloud. Conserva los archivos y revisa iCloud antes de cambiar de iPad.",
+      "comment" : "Comprobación de copias de ensayo. Copia con error o conflicto en iCloud. Conserva cada versión.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hay un error o conflicto de iCloud. Conserva los archivos y revisa iCloud antes de cambiar de iPad."
+            "value" : "Copia con error o conflicto en iCloud. Conserva cada versión."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "There is an iCloud error or conflict. Keep the files and check iCloud before switching iPads."
+            "value" : "Backup error or conflict in iCloud. Keep all versions."
           }
         }
       }
     },
     "upload.reported" : {
-      "comment" : "Comprobación de copias de ensayo. iCloud indica que hay datos en la nube. Falta comprobar la versión.",
+      "comment" : "Comprobación de copias de ensayo. Hay datos de la copia en iCloud. Revisa la versión.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud indica que hay datos en la nube. Falta comprobar la versión."
+            "value" : "Hay datos de la copia en iCloud. Revisa la versión."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud reports data in the cloud. The version still needs to be checked."
+            "value" : "iCloud reports backup data. Check the version on the other iPad."
           }
         }
       }
     },
     "upload.unknown" : {
-      "comment" : "Comprobación de copias de ensayo. Este iPad ha leído la copia. No hay confirmación de subida.",
+      "comment" : "Comprobación de copias de ensayo. Copia cifrada sin confirmación de subida.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este iPad ha leído la copia. No hay confirmación de subida."
+            "value" : "Copia cifrada sin confirmación de subida."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This iPad has read the backup. Upload is unconfirmed."
+            "value" : "Encrypted backup upload unconfirmed."
           }
         }
       }
