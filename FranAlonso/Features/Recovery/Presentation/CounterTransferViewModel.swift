@@ -20,11 +20,16 @@ final class CounterTransferViewModel {
         self.action = action
     }
 
-    static func previewDownloadFailure() -> CounterTransferViewModel {
-        let model = CounterTransferViewModel(
-            action: .copyFolder(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
-        )
-        model.retryFolder = FileManager.default.temporaryDirectory
+    static func previewDownloadFailure(file: Bool) -> CounterTransferViewModel {
+        let model: CounterTransferViewModel
+        if file {
+            model = CounterTransferViewModel(action: .openCopy { _ in throw CounterBackupFailure.invalid })
+        } else {
+            model = CounterTransferViewModel(
+                action: .copyFolder(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
+            )
+            model.retryFolder = FileManager.default.temporaryDirectory
+        }
         model.failure = .download
         return model
     }

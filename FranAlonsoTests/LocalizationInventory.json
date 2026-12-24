@@ -799,6 +799,8 @@
     "transfer.copyFolder",
     "transfer.date",
     "transfer.downloadFailure",
+    "transfer.earlierAdvice",
+    "transfer.earlierReview",
     "transfer.export",
     "transfer.import",
     "transfer.keyAdvice",

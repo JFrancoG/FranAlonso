@@ -10369,6 +10369,42 @@
         }
       }
     },
+    "transfer.earlierAdvice" : {
+      "comment" : "Comprobación de copias de ensayo. En esta ventana ya abriste una copia de fecha posterior. El inventario sigue igual.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En esta ventana ya abriste una copia de fecha posterior. El inventario sigue igual."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You already opened a backup with a later date in this window. Your inventory is unchanged."
+          }
+        }
+      }
+    },
+    "transfer.earlierReview" : {
+      "comment" : "Comprobación de copias de ensayo. Consulta de una copia anterior",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consulta de una copia anterior"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viewing an older backup"
+          }
+        }
+      }
+    },
     "transfer.export" : {
       "comment" : "Traslado de prueba de copias del mostrador. Guardar fuera del iPad",
       "extractionState" : "manual",
@@ -11144,19 +11180,19 @@
       }
     },
     "transfer.downloadFailure" : {
-      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. No se pudo confirmar la versión local de iCloud. Revisa la descarga y los conflictos en Archivos. Vuelve a elegir el archivo o la carpeta.",
+      "comment" : "Copias automáticas de ensayo en la ventana del mostrador. iCloud no confirmó la versión local. Tras la descarga, vuelve a elegir el archivo. Si hay conflicto, detente y conserva las versiones.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se pudo confirmar la versión local de iCloud. Revisa la descarga y los conflictos en Archivos. Vuelve a elegir el archivo o la carpeta."
+            "value" : "iCloud no confirmó la versión local. Tras la descarga, vuelve a elegir el archivo. Si hay conflicto, detente y conserva las versiones."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn’t confirm the local iCloud version. Check the download and any conflicts in Files. Choose the file or folder again."
+            "value" : "iCloud couldn’t confirm the local version. Select the file again after the download. If there’s a conflict, stop and keep all versions."
           }
         }
       }

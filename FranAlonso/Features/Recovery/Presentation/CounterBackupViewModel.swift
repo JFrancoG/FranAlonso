@@ -20,6 +20,13 @@ final class CounterBackupViewModel {
     private let lookupCopy: CounterTransferAction?
     private let importCopy: CounterTransferAction?
     private(set) var transfer: CounterTransferViewModel?
+    private var latestReviewDate: Date?
+
+    /// A comparison within this authorized window, never proof of which checkpoint is current.
+    var isEarlierReview: Bool {
+        guard let date = transfer?.review?.date, let latestReviewDate else { return false }
+        return date < latestReviewDate
+    }
 
     struct UploadNotice: Equatable {
         let cycle: UUID
@@ -77,7 +84,10 @@ final class CounterBackupViewModel {
         if transfer.step == .denied {
             point = nil
             recovered = nil
+            latestReviewDate = nil
             status = .denied
+        } else if let date = transfer.review?.date {
+            latestReviewDate = max(latestReviewDate ?? date, date)
         }
         transfer.invalidate()
         self.transfer = nil
@@ -169,6 +179,7 @@ final class CounterBackupViewModel {
             if case CounterBackupFailure.denied = error {
                 point = nil
                 recovered = nil
+                latestReviewDate = nil
                 status = .denied
             } else if error is CancellationError {
                 cancelWork()
@@ -185,9 +196,15 @@ final class CounterBackupViewModel {
     }
 }
 extension CounterBackupViewModel {
-    static func previewDownloadFailure() -> CounterBackupViewModel {
+    static func previewDownloadFailure(file: Bool = false) -> CounterBackupViewModel {
         let model = preview(.ready)
-        model.transfer = .previewDownloadFailure()
+        model.transfer = .previewDownloadFailure(file: file)
+        return model
+    }
+
+    static func previewEarlierReview() -> CounterBackupViewModel {
+        let model = previewTransfer(nil)
+        model.latestReviewDate = model.transfer?.review?.date.addingTimeInterval(60)
         return model
     }
 

@@ -918,6 +918,53 @@ struct CounterAutomaticBackupTests {
     }
 
     @Test
+    func aLaterReviewIsRememberedAcrossImportRoutesButNotAcrossSessions() async throws {
+        try await withFolders { session, _, copies, keys in
+            let snapshot = try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa")
+            let report = try snapshot.report()
+            let earlier = Date(timeIntervalSince1970: 1_790_640_000)
+            let later = earlier.addingTimeInterval(60)
+            let lookup = CounterTransferAction.trustedKey { _ in
+                .copyFolder(reference: "AB12AB12") { _ in
+                    .review(CounterTransferReview(date: later, report: report))
+                }
+            }
+            let manual = CounterTransferAction.openCopy { url in
+                .openKey(reference: nil) { _ in
+                    .review(CounterTransferReview(date: url == copies ? earlier : later, report: report))
+                }
+            }
+            let panel = CounterBackupViewModel(
+                create: { throw CounterBackupFailure.invalid },
+                importCopy: manual,
+                lookupCopy: lookup
+            )
+            panel.startLookup()
+            let byKey = try #require(panel.transfer)
+            await select(keys, in: byKey)
+            await select(copies, in: byKey)
+            #expect(byKey.review?.date == later && !panel.isEarlierReview)
+            panel.cancelWork()
+            for file in [copies, copies, keys] {
+                panel.startImport()
+                let transfer = try #require(panel.transfer)
+                await select(file, in: transfer)
+                #expect(!panel.isEarlierReview)
+                await select(keys, in: transfer)
+                #expect(transfer.review != nil)
+                #expect(panel.isEarlierReview == (file == copies))
+                panel.endTransfer()
+            }
+            let fresh = CounterBackupViewModel(create: { throw CounterBackupFailure.invalid }, importCopy: manual)
+            fresh.startImport()
+            let next = try #require(fresh.transfer)
+            await select(copies, in: next)
+            await select(keys, in: next)
+            #expect(next.review?.date == earlier && !fresh.isEarlierReview)
+        }
+    }
+
+    @Test
     func stockChangeDuringRebuildKeepsTheWrittenPairUnconfirmed() async throws {
         try await withFolders { session, _, copies, keys in
             let container = session.composition.modelContainer

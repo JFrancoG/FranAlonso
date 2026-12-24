@@ -419,7 +419,7 @@ struct CounterBackupScreen: View {
         case .copyFolder: .lookupFolder
         case .openCopy: .transferOpenCopy
         case .openKey: .transferOpenKey
-        case .review: .transferReview
+        case .review: model.isEarlierReview ? .transferEarlierReview : .transferReview
         case .denied: .recoveryDenied
         }
     }
@@ -434,8 +434,7 @@ struct CounterBackupScreen: View {
             Text(.transferKeyAdvice)
             action(.transferKeyFolder, perform: transfer.choose)
         case .trustedKey:
-            Text(.lookupKeyAdvice)
-            action(.lookupSelectKey, perform: transfer.choose)
+            fileChoice(transfer, advice: .lookupKeyAdvice, title: .lookupSelectKey)
         case .copyFolder:
             if transfer.canRetryFolder {
                 action(.lookupRetry, perform: transfer.retryInFolder)
@@ -451,19 +450,14 @@ struct CounterBackupScreen: View {
                 action(.lookupFind, perform: transfer.choose)
             }
         case .openCopy:
-            Text(.transferOpenAdvice)
-            action(.transferCopyFile, perform: transfer.choose)
+            fileChoice(transfer, advice: .transferOpenAdvice, title: .transferCopyFile)
         case .openKey:
-            Text(.transferOpenKeyAdvice)
-            if let reference = transfer.reference {
-                self.reference(.transferReference, reference)
-            }
-            action(.transferKeyFile, perform: transfer.choose)
+            fileChoice(transfer, advice: .transferOpenKeyAdvice, title: .transferKeyFile)
         case .saved:
             Text(.transferSavedAdvice)
         case .review:
             if let review = transfer.review {
-                Text(.transferReviewAdvice)
+                Text(model.isEarlierReview ? LocalizedStringResource.transferEarlierAdvice : .transferReviewAdvice)
                 pointDate(.transferDate, review.date)
                 if let code = review.reference {
                     reference(.automaticReview, code)
@@ -479,6 +473,24 @@ struct CounterBackupScreen: View {
             action(.transferBack, perform: model.endTransfer)
         } else {
             action(.recoveryCancel, role: .cancel, perform: model.endTransfer)
+        }
+    }
+
+    @ViewBuilder
+    private func fileChoice(
+        _ transfer: CounterTransferViewModel,
+        advice: LocalizedStringResource,
+        title: LocalizedStringResource
+    ) -> some View {
+        if transfer.failure != nil {
+            action(title, perform: transfer.choose)
+        }
+        Text(advice)
+        if let code = transfer.reference {
+            reference(.transferReference, code)
+        }
+        if transfer.failure == nil {
+            action(title, perform: transfer.choose)
         }
     }
 
@@ -635,5 +647,13 @@ struct CounterBackupScreen: View {
 
 #Preview("Rebuild failed", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .preview(.idle, automatic: .failed, pauseReason: .reconstruction))
+}
+
+#Preview("Earlier external copy", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewEarlierReview())
+}
+
+#Preview("File download unavailable", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewDownloadFailure(file: true))
 }
 #endif
