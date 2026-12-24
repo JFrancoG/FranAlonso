@@ -107,6 +107,7 @@
     "automatic.failure",
     "automatic.intro",
     "automatic.key",
+    "automatic.keyChanged",
     "automatic.keyHint",
     "automatic.mode",
     "automatic.pause",

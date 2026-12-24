@@ -10981,6 +10981,24 @@
         }
       }
     },
+    "automatic.keyChanged" : {
+      "comment" : "Comprobación de copias de ensayo. La llave cambió o dejó de estar disponible al comprobar la copia. Conserva los archivos y revisa la llave antes de reintentar.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La llave cambió o dejó de estar disponible al comprobar la copia. Conserva los archivos y revisa la llave antes de reintentar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The key changed or became unavailable while checking the backup. Keep the files and check the key before trying again."
+          }
+        }
+      }
+    },
     "automatic.keyHint" : {
       "comment" : "Copias automáticas de ensayo en la ventana del mostrador. Las llaves de prueba se guardan sin cifrar. Elige otro lugar protegido. Al elegirlo, la app hará una primera copia y comprobará los cambios cada 30 segundos y al volver a esta ventana. Se conservan las copias anteriores.",
       "extractionState" : "manual",

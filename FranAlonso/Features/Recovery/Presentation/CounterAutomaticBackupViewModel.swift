@@ -6,7 +6,7 @@ import Observation
 @MainActor @Observable
 final class CounterAutomaticBackupViewModel {
     enum Phase { case off, copy, key, checking, waiting, active, failed, sameFolder, denied }
-    enum PauseReason { case download, conflict, reconstruction }
+    enum PauseReason { case download, conflict, keyChanged, reconstruction }
 
     private let make: @MainActor (URL, URL) -> CounterBackupCheck
     private var operation: CounterBackupCheck?
@@ -183,6 +183,9 @@ final class CounterAutomaticBackupViewModel {
             }
             requestID = nil
             switch error {
+            case CounterBackupFailure.keyChanged:
+                pauseReason = .keyChanged
+                phase = .failed
             case CounterBackupFailure.conflict:
                 pauseReason = .conflict
                 phase = .failed

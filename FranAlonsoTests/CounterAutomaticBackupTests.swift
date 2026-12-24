@@ -1179,6 +1179,57 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    @Test
+    func substitutionOfKeyDuringArchiveCheckPausesWithoutDuplicatingPendingPair() async throws {
+        try await withFolders { session, _, copies, keys in
+            let marker = copies.deletingLastPathComponent().appending(component: "keep")
+            let service = CounterBackupService(
+                principal: "qa",
+                authorized: { true },
+                read: { try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa") },
+                makeDestination: { try .inMemory(for: .franAlonso) }
+            )
+            let schedule = CounterBackupSchedule(
+                service: service,
+                copies: copies,
+                keys: keys,
+                inspectUpload: { url in
+                    let code = String(url.lastPathComponent.prefix(8))
+                    let key = keys.appending(component: code + "-Key-DEMO.bin")
+                    if let skip = try? Data(contentsOf: marker), skip != Data(code.utf8),
+                       let data = try? Data(contentsOf: key) {
+                        try? (data + Data([32])).write(to: key, options: .atomic)
+                    }
+                    return .unknown
+                }
+            )
+            let auto = CounterAutomaticBackupViewModel { _, _ in
+                CounterBackupCheck(cancel: schedule.cancel, perform: schedule.check)
+            }
+            configure(auto, copies, keys)
+            await auto.check()
+            let first = try #require(auto.receipt)
+            try Data(first.reference.utf8).write(to: marker)
+            try addUnit(in: session)
+            auto.checkNow()
+            await auto.check()
+            #expect(auto.phase == .failed && auto.receipt == first)
+            #expect(auto.pauseReason == .keyChanged)
+            let pending = try #require(files(keys).first { !$0.lastPathComponent.hasPrefix(first.reference) })
+            let changed = try Data(contentsOf: pending)
+            #expect(changed.last == 32)
+            try changed.dropLast().write(to: pending)
+            try FileManager.default.removeItem(at: marker)
+            auto.retry()
+            await auto.check()
+            #expect(auto.phase == .active)
+            #expect(auto.receipt?.reference == String(pending.lastPathComponent.prefix(8)))
+            #expect(try files(copies).count == 2)
+            #expect(try files(keys).count == 2)
+            auto.stop()
+        }
+    }
+
     private func practiceService(
         _ session: DemoTestSession,
         inspect: @escaping CounterDownloadSignals.Inspect

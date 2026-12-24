@@ -292,6 +292,7 @@ struct CounterBackupScreen: View {
         switch reason {
         case .conflict: .transferConflict
         case .download: .automaticDownloadFailure
+        case .keyChanged: .automaticKeyChanged
         case .reconstruction: .automaticRebuildFailure
         case nil: .automaticFailure
         }
@@ -697,5 +698,9 @@ struct CounterBackupScreen: View {
 
 #Preview("Nested key folder", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .previewFileFailure(.sameFolder))
+}
+
+#Preview("Key changed during check", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .failed, pauseReason: .keyChanged))
 }
 #endif

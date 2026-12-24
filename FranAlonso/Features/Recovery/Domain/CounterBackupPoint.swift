@@ -5,6 +5,7 @@ enum CounterBackupFailure: Error {
     case download
     case downloading
     case conflict
+    case keyChanged
     case reconstruction
     case invalid
     case denied

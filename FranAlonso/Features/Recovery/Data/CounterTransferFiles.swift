@@ -1,4 +1,5 @@
 #if FRANALONSO_AUTH_FIXTURE
+import CryptoKit
 import Foundation
 
 /// Coordinates one user selection at a time. Never persists provider URLs, bookmarks or errors.
@@ -114,19 +115,35 @@ struct CounterTransferFiles {
         inspectDownload: CounterDownloadSignals.Inspect,
         inspectUpload: @Sendable (URL) -> CounterBackupUpload
     ) async throws -> (Data, ProtectedCounterBackup, CounterBackupUpload) {
+        func checkedKey() throws -> (protection: ProtectedCounterBackup, digest: SHA256.Digest) {
+            try Self.access(keys) {
+                guard try Self.directory(keys) == expected.keys else { throw CounterBackupFailure.invalid }
+                let url = keys.appending(component: "\(name)-Key-DEMO.bin")
+                let key = try Self.credential(url, principal: principal, inspectDownload: inspectDownload)
+                guard key.protection.checkpoint == id else { throw CounterBackupFailure.invalid }
+                return key
+            }
+        }
+        let original = try checkedKey().digest
         let archive = try Self.access(copies) {
             guard try Self.directory(copies) == expected.copies else { throw CounterBackupFailure.invalid }
             let url = copies.appending(component: name + Self.copySuffix)
             return try Self.decodeArchive(url, inspectDownload: inspectDownload, inspectUpload: inspectUpload)
         }
-        let protection = try Self.access(keys) {
-            guard try Self.directory(keys) == expected.keys else { throw CounterBackupFailure.invalid }
-            let url = keys.appending(component: "\(name)-Key-DEMO.bin")
-            let data = try Self.read(url, limit: Self.keyLimit, inspectDownload: inspectDownload).data
-            return try CounterTransferKey.protection(from: data, principal: principal)
+        do {
+            let current = try checkedKey()
+            guard current.digest == original else { throw CounterBackupFailure.keyChanged }
+            return (archive.data, current.protection, archive.upload)
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch CounterBackupFailure.invalid {
+            throw CounterBackupFailure.keyChanged
+        } catch let failure as CounterBackupFailure {
+            throw failure
+        } catch {
+            try Task.checkCancellation()
+            throw CounterBackupFailure.keyChanged
         }
-        guard protection.checkpoint == id else { throw CounterBackupFailure.invalid }
-        return (archive.data, protection, archive.upload)
     }
 
     private static func decodeArchive(
@@ -142,6 +159,15 @@ struct CounterTransferFiles {
         )
         guard data.starts(with: prefix), data.count > prefix.count + 28 else { throw CounterBackupFailure.invalid }
         return (Data(data.dropFirst(prefix.count)), upload)
+    }
+
+    private static func credential(
+        _ url: URL,
+        principal: String,
+        inspectDownload: CounterDownloadSignals.Inspect
+    ) throws -> (protection: ProtectedCounterBackup, digest: SHA256.Digest) {
+        let data = try read(url, limit: keyLimit, inspectDownload: inspectDownload).data
+        return (try CounterTransferKey.protection(from: data, principal: principal), SHA256.hash(data: data))
     }
 
     @concurrent
