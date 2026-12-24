@@ -73,9 +73,16 @@ final class CounterBackupViewModel {
         return notice
     }
 
-    enum Origin { case export, files, lookup }
+    enum Origin { case export, files, lookup, proofExport }
     private(set) var origin = Origin.files
     var canLookup: Bool { lookupCopy != nil }
+
+    func startProofExport() {
+        guard status != .denied, !isBusy, !confirmsReplacement, transfer == nil,
+              let action = automatic?.proofExport else { return }
+        origin = .proofExport
+        transfer = CounterTransferViewModel(action: action)
+    }
 
     func startLookup() {
         guard let lookupCopy, status != .denied, !isBusy, !confirmsReplacement, transfer == nil else { return }

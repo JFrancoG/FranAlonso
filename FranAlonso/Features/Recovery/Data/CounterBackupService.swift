@@ -56,7 +56,7 @@ struct CounterBackupService {
 
     func automaticCheck(copies: URL, keys: URL) -> CounterBackupCheck {
         let schedule = CounterBackupSchedule(service: self, copies: copies, keys: keys)
-        return CounterBackupCheck(cancel: schedule.cancel, perform: schedule.check)
+        return CounterBackupCheck(cancel: schedule.cancel, saveProof: schedule.saveProof, perform: schedule.check)
     }
 
     /// Requires a separately selected practice credential. Neither input can authorize a session.

@@ -41,6 +41,43 @@ struct CounterTransferFiles {
         return Folders(copies: a, keys: b)
     }
 
+    struct Proof: Codable, Equatable {
+        let version: Int
+        let checkpoint: UUID
+        let digest: Data
+
+        var reference: String { String(checkpoint.uuidString.prefix(8)) }
+    }
+
+    @concurrent
+    static func writeProof(
+        _ proof: Proof,
+        to folder: URL,
+        copies: URL,
+        keys: URL,
+        expected: Folders,
+        inspectDownload: CounterDownloadSignals.Inspect
+    ) async throws {
+        try access(folder) {
+            let location = try directory(folder)
+            guard !location.overlaps(expected.copies), !location.overlaps(expected.keys) else {
+                throw CounterBackupFailure.sameFolder
+            }
+            try access(copies) {
+                guard try directory(copies) == expected.copies else { throw CounterBackupFailure.invalid }
+            }
+            try access(keys) {
+                guard try directory(keys) == expected.keys else { throw CounterBackupFailure.invalid }
+            }
+            let url = folder.appending(component: "\(proof.reference)-Check-DEMO-\(UUID().uuidString).bin")
+            let bytes = try JSONEncoder().encode(proof)
+            try write(bytes, at: url)
+            guard try read(url, limit: 1024, inspectDownload: inspectDownload).data == bytes else {
+                throw CounterBackupFailure.invalid
+            }
+        }
+    }
+
     /// A filename hint for the picker only. Never display arbitrary provider filenames or trust this for matching.
     static func reference(for url: URL) -> String? {
         let filename = url.lastPathComponent

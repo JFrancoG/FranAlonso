@@ -44,6 +44,26 @@ final class CounterBackupSchedule {
         try service.requireAccess()
     }
 
+    /// Pin the verified checkpoint while the folder picker is open, even if the monitor advances.
+    func saveProof(for receipt: CounterBackupReceipt) -> CounterTransferAction? {
+        guard !stopped, let pair = last, let folders, receipt.checkpoint == pair.files.id else { return nil }
+        let proof = CounterTransferFiles.Proof(version: 1, checkpoint: pair.files.id, digest: Data(pair.digest))
+        return .saveProof(pair.receipt) { [self] folder in
+            try requireAccess()
+            guard last?.files.id == proof.checkpoint else { throw CounterBackupFailure.staleProof }
+            try await CounterTransferFiles.writeProof(
+                proof,
+                to: folder,
+                copies: copies,
+                keys: keys,
+                expected: folders,
+                inspectDownload: service.inspectDownload
+            )
+            try requireAccess()
+            return .proofSaved(pair.receipt)
+        }
+    }
+
     /// Reject replaced directories or a rollback, even when both substituted files are valid.
     func check() async throws -> CounterBackupReceipt {
         try requireAccess()
@@ -123,6 +143,7 @@ final class CounterBackupSchedule {
         try requireAccess()
         var verified = receipt
         verified.billing = billing
+        verified.checkpoint = written.files.id
         pending = nil
         last = WrittenPair(files: written.files, digest: written.digest, receipt: verified)
         return verified

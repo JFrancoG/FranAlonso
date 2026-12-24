@@ -11881,6 +11881,186 @@
         }
       }
     },
+    "proof.export" : {
+      "comment" : "Comprobación de copias de ensayo. Guarda el comprobante",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda el comprobante"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save the record"
+          }
+        }
+      }
+    },
+    "proof.exportAdvice" : {
+      "comment" : "Comprobación de copias de ensayo. El comprobante Check-DEMO identifica esta versión. No contiene la llave ni sustituye a la copia. Si se crea otra versión, guarda otro comprobante.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El comprobante Check-DEMO identifica esta versión. No contiene la llave ni sustituye a la copia. Si se crea otra versión, guarda otro comprobante."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Check-DEMO record identifies this version. It contains no key and cannot replace the backup. Save a new record for each new version."
+          }
+        }
+      }
+    },
+    "proof.folder" : {
+      "comment" : "Comprobación de copias de ensayo. Elegir carpeta para el comprobante",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir carpeta para el comprobante"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a folder for the record"
+          }
+        }
+      }
+    },
+    "proof.location" : {
+      "comment" : "Comprobación de copias de ensayo. Usa una tercera carpeta de confianza fuera del iPad.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa una tercera carpeta de confianza fuera del iPad."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use a third trusted folder outside this iPad."
+          }
+        }
+      }
+    },
+    "proof.sameFolder" : {
+      "comment" : "Comprobación de copias de ensayo. Elige otra carpeta para el comprobante. Debe estar separada de las de copias y llaves, sin que una contenga a otra.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige otra carpeta para el comprobante. Debe estar separada de las de copias y llaves, sin que una contenga a otra."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a separate folder for the record. None of the three folders can contain another."
+          }
+        }
+      }
+    },
+    "proof.save" : {
+      "comment" : "Comprobación de copias de ensayo. Guardar comprobante de esta copia",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar comprobante de esta copia"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save a record of this backup"
+          }
+        }
+      }
+    },
+    "proof.saved" : {
+      "comment" : "Comprobación de copias de ensayo. Comprobante guardado y leído",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobante guardado y leído"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record saved and read back"
+          }
+        }
+      }
+    },
+    "proof.savedAdvice" : {
+      "comment" : "Comprobación de copias de ensayo. En el otro iPad usa «Restaurar con comprobante» y elige el archivo Check-DEMO de esta versión. Comprueba que los tres archivos estén disponibles allí.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En el otro iPad usa «Restaurar con comprobante» y elige el archivo Check-DEMO de esta versión. Comprueba que los tres archivos estén disponibles allí."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the other iPad, use “Restore with a backup record” and choose this version’s Check-DEMO file. Check that all three files are available there."
+          }
+        }
+      }
+    },
+    "proof.stale" : {
+      "comment" : "Comprobación de copias de ensayo. Hay otra copia verificada. Cancela y revisa su fecha antes de guardar el nuevo comprobante.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay otra copia verificada. Cancela y revisa su fecha antes de guardar el nuevo comprobante."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Another backup has been verified. Cancel and check its date before saving a new record."
+          }
+        }
+      }
+    },
+    "proof.writeFailure" : {
+      "comment" : "Comprobación de copias de ensayo. No se pudo confirmar el comprobante. Revisa la tercera carpeta, los permisos y la conexión antes de repetir el guardado.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo confirmar el comprobante. Revisa la tercera carpeta, los permisos y la conexión antes de repetir el guardado."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not verify the saved record. Check the third folder, permissions and connection before saving again."
+          }
+        }
+      }
+    },
     "recovery.automaticBilling" : {
       "comment" : "Comprobación de copias de ensayo. Pagos de la última copia verificada",
       "extractionState" : "manual",

@@ -10,6 +10,7 @@ enum CounterBackupFailure: Error {
     case invalid
     case denied
     case sameFolder
+    case staleProof
 }
 
 /// The first selection must be repeated, even when the second file was readable.
@@ -65,6 +66,8 @@ enum CounterCopySelection {
 
 /// A step selects exactly one folder or file. The next capability is issued only after success.
 enum CounterTransferAction {
+    case saveProof(CounterBackupReceipt, @MainActor (URL) async throws -> CounterTransferAction)
+    case proofSaved(CounterBackupReceipt)
     case saveCopy(@MainActor (URL) async throws -> CounterTransferAction)
     case saveKey(@MainActor (URL) async throws -> CounterTransferAction)
     case trustedKey(@MainActor (URL) async throws -> CounterTransferAction)
@@ -94,11 +97,13 @@ struct CounterBackupReceipt: Equatable {
     var keyUpload: CounterBackupUpload = .unknown
     /// Set only after the isolated rebuild and final check of the source.
     var billing: CounterBackupBilling?
+    var checkpoint: UUID?
 }
 
 /// Stopping revokes subsequent steps even before SwiftUI delivers cancellation to the scene task.
 struct CounterBackupCheck {
     var cancel: @MainActor () -> Void = {}
+    var saveProof: (@MainActor (CounterBackupReceipt) -> CounterTransferAction?)?
     let perform: @MainActor () async throws -> CounterBackupReceipt
 }
 #endif

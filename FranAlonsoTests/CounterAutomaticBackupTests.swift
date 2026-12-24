@@ -1484,6 +1484,81 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    private func exportProof(_ panel: CounterBackupViewModel, beside copies: URL) async throws -> URL {
+        let folder = copies.deletingLastPathComponent().appending(component: "proofs", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+        panel.startProofExport()
+        let transfer = try #require(panel.transfer)
+        try #require(transfer.step == .saveProof && transfer.selectsFolder)
+        await select(folder, in: transfer)
+        try #require(transfer.step == .proofSaved)
+        panel.endTransfer()
+        return try #require(files(folder).first)
+    }
+
+    @Test
+    func exportingARecordRequiresThreeIndependentFoldersAndTheSameCheckpoint() async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let first = try #require(auto.receipt)
+            panel.startProofExport()
+            let transfer = try #require(panel.transfer)
+            let nested = keys.appending(component: "inside", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: nested, withIntermediateDirectories: false)
+            for unsafe in [copies, keys, copies.deletingLastPathComponent(), nested] {
+                await select(unsafe, in: transfer)
+                #expect(transfer.failure == .sameFolder)
+            }
+            #expect(try files(nested).isEmpty)
+            let safe = copies.deletingLastPathComponent().appending(component: "other", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: safe, withIntermediateDirectories: false)
+            transfer.choose()
+            try addUnit(in: session)
+            await auto.check()
+            transfer.selected(.success([safe]))
+            await transfer.perform()
+            #expect(transfer.failure == .staleProof && transfer.proofReceipt == first)
+            #expect(try files(safe).isEmpty)
+            panel.endTransfer()
+            let proof = try await exportProof(panel, beside: copies)
+            let bytes = try Data(contentsOf: proof)
+            let fields = try #require(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+            #expect(Set(fields.keys) == ["version", "checkpoint", "digest"])
+            panel.startProofExport()
+            let repeatSave = try #require(panel.transfer)
+            await select(proof.deletingLastPathComponent(), in: repeatSave)
+            #expect(repeatSave.step == .proofSaved)
+            #expect(try files(proof.deletingLastPathComponent()).count == 2)
+            #expect(try Data(contentsOf: proof) == bytes)
+            auto.stop()
+        }
+    }
+
+    @Test(arguments: [true, false])
+    func stopOrSignOutDuringProofPickerPreventsWriting(stop: Bool) async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let folder = copies.deletingLastPathComponent().appending(component: "proof", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+            panel.startProofExport()
+            let transfer = try #require(panel.transfer)
+            transfer.choose()
+            if stop {
+                auto.stop()
+            } else {
+                await session.signOut()
+            }
+            transfer.selected(.success([folder]))
+            await transfer.perform()
+            #expect(transfer.step != .proofSaved)
+            #expect(try files(folder).isEmpty)
+        }
+    }
+
     private func practiceService(
         _ session: DemoTestSession,
         inspect: @escaping CounterDownloadSignals.Inspect

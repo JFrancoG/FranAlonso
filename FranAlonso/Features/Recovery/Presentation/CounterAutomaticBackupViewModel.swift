@@ -47,6 +47,12 @@ final class CounterAutomaticBackupViewModel {
         let model = CounterAutomaticBackupViewModel { _, _ in
             CounterBackupCheck { throw CounterBackupFailure.invalid }
         }
+        if phase == .active {
+            model.operation = CounterBackupCheck(
+                saveProof: { receipt in .saveProof(receipt) { _ in throw CounterBackupFailure.invalid } },
+                perform: { throw CounterBackupFailure.invalid }
+            )
+        }
         model.phase = phase
         model.pauseReason = pauseReason
         if phase == .active || phase == .failed || phase == .waiting {
@@ -118,6 +124,11 @@ final class CounterAutomaticBackupViewModel {
         pauseReason = nil
         copies = nil
         phase = .off
+    }
+
+    var proofExport: CounterTransferAction? {
+        guard phase == .active, let receipt else { return nil }
+        return operation?.saveProof?(receipt)
     }
 
     var canCheckNow: Bool { phase == .active && !inFlight }

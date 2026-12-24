@@ -13,6 +13,7 @@ struct CounterBackupScreen: View {
     @AccessibilityFocusState private var transferFocused: CounterTransferViewModel.Step?
     @AccessibilityFocusState private var failureFocused: Bool
     @AccessibilityFocusState private var exportFocused: Bool
+    @AccessibilityFocusState private var saveProofFocused: Bool
     @AccessibilityFocusState private var lookupFocused: Bool
     @AccessibilityFocusState private var importFocused: Bool
     @AccessibilityFocusState private var automaticFocused: Bool
@@ -64,6 +65,14 @@ struct CounterBackupScreen: View {
                         transferFocused = step
                     } else if model.status != .denied {
                         switch model.origin {
+                        case .proofExport:
+                            if model.automatic?.proofExport != nil {
+                                reader.scrollTo("saveProof")
+                                saveProofFocused = true
+                            } else {
+                                reader.scrollTo("automatic", anchor: .top)
+                                automaticFocused = true
+                            }
                         case .lookup:
                             reader.scrollTo("lookup")
                             lookupFocused = true
@@ -291,6 +300,11 @@ struct CounterBackupScreen: View {
             }
             pointDate(.automaticVerified, last.date)
             reference(.transferReference, last.reference)
+            if auto.proofExport != nil, !model.isBusy {
+                action(.proofSave, perform: model.startProofExport)
+                    .accessibilityFocused($saveProofFocused)
+                    .id("saveProof")
+            }
         }
     }
 
@@ -433,6 +447,16 @@ struct CounterBackupScreen: View {
         _ failure: CounterTransferViewModel.Failure,
         step: CounterTransferViewModel.Step
     ) -> LocalizedStringResource {
+        if failure == .staleProof {
+            return .proofStale
+        }
+        if step == .saveProof {
+            switch failure {
+            case .sameFolder: return .proofSameFolder
+            case .conflict: return .transferConflict
+            default: return .proofWriteFailure
+            }
+        }
         if failure == .changed {
             return step == .trustedKey ? .transferChangedKey : .transferChangedCopy
         }
@@ -463,6 +487,8 @@ struct CounterBackupScreen: View {
 
     private func transferTitle(_ step: CounterTransferViewModel.Step) -> LocalizedStringResource {
         switch step {
+        case .saveProof: .proofExport
+        case .proofSaved: .proofSaved
         case .saveCopy: .transferSaveCopy
         case .saveKey: .transferSaveKey
         case .saved: .transferSaved
@@ -479,6 +505,23 @@ struct CounterBackupScreen: View {
     @ViewBuilder
     private func transferControls(_ transfer: CounterTransferViewModel) -> some View {
         switch transfer.step {
+        case .saveProof, .proofSaved:
+            if transfer.step == .saveProof, let failure = transfer.failure, failure != .staleProof {
+                action(.proofFolder, perform: transfer.choose)
+            }
+            if let receipt = transfer.proofReceipt {
+                pointDate(.transferDate, receipt.date)
+                reference(.transferReference, receipt.reference)
+            }
+            if transfer.step == .proofSaved {
+                Text(.proofSavedAdvice)
+            } else if transfer.failure != .staleProof {
+                Text(.proofLocation)
+                if transfer.failure == nil {
+                    action(.proofFolder, perform: transfer.choose)
+                }
+                Text(.proofExportAdvice)
+            }
         case .saveCopy:
             Text(.transferCopyAdvice)
             action(.transferCopyFolder, perform: transfer.choose)
@@ -529,7 +572,7 @@ struct CounterBackupScreen: View {
         case .denied:
             EmptyView()
         }
-        if transfer.step == .review || transfer.step == .saved || transfer.step == .denied {
+        if transfer.isTerminal {
             action(.transferBack, perform: model.endTransfer)
         } else {
             action(.recoveryCancel, role: .cancel, perform: model.endTransfer)
@@ -802,5 +845,24 @@ struct CounterBackupScreen: View {
         keyUpload: .reported
     )
     CounterBackupScreen(model: model)
+}
+
+#Preview("Save backup record", traits: .modifier(CounterPreviewModifier())) {
+    let model = CounterBackupViewModel.preview(.idle, automatic: .active)
+    let _ = model.startProofExport()
+    CounterBackupScreen(model: model)
+}
+
+#Preview("Record saved", traits: .modifier(CounterPreviewModifier())) {
+    let receipt = CounterBackupReceipt(date: Date(timeIntervalSince1970: 1_790_640_000), reference: "C7A426F8")
+    CounterBackupScreen(model: .previewTransfer(.proofSaved(receipt)))
+}
+
+#Preview("Record needs a separate folder", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.sameFolder, step: .saveProof))
+}
+
+#Preview("Checkpoint changed during selection", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.staleProof, step: .saveProof))
 }
 #endif

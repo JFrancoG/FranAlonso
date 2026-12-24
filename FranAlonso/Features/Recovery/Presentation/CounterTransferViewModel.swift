@@ -2,11 +2,14 @@
 import Foundation
 import Observation
 
-/// Owns one two-step file exchange. A cancelled picker keeps the current step for retry.
+/// Owns one file exchange. A cancelled picker keeps the current step for retry.
 @MainActor @Observable
 final class CounterTransferViewModel {
-    enum Step { case saveCopy, saveKey, saved, openCopy, openKey, trustedKey, copyFolder, copyFile, review, denied }
-    enum Failure { case sameFolder, changed, download, conflict, unavailable }
+    enum Step {
+        case saveCopy, saveKey, saved, openCopy, openKey, trustedKey, copyFolder, copyFile, review, denied
+        case saveProof, proofSaved
+    }
+    enum Failure { case sameFolder, changed, download, conflict, unavailable, staleProof }
 
     private var action: CounterTransferAction
     private var restart: CounterTransferAction?
@@ -28,7 +31,10 @@ final class CounterTransferViewModel {
 
     static func previewFileFailure(_ failure: Failure, step: Step) -> CounterTransferViewModel {
         let model: CounterTransferViewModel
-        if step == .saveKey {
+        if step == .saveProof {
+            let receipt = CounterBackupReceipt(date: Date(timeIntervalSince1970: 1_790_640_000), reference: "C7A426F8")
+            model = CounterTransferViewModel(action: .saveProof(receipt) { _ in throw CounterBackupFailure.invalid })
+        } else if step == .saveKey {
             model = CounterTransferViewModel(action: .saveKey { _ in throw CounterBackupFailure.invalid })
         } else if step == .trustedKey {
             model = CounterTransferViewModel(action: .trustedKey { _ in throw CounterBackupFailure.invalid })
@@ -49,6 +55,8 @@ final class CounterTransferViewModel {
 
     var step: Step {
         switch action {
+        case .saveProof: .saveProof
+        case .proofSaved: .proofSaved
         case .saveCopy: .saveCopy
         case .saveKey: .saveKey
         case .openCopy: .openCopy
@@ -60,6 +68,15 @@ final class CounterTransferViewModel {
         case .denied: .denied
         }
     }
+
+    var proofReceipt: CounterBackupReceipt? {
+        switch action {
+        case let .saveProof(receipt, _), let .proofSaved(receipt): receipt
+        default: nil
+        }
+    }
+
+    var isTerminal: Bool { step == .denied || step == .saved || step == .proofSaved || step == .review }
 
     var review: CounterTransferReview? {
         guard case let .review(result) = action else { return nil }
@@ -74,7 +91,7 @@ final class CounterTransferViewModel {
         }
     }
 
-    var selectsFolder: Bool { step == .saveCopy || step == .saveKey || step == .copyFolder }
+    var selectsFolder: Bool { step == .saveProof || step == .saveCopy || step == .saveKey || step == .copyFolder }
 
     var canRetryFolder: Bool {
         step == .copyFolder && failure == .download && retryFolder != nil && requestID == nil && !awaitingSelection
@@ -101,7 +118,7 @@ final class CounterTransferViewModel {
     }
 
     func choose() {
-        guard !awaitingSelection, requestID == nil, step != .denied, step != .review, step != .saved else { return }
+        guard !awaitingSelection, requestID == nil, !isTerminal, failure != .staleProof else { return }
         if !canRetryFolder {
             failure = nil
         }
@@ -150,11 +167,11 @@ final class CounterTransferViewModel {
             switch action {
             case let .lookup(_, run):
                 next = try await run(usesFile ? .file(url) : .folder(url))
-            case let .trustedKey(run):
+            case let .trustedKey(run), let .saveProof(_, run):
                 next = try await run(url)
             case let .saveCopy(run), let .saveKey(run), let .openCopy(run), let .openKey(_, run):
                 next = try await run(url)
-            case .review, .saved, .denied:
+            case .review, .saved, .proofSaved, .denied:
                 return
             }
             try Task.checkCancellation()
@@ -179,6 +196,7 @@ final class CounterTransferViewModel {
                 case .download: .download
                 case .conflict: .conflict
                 }
+            case CounterBackupFailure.staleProof: failure = .staleProof
             case CounterBackupFailure.denied: invalidate()
             case CounterBackupFailure.conflict: failure = .conflict
             case CounterBackupFailure.downloading, CounterBackupFailure.download:
