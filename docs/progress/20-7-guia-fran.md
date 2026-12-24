@@ -92,6 +92,8 @@ comprobaréis que es la última.
    **Guardar fuera del iPad** y **Elegir carpeta para la copia**. Selecciona una carpeta
    de prueba que puedas abrir desde otro equipo. Si eliges «En mi iPad», la copia se quedará allí.
 2. Pulsa **Elegir carpeta para la llave**. Elige otro lugar protegido e independiente.
+   Ninguna carpeta puede estar dentro de la otra. Si has movido la primera,
+   cancela y empieza de nuevo en dos carpetas separadas.
    La llave de prueba está sin cifrar. No la envíes por mensaje ni la guardes junto a la copia.
    Si cancelas el selector, vuelve a elegir carpeta en este mismo paso. Si abandonas el proceso
    antes de guardar la llave, repítelo completo y conserva la última pareja que hayas verificado.
@@ -128,6 +130,9 @@ ensayo se guarda sin cifrar. No utilices datos del salón ni envíes la llave po
    la hora de **Última comprobación correcta en este iPad** y se conserva la referencia.
    También se comprueba cada 30 segundos con la ventana activa. Crear copia es una
    acción manual independiente.
+   Si ves **Esperando la descarga**, deja la ventana activa. La app hará hasta dos
+   comprobaciones más. La fecha y la referencia anteriores siguen siendo las últimas
+   verificadas. Si se detiene, espera a que termine la descarga antes de reintentar.
 4. Si aparece **Revisar copias automáticas**, comprueba el espacio, las carpetas y los
    permisos antes de reintentar. No borres la última pareja comprobada. Si has movido o
    perdido un archivo, detén la automatización y vuelve a configurarla con carpetas nuevas.
@@ -184,7 +189,10 @@ cifrado aunque no hayas cambiado las existencias. La llave se comprueba por sepa
    Cuando termine la descarga de la copia, pulsa **Reintentar en esta carpeta**.
    Si te equivocaste de carpeta, pulsa **Elegir otra carpeta**. En ambos casos se
    mantiene la llave elegida. Si falló la descarga de la llave, vuelve a elegirla
-   al terminar. Ante un conflicto, detente y avisa a Jesús. No sustituyas los originales.
+   al terminar. Si ves **Hay versiones en conflicto**, detente y avisa a Jesús.
+   Conserva todas las versiones. La app no escoge una ni reintenta por su cuenta.
+   Una vez resuelto, pulsa **Elegir carpeta y buscar copia** si falló la copia.
+   Si falló la llave, vuelve a elegir su archivo.
 5. Comprueba la referencia, la **fecha de creación**, los movimientos y los saldos con tus anotaciones.
    Si ya consultaste en esta ventana una copia de fecha posterior, la app te avisa.
    Puede faltar una versión más reciente aunque no aparezca el aviso. Comprueba siempre

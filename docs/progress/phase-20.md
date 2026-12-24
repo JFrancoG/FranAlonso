@@ -1,5 +1,70 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-24 · 20.7 · Carpetas separadas y conflictos en el borrador
+
+Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)
+sobre `4e5c5e1`. En `176ddf5` la exportación manual rechaza carpetas anidadas
+y comprueba de nuevo la carpeta de la copia antes de guardar la llave. En
+`185134f` la automatización espera una descarga activa durante un máximo de
+dos comprobaciones adicionales y distingue un conflicto en la copia o la llave.
+El receptor conserva la consulta aislada. Se actualizan [la guía](20-7-guia-fran.md)
+y [la evidencia de accesibilidad](../accessibility/evidence/20-7-copias.md).
+
+Se reutilizan las pruebas y dictámenes del registro local siguiente.
+El árbol de 1286 rutas coincidía con el cierre documentado antes de separar los commits.
+Los cambios locales de nombre y lanzamiento presentes en Xcode quedan fuera de la PR.
+Gobernanza y localización se validan en una copia aislada de cada bloque. Xcode N/A
+para el registro documental. PLU-112, PLU-25 y la 20.7 siguen abiertos.
+
+## 2026-12-24 · 20.7 local · Espera de descarga y conflicto de versiones
+
+[PLU-112](https://linear.app/plusprojects/issue/PLU-112) y
+[PLU-25](https://linear.app/plusprojects/issue/PLU-25) en curso, cotejados con Linear.
+[Propuesta](20-7-espera-propuesta.md) sobre `4e5c5e1`. PRE independiente favorable,
+1286 rutas antes y después, SHA-256
+`3fd67d5688b020c575e76b1516e038934d4ea09f0dd38c63c5ab3e62e0e38d4d`.
+Proyecto, esquema e InfoPlist locales presentes durante las pruebas y sin editar.
+
+- Debug-Develop. Se permiten dos comprobaciones adicionales en primer plano ante
+  una descarga iCloud activa sin fallo y con ausencia explícita de conflicto.
+  La espera sobrevive a reanudaciones sin renovar el límite. Se conserva la última
+  verificación. Si se detecta conflicto al iniciar o terminar la lectura, se frena
+  la automatización y se bloquea la consulta afectada. La exportación manual
+  comprueba también subcarpetas y vuelve a verificar la carpeta inicial.
+- Swift Testing con Xcode MCP. RED 6 de 42 en
+  `RunSomeTests/6D50C31B-60B6-4595-B9CF-1B2D901EA1F3.txt`, GREEN 42/42 en
+  `3F9C8FE3-C3CF-44FA-9171-3950FF73AC0C.txt` y 45/45 al ampliar controles en
+  `9464A5AF-C14C-444F-BB1B-77E9C7169C5D.txt`.
+- [Ensayo entre simuladores](20-6-ensayo-recuperacion.md). El filtro individual
+  no reconoció la sonda nueva. Se separaron dos lecturas que podían lanzar error
+  en una macro y se ejecutó la suite con la sonda, 39/39 en cada destino.
+  Air M4 `4C813C6D-1BA5-449C-A069-33EAC0296864.txt` y mini A17 Pro
+  `70146C08-AE71-4BA3-95E3-7BC4AE30B2A6.txt`. Restaurado el fichero de pruebas
+  por hash y retirados los datos temporales de las dos carpetas del Mac.
+- Candidato local en mini 27.2. Diez Swift sin diagnósticos. Build para pruebas
+  Develop y Production, registros `20261224-103004` y `20261224-103100`.
+  Dos avisos conocidos por registro de appintentsmetadataprocessor por ausencia
+  de AppIntents, sin avisos Swift ni Clang. 118/118 en
+  `RunSomeTests/D4159CE5-5D76-47CB-A31F-E62D45285621.txt`.
+  Develop 3371/3371 en `RunAllTests/2548F5D1-E0E8-4250-9E81-19B51A5B9D75.txt`.
+- [Guía](20-7-guia-fran.md), [matriz E11 y P11](../accessibility/evidence/20-7-copias.md)
+  y [calidad](20-7-calidad-candidato.md). 19 muestras vigentes, 918 entradas ES/EN.
+  La 20.7 sigue abierta. Pendientes ayudas y recorrido físico en el iPad de Fran,
+  custodia, proveedor externo real, vigencia, restauración operativa y Release.
+  Sin cambio de estado en Linear, Git remoto ni activación.
+
+POST independientes en 1286 rutas, huellas idénticas antes y después de cada revisión.
+Accesibilidad favorable para la demo y un hallazgo técnico de formato en cuatro
+`if` sobre `a0c8ecffebd4b4f4ee830ad90ca8d01f52042f3ef92faaa7baf624affa66d073`.
+Tras ajustar solo saltos y sangría, POST técnico favorable sobre
+`bd88f40525abd5d16d5831ea5f98d92890b51c03cafd667f3956a645cb8cdb5a`.
+Sin cambio de interfaz ni comportamiento. Se conservan P11 y el dictamen accesible.
+Repetidos los diez diagnósticos sin incidencias y las dos compilaciones para pruebas
+(`20261224-103425` y `20261224-103516`, mismos dos avisos por registro).
+118/118 en `RunSomeTests/C143E578-BD6A-4683-B20B-927FC2653CF8.txt` y
+3371/3371 en `RunAllTests/DE379B31-9819-4692-9C3B-5EC9ED4D521D.txt`.
+Gobernanza, enlaces, localización y diff correctos. Xcode N/A para esta anotación documental.
+
 ## 2026-12-24 · 20.7 · Reconstrucción y aviso de copia anterior en el borrador
 
 Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63) sobre

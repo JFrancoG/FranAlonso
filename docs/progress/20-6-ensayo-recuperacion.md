@@ -1,9 +1,31 @@
 # 20.6 · Qué podemos recuperar hoy
 
-**Ensayo técnico del 17 al 19 de diciembre de 2026 con datos sintéticos.** El último punto probado es el cierre
+**Ensayos técnicos del 17 al 24 de diciembre de 2026 con datos sintéticos.** El ensayo más completo incluye el cierre
 de las dos ventas con ambos PDF locales y el acuse de subida de la factura todavía pendiente. Se reabre una copia aislada
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. Hay un traslado de archivos para consulta en la demo.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
+
+## Espera en origen y conflicto en destino
+
+24 de diciembre de 2026. [Propuesta](20-7-espera-propuesta.md). Con Xcode MCP,
+dos simuladores 27.2 y dos carpetas privadas temporales del Mac. La sonda local
+de Swift Testing utilizó señales inyectadas de Foundation y datos sintéticos.
+Los archivos y la reconstrucción en memoria fueron reales dentro del ensayo.
+
+1. En el Air de 13 pulgadas M4, añadir una unidad y activar las copias. Simular
+   una descarga en curso al releer. No se acredita la pareja. Al volver al monitor
+   con señal actual, se confirma una sola copia y una sola llave. Cerrar sesión.
+2. En el mini A17 Pro, elegir la llave y la carpeta de copias. Simular conflicto
+   sobre la copia. No hay informe ni reintento directo. Al retirar la señal y
+   elegir de nuevo la carpeta, se reconstruyen 9 y 2 unidades. La vía de copia
+   y llave devuelve el mismo informe y referencia. El producto del mini sigue en 8.
+3. En ambos destinos, 39/39 con la sonda. Retirados la sonda y los archivos
+   temporales. Las pruebas permanentes cubren también el conflicto tras leer
+   cualquiera de las piezas y las dos direcciones de anidamiento de carpetas.
+
+No se midió iCloud ni se abrió una cuenta real. Compartir el Mac no demuestra
+custodia independiente. La llave de ensayo sigue sin cifrar. Falta validar con
+el titular la versión esperada, el proveedor y la recuperación operativa tras pérdida.
 
 ## Reconstrucción automática y consulta en orden inverso
 
