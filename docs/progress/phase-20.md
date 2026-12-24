@@ -1,5 +1,62 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-24 · 20.7 · Subida y búsqueda de llave en el borrador
+
+Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)
+sobre `f10513e`. En `3c35a72` se informa de la subida del comprobante
+automático. En `bc4212f` se permite localizar la llave por carpeta a partir
+del comprobante. Cada bloque incorpora sus textos, controles y pruebas.
+
+Se reutilizan las validaciones de Xcode MCP y los dictámenes del apartado
+siguiente tras cotejar las 1293 rutas del cierre local
+(`61747fe08feec51d2b5eab864d5bbca8ed89d4f369445824bb74150c41d7fe09`).
+Los ajustes locales de proyecto, esquema e InfoPlist estaban presentes en
+las pruebas y quedan fuera de la PR. Se comprueban gobernanza y catálogos
+en una copia aislada de cada bloque. Xcode N/A para la anotación documental.
+PLU-112 y PLU-25 siguen en curso. La 20.7 y la fase 20 permanecen abiertas.
+
+## 2026-12-24 · 20.7 local · Subida del comprobante y carpeta de llaves
+
+[Propuesta](20-7-carpeta-llaves-propuesta.md) sobre `f10513e` de la PR 63.
+Demo parcial con datos sintéticos. PLU-112 y PLU-25 en curso. PRE técnico
+independiente favorable, solo lectura, 1293 rutas idénticas antes y después
+(`3ce1fca4…d4bf464`).
+
+- El comprobante automático informa de su propia subida tras releer el archivo.
+  El aviso se aplaza durante la consulta y no se repite por cada comprobación.
+  En el paso dos se mantiene la elección por archivo. Si se elige carpeta,
+  solo se busca el nombre derivado del comprobante, sin listar otras llaves.
+  Al abrir la copia se comprueban de nuevo la carpeta, la llave y el comprobante.
+  Se conservan la autenticación y la reconstrucción aislada para consulta.
+  [Guía](20-7-guia-fran.md), [ensayo Air y mini](20-6-ensayo-recuperacion.md)
+  y [control](20-7-calidad-candidato.md).
+- Xcode MCP en iPad mini A17 Pro 27.2 simulado, salvo origen del traslado.
+  RED de compilación `8B07ECC7` por faltar el cambio de modalidad y la señal
+  de subida del comprobante. GREEN `A6794560` 82/82 y `13E06E3D` 162/162.
+  Se incluyen sustitución de carpeta con la misma llave, cambio de contenido,
+  reintento, descarga, conflicto, renombrado, retirada y revocación.
+- Tras retirar las sondas, diagnósticos sin incidencias en 9/9 Swift.
+  Builds para pruebas Develop `140124` y Production `140222` con dos avisos
+  conocidos del extractor de AppIntents por registro. Diez suites `D228FD8D`,
+  162/162. Develop completo `FFB6BFE8`, 3415/3415 sin omisiones.
+  ES/EN 993 entradas. De seis candidatos de estilo, cinco anteriores y una
+  firma vertical nueva con tupla opcional de identidad y URL.
+- [E17 y P17](../accessibility/evidence/20-7-copias.md). La captura interactiva
+  tras el alta permite ver el aviso entero en AX 5. El equipo iOS retomará
+  PLU-25 al estabilizar el flujo con Fran y antes del candidato real. Faltan
+  Inspector, ayudas, foco, teclado y pruebas físicas. Pendientes custodia,
+  proveedor, titular real y restauración operativa. Sin Release ni activación.
+  Proyecto, esquema e InfoPlist locales ajenos presentes durante las pruebas
+  y fuera del cambio.
+
+POST técnico y de accesibilidad independientes favorables para demo parcial,
+sin hallazgos nuevos. Solo lectura operacional, 1293 rutas idénticas antes y
+después (`484fea8ce251aba1767892a54dc3b3c35308c25fe1b97ca9e3aa74303e572e41`).
+Se revisaron las 59 capturas de P17, incluidas las ocho intermedias. Se mantienen
+los resultados y la aplicabilidad de los 55 criterios conforme a ADR 0029.
+Gobernanza, catálogos, enlaces y espacios comprobados. Xcode N/A para esta
+anotación documental. La 20.7 y la fase 20 permanecen abiertas.
+
 ## 2026-12-24 · 20.7 · Comprobantes automáticos en el borrador
 
 Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)

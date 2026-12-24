@@ -289,6 +289,8 @@ All notable changes to this project are documented in this file.
 
 ### Documentation
 
+- 2026-12-24 | 📝 docs(qa): record key folder recovery trials
+
 - 2026-12-24 | 📝 docs(qa): document automatic record recovery
 
 - 2026-12-24 | 📝 docs(qa): record backup verification trials

@@ -5,6 +5,30 @@ de las dos ventas con ambos PDF locales y el acuse de subida de la factura todav
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. Hay un traslado de archivos para consulta en la demo.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
 
+## Consultar dos versiones eligiendo la carpeta de llaves
+
+24 de diciembre de 2026. [Búsqueda desde el comprobante](20-7-carpeta-llaves-propuesta.md)
+en la demo del mostrador. Sonda temporal de Swift Testing mediante Xcode MCP
+en dos iPad simulados con iPadOS 27.2.
+
+1. El Air de 13 pulgadas M4 generó una versión con 8 unidades y otra con 9.
+   La tercera comprobación mantuvo dos copias, dos llaves y dos comprobantes.
+   El Mac no proporcionó señal de subida del comprobante. Se detuvieron las
+   copias y se cerró la sesión antes de abrir el destino. Air `4ED241AA`, 1/1.
+2. En el mini A17 Pro se eligió el archivo de comprobante y la carpeta de
+   llaves. Al sustituir esa carpeta por otra en la misma ruta con la misma
+   llave, la app rechazó la consulta y volvió a pedir el comprobante sin
+   mostrar saldos. Se repuso la carpeta original y se repitió la selección.
+3. Una consulta por carpeta de copias y otra por archivo dieron 8 y 9 unidades
+   entre ambas, con coincidencia del comprobante. Tras cada consulta se leyeron
+   las 8 unidades locales en un contexto nuevo. Mini `6EE4AF98`, 1/1.
+
+Se retiró la sonda, se comprobó la huella previa del fichero de pruebas y se
+eliminaron los seis archivos sintéticos. Se pasaron las ubicaciones directamente
+desde tres carpetas del mismo Mac. Esto no prueba Archivos, permisos externos,
+subida real, acceso tras perder el iPad ni restitución de un almacén operativo.
+Las señales de iCloud se ensayan por separado mediante inyección en pruebas.
+
 ## Un comprobante automático por versión
 
 24 de diciembre de 2026. [Propuesta](20-7-comprobantes-automaticos-propuesta.md)

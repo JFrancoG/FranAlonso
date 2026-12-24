@@ -190,11 +190,13 @@ Usa solo datos de ensayo. Esta opción es voluntaria. Si prefieres guardar un
    la referencia. Elige una tercera carpeta de confianza fuera del iPad. Ninguna
    de las tres carpetas debe contener a otra. Comprueba con Jesús quién puede
    acceder a cada una.
-2. Espera a que aparezca **Comprobante automático leído en este iPad**. Al cambiar
-   las existencias, pulsa **Comprobar cambios ahora**. La nueva versión debe tener
-   su propio archivo **Check-DEMO**. Repetir la comprobación sin cambios mantiene
-   el mismo archivo. Comprueba desde el otro iPad que puedes consultar la versión
-   esperada. No te fíes solo del nombre ni de que el archivo se lea en origen.
+2. Busca **Comprobante leído aquí** bajo la referencia. Lee también el aviso de
+   subida del comprobante. Puede ser distinto del de la copia y el de la llave.
+   Si está pendiente o sin confirmar, conserva el iPad y los archivos. Si falla,
+   revisa iCloud con Jesús. Incluso si iCloud indica que se ha subido, comprueba
+   desde el otro iPad que puedes consultar la versión esperada.
+   Al cambiar las existencias, pulsa **Comprobar cambios ahora**. La nueva versión
+   debe tener su propio **Check-DEMO**. Si no hay cambios, se conserva el mismo.
 3. Si ves **Revisar comprobantes en pausa**, ábrelo. Las copias siguen activas.
    Conserva los archivos, revisa el aviso y vuelve a elegir una carpeta de
    confianza. Si hay conflicto, pide ayuda antes de elegir. Se comprobará la
@@ -214,11 +216,17 @@ las copias automáticas, cuando veas la fecha y la referencia que quieres conser
    carpeta, cancela y revisa la nueva fecha. Si ya guardaste el comprobante
    automático de esa versión, puedes pasar directamente al segundo paso.
 2. En el otro iPad abre **Copias de seguridad** y pulsa **Restaurar con comprobante**.
-   Elige el **Check-DEMO** que guardaste por separado. Después elige su **Key-DEMO**.
+   Elige el **Check-DEMO** que guardaste por separado. Después puedes elegir
+   directamente su **Key-DEMO**. Si tienes muchas llaves, pulsa **Buscar llave
+   por carpeta** y luego **Elegir carpeta de llaves**. Elige solo la carpeta
+   protegida de confianza. Si la llave cambió de nombre, pulsa **Buscar llave
+   por archivo** y elige su archivo. Si se está descargando, espera y vuelve
+   a elegir la carpeta. Si hay versiones en conflicto, consérvalas y pide ayuda.
 3. Pulsa **Elegir carpeta y buscar copia**. Si la copia cambió de nombre, pulsa
    **Buscar por archivo** y elige la copia cifrada. Si la llave o la copia no
-   coinciden, revisa la versión con Jesús. Si el comprobante o la llave cambian,
-   empieza de nuevo por el comprobante. No borres ningún archivo para corregirlo.
+   coinciden, revisa la versión con Jesús. Si cambian el comprobante, la llave
+   o su carpeta, vuelve al primer paso de la consulta y elige otra vez el
+   comprobante. Conserva todos los archivos.
 4. Busca **La copia coincide con el comprobante**. Revisa la fecha, los saldos
    y los pagos. El mostrador del segundo iPad sigue igual. Una versión antigua
    también puede coincidir con su propio comprobante.
