@@ -297,6 +297,8 @@ All notable changes to this project are documented in this file.
 
 ### Documentation
 
+- 2026-12-24 | 📝 docs(qa): record inventory recovery trials
+
 - 2026-12-24 | 📝 docs(qa): record backup restart trials
 
 - 2026-12-24 | 📝 docs(qa): record key folder recovery trials

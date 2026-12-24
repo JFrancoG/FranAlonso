@@ -9,17 +9,17 @@ Servicios y Caja con rótulos persistentes. En Caja se toca el campo directament
 [Cantidad y selección](accessibility/evidence/20-7-cantidad.md) con botones de 68 × 58 pt en el iPad
 simulado y títulos completos en las muestras AX 5. Probada la cancelación de la espera en SwiftData.
 [Formularios](accessibility/evidence/20-7-formularios.md) con títulos distintos, opciones en filas
-y avisos de consumo, vínculo y destinatario. Pasan 3428/3428 pruebas Develop y 999 textos.
+y avisos de consumo, vínculo y destinatario. Pasan 3434/3434 pruebas Develop y 1027 textos.
 Ambos esquemas compilan para pruebas con dos avisos de AppIntents por registro.
 [Pruebas y revisiones](progress/phase-20.md).
 Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas de Fran, emisión y recuperación reales.
 
 [20.6 · Recuperación](progress/20-6-ensayo-recuperacion.md) sigue parcial.
 [Copias de demo](accessibility/evidence/20-7-copias.md) con avisos de subida separados.
-[Reanudación de copias](progress/20-7-reanudar-propuesta.md) solo si los datos coinciden.
-El Air simulado reabrió sin duplicar y el mini bloqueó la reanudación con datos distintos.
-El [cotejo](progress/20-7-cotejo-propuesta.md) distingue pagos sin solicitud y PDF sin acuse.
-Solo consulta. Pendientes custodia con Fran, titular verificado y recuperación operativa en otro iPad.
+[Reanudación](progress/20-7-reanudar-propuesta.md) del mostrador solo con datos idénticos.
+[Inventario separado](progress/20-7-inventario-recuperado-propuesta.md) en la demo. Del Air al mini
+simulado se descontó una unidad y se reabrió la copia nueva. Caja en consulta.
+Pendientes custodia con Fran, titular, proveedor y recuperación operativa real en otro iPad.
 [Evidencia](progress/phase-20.md) · [Plan](progress/20-plan-entrega-fran.md).
 
 [20.4](progress/20-4-ensayo-mostrador.md) conserva el pago y la solicitud local sin emitir.

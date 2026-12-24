@@ -245,9 +245,9 @@ guardaste se conservan. No empieces otra copia antes de revisarlos.
 3. Comprueba la referencia y la fecha con tus anotaciones. Revisa las existencias
    y los pagos. Aunque la copia coincida con el comprobante, podría haber otra
    posterior. Si dudas, conserva los archivos y revisa la versión con Jesús.
-4. Si el mostrador y la copia son distintos, la consulta te permite ver lo que
-   falta. No se recupera el trabajo en la caja ni se permite reanudar desde
-   esa copia. No repitas cobros ni ajustes para intentar igualar las cifras.
+4. Si los datos son distintos, no intentes igualarlos repitiendo cobros o
+   ajustes. Para continuar con el inventario de la copia, pasa al ensayo de
+   abajo. La caja del mostrador queda como estaba.
 5. Solo si coinciden los datos y estás seguro de la versión, pulsa **Reanudar
    copias en estas carpetas**. La app vuelve a comprobar los archivos antes de
    aceptar la pareja. Si falla, revisa el aviso. Reintentar repite la comprobación
@@ -260,6 +260,29 @@ guardaste se conservan. No empieces otra copia antes de revisarlos.
    Los cambios siguientes se guardarán en esas carpetas. La llave de ensayo
    queda sin cifrar. Para volver a guardar comprobantes, pulsa **Automatizar
    comprobantes** y elige la tercera carpeta de confianza.
+
+## Continúa con el inventario de la copia en otro iPad
+
+Haz los pasos 1 a 3 del apartado anterior en la demo del segundo iPad, con
+las copias automáticas detenidas. Usa tres carpetas de ensayo separadas. La
+llave se guarda sin cifrar. Pide a Jesús que confirme la versión antes de seguir.
+
+1. Pulsa **Abrir inventario separado con copias automáticas**. Espera a
+   **Inventario recuperado**. El mostrador original seguirá igual.
+2. Pulsa **Automatizar comprobantes** y elige de nuevo su carpeta. Comprueba
+   que se guarde el comprobante antes de descontar.
+3. Cuando termines un envase, pulsa **Terminé una unidad de** junto a su nombre.
+   Revisa el producto y cuántas unidades quedarán. Si tienes dudas, pulsa
+   **Volver sin descontar**. Si coincide, pulsa **Descontar una unidad**.
+   Si el nombre está repetido o no quedan unidades, no se ofrece el ajuste.
+4. Si las copias se ponen en pausa, mantén la práctica abierta y pulsa
+   **Reintentar**. Esto vuelve a comprobar la copia sin descontar otra vez.
+5. Comprueba la referencia nueva, la subida de copia y llave y el comprobante
+   en la tercera carpeta. Apunta la fecha y la referencia. **Salir de la práctica**
+   permite volver o descartar. Si descartas o cierras la app antes de guardar,
+   puedes perder el cambio. Los archivos ya escritos se conservan.
+6. Vuelve a abrir la demo con el comprobante nuevo y las dos carpetas. Comprueba
+   que queda una unidad menos. No vuelvas a descontarla.
 
 ## Busca una copia con la llave en otro iPad
 

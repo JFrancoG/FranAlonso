@@ -1,5 +1,77 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-24 · 20.7 · Inventario recuperado en el borrador
+
+Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)
+sobre `05d1f64`. El bloque `9d955db` permite continuar con el inventario
+recuperado y verificar una copia nueva después del ajuste. Incluye la
+regresión de recuperación, permisos y nombres repetidos. En `e30f428`
+se incorporan la confirmación, el foco, los avisos, las vistas previas
+y los textos de la interfaz en español e inglés.
+
+Se reutilizan los resultados y las revisiones del apartado siguiente tras
+comprobar la huella de las 1296 rutas del cierre local
+(`2a1e8a351459f96e4cd6065a8045f3d722c38add1ab4ea50e9cd0014f16f2e03`).
+Los tres ajustes previos de proyecto, esquema e InfoPlist estaban presentes
+en las pruebas y quedan fuera de esta entrega. Cada bloque se comprueba por
+separado con los validadores de gobernanza y localización. Xcode N/A para
+la anotación documental. PLU-112, PLU-25 y la fase 20 siguen en curso.
+
+## 2026-12-24 · 20.7 local · Continuar con el inventario en otra instalación de ensayo
+
+[Propuesta](20-7-inventario-recuperado-propuesta.md) sobre `05d1f64` de la PR
+63. PLU-112 y PLU-25 en curso. PRE técnico independiente favorable, solo
+lectura, 1295 rutas idénticas antes y después (`fe82ccf1…0d50c0bb`).
+
+- El comprobante y las dos carpetas dan acceso explícito a un inventario
+  separado incluso si el contenido inicial es distinto. El mismo monitor de
+  la ventana revalida el destino en memoria antes de permitir un ajuste.
+  Terminar una unidad exige saldo positivo, nombre inequívoco y confirmación.
+  Se guarda un movimiento en ese destino y se pide una copia inmediatamente.
+  No se permite otro ajuste hasta verificar la pareja nueva. Reintentar no
+  repite el movimiento. Salir detiene el ciclo y descarta la práctica.
+- [Guía](20-7-guia-fran.md), [ensayo](20-6-ensayo-recuperacion.md) y
+  [control](20-7-calidad-candidato.md). Air y mini simulados, tres procesos
+  correctos. Apertura con saldos 2 y 9, ajuste, comprobante automático,
+  nueva apertura con 2 y 8 y rechazo de la versión anterior para trabajar.
+  Los archivos de prueba se retiraron. Sin desinstalar ni usar nube real.
+- Xcode MCP, iPad mini A17 Pro 27.2 simulado para las pruebas permanentes.
+  RED de compilación `ED01B817` por faltar la apertura y la regla de saldo.
+  GREEN `21FD3CDB` 106/106. Se amplió la comprobación de permisos parciales,
+  ciclo concurrente, resultado de confirmación y bloqueo de otra operación.
+  Diez suites `B1A74EE8` 181/181. Diagnósticos limpios en 7/7 Swift.
+  Builds para pruebas Develop `180001` y Production `180058` correctos,
+  con dos avisos conocidos por registro del extractor de AppIntents.
+  Develop completo `8F33EED9`, 3434/3434 sin omisiones. 1027 textos ES/EN.
+- [Accesibilidad E19 y P19](../accessibility/evidence/20-7-copias.md). La
+  primera captura de inventario se desplazaba a las copias al aparecer.
+  Se corrigió el foco de entrada. Quedan la matriz completa y las ayudas
+  reales a cargo de iOS en PLU-25 antes del primer candidato de uso real.
+- POST técnico y accesible favorables para demo parcial, en solo lectura.
+  1296 rutas sin cambios antes y después
+  (`d811e1528a2564791e166ef8cea6df04a0fd81d6e8c8d3bc2f5f3ab7639aa663`).
+  Se corrige el P3 técnico de rendimiento. Se indexan los homónimos una vez
+  al abrir, dado que en la práctica solo varían cantidades. La escritura
+  sigue cotejando de nuevo el saldo y el nombre en el almacén reconstruido.
+  Sin cambios de presentación visible, foco, textos ni estados. Se conserva
+  P19 y se repite solo la revisión técnica.
+  RED `8032825B` por faltar el índice. GREEN `0FF50286` 181/181.
+  Diagnósticos limpios en 7/7. Develop `180454` y Production `180550` para
+  pruebas con los mismos dos avisos por registro. Xcode no pudo abrir el
+  primer resultado completo por estar incompleto. Repetición Develop
+  `B416DC6E` 3434/3434 sin omisiones.
+  Segundo POST técnico favorable sin hallazgos, en solo lectura.
+  1296 rutas idénticas antes y después
+  (`7c0abbfaed16b999f17be6e7a83a59804ceaf3e49bae9b8d4ef1469a8d8033d2`).
+  Xcode N/A para esta última anotación de revisión, solo documental.
+
+Solo Debug-Develop con datos inventados. Llave de práctica sin cifrar,
+carpetas elegidas de nuevo tras cerrar la app, sin copia en segundo plano
+ni recuperación de caja. Pendientes custodia con Fran, proveedor, titular,
+persistencia, prueba en instalación limpia real y en otro dispositivo físico.
+Sin cambios live, de Linear ni entrega. Los cambios anteriores de proyecto,
+esquema e InfoPlist se mantienen fuera del alcance, presentes en las pruebas.
+
 ## 2026-12-24 · 20.7 · Reanudación de copias en el borrador
 
 Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)

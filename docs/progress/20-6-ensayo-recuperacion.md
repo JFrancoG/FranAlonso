@@ -2,8 +2,32 @@
 
 **Ensayos técnicos del 17 al 24 de diciembre de 2026 con datos sintéticos.** El ensayo más completo incluye el cierre
 de las dos ventas con ambos PDF locales y el acuse de subida de la factura todavía pendiente. Se reabre una copia aislada
-en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. Hay un traslado de archivos para consulta en la demo.
+en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. La demo permite ensayar un ajuste de stock aislado.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
+
+## Continuar el inventario sin reemplazar los datos locales
+
+24 de diciembre de 2026. [Propuesta](20-7-inventario-recuperado-propuesta.md)
+y [guía](20-7-guia-fran.md). Swift Testing mediante Xcode MCP. Tres procesos
+independientes, composición de mostrador nueva en memoria en cada arranque,
+iPadOS 27.2 simulado, sin permisos recordados. Se pasaron las tres carpetas
+privadas del Mac a las mismas acciones que recibe la app tras la selección.
+
+1. Air M4 de 13 pulgadas, `0B66266C`, 1/1. Se añadió una unidad y se generó
+   la primera pareja y el comprobante con saldos 2 y 9.
+2. Mini A17 Pro, `DA184361`, 1/1. La base distinta impidió reanudar el
+   mostrador local. El inventario separado reutilizó la pareja comprobada.
+   Tras activar los comprobantes, terminar una unidad dejó dos copias, dos
+   llaves y dos comprobantes, incluso después de una comprobación adicional.
+3. Mini A17 Pro en otro proceso, `9A960AE9`, 1/1. Se abrió la versión nueva
+   con saldos 2 y 8 y se pudo trabajar. Al salir y consultar la primera
+   con 2 y 9 ya no se ofreció abrirla para trabajar. No hubo tercera copia.
+
+Se retiraron la prueba temporal y los seis archivos de ensayo. La prueba
+permanente coteja la base local completa antes y después y abre otra sesión.
+Se ensaya un almacén recién creado, sin desinstalar la app. Sin selector
+real, proveedor externo, restauración de permisos, garantía de última versión
+global, recuperación de caja ni sustitución del almacén de uso real.
 
 ## Volver a abrir y reanudar sin crear una versión vacía
 
