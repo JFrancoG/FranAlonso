@@ -1,5 +1,76 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-24 · 20.7 · Reanudación de copias en el borrador
+
+Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)
+sobre `65d06cf`. En `a7db9b4` se verifica la pareja antes de reanudar y se
+cancela el intento pendiente al consultar una versión posterior. Incluye
+las pruebas de regresión. En `0a576ef` se incorporan la acción de reanudar,
+los avisos de la consulta, las vistas previas y los textos ES/EN.
+
+Se reutilizan los resultados de Xcode MCP y las revisiones del apartado
+siguiente tras cotejar las 1294 rutas del cierre local
+(`49f370fabcbf0c3d1ded7873f3a0e3cc26d99c52aa06764be44cf774c414feaf`).
+Los ajustes locales de proyecto, esquema e InfoPlist estaban presentes en
+las pruebas y quedan fuera de la PR. Se comprueban gobernanza y catálogos
+en una copia aislada de cada bloque. Xcode N/A para esta anotación documental.
+PLU-112 y PLU-25 siguen en curso. La 20.7 y la fase 20 permanecen abiertas.
+
+## 2026-12-24 · 20.7 local · Reanudar las copias con una versión comprobada
+
+[Propuesta](20-7-reanudar-propuesta.md) sobre `65d06cf` de la PR 63. Demo
+parcial con datos sintéticos, PLU-112 y PLU-25 en curso. PRE técnico
+independiente favorable, solo lectura, mismas 1294 rutas antes y después
+(`176c55ae…ead577c`).
+
+- La consulta con comprobante y ambas carpetas permite reanudar las copias
+  de forma explícita cuando coinciden los datos completos. No basta que
+  coincida el saldo. Nunca se activa al arrancar. La primera comprobación y
+  sus reintentos solo leen las selecciones. Se verifica de nuevo el acceso,
+  el contenido y la reconstrucción en memoria. Tras aceptar la pareja, solo
+  un cambio posterior genera una nueva. Se vuelven a activar los comprobantes
+  por separado. [Guía](20-7-guia-fran.md), [ensayo en tres procesos](20-6-ensayo-recuperacion.md)
+  y [control](20-7-calidad-candidato.md).
+- Xcode MCP en iPad mini A17 Pro 27.2 simulado, salvo los dos procesos de
+  origen del traslado en Air M4. RED de compilación `EE2DF629` por faltar
+  la opción de reanudar. GREEN `3DAEEA76` 89/89. Con sustitución de carpetas,
+  cambios de archivos, revocación y límites de permisos, `A9E6BE89` 171/171.
+  Tras adelantar el aviso de diferencia, corregir la preview de fallo y cubrir
+  los movimientos compensados, `EDD189FB` 172/172 en diez suites.
+- Diagnósticos limpios en 8/8 Swift. Builds para pruebas Develop `142421`
+  y Production `142500` con dos avisos conocidos por registro del extractor
+  de AppIntents. Develop completo `FEBC4441`, 3425/3425 sin omisiones.
+  ES/EN 998 entradas. De siete candidatos de estilo, seis anteriores y
+  una firma nueva en vertical por su parámetro de tipo función.
+- [E18 y P18](../accessibility/evidence/20-7-copias.md). El equipo iOS retomará
+  PLU-25 al estabilizar el flujo con Fran y antes del candidato real. Faltan
+  Inspector, ayudas, foco, teclado y pruebas físicas. Pendientes custodia,
+  proveedor, titular real, última versión fiable y recuperación operativa.
+  Sin Release ni activación. Proyecto, esquema e InfoPlist locales ajenos
+  presentes durante las pruebas y fuera del cambio.
+
+Primer POST en solo lectura operacional, 1294 rutas idénticas antes y después
+(`55e2b79c…fdceacb`). Accesibilidad favorable para demo. Hallazgo técnico P2.
+Si se abría una copia posterior mientras se esperaba la descarga o se había
+pausado la reanudación, aún se podía reintentar la versión anterior.
+
+- RED `77A0A883`, 91/93. Se reprodujeron ambos casos y el control con un
+  ciclo ya confirmado pasó. Se cancela solo el intento pendiente al recibir
+  la consulta posterior, sin esperar al cierre de la pantalla. Se explica
+  que las copias han quedado desactivadas. GREEN `B448B0D3`, 175/175.
+- Diagnósticos limpios en 9/9 Swift. Builds para pruebas Develop `143108`
+  y Production `143148` con los mismos dos avisos por registro. Develop
+  completo `B680D426`, 3428/3428 sin omisiones. 999 entradas ES/EN.
+  Ocho candidatos de estilo, seis anteriores y dos firmas con funciones.
+
+POST incrementales técnico y accesible favorables para demo parcial.
+P2 corregido, sin hallazgos adicionales. Se comprobaron las siete muestras
+adicionales de P18. Los 55 criterios conservan aplicabilidad y resultado.
+Solo lectura operacional, 1294 rutas idénticas antes y después
+(`e8b92082e5518996eb0d452b255fd47a8a0921b5e6439260fd31573e21e05719`).
+Gobernanza, enlaces, localizaciones y espacios comprobados. Xcode N/A para
+esta anotación documental. La 20.7 y la fase 20 permanecen abiertas.
+
 ## 2026-12-24 · 20.7 · Subida y búsqueda de llave en el borrador
 
 Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)

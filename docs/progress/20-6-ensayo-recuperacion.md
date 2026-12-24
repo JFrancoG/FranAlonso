@@ -5,6 +5,43 @@ de las dos ventas con ambos PDF locales y el acuse de subida de la factura todav
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. Hay un traslado de archivos para consulta en la demo.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
 
+## Volver a abrir y reanudar sin crear una versión vacía
+
+24 de diciembre de 2026. [Propuesta](20-7-reanudar-propuesta.md). Tres
+ejecuciones de Swift Testing en procesos distintos mediante Xcode MCP.
+Escenario sintético de mostrador, dos simuladores con iPadOS 27.2 y tres
+carpetas privadas del mismo Mac. Se entregan las ubicaciones directamente
+a las acciones que recibe la aplicación tras el selector.
+
+1. Air de 13 pulgadas M4, `AB06A30F`, 1/1. La primera ejecución generó una
+   copia automática, una llave y un comprobante. Se dejó terminar el proceso
+   sin llamar a la acción de parada ni cerrar sesión expresamente.
+2. En el mismo Air, `AACD1EF4`, 1/1. Se comprobó que cambió el proceso. Al
+   arrancar, el ciclo estaba apagado y sin referencia previa. Tras elegir
+   comprobante y carpetas, el mostrador coincidía. La reanudación conservó la
+   referencia. Se volvió a activar la tercera carpeta. Seguía habiendo un
+   archivo de cada clase. Se sumó una unidad y se comprobó dos veces.
+   Quedaron dos copias, dos llaves y dos comprobantes. Se detuvo el ciclo
+   y se cerró la sesión antes de pasar al otro simulador.
+3. Mini A17 Pro, `B545BE8C`, 1/1. Desde un tercer proceso, el mostrador inicial
+   permitió consultar las 9 unidades de la segunda versión pero no reanudar.
+   Al consultar después la primera se leyeron 8 unidades. Aunque correspondía
+   al estado inicial, se marcó como anterior y no se habilitó la reanudación.
+
+En una prueba adicional se interrumpió la reanudación, primero retirando
+el comprobante y en otro caso simulando una descarga en curso. Al abrir una
+copia más reciente por archivo, el ciclo quedó desactivado antes de cerrar
+la consulta. Reponer el comprobante y reintentar no activó la pareja anterior.
+Se comprobó por separado que un ciclo ya confirmado sigue activo.
+
+Sonda retirada y huella del archivo de pruebas restituida. Se eliminaron
+los seis archivos sintéticos y los dos marcadores temporales del ensayo.
+La comparación de fechas solo alcanza las consultas de la misma ventana.
+El ensayo cubre ciclos en procesos separados con la composición de prueba.
+Quedan pendientes el cierre y arranque manual de la app distribuida, Archivos,
+iCloud, pérdida física, recuperación del trabajo y autoridad del último punto.
+No utilizar una pareja de demo para recuperar datos del salón.
+
 ## Consultar dos versiones eligiendo la carpeta de llaves
 
 24 de diciembre de 2026. [Búsqueda desde el comprobante](20-7-carpeta-llaves-propuesta.md)

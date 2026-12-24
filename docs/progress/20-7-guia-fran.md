@@ -231,6 +231,36 @@ las copias automáticas, cuando veas la fecha y la referencia que quieres conser
    y los pagos. El mostrador del segundo iPad sigue igual. Una versión antigua
    también puede coincidir con su propio comprobante.
 
+## Vuelve a abrir la demo sin duplicar la copia
+
+Practica solo con datos inventados. Al cerrar la app se pierden los cambios del
+mostrador de prueba y el permiso para usar las carpetas. Los archivos que ya
+guardaste se conservan. No empieces otra copia antes de revisarlos.
+
+1. Abre **Inventario → Copias de seguridad → Restaurar con comprobante**.
+   Elige el **Check-DEMO** de confianza de la última versión que esperabas.
+2. Pulsa **Buscar llave por carpeta** y **Elegir carpeta de llaves**. Elige la
+   carpeta protegida. Pulsa **Elegir carpeta y buscar copia** y elige la otra.
+   Si eliges un archivo individual, puedes consultar la copia sin reanudar.
+3. Comprueba la referencia y la fecha con tus anotaciones. Revisa las existencias
+   y los pagos. Aunque la copia coincida con el comprobante, podría haber otra
+   posterior. Si dudas, conserva los archivos y revisa la versión con Jesús.
+4. Si el mostrador y la copia son distintos, la consulta te permite ver lo que
+   falta. No se recupera el trabajo en la caja ni se permite reanudar desde
+   esa copia. No repitas cobros ni ajustes para intentar igualar las cifras.
+5. Solo si coinciden los datos y estás seguro de la versión, pulsa **Reanudar
+   copias en estas carpetas**. La app vuelve a comprobar los archivos antes de
+   aceptar la pareja. Si falla, revisa el aviso. Reintentar repite la comprobación
+   sin hacer una copia nueva. Para elegir de nuevo, detén el intento y vuelve
+   al primer paso.
+   Si durante la pausa o la espera abres una copia más reciente, la app cancela
+   el intento anterior. Las copias quedan desactivadas. Revisa la versión más
+   reciente antes de volver a reanudar.
+6. Espera a **Copias automáticas activadas** con la misma referencia.
+   Los cambios siguientes se guardarán en esas carpetas. La llave de ensayo
+   queda sin cifrar. Para volver a guardar comprobantes, pulsa **Automatizar
+   comprobantes** y elige la tercera carpeta de confianza.
+
 ## Busca una copia con la llave en otro iPad
 
 1. En la misma demo y cuenta de prueba, abre **Inventario → Copias de seguridad →
