@@ -2033,6 +2033,38 @@ struct CounterAutomaticBackupTests {
     }
 
     @Test
+    func recordSelectsOneKeyFromItsFolderWithoutRetypingAReference() async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let folder = try recordFolder(beside: copies)
+            auto.chooseRecords()
+            auto.selected(.success([folder]))
+            await auto.check()
+            let earlier = try #require(files(folder).first)
+            try addUnit(in: session)
+            await auto.check()
+            let latest = try #require(files(folder).first { $0 != earlier })
+            auto.stop()
+            for (record, expected) in [(earlier, 8), (latest, 9)] {
+                panel.startCheckedLookup()
+                let lookup = try #require(panel.transfer)
+                await select(record, in: lookup)
+                #expect(lookup.step == .trustedKey && !lookup.selectsFolder)
+                lookup.switchKeyMode()
+                #expect(lookup.step == .keyFolder && lookup.selectsFolder)
+                await select(keys, in: lookup)
+                try #require(lookup.step == .copyFolder && lookup.requiresProof)
+                await select(copies, in: lookup)
+                #expect(lookup.review?.matchedProof == true)
+                #expect(lookup.review?.report.stock.map(\.units).sorted() == [2, expected])
+                panel.endTransfer()
+            }
+        }
+    }
+
+    @Test
     func changingOnlyTheRecordUploadRefreshesTheNoticeWithoutWritingAnotherFile() async throws {
         try await withFolders { session, _, copies, keys in
             let folder = try recordFolder(beside: copies)
@@ -2078,6 +2110,162 @@ struct CounterAutomaticBackupTests {
             #expect(auto.recordUpload == nil && panel.uploadNotice?.recordUpload == nil)
             #expect(panel.takeUploadAnnouncement() == nil)
             auto.stop()
+        }
+    }
+
+    @Test(arguments: [true, false])
+    func retryAfterDownloadChecksTheKeyFolderIdentityAndKeyBytes(replaceFolder: Bool) async throws {
+        try await withFolders { session, _, copies, keys in
+            let root = copies.deletingLastPathComponent()
+            let pending = root.appending(component: "pending")
+            let service = try practiceService(session) { url in
+                if url.lastPathComponent.contains("-Fran-"), FileManager.default.fileExists(atPath: pending.path()) {
+                    return CounterDownloadSignals(ubiquitous: true, status: .downloaded, conflict: false)
+                }
+                return CounterDownloadSignals()
+            }
+            let panel = CounterBackupViewModel(
+                create: service.capture,
+                checkedLookup: service.checkedLookup,
+                automatic: CounterAutomaticBackupViewModel(make: service.automaticCheck)
+            )
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let proof = try await exportProof(panel, beside: copies)
+            let key = try #require(files(keys).first)
+            auto.stop()
+            panel.startCheckedLookup()
+            let transfer = try #require(panel.transfer)
+            await select(proof, in: transfer)
+            transfer.switchKeyMode()
+            await select(keys, in: transfer)
+            try Data([1]).write(to: pending)
+            await select(copies, in: transfer)
+            try #require(transfer.canRetryFolder)
+            let data = try Data(contentsOf: key)
+            if replaceFolder {
+                let old = root.appending(component: "old", directoryHint: .isDirectory)
+                try FileManager.default.moveItem(at: keys, to: old)
+                try FileManager.default.createDirectory(at: keys, withIntermediateDirectories: false)
+                try data.write(to: key)
+            } else {
+                try (data + Data([32])).write(to: key)
+            }
+            try FileManager.default.removeItem(at: pending)
+            transfer.retryInFolder()
+            await transfer.perform()
+            #expect(transfer.step == .openProof && transfer.failure == .changed)
+            #expect(transfer.review == nil && !transfer.canRetryFolder && transfer.reference == nil)
+            await select(proof, in: transfer)
+            #expect(transfer.step == .trustedKey && !transfer.selectsFolder)
+            await select(key, in: transfer)
+            await select(copies, in: transfer)
+            #expect(transfer.review?.matchedProof == true)
+        }
+    }
+
+    @Test
+    func renamingAKeyRequiresExplicitFileSelectionEvenWhenTheFolderContainsAnotherKey() async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let first = try #require(files(keys).first)
+            try addUnit(in: session)
+            await auto.check()
+            let latest = try #require(files(keys).first { $0 != first })
+            let proof = try await exportProof(panel, beside: copies)
+            auto.stop()
+            let renamed = keys.appending(component: "renamed.bin")
+            try FileManager.default.moveItem(at: latest, to: renamed)
+            panel.startCheckedLookup()
+            let transfer = try #require(panel.transfer)
+            await select(proof, in: transfer)
+            transfer.switchKeyMode()
+            transfer.choose()
+            transfer.switchKeyMode()
+            transfer.cancelPicker()
+            #expect(transfer.step == .keyFolder)
+            await select(keys, in: transfer)
+            #expect(transfer.failure == .unavailable && transfer.review == nil)
+            try FileManager.default.copyItem(at: first, to: latest)
+            await select(keys, in: transfer)
+            #expect(transfer.failure == .proofMismatch && transfer.step == .keyFolder)
+            transfer.switchKeyMode()
+            #expect(transfer.failure == nil && transfer.step == .trustedKey)
+            await select(renamed, in: transfer)
+            await select(copies, in: transfer)
+            #expect(transfer.review?.matchedProof == true)
+            #expect(transfer.review?.report.stock.map(\.units).sorted() == [2, 9])
+        }
+    }
+
+    @Test
+    func folderKeyDownloadAndConflictNeverSkipTheRecordCheck() async throws {
+        try await withFolders { session, _, copies, keys in
+            let marker = copies.deletingLastPathComponent().appending(component: "state")
+            let service = try practiceService(session) { url in
+                guard url.lastPathComponent.contains("-Key-") else { return CounterDownloadSignals() }
+                switch try? Data(contentsOf: marker).first {
+                case 1: return CounterDownloadSignals(ubiquitous: true, status: .downloaded, conflict: false)
+                case 2: return CounterDownloadSignals(ubiquitous: true, status: .current, conflict: true)
+                default: return CounterDownloadSignals()
+                }
+            }
+            let auto = CounterAutomaticBackupViewModel(make: service.automaticCheck)
+            let panel = CounterBackupViewModel(
+                create: service.capture,
+                checkedLookup: service.checkedLookup,
+                automatic: auto
+            )
+            configure(auto, copies, keys)
+            await auto.check()
+            let proof = try await exportProof(panel, beside: copies)
+            auto.stop()
+            panel.startCheckedLookup()
+            let transfer = try #require(panel.transfer)
+            await select(proof, in: transfer)
+            transfer.switchKeyMode()
+            try Data([1]).write(to: marker)
+            await select(keys, in: transfer)
+            #expect(transfer.failure == .download && transfer.step == .keyFolder && !transfer.canRetryFolder)
+            try Data([2]).write(to: marker)
+            await select(keys, in: transfer)
+            #expect(transfer.failure == .conflict && transfer.step == .keyFolder)
+            try FileManager.default.removeItem(at: marker)
+            await select(keys, in: transfer)
+            try #require(transfer.step == .copyFolder)
+            transfer.switchLookupMode()
+            let copy = try #require(files(copies).first)
+            try FileManager.default.removeItem(at: proof)
+            await select(copy, in: transfer)
+            #expect(transfer.step == .openProof && transfer.failure == .changed && transfer.review == nil)
+        }
+    }
+
+    @Test
+    func keyFolderCannotSurviveRevocationOrBypassTheRecord() async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let proof = try await exportProof(panel, beside: copies)
+            auto.stop()
+            panel.startLookup()
+            let plain = try #require(panel.transfer)
+            plain.switchKeyMode()
+            #expect(plain.step == .trustedKey && !plain.selectsFolder)
+            panel.endTransfer()
+            panel.startCheckedLookup()
+            let checked = try #require(panel.transfer)
+            await select(proof, in: checked)
+            checked.switchKeyMode()
+            await select(keys, in: checked)
+            try #require(checked.step == .copyFolder)
+            await session.signOut()
+            await select(copies, in: checked)
+            #expect(checked.step == .denied && checked.review == nil && checked.reference == nil)
         }
     }
 

@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-24 | ✨ feat(restore): find the key by folder
+
 - 2026-12-24 | ✨ feat(backup): show record upload status
 
 - 2026-12-24 | ✨ feat(a11y): distinguish paused backup records

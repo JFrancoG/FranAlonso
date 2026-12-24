@@ -519,6 +519,14 @@ struct CounterBackupScreen: View {
         if failure == .staleProof {
             return .proofStale
         }
+        if step == .keyFolder {
+            switch failure {
+            case .download: return .proofKeyDownload
+            case .conflict: return .proofKeyConflict
+            case .proofMismatch: return .proofKeyMismatch
+            default: return .proofKeyMissing
+            }
+        }
         if failure == .proofMismatch {
             return step == .trustedKey ? .proofWrongKey : .proofWrongCopy
         }
@@ -574,6 +582,7 @@ struct CounterBackupScreen: View {
         case .saveCopy: .transferSaveCopy
         case .saveKey: .transferSaveKey
         case .saved: .transferSaved
+        case .keyFolder: .proofKeyFolder
         case .trustedKey: checked ? .proofKey : .lookupKey
         case .copyFolder: checked ? .proofLocate : .lookupFolder
         case .copyFile: checked ? .proofFile : .lookupFile
@@ -611,8 +620,23 @@ struct CounterBackupScreen: View {
             action(.transferCopyFolder, perform: transfer.choose)
         case .saveKey:
             fileChoice(transfer, advice: .transferKeyAdvice, title: .transferKeyFolder)
-        case .trustedKey:
-            fileChoice(transfer, advice: .lookupKeyAdvice, title: .lookupSelectKey)
+        case .trustedKey, .keyFolder:
+            if transfer.requiresProof {
+                let folder = transfer.step == .keyFolder
+                if transfer.failure == nil {
+                    Text(folder ? LocalizedStringResource.proofKeyAdvice : .lookupKeyAdvice)
+                }
+                action(folder ? .proofFindKey : .lookupSelectKey, perform: transfer.choose)
+                action(folder ? .proofUseFile : .proofUseFolder, perform: transfer.switchKeyMode)
+                if let code = transfer.reference {
+                    reference(.transferReference, code)
+                }
+                if transfer.failure != nil {
+                    Text(folder ? LocalizedStringResource.proofKeyAdvice : .lookupKeyAdvice)
+                }
+            } else {
+                fileChoice(transfer, advice: .lookupKeyAdvice, title: .lookupSelectKey)
+            }
         case .copyFolder:
             if transfer.canRetryFolder {
                 action(.lookupRetry, perform: transfer.retryInFolder)
@@ -1026,5 +1050,29 @@ struct CounterBackupScreen: View {
         recordUpload: .problem
     )
     CounterBackupScreen(model: model)
+}
+
+#Preview("Trusted key folder", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(nil, step: .keyFolder))
+}
+
+#Preview("Missing key in folder", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.unavailable, step: .keyFolder))
+}
+
+#Preview("Wrong key in folder", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.proofMismatch, step: .keyFolder))
+}
+
+#Preview("Key folder download", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.download, step: .keyFolder))
+}
+
+#Preview("Key folder conflict", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.conflict, step: .keyFolder))
+}
+
+#Preview("Key file for a record", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(nil, step: .trustedKey))
 }
 #endif

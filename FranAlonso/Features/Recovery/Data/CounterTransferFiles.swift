@@ -287,28 +287,73 @@ struct CounterTransferFiles {
         return (try CounterTransferKey.protection(from: data, principal: principal), SHA256.hash(data: data), upload)
     }
 
+    /// Keep the grant and its identity between steps. Reopen the key only after receiving the archive.
+    struct SelectedKey {
+        let checkpoint: UUID
+        let digest: SHA256.Digest
+        let file: URL
+        let folder: (url: URL, location: Location)?
+    }
+
     @concurrent
     static func selectKey(
-        _ url: URL,
+        _ source: CounterFileSelection,
+        expected: UUID?,
         principal: String,
         inspectDownload: CounterDownloadSignals.Inspect
-    ) async throws -> (checkpoint: UUID, digest: SHA256.Digest) {
-        let key = try credential(url, principal: principal, inspectDownload: inspectDownload)
-        return (key.protection.checkpoint, key.digest)
+    ) async throws -> SelectedKey {
+        func select(
+            _ url: URL,
+            folder: (url: URL, location: Location)?
+        ) throws -> SelectedKey {
+            let key = try credential(url, principal: principal, inspectDownload: inspectDownload)
+            return SelectedKey(
+                checkpoint: key.protection.checkpoint,
+                digest: key.digest,
+                file: url,
+                folder: folder
+            )
+        }
+        switch source {
+        case let .file(url):
+            return try select(url, folder: nil)
+        case let .folder(folder):
+            guard let expected else { throw CounterBackupFailure.invalid }
+            return try access(folder) {
+                let location = try directory(folder)
+                let name = String(expected.uuidString.prefix(8)) + "-Key-DEMO.bin"
+                return try select(folder.appending(component: name), folder: (folder, location))
+            }
+        }
+    }
+
+    @concurrent
+    static func recheckKey(
+        _ selected: SelectedKey,
+        principal: String,
+        inspectDownload: CounterDownloadSignals.Inspect
+    ) async throws -> ProtectedCounterBackup {
+        func reread() throws -> ProtectedCounterBackup {
+            let key = try credential(selected.file, principal: principal, inspectDownload: inspectDownload)
+            guard selected.digest == key.digest else { throw CounterBackupFailure.invalid }
+            return key.protection
+        }
+        guard let folder = selected.folder else {
+            return try reread()
+        }
+        return try access(folder.url) {
+            guard try directory(folder.url) == folder.location else { throw CounterBackupFailure.invalid }
+            return try reread()
+        }
     }
 
     @concurrent
     static func readKey(
         _ url: URL,
         principal: String,
-        inspectDownload: CounterDownloadSignals.Inspect,
-        matching expected: SHA256.Digest? = nil
+        inspectDownload: CounterDownloadSignals.Inspect
     ) async throws -> ProtectedCounterBackup {
-        let key = try credential(url, principal: principal, inspectDownload: inspectDownload)
-        if let expected, key.digest != expected {
-            throw CounterBackupFailure.invalid
-        }
-        return key.protection
+        try credential(url, principal: principal, inspectDownload: inspectDownload).protection
     }
 
     private static func access<Value>(

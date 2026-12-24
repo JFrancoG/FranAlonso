@@ -59,8 +59,8 @@ struct CounterBackupPoint {
     let restore: @MainActor () async throws -> CounterBackupReport
 }
 
-/// Folder lookup and an explicit file grant both require the previously selected key.
-enum CounterCopySelection {
+/// A folder grant is only used to locate the single file named by a prior selection.
+enum CounterFileSelection {
     case folder(URL)
     case file(URL)
 }
@@ -70,11 +70,11 @@ enum CounterTransferAction {
     case saveProof(CounterBackupReceipt, @MainActor (URL) async throws -> CounterTransferAction)
     case proofSaved(CounterBackupReceipt)
     case openProof(@MainActor (URL) async throws -> CounterTransferAction)
-    case proofKey(reference: String, @MainActor (URL) async throws -> CounterTransferAction)
+    case proofKey(reference: String, @MainActor (CounterFileSelection) async throws -> CounterTransferAction)
     case saveCopy(@MainActor (URL) async throws -> CounterTransferAction)
     case saveKey(@MainActor (URL) async throws -> CounterTransferAction)
     case trustedKey(@MainActor (URL) async throws -> CounterTransferAction)
-    case lookup(reference: String, @MainActor (CounterCopySelection) async throws -> CounterTransferAction)
+    case lookup(reference: String, @MainActor (CounterFileSelection) async throws -> CounterTransferAction)
     case openCopy(@MainActor (URL) async throws -> CounterTransferAction)
     case openKey(reference: String?, @MainActor (URL) async throws -> CounterTransferAction)
     case review(CounterTransferReview)

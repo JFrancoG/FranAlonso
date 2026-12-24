@@ -12007,6 +12007,24 @@
         }
       }
     },
+    "proof.findKey" : {
+      "comment" : "Comprobación de copias de ensayo. Elegir carpeta de llaves",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir carpeta de llaves"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose key folder"
+          }
+        }
+      }
+    },
     "proof.folder" : {
       "comment" : "Comprobación de copias de ensayo. Elegir carpeta para el comprobante",
       "extractionState" : "manual",
@@ -12039,6 +12057,114 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "2 of 3. Choose the trusted key"
+          }
+        }
+      }
+    },
+    "proof.keyAdvice" : {
+      "comment" : "Comprobación de copias de ensayo. Usa solo la carpeta protegida de confianza. Si la llave cambió de nombre, elígela por archivo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa solo la carpeta protegida de confianza. Si la llave cambió de nombre, elígela por archivo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use only the trusted, protected folder. If the key was renamed, choose it by file."
+          }
+        }
+      }
+    },
+    "proof.keyConflict" : {
+      "comment" : "Comprobación de copias de ensayo. Hay versiones de la llave en conflicto. Consérvalas y pide ayuda antes de volver a elegir la carpeta.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay versiones de la llave en conflicto. Consérvalas y pide ayuda antes de volver a elegir la carpeta."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are conflicting key versions. Keep them all and get help before choosing the folder again."
+          }
+        }
+      }
+    },
+    "proof.keyDownload" : {
+      "comment" : "Comprobación de copias de ensayo. Espera a que se descargue la llave. Luego vuelve a elegir la carpeta.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espera a que se descargue la llave. Luego vuelve a elegir la carpeta."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wait for the key to download, then choose the folder again."
+          }
+        }
+      }
+    },
+    "proof.keyFolder" : {
+      "comment" : "Comprobación de copias de ensayo. 2 de 3. Busca la llave por carpeta",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 de 3. Busca la llave por carpeta"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 of 3. Find the key by folder"
+          }
+        }
+      }
+    },
+    "proof.keyMismatch" : {
+      "comment" : "Comprobación de copias de ensayo. La llave de esta carpeta no coincide. Elige otra carpeta de confianza o busca por archivo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La llave de esta carpeta no coincide. Elige otra carpeta de confianza o busca por archivo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The key in this folder does not match. Choose another trusted folder or find the key by file."
+          }
+        }
+      }
+    },
+    "proof.keyMissing" : {
+      "comment" : "Comprobación de copias de ensayo. No se pudo leer la llave. Revisa la carpeta o busca por archivo si cambió el nombre.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo leer la llave. Revisa la carpeta o busca por archivo si cambió el nombre."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not read the key. Check the folder or choose the file if renamed."
           }
         }
       }
@@ -12237,6 +12363,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Another backup has been verified. Cancel and check its date before saving a new record."
+          }
+        }
+      }
+    },
+    "proof.useFile" : {
+      "comment" : "Comprobación de copias de ensayo. Buscar llave por archivo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar llave por archivo"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find key by file"
+          }
+        }
+      }
+    },
+    "proof.useFolder" : {
+      "comment" : "Comprobación de copias de ensayo. Buscar llave por carpeta",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar llave por carpeta"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find key by folder"
           }
         }
       }

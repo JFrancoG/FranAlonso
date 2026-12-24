@@ -89,7 +89,7 @@ struct CounterBackupService {
     /// The key determines a lookup hint only. Authentication still covers the full checkpoint and principal.
     var lookupCopy: CounterTransferAction {
         .trustedKey { key in
-            try await lookup(key, expected: nil)
+            try await lookup(.file(key), expected: nil)
         }
     }
 
@@ -105,12 +105,13 @@ struct CounterBackupService {
     }
 
     private func lookup(
-        _ key: URL,
+        _ key: CounterFileSelection,
         expected: CounterTransferFiles.SelectedProof?
     ) async throws -> CounterTransferAction {
         try requireAccess()
         let selected = try await CounterTransferFiles.selectKey(
             key,
+            expected: expected?.proof.checkpoint,
             principal: principal,
             inspectDownload: inspectDownload
         )
@@ -133,11 +134,10 @@ struct CounterBackupService {
                 archive = try await CounterTransferFiles.readCopy(file, inspectDownload: inspectDownload)
             }
             let protection = try await recheck {
-                try await CounterTransferFiles.readKey(
-                    key,
+                try await CounterTransferFiles.recheckKey(
+                    selected,
                     principal: principal,
-                    inspectDownload: inspectDownload,
-                    matching: selected.digest
+                    inspectDownload: inspectDownload
                 )
             }
             if let expected {
