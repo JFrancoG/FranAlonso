@@ -22,129 +22,95 @@ struct CounterBackupScreen: View {
     @AccessibilityFocusState private var automaticFocused: Bool
     @AccessibilityFocusState private var setupFocused: Bool
 
+    @AccessibilityFocusState private var practiceFocus: CounterInventoryPracticeViewModel.State?
+    @State private var confirmsDiscard = false
+
     var body: some View {
         NavigationStack {
             ScrollViewReader { reader in
-                ScrollView {
-                    VStack(alignment: .leading, spacing: model.status == .idle ? 12 : 20) {
-                        if let transfer = model.transfer {
-                            transferPanel(transfer)
-                        } else if model.confirmsReplacement {
-                            confirmation
-                        } else if let auto = model.automatic, auto.configuring {
-                            automation(auto)
-                        } else {
-                            overview
-                        }
-                    }
-                    .foregroundStyle(.textPrimary)
-                    .frame(maxWidth: 560, alignment: .leading)
-                    .padding()
-                    .frame(maxWidth: .infinity)
-                }
-                .onChange(of: model.automatic?.panelState) { previous, current in
-                    guard let current, model.transfer == nil, !model.confirmsReplacement, !model.isBusy else { return }
-                    if current.showsNewRecord(after: previous) {
-                        reader.scrollTo("recordResult", anchor: .top)
-                        recordResultFocused = true
-                        return
-                    }
-                    guard current.phase != previous?.phase, current.phase != .waiting,
-                          !(previous?.phase == .waiting && current.phase == .active) else { return }
-                    if current.phase == .off {
-                        reader.scrollTo("setup")
-                        setupFocused = true
-                    } else {
-                        reader.scrollTo("automatic", anchor: .top)
-                        automaticFocused = true
-                    }
-                }
-                .onAppear {
-                    if let auto = model.automatic,
-                       auto.needsAttention || auto.phase == .active ||
-                       auto.phase == .checking || auto.phase == .waiting {
-                        reader.scrollTo("automatic", anchor: .top)
-                        automaticFocused = true
-                    }
-                }
-                .onChange(of: model.automatic?.recordState) { previous, state in
-                    guard model.automatic?.phase == .active, model.transfer == nil,
-                          !model.confirmsReplacement, !model.isBusy else { return }
-                    if state == .off, previous != .off {
-                        reader.scrollTo("records")
-                        recordsFocused = true
-                        announce(.recordsStopped)
-                    }
-                }
-                .onChange(of: model.transfer?.step) {
-                    if let step = model.transfer?.step {
-                        guard model.transfer?.failure == nil else { return }
-                        reader.scrollTo(step, anchor: .top)
-                        transferFocused = step
-                    } else if model.status != .denied {
-                        switch model.origin {
-                        case .resume:
-                            break
-                        case .checkedLookup:
-                            reader.scrollTo("compare")
-                            compareFocused = true
-                        case .proofExport:
-                            if model.automatic?.proofExport != nil {
-                                reader.scrollTo("saveProof")
-                                saveProofFocused = true
-                            } else {
-                                reader.scrollTo("automatic", anchor: .top)
-                                automaticFocused = true
+                panel(reader)
+                    .onChange(of: model.transfer?.step) {
+                        if let step = model.transfer?.step {
+                            guard model.transfer?.failure == nil else { return }
+                            reader.scrollTo(step, anchor: .top)
+                            transferFocused = step
+                        } else if model.status != .denied {
+                            switch model.origin {
+                            case .resume:
+                                break
+                            case .checkedLookup:
+                                reader.scrollTo("compare")
+                                compareFocused = true
+                            case .proofExport:
+                                if model.automatic?.proofExport != nil {
+                                    reader.scrollTo("saveProof")
+                                    saveProofFocused = true
+                                } else {
+                                    reader.scrollTo("automatic", anchor: .top)
+                                    automaticFocused = true
+                                }
+                            case .lookup:
+                                reader.scrollTo("lookup")
+                                lookupFocused = true
+                            case .export:
+                                reader.scrollTo("export")
+                                exportFocused = true
+                            case .files:
+                                reader.scrollTo("import")
+                                importFocused = true
                             }
-                        case .lookup:
-                            reader.scrollTo("lookup")
-                            lookupFocused = true
-                        case .export:
-                            reader.scrollTo("export")
-                            exportFocused = true
-                        case .files:
-                            reader.scrollTo("import")
-                            importFocused = true
                         }
                     }
-                }
-                .onChange(of: model.transfer?.failure) {
-                    if model.transfer?.failure != nil {
-                        reader.scrollTo("transferFailure", anchor: .top)
-                        failureFocused = true
-                    }
-                }
-                .onChange(of: model.confirmsReplacement) {
-                    if model.confirmsReplacement {
-                        reader.scrollTo("confirmation", anchor: .top)
-                        confirmationFocused = true
-                    } else if !model.isBusy {
-                        reader.scrollTo("update", anchor: .bottom)
-                        updateFocused = true
-                    }
-                }
-                .onChange(of: model.status) {
-                    if model.isBusy {
-                        if var title = statusTitle {
-                            title.locale = locale
-                            AccessibilityNotification.Announcement(String(localized: title)).post()
+                    .onChange(of: model.transfer?.failure) {
+                        if model.transfer?.failure != nil {
+                            reader.scrollTo("transferFailure", anchor: .top)
+                            failureFocused = true
                         }
-                    } else if statusTitle != nil {
-                        reader.scrollTo("result", anchor: .top)
-                        statusFocused = true
                     }
-                }
+                    .onChange(of: model.confirmsReplacement) {
+                        if model.confirmsReplacement {
+                            reader.scrollTo("confirmation", anchor: .top)
+                            confirmationFocused = true
+                        } else if !model.isBusy {
+                            reader.scrollTo("update", anchor: .bottom)
+                            updateFocused = true
+                        }
+                    }
+                    .onChange(of: model.status) {
+                        if model.isBusy {
+                            if var title = statusTitle {
+                                title.locale = locale
+                                AccessibilityNotification.Announcement(String(localized: title)).post()
+                            }
+                        } else if statusTitle != nil {
+                            reader.scrollTo("result", anchor: .top)
+                            statusFocused = true
+                        }
+                    }
             }
-            .navigationTitle(Text(.recoveryTitle))
+            .navigationTitle(Text(model.inventory == nil ? LocalizedStringResource.recoveryTitle : .practiceTitle))
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                action(.recoveryClose) { dismiss() }
-                    .frame(maxWidth: 560)
-                    .padding(.horizontal)
-                    .padding(.vertical, 8)
-                    .frame(maxWidth: .infinity)
-                    .background(.background)
+                action(model.inventory == nil ? .recoveryClose : .practiceLeave) {
+                    if model.inventory == nil {
+                        dismiss()
+                    } else {
+                        confirmsDiscard = true
+                    }
+                }
+                .frame(maxWidth: 560)
+                .padding(.horizontal)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity)
+                .background(.background)
             }
+        }
+        .interactiveDismissDisabled(model.inventory != nil)
+        .alert(Text(.practiceQuestion), isPresented: $confirmsDiscard) {
+            Button(role: .cancel) { } label: { Text(.practiceStay) }
+            Button(role: .destructive, action: model.discardInventory) { Text(.practiceDiscard) }
+        } message: {
+            Text(.practiceWarning)
         }
         .onChange(of: model.waitNotice) {
             guard model.takeWaitAnnouncement() else { return }
@@ -163,6 +129,75 @@ struct CounterBackupScreen: View {
         }
         .onDisappear {
             model.cancelWork()
+        }
+    }
+
+    private func panel(_ reader: ScrollViewProxy) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: model.status == .idle ? 12 : 20) {
+                if let transfer = model.transfer {
+                    transferPanel(transfer)
+                } else if let inventory = model.inventory {
+                    inventoryPanel(inventory)
+                } else if model.confirmsReplacement {
+                    confirmation
+                } else if let auto = model.automatic, auto.configuring {
+                    automation(auto)
+                } else {
+                    overview
+                }
+            }
+            .foregroundStyle(.textPrimary)
+            .frame(maxWidth: 560, alignment: .leading)
+            .padding()
+            .frame(maxWidth: .infinity)
+        }
+        .onChange(of: model.inventory?.state) { previous, state in
+            guard model.transfer == nil, !confirmsDiscard else { return }
+            if let state {
+                reader.scrollTo(state, anchor: .top)
+                practiceFocus = state
+            } else if previous != nil, model.status != .denied {
+                reader.scrollTo("setup")
+                setupFocused = true
+            }
+        }
+        .onChange(of: model.automatic?.panelState) { previous, current in
+            guard let current, model.transfer == nil, !model.confirmsReplacement, !model.isBusy else { return }
+            if current.showsNewRecord(after: previous) {
+                reader.scrollTo("recordResult", anchor: .top)
+                recordResultFocused = true
+                return
+            }
+            guard model.inventory == nil, current.phase != previous?.phase, current.phase != .waiting,
+                  !(previous?.phase == .waiting && current.phase == .active) else { return }
+            if current.phase == .off {
+                reader.scrollTo("setup")
+                setupFocused = true
+            } else {
+                reader.scrollTo("automatic", anchor: .top)
+                automaticFocused = true
+            }
+        }
+        .onAppear {
+            if let state = model.inventory?.state, model.transfer == nil {
+                reader.scrollTo(state, anchor: .top)
+                practiceFocus = state
+            } else if let auto = model.automatic,
+               auto.needsAttention || auto.phase == .active ||
+               auto.phase == .checking || auto.phase == .waiting {
+                reader.scrollTo("automatic", anchor: .top)
+                automaticFocused = true
+            }
+        }
+        .onChange(of: model.automatic?.recordState) { previous, state in
+            guard model.automatic?.phase == .active, model.transfer == nil,
+                  !model.confirmsReplacement, !model.isBusy else { return }
+            if state == .off, previous != .off {
+                reader.scrollTo("records")
+                recordsFocused = true
+                announce(.recordsStopped)
+            }
         }
     }
 
@@ -260,6 +295,74 @@ struct CounterBackupScreen: View {
         }
     }
 
+    private func practiceTitle(_ state: CounterInventoryPracticeViewModel.State) -> LocalizedStringResource {
+        switch state {
+        case .opening: .practiceOpening
+        case .ready: .practiceReady
+        case .confirming: .practiceConfirming
+        case .pending: .practicePending
+        case .saved: .practiceSaved
+        case .paused: .practicePaused
+        case .rejected: .practiceRejected
+        case .denied: .recoveryDenied
+        }
+    }
+
+    @ViewBuilder
+    private func inventoryPanel(_ work: CounterInventoryPracticeViewModel) -> some View {
+        Text(practiceTitle(work.state))
+            .font(.title2.bold())
+            .accessibilityHeading(.h1)
+            .accessibilityFocused($practiceFocus, equals: work.state)
+            .id(work.state)
+        if work.state == .confirming, let item = work.selected, let remaining = work.remaining {
+            product(item, quantity: .practiceCurrent)
+            metric(.practiceRemaining, remaining)
+            action(.practiceKeep, role: .cancel, perform: work.cancelSelection)
+            action(.practiceConfirm, perform: work.confirm)
+                .disabled(!work.canConfirm)
+        } else if work.state != .denied, let auto = model.automatic {
+            if let item = work.lastChange {
+                product(item, quantity: .practiceRemaining)
+            }
+            if work.state == .paused && work.changePending {
+                Text(.practiceUnsaved)
+                    .font(.headline)
+            }
+            if work.state == .ready || work.state == .saved || work.state == .rejected {
+                Text(.practiceInfo)
+                if work.report.stock.isEmpty {
+                    Text(.recoveryEmpty)
+                }
+                ForEach(work.report.stock) { item in
+                    product(item, quantity: .practiceCurrent)
+                    switch work.availability(of: item) {
+                    case .available:
+                        action(.practiceFinish(item.name)) { work.select(item.id) }
+                            .disabled(!work.canSelect)
+                    case .empty: Text(.practiceUnavailable)
+                    case .ambiguous: Text(.practiceAmbiguous)
+                    }
+                }
+            }
+            automation(auto)
+            Text(.practiceOrigin)
+                .font(.title3.bold())
+                .accessibilityHeading(.h2)
+            pointDate(.transferDate, work.date)
+            reference(.transferReference, work.reference)
+        }
+    }
+
+    private func product(_ item: CounterBackupReport.Balance, quantity: LocalizedStringResource) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(verbatim: item.name)
+                .font(.headline)
+            metric(quantity, item.units)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
     private func automation(_ auto: CounterAutomaticBackupViewModel) -> some View {
         @Bindable var auto = auto
         return VStack(alignment: .leading, spacing: 14) {
@@ -298,7 +401,9 @@ struct CounterBackupScreen: View {
                     action(.automaticCheckNow, perform: auto.checkNow)
                         .disabled(!auto.canCheckNow)
                 }
-                action(.automaticStop, perform: auto.stop)
+                if model.inventory == nil {
+                    action(.automaticStop, perform: auto.stop)
+                }
                 verifiedCopy(auto)
                 if auto.phase == .active {
                     Text(.automaticWarning)
@@ -308,7 +413,9 @@ struct CounterBackupScreen: View {
                 Text(pauseMessage(auto.pauseReason))
                     .font(.headline)
                 action(.automaticRetry, perform: auto.retry)
-                action(.automaticStop, perform: auto.stop)
+                if model.inventory == nil {
+                    action(.automaticStop, perform: auto.stop)
+                }
                 verifiedCopy(auto)
             case .denied:
                 Text(.recoveryDenied)
@@ -377,7 +484,7 @@ struct CounterBackupScreen: View {
         case .keyChanged: .automaticKeyChanged
         case .reconstruction: .automaticRebuildFailure
         case .resume: .resumeFailure
-        case nil: .automaticFailure
+        case nil: model.inventory == nil ? .automaticFailure : .practiceFailure
         }
     }
 
@@ -678,7 +785,7 @@ struct CounterBackupScreen: View {
                         .font(.headline)
                 }
                 if model.resumeMismatch {
-                    Text(.resumeDifferent)
+                    Text(model.canOpenInventory ? LocalizedStringResource.practiceDifferent : .resumeDifferent)
                         .font(.headline)
                 } else if !model.canResumeCopies {
                     Text(model.isEarlierReview ? LocalizedStringResource.transferEarlierAdvice : .transferReviewAdvice)
@@ -697,6 +804,10 @@ struct CounterBackupScreen: View {
                 if model.canResumeCopies {
                     Text(.resumeAdvice)
                     action(.resumeBegin, perform: model.resumeCopies)
+                }
+                if model.canOpenInventory {
+                    Text(.practiceAdvice)
+                    action(.practiceBegin, perform: model.openInventory)
                 }
                 CounterBackupBillingSummary(title: .recoveryExternalBilling, billing: review.report.billing)
                 metrics(review.report)
@@ -1112,5 +1223,41 @@ struct CounterBackupScreen: View {
 
 #Preview("Newer review stops pending resume", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .previewNewerReview())
+}
+
+#Preview("Practice offer", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(nil))
+}
+
+#Preview("Practice ready", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.ready))
+}
+
+#Preview("Practice confirming", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.confirming))
+}
+
+#Preview("Practice saved", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.saved))
+}
+
+#Preview("Practice paused", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.paused))
+}
+
+#Preview("Practice pending", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.pending))
+}
+
+#Preview("Practice rejected", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.rejected))
+}
+
+#Preview("Practice opening", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.opening))
+}
+
+#Preview("Practice denied", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.denied))
 }
 #endif

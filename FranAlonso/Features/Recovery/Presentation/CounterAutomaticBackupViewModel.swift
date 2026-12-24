@@ -103,7 +103,8 @@ final class CounterAutomaticBackupViewModel {
                 reference: "C7A426F8",
                 upload: upload,
                 keyUpload: keyUpload,
-                billing: .preview
+                billing: .preview,
+                checkpoint: UUID(uuid: (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1))
             )
         }
         return model

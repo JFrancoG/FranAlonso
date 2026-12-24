@@ -332,6 +332,37 @@ extension CounterBackupViewModel {
         return model
     }
 
+    static func previewInventory(_ state: CounterInventoryPracticeViewModel.State?) -> CounterBackupViewModel {
+        let phase: CounterAutomaticBackupViewModel.Phase = switch state {
+        case nil: .off
+        case .paused: .failed
+        case .pending: .waiting
+        case .opening: .checking
+        case .denied: .denied
+        default: .active
+        }
+        let model = preview(.ready, automatic: phase)
+        guard let point = model.point, let auto = model.automatic else { return model }
+        let practice = CounterInventoryPractice(
+            resume: { CounterBackupCheck { throw CounterBackupFailure.invalid } },
+            finish: { _, _ in throw CounterBackupFailure.invalid }
+        )
+        let review = CounterTransferReview(
+            date: point.date,
+            report: point.summary,
+            reference: "A1B2C3D4",
+            matchedProof: true,
+            resumption: .different,
+            practice: practice
+        )
+        if let state {
+            model.inventory = .preview(state, review: review, practice: practice, automatic: auto)
+        } else {
+            model.transfer = CounterTransferViewModel(action: .review(review))
+        }
+        return model
+    }
+
     static func previewTransfer(
         _ action: CounterTransferAction?,
         matchedProof: Bool = false,

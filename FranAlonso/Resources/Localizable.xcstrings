@@ -16290,6 +16290,78 @@
         }
       }
     },
+    "practice.advice" : {
+      "comment" : "Inventario recuperado de práctica. Para ensayar en otro iPad, comprueba que sea la última versión. Cada ajuste creará una copia y una llave de prueba sin cifrar en las carpetas elegidas. Activa de nuevo los comprobantes o guárdalos aparte.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para ensayar en otro iPad, comprueba que sea la última versión. Cada ajuste creará una copia y una llave de prueba sin cifrar en las carpetas elegidas. Activa de nuevo los comprobantes o guárdalos aparte."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To practise on another iPad, check this is the latest version. Each adjustment creates a backup and an unencrypted practice key in the selected folders. Turn records back on or save them separately."
+          }
+        }
+      }
+    },
+    "practice.begin" : {
+      "comment" : "Inventario recuperado de práctica. Abrir inventario separado con copias automáticas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir inventario separado con copias automáticas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open separate inventory with automatic backups"
+          }
+        }
+      }
+    },
+    "practice.title" : {
+      "comment" : "Inventario recuperado de práctica. Inventario de práctica",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inventario de práctica"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Practice inventory"
+          }
+        }
+      }
+    },
+    "practice.info" : {
+      "comment" : "Inventario recuperado de práctica. Solo cambias esta práctica en memoria. El mostrador queda intacto. Antes de salir, verifica la copia y guarda su comprobante.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo cambias esta práctica en memoria. El mostrador queda intacto. Antes de salir, verifica la copia y guarda su comprobante."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes apply only to this practice session in memory. The counter stays unchanged. Before leaving, verify the backup and save its record."
+          }
+        }
+      }
+    },
     "practice.reason" : {
       "comment" : "Inventario recuperado de práctica. Producto terminado en el ensayo de recuperación",
       "extractionState" : "manual",
@@ -16304,6 +16376,420 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Product finished during recovery practice"
+          }
+        }
+      }
+    },
+    "practice.origin" : {
+      "comment" : "Inventario recuperado de práctica. Versión de partida",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versión de partida"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starting version"
+          }
+        }
+      }
+    },
+    "practice.opening" : {
+      "comment" : "Inventario recuperado de práctica. Comprobando el inventario recuperado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando el inventario recuperado"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking recovered inventory"
+          }
+        }
+      }
+    },
+    "practice.ready" : {
+      "comment" : "Inventario recuperado de práctica. Inventario recuperado",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inventario recuperado"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovered inventory"
+          }
+        }
+      }
+    },
+    "practice.finish %@" : {
+      "comment" : "Inventario recuperado de práctica. Terminé una unidad",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminé una unidad de %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I finished one unit of %@"
+          }
+        }
+      }
+    },
+    "practice.confirming" : {
+      "comment" : "Inventario recuperado de práctica. ¿Descontar una unidad en la práctica?",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Descontar una unidad en la práctica?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deduct one unit in practice?"
+          }
+        }
+      }
+    },
+    "practice.confirm" : {
+      "comment" : "Inventario recuperado de práctica. Descontar una unidad",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descontar una unidad"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deduct one unit"
+          }
+        }
+      }
+    },
+    "practice.keep" : {
+      "comment" : "Inventario recuperado de práctica. Volver sin descontar",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver sin descontar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go back without deducting"
+          }
+        }
+      }
+    },
+    "practice.pending" : {
+      "comment" : "Inventario recuperado de práctica. Ajuste en memoria. Verificando la copia nueva.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuste en memoria. Verificando la copia nueva."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjusted in memory. Checking the new backup."
+          }
+        }
+      }
+    },
+    "practice.saved" : {
+      "comment" : "Inventario recuperado de práctica. Ajuste guardado en una copia verificada. Comprueba la subida y guarda el nuevo comprobante.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuste guardado en una copia verificada. Comprueba la subida y guarda el nuevo comprobante."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjustment saved to a verified backup. Check upload status and save the new record."
+          }
+        }
+      }
+    },
+    "practice.paused" : {
+      "comment" : "Inventario recuperado de práctica. Copias en pausa. Reintenta antes de continuar.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copias en pausa. Reintenta antes de continuar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backups paused. Retry before continuing."
+          }
+        }
+      }
+    },
+    "practice.unsaved" : {
+      "comment" : "Inventario recuperado de práctica. El ajuste sigue en memoria. La copia nueva aún no está verificada. Reintentar no volverá a descontar.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El ajuste sigue en memoria. La copia nueva aún no está verificada. Reintentar no volverá a descontar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The adjustment is in memory. The new backup is still unverified. Retrying won’t deduct another unit."
+          }
+        }
+      }
+    },
+    "practice.rejected" : {
+      "comment" : "Inventario recuperado de práctica. No se descontó ninguna unidad. Revisa las existencias y vuelve a intentarlo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se descontó ninguna unidad. Revisa las existencias y vuelve a intentarlo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No units deducted. Check stock and try again."
+          }
+        }
+      }
+    },
+    "practice.unavailable" : {
+      "comment" : "Inventario recuperado de práctica. Sin unidades disponibles",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin unidades disponibles"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No units available"
+          }
+        }
+      }
+    },
+    "practice.ambiguous" : {
+      "comment" : "Inventario recuperado de práctica. Hay nombres repetidos. No se puede elegir el producto con seguridad.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay nombres repetidos. No se puede elegir el producto con seguridad."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicate names. The product cannot be identified safely."
+          }
+        }
+      }
+    },
+    "practice.leave" : {
+      "comment" : "Inventario recuperado de práctica. Salir de la práctica",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salir de la práctica"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave practice"
+          }
+        }
+      }
+    },
+    "practice.discard" : {
+      "comment" : "Inventario recuperado de práctica. Descartar práctica y detener copias",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descartar práctica y detener copias"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard practice and stop backups"
+          }
+        }
+      }
+    },
+    "practice.question" : {
+      "comment" : "Inventario recuperado de práctica. ¿Salir de la práctica?",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Salir de la práctica?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave practice?"
+          }
+        }
+      }
+    },
+    "practice.warning" : {
+      "comment" : "Inventario recuperado de práctica. Se perderá cualquier ajuste que siga solo en memoria. Las copias se detendrán y se conservarán los archivos. Para volver necesitarás el comprobante y ambas carpetas.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se perderá cualquier ajuste que siga solo en memoria. Las copias se detendrán y se conservarán los archivos. Para volver necesitarás el comprobante y ambas carpetas."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes held only in memory will be lost. Backups will stop and files will be kept. You’ll need the record and both folders to return."
+          }
+        }
+      }
+    },
+    "practice.stay" : {
+      "comment" : "Inventario recuperado de práctica. Seguir en la práctica",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir en la práctica"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stay in practice"
+          }
+        }
+      }
+    },
+    "practice.remaining" : {
+      "comment" : "Inventario recuperado de práctica. Unidades restantes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidades restantes"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Units left"
+          }
+        }
+      }
+    },
+    "practice.current" : {
+      "comment" : "Inventario recuperado de práctica. Unidades disponibles",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidades disponibles"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Units in stock"
+          }
+        }
+      }
+    },
+    "practice.different" : {
+      "comment" : "Inventario recuperado de práctica. El mostrador tiene otros datos. Puedes trabajar con una copia separada sin sustituirlos.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El mostrador tiene otros datos. Puedes trabajar con una copia separada sin sustituirlos."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The counter has different data. You can work on a separate copy without replacing it."
+          }
+        }
+      }
+    },
+    "practice.failure" : {
+      "comment" : "Inventario recuperado de práctica. No se pudo verificar la copia. Conserva los archivos y revisa el espacio y los permisos de ambas carpetas antes de reintentar.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo verificar la copia. Conserva los archivos y revisa el espacio y los permisos de ambas carpetas antes de reintentar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not verify the backup. Keep the files and check available space and access to both folders before retrying."
           }
         }
       }
