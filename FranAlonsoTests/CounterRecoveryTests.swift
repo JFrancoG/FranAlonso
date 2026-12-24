@@ -148,6 +148,7 @@ struct CounterRecoveryTests {
         )
         let schedule = CounterBackupSchedule(service: writer, copies: copyFolder, keys: keyFolder)
         let automatic = try await schedule.check()
+        #expect(automatic.billing == report.billing)
         let reopened = try CounterBackupSnapshot.read(from: rehearsal, principal: first.principalID)
         #expect(reopened == logical)
         let next = try await schedule.check()
@@ -193,6 +194,74 @@ struct CounterRecoveryTests {
     }
 
 #if FRANALONSO_AUTH_FIXTURE
+    @Test
+    func automaticReceiptsDistinguishPaymentFromDocumentProgress() async throws {
+        let root = try BillingMaterializationPersistenceFixtures.temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let copies = root.appending(component: "copies")
+        let keys = root.appending(component: "keys")
+        for directory in [copies, keys] {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        }
+        let source = try ModelContainer.inMemory(for: .franAlonso)
+        let context = ModelContext(source)
+        let order = try practiceTicket()
+        let sales = SaleLocalDataSource()
+        try sales.upsert(order.unpaid, in: context)
+        var attempts = 0
+        let writer = CounterBackupService(
+            principal: "principal-A",
+            authorized: { true },
+            read: { try CounterBackupSnapshot.read(from: source, principal: "principal-A") },
+            makeDestination: {
+                attempts += 1
+                guard attempts != 3 else { throw CounterBackupFailure.invalid }
+                return try .inMemory(for: .franAlonso)
+            }
+        )
+        let auto = CounterAutomaticBackupViewModel(make: writer.automaticCheck)
+        auto.start()
+        for folder in [copies, keys] {
+            auto.choose()
+            auto.selected(.success([folder]))
+        }
+        await auto.check()
+        #expect(auto.receipt?.billing?.isEmpty == true)
+        let paid = try order.pay(using: sales, in: context)
+        await auto.check()
+        let payment = try #require(auto.receipt)
+        #expect(payment.billing?.payments == 1)
+        #expect(payment.billing?.withoutRequest == 1)
+        #expect(payment.billing?.withRequest == 0)
+        #expect(payment.billing?.pending == 0)
+        let engine = order.engine(for: source, remote: Remote())
+        let request = try order.request(for: paid)
+        _ = try await engine.prepare(request)
+        await auto.check()
+        #expect(auto.pauseReason == .reconstruction && auto.receipt == payment)
+        auto.retry()
+        await auto.check()
+        let prepared = try #require(auto.receipt?.billing)
+        #expect(prepared.withoutRequest == 0 && prepared.withRequest == 1)
+        #expect(prepared.pending == 1 && prepared.numbering == 1)
+        #expect(prepared.documents == 0 && prepared.rendering == 0 && prepared.unconfirmedUploads == 0)
+        _ = try await engine.reserveNumber(id: request.id)
+        await auto.check()
+        let numbered = try #require(auto.receipt?.billing)
+        #expect(numbered.numbering == 0 && numbered.rendering == 1 && numbered.pending == 1)
+        #expect(numbered.withRequest == 1 && numbered.documents == 0)
+        let completed = try await engine(request.id)
+        try #require(completed.isFinal)
+        await auto.check()
+        let finished = try #require(auto.receipt)
+        #expect(finished.billing?.documents == 1 && finished.billing?.withRequest == 1)
+        #expect(finished.billing?.pending == 0 && finished.billing?.unconfirmedUploads == 0)
+        await auto.check()
+        #expect(auto.receipt == finished)
+        auto.stop()
+        #expect(auto.receipt == nil)
+    }
+
     @Test
     func billingCountsVoidsAndLinksOnlyTheRequestedSale() throws {
         let order = try practiceTicket()
@@ -256,6 +325,7 @@ struct CounterRecoveryTests {
             let image = try CounterBackupSnapshot.read(from: store, principal: principal)
             if principal == service.principal {
                 #expect(transfer.review?.date == receipt.date)
+                #expect(transfer.review?.report.billing == receipt.billing)
                 #expect(transfer.review?.reference == receipt.reference)
                 #expect(image == expected)
             } else {

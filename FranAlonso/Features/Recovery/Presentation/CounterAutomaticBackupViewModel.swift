@@ -51,7 +51,12 @@ final class CounterAutomaticBackupViewModel {
         if phase == .active || phase == .failed || phase == .waiting {
             let date = Date(timeIntervalSince1970: 1_790_640_000)
             model.checkedAt = date.addingTimeInterval(95)
-            model.receipt = CounterBackupReceipt(date: date, reference: "C7A426F8", upload: upload)
+            model.receipt = CounterBackupReceipt(
+                date: date,
+                reference: "C7A426F8",
+                upload: upload,
+                billing: .preview
+            )
         }
         return model
     }

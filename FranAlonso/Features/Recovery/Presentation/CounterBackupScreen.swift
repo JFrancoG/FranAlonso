@@ -263,6 +263,9 @@ struct CounterBackupScreen: View {
             case .denied:
                 Text(.recoveryDenied)
             }
+            if let billing = auto.receipt?.billing {
+                CounterBackupBillingSummary(title: .recoveryAutomaticBilling, billing: billing)
+            }
         }
         .fixedSize(horizontal: false, vertical: true)
         .fileImporter(

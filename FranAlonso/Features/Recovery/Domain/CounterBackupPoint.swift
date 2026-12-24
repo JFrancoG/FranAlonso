@@ -79,6 +79,8 @@ struct CounterBackupReceipt: Equatable {
     let date: Date
     let reference: String
     var upload: CounterBackupUpload = .unknown
+    /// Set only after the isolated rebuild and final check of the source.
+    var billing: CounterBackupBilling?
 }
 
 /// Stopping revokes subsequent steps even before SwiftUI delivers cancellation to the scene task.

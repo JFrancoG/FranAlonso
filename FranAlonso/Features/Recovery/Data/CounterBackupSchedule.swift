@@ -108,8 +108,9 @@ final class CounterBackupSchedule {
         receipt: CounterBackupReceipt
     ) throws -> CounterBackupReceipt {
         try requireAccess()
+        let billing: CounterBackupBilling
         do {
-            _ = try service.rebuild(payload, checking: requireAccess)
+            billing = try service.rebuild(payload, checking: requireAccess).billing
         } catch is CancellationError {
             throw CancellationError()
         } catch CounterBackupFailure.denied {
@@ -120,9 +121,11 @@ final class CounterBackupSchedule {
         }
         guard try service.read() == payload.snapshot else { throw CounterBackupFailure.invalid }
         try requireAccess()
+        var verified = receipt
+        verified.billing = billing
         pending = nil
-        last = written
-        return receipt
+        last = WrittenPair(files: written.files, digest: written.digest, receipt: verified)
+        return verified
     }
 
     private func open(
