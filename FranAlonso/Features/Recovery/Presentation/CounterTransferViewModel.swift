@@ -6,9 +6,10 @@ import Observation
 @MainActor @Observable
 final class CounterTransferViewModel {
     enum Step { case saveCopy, saveKey, saved, openCopy, openKey, trustedKey, copyFolder, review, denied }
-    enum Failure { case sameFolder, download, conflict, unavailable }
+    enum Failure { case sameFolder, changed, download, conflict, unavailable }
 
     private var action: CounterTransferAction
+    private var restart: CounterTransferAction?
     private var awaitingSelection = false
     private var selection: URL?
     private var retryFolder: URL?
@@ -18,13 +19,19 @@ final class CounterTransferViewModel {
 
     init(action: CounterTransferAction) {
         self.action = action
+        switch action {
+        case .openCopy, .trustedKey: restart = action
+        default: break
+        }
     }
 
-    static func previewFileFailure(_ failure: Failure, file: Bool) -> CounterTransferViewModel {
+    static func previewFileFailure(_ failure: Failure, step: Step) -> CounterTransferViewModel {
         let model: CounterTransferViewModel
-        if failure == .sameFolder {
+        if step == .saveKey {
             model = CounterTransferViewModel(action: .saveKey { _ in throw CounterBackupFailure.invalid })
-        } else if file {
+        } else if step == .trustedKey {
+            model = CounterTransferViewModel(action: .trustedKey { _ in throw CounterBackupFailure.invalid })
+        } else if step == .openCopy {
             model = CounterTransferViewModel(action: .openCopy { _ in throw CounterBackupFailure.invalid })
         } else {
             model = CounterTransferViewModel(
@@ -112,6 +119,7 @@ final class CounterTransferViewModel {
         requestID = nil
         selection = nil
         retryFolder = nil
+        restart = nil
         action = .denied
         failure = nil
     }
@@ -138,9 +146,24 @@ final class CounterTransferViewModel {
             try Task.checkCancellation()
             guard requestID == id else { return }
             action = next
+            if step == .review {
+                restart = nil
+            }
         } catch {
             guard requestID == id else { return }
             switch error {
+            case let selectionError as CounterSelectionFailure:
+                guard let restart else {
+                    invalidate()
+                    return
+                }
+                retryFolder = nil
+                action = restart
+                failure = switch selectionError {
+                case .changed: .changed
+                case .download: .download
+                case .conflict: .conflict
+                }
             case CounterBackupFailure.denied: invalidate()
             case CounterBackupFailure.conflict: failure = .conflict
             case CounterBackupFailure.downloading, CounterBackupFailure.download:

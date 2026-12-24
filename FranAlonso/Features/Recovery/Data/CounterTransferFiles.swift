@@ -83,11 +83,22 @@ struct CounterTransferFiles {
     }
 
     @concurrent
+    static func selectCopy(_ url: URL, inspectDownload: CounterDownloadSignals.Inspect) async throws -> SHA256.Digest {
+        let archive = try decodeArchive(url, inspectDownload: inspectDownload).data
+        return SHA256.hash(data: archive)
+    }
+
+    @concurrent
     static func readCopy(
         _ url: URL,
-        inspectDownload: CounterDownloadSignals.Inspect = CounterDownloadSignals.read
+        inspectDownload: CounterDownloadSignals.Inspect = CounterDownloadSignals.read,
+        matching expected: SHA256.Digest? = nil
     ) async throws -> Data {
-        try decodeArchive(url, inspectDownload: inspectDownload).data
+        let archive = try decodeArchive(url, inspectDownload: inspectDownload).data
+        if let expected, SHA256.hash(data: archive) != expected {
+            throw CounterBackupFailure.invalid
+        }
+        return archive
     }
 
     /// Address a single archive from the selected credential without enumerating any directory.
@@ -171,13 +182,27 @@ struct CounterTransferFiles {
     }
 
     @concurrent
-    static func readKey(
+    static func selectKey(
         _ url: URL,
         principal: String,
         inspectDownload: CounterDownloadSignals.Inspect
+    ) async throws -> (checkpoint: UUID, digest: SHA256.Digest) {
+        let key = try credential(url, principal: principal, inspectDownload: inspectDownload)
+        return (key.protection.checkpoint, key.digest)
+    }
+
+    @concurrent
+    static func readKey(
+        _ url: URL,
+        principal: String,
+        inspectDownload: CounterDownloadSignals.Inspect,
+        matching expected: SHA256.Digest? = nil
     ) async throws -> ProtectedCounterBackup {
-        let data = try read(url, limit: keyLimit, inspectDownload: inspectDownload).data
-        return try CounterTransferKey.protection(from: data, principal: principal)
+        let key = try credential(url, principal: principal, inspectDownload: inspectDownload)
+        if let expected, key.digest != expected {
+            throw CounterBackupFailure.invalid
+        }
+        return key.protection
     }
 
     private static func access<Value>(

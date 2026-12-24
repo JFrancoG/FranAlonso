@@ -12,6 +12,11 @@ enum CounterBackupFailure: Error {
     case sameFolder
 }
 
+/// The first selection must be repeated, even when the second file was readable.
+enum CounterSelectionFailure: Error {
+    case changed, download, conflict
+}
+
 /// Counts saved payment records (including voids) and document requests independently.
 /// A sale awaiting closure can already have a numbered document or a confirmed PDF.
 struct CounterBackupBilling: Equatable {

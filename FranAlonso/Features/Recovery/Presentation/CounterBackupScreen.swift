@@ -59,6 +59,7 @@ struct CounterBackupScreen: View {
                 }
                 .onChange(of: model.transfer?.step) {
                     if let step = model.transfer?.step {
+                        guard model.transfer?.failure == nil else { return }
                         reader.scrollTo(step, anchor: .top)
                         transferFocused = step
                     } else if model.status != .denied {
@@ -418,11 +419,23 @@ struct CounterBackupScreen: View {
         _ failure: CounterTransferViewModel.Failure,
         step: CounterTransferViewModel.Step
     ) -> LocalizedStringResource {
+        if failure == .changed {
+            return step == .trustedKey ? .transferChangedKey : .transferChangedCopy
+        }
         if failure == .conflict {
-            return .transferConflict
+            switch step {
+            case .trustedKey, .openKey: return .transferKeyConflict
+            case .openCopy: return .transferCopyConflict
+            default: return .transferConflict
+            }
         }
         if failure == .download {
-            return step == .copyFolder ? .lookupDownload : .transferDownloadFailure
+            switch step {
+            case .trustedKey, .openKey: return .transferKeyDownload
+            case .openCopy: return .transferCopyDownload
+            case .copyFolder: return .lookupDownload
+            default: return .transferDownloadFailure
+            }
         }
         guard failure != .sameFolder else { return .transferSameFolder }
         switch step {
@@ -677,7 +690,7 @@ struct CounterBackupScreen: View {
 }
 
 #Preview("File download unavailable", traits: .modifier(CounterPreviewModifier())) {
-    CounterBackupScreen(model: .previewFileFailure(.download, file: true))
+    CounterBackupScreen(model: .previewFileFailure(.download, step: .openCopy))
 }
 
 #Preview("Automatic download in progress", traits: .modifier(CounterPreviewModifier())) {
@@ -693,14 +706,30 @@ struct CounterBackupScreen: View {
 }
 
 #Preview("File conflict", traits: .modifier(CounterPreviewModifier())) {
-    CounterBackupScreen(model: .previewFileFailure(.conflict, file: true))
+    CounterBackupScreen(model: .previewFileFailure(.conflict, step: .openCopy))
 }
 
 #Preview("Nested key folder", traits: .modifier(CounterPreviewModifier())) {
-    CounterBackupScreen(model: .previewFileFailure(.sameFolder))
+    CounterBackupScreen(model: .previewFileFailure(.sameFolder, step: .saveKey))
+}
+
+#Preview("Reselect changed backup", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.changed, step: .openCopy))
+}
+
+#Preview("Reselect changed key", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.changed, step: .trustedKey))
 }
 
 #Preview("Key changed during check", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .preview(.idle, automatic: .failed, pauseReason: .keyChanged))
+}
+
+#Preview("Key conflict", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.conflict, step: .trustedKey))
+}
+
+#Preview("Key download unavailable", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.download, step: .trustedKey))
 }
 #endif

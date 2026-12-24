@@ -63,7 +63,7 @@ struct CounterBackupService {
     var importCopy: CounterTransferAction {
         .openCopy { url in
             try requireAccess()
-            let archive = try await CounterTransferFiles.readCopy(url, inspectDownload: inspectDownload)
+            let digest = try await CounterTransferFiles.selectCopy(url, inspectDownload: inspectDownload)
             try requireAccess()
             return .openKey(reference: CounterTransferFiles.reference(for: url)) { key in
                 try requireAccess()
@@ -72,7 +72,9 @@ struct CounterBackupService {
                     principal: principal,
                     inspectDownload: inspectDownload
                 )
-                try requireAccess()
+                let archive = try await recheck {
+                    try await CounterTransferFiles.readCopy(url, inspectDownload: inspectDownload, matching: digest)
+                }
                 let review = try await reconstruct(archive, using: protection)
                 return .review(review)
             }
@@ -83,22 +85,48 @@ struct CounterBackupService {
     var lookupCopy: CounterTransferAction {
         .trustedKey { key in
             try requireAccess()
-            let protection = try await CounterTransferFiles.readKey(
+            let selected = try await CounterTransferFiles.selectKey(
                 key,
                 principal: principal,
                 inspectDownload: inspectDownload
             )
             try requireAccess()
-            let reference = String(protection.checkpoint.uuidString.prefix(8))
+            let reference = String(selected.checkpoint.uuidString.prefix(8))
             return .copyFolder(reference: reference) { folder in
                 try requireAccess()
                 let archive = try await CounterTransferFiles.locateCopy(
                     in: folder,
-                    checkpoint: protection.checkpoint,
+                    checkpoint: selected.checkpoint,
                     inspectDownload: inspectDownload
                 )
-                try requireAccess()
+                let protection = try await recheck {
+                    try await CounterTransferFiles.readKey(
+                        key,
+                        principal: principal,
+                        inspectDownload: inspectDownload,
+                        matching: selected.digest
+                    )
+                }
                 return try await .review(reconstruct(archive, using: protection))
+            }
+        }
+    }
+
+    private func recheck<Value>(
+        _ readFirst: @MainActor () async throws -> Value
+    ) async throws -> Value {
+        try requireAccess()
+        do {
+            let value = try await readFirst()
+            try requireAccess()
+            return value
+        } catch {
+            try requireAccess()
+            switch error {
+            case is CancellationError, CounterBackupFailure.denied: throw error
+            case CounterBackupFailure.conflict: throw CounterSelectionFailure.conflict
+            case CounterBackupFailure.downloading, CounterBackupFailure.download: throw CounterSelectionFailure.download
+            default: throw CounterSelectionFailure.changed
             }
         }
     }

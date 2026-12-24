@@ -253,6 +253,8 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- 2026-12-24 | 🐛 fix(restore): recheck the first selected file
+
 - 2026-12-24 | 🐛 fix(backup): detect key changes during checks
 
 - 2026-12-24 | 🐛 fix(recovery): keep backup key folders separate

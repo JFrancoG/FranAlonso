@@ -1179,6 +1179,74 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    @Test(arguments: [true, false], [true, false])
+    func mustReselectFirstFileAfterRemovalOrReplacement(keyFirst: Bool, removed: Bool) async throws {
+        try await withFolders { _, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let receipt = try #require(auto.receipt)
+            auto.stop()
+            let key = try #require(files(keys).first)
+            let copy = try #require(files(copies).first)
+            let first = keyFirst ? key : copy
+            let second = keyFirst ? copies : key
+            if keyFirst {
+                panel.startLookup()
+            } else {
+                panel.startImport()
+            }
+            let transfer = try #require(panel.transfer)
+            await select(first, in: transfer)
+            #expect(transfer.reference == receipt.reference)
+            let original = try Data(contentsOf: first)
+            if removed {
+                try FileManager.default.removeItem(at: first)
+            } else {
+                try (original + Data([32])).write(to: first, options: .atomic)
+            }
+            await select(second, in: transfer)
+            #expect(transfer.review == nil)
+            #expect(transfer.failure == .changed)
+            #expect(transfer.step == (keyFirst ? .trustedKey : .openCopy))
+            #expect(transfer.reference == nil && !transfer.canRetryFolder)
+            try original.write(to: first)
+            await select(first, in: transfer)
+            await select(second, in: transfer)
+            #expect(transfer.review?.reference == receipt.reference)
+        }
+    }
+
+    @Test(arguments: [true, false])
+    func retryInFolderMustRecheckTheFirstKey(conflict: Bool) async throws {
+        try await withFolders { session, _, copies, keys in
+            let marker = copies.deletingLastPathComponent().appending(component: "blocked")
+            let service = try practiceService(session) { url in
+                guard let blocked = try? Data(contentsOf: marker) else { return CounterDownloadSignals() }
+                let isKey = url.lastPathComponent.contains("-Key-")
+                guard isKey == (blocked == Data([1])) else { return CounterDownloadSignals() }
+                return CounterDownloadSignals(ubiquitous: true, status: .downloaded, conflict: isKey && conflict)
+            }
+            let receipt = try await service.automaticCheck(copies: copies, keys: keys).perform()
+            let key = try #require(files(keys).first)
+            let lookup = CounterTransferViewModel(action: service.lookupCopy)
+            await select(key, in: lookup)
+            try Data([0]).write(to: marker)
+            await select(copies, in: lookup)
+            #expect(lookup.canRetryFolder && lookup.reference == receipt.reference)
+            try Data([1]).write(to: marker)
+            lookup.retryInFolder()
+            await lookup.perform()
+            #expect(lookup.review == nil && lookup.step == .trustedKey)
+            #expect(lookup.reference == nil && !lookup.canRetryFolder)
+            #expect(lookup.failure == (conflict ? .conflict : .download))
+            try FileManager.default.removeItem(at: marker)
+            await select(key, in: lookup)
+            await select(copies, in: lookup)
+            #expect(lookup.review?.reference == receipt.reference)
+        }
+    }
+
     @Test
     func substitutionOfKeyDuringArchiveCheckPausesWithoutDuplicatingPendingPair() async throws {
         try await withFolders { session, _, copies, keys in
@@ -1227,6 +1295,44 @@ struct CounterAutomaticBackupTests {
             #expect(try files(copies).count == 2)
             #expect(try files(keys).count == 2)
             auto.stop()
+        }
+    }
+
+    @Test(arguments: [true, false])
+    func revocationDuringKeyRecheckTakesPriorityOverProviderError(conflict: Bool) async throws {
+        try await withFolders { session, _, copies, keys in
+            let root = copies.deletingLastPathComponent()
+            let revoke = root.appending(component: "revoke")
+            let denied = root.appending(component: "denied")
+            let snapshot = try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa")
+            var builds = 0
+            let service = CounterBackupService(
+                principal: "qa",
+                authorized: { !FileManager.default.fileExists(atPath: denied.path()) },
+                read: { snapshot },
+                makeDestination: {
+                    builds += 1
+                    return try .inMemory(for: .franAlonso)
+                },
+                inspectDownload: { url in
+                    if url.lastPathComponent.contains("-Key-"), FileManager.default.fileExists(atPath: revoke.path()) {
+                        try Data([1]).write(to: denied)
+                        if conflict {
+                            throw CounterBackupFailure.conflict
+                        }
+                    }
+                    return CounterDownloadSignals()
+                }
+            )
+            _ = try await service.automaticCheck(copies: copies, keys: keys).perform()
+            let lookup = CounterTransferViewModel(action: service.lookupCopy)
+            let key = try #require(files(keys).first)
+            await select(key, in: lookup)
+            try Data([1]).write(to: revoke)
+            await select(copies, in: lookup)
+            #expect(lookup.step == .denied && lookup.review == nil && lookup.failure == nil)
+            #expect(lookup.reference == nil && !lookup.canRetryFolder)
+            #expect(builds == 1)
         }
     }
 

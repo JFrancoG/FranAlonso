@@ -10297,6 +10297,42 @@
         }
       }
     },
+    "transfer.changedCopy" : {
+      "comment" : "Comprobación de copias de ensayo. La copia cambió o ya no está disponible. Vuelve a elegir la copia y después su llave.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La copia cambió o ya no está disponible. Vuelve a elegir la copia y después su llave."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The backup changed or is no longer available. Choose the backup again, then its key."
+          }
+        }
+      }
+    },
+    "transfer.changedKey" : {
+      "comment" : "Comprobación de copias de ensayo. La llave cambió o ya no está disponible. Vuelve a elegir la llave y después la carpeta de copias.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La llave cambió o ya no está disponible. Vuelve a elegir la llave y después la carpeta de copias."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The key changed or is no longer available. Choose the key again, then the backup folder."
+          }
+        }
+      }
+    },
     "transfer.conflict" : {
       "comment" : "Comprobación de copias de ensayo. Hay versiones en conflicto. Consérvalas todas. Pide ayuda antes de elegir una versión y vuelve a intentarlo cuando se resuelva el conflicto.",
       "extractionState" : "manual",
@@ -10329,6 +10365,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose a folder outside this iPad. A local copy will be lost with the device. Next, save the key separately."
+          }
+        }
+      }
+    },
+    "transfer.copyConflict" : {
+      "comment" : "Comprobación de copias de ensayo. Hay versiones en conflicto de la copia. Consérvalas todas. Pide ayuda y vuelve a elegir la copia cuando se resuelva el conflicto.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay versiones en conflicto de la copia. Consérvalas todas. Pide ayuda y vuelve a elegir la copia cuando se resuelva el conflicto."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are conflicting versions of the backup. Keep all versions. Ask for help and choose the backup again once the conflict is resolved."
+          }
+        }
+      }
+    },
+    "transfer.copyDownload" : {
+      "comment" : "Comprobación de copias de ensayo. iCloud no confirmó la versión local de la copia. Cuando termine la descarga, vuelve a elegir la copia. Si hay conflicto, conserva todas las versiones.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud no confirmó la versión local de la copia. Cuando termine la descarga, vuelve a elegir la copia. Si hay conflicto, conserva todas las versiones."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud could not confirm the local version of the backup. Once the download finishes, choose the backup again. If there is a conflict, keep all versions."
           }
         }
       }
@@ -10473,6 +10545,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The backup still needs its key. The practice key is unencrypted. Store it in a separate, protected location. Don’t share it. Leaving now will keep the export incomplete."
+          }
+        }
+      }
+    },
+    "transfer.keyConflict" : {
+      "comment" : "Comprobación de copias de ensayo. Hay versiones en conflicto de la llave. Consérvalas todas. Pide ayuda y vuelve a elegir la llave cuando se resuelva el conflicto.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay versiones en conflicto de la llave. Consérvalas todas. Pide ayuda y vuelve a elegir la llave cuando se resuelva el conflicto."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are conflicting versions of the key. Keep all versions. Ask for help and choose the key again once the conflict is resolved."
+          }
+        }
+      }
+    },
+    "transfer.keyDownload" : {
+      "comment" : "Comprobación de copias de ensayo. iCloud no confirmó la versión local de la llave. Cuando termine la descarga, vuelve a elegir la llave. Si hay conflicto, conserva todas las versiones.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud no confirmó la versión local de la llave. Cuando termine la descarga, vuelve a elegir la llave. Si hay conflicto, conserva todas las versiones."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud could not confirm the local version of the key. Once the download finishes, choose the key again. If there is a conflict, keep all versions."
           }
         }
       }

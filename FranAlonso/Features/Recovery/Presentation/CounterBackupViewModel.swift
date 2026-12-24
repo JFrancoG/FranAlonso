@@ -212,10 +212,10 @@ final class CounterBackupViewModel {
 extension CounterBackupViewModel {
     static func previewFileFailure(
         _ failure: CounterTransferViewModel.Failure,
-        file: Bool = false
+        step: CounterTransferViewModel.Step = .copyFolder
     ) -> CounterBackupViewModel {
         let model = preview(.ready)
-        model.transfer = .previewFileFailure(failure, file: file)
+        model.transfer = .previewFileFailure(failure, step: step)
         return model
     }
 
