@@ -4,7 +4,7 @@ import Foundation
 
 /// Coordinates one user selection at a time. Never persists provider URLs, bookmarks or errors.
 struct CounterTransferFiles {
-    let id = UUID()
+    let id: UUID
     var name: String { String(id.uuidString.prefix(8)) }
     private static let copySuffix = "-Fran-DEMO.bin"
     private static let prefix = Data("FranAlonso.demo.v1\n".utf8)
@@ -17,7 +17,7 @@ struct CounterTransferFiles {
         fileprivate let volume: UInt64
         fileprivate let file: UInt64
 
-        fileprivate func overlaps(_ other: Location) -> Bool {
+        func overlaps(_ other: Location) -> Bool {
             if volume == other.volume, file == other.file {
                 return true
             }
@@ -200,12 +200,12 @@ struct CounterTransferFiles {
         in folder: URL,
         checkpoint: UUID,
         inspectDownload: CounterDownloadSignals.Inspect
-    ) async throws -> Data {
+    ) async throws -> (archive: Data, location: Location) {
         try access(folder) {
-            _ = try directory(folder)
+            let location = try directory(folder)
             let filename = String(checkpoint.uuidString.prefix(8)) + copySuffix
             let url = folder.appending(component: filename)
-            return try decodeArchive(url, inspectDownload: inspectDownload).data
+            return (try decodeArchive(url, inspectDownload: inspectDownload).data, location)
         }
     }
 
@@ -216,6 +216,7 @@ struct CounterTransferFiles {
         keys: URL,
         principal: String,
         expected: Folders,
+        expectedKey: SHA256.Digest? = nil,
         inspectDownload: CounterDownloadSignals.Inspect,
         inspectUpload: @Sendable (URL) -> CounterBackupUpload
     ) async throws -> (Data, ProtectedCounterBackup, CounterBackupUpload, CounterBackupUpload) {
@@ -236,6 +237,9 @@ struct CounterTransferFiles {
             }
         }
         let original = try checkedKey().digest
+        if let expectedKey, expectedKey != original {
+            throw CounterBackupFailure.keyChanged
+        }
         let archive = try Self.access(copies) {
             guard try Self.directory(copies) == expected.copies else { throw CounterBackupFailure.invalid }
             let url = copies.appending(component: name + Self.copySuffix)
@@ -434,6 +438,13 @@ struct CounterTransferFiles {
             guard error == nil, let outcome else { throw CounterBackupFailure.invalid }
             return try outcome.get()
         }
+    }
+}
+
+extension CounterTransferFiles {
+    /// New exports always get a fresh identity. Reopening uses the verified checkpoint instead.
+    init() {
+        self.init(id: UUID())
     }
 }
 #endif

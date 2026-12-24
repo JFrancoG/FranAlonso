@@ -16181,6 +16181,24 @@
           }
         }
       }
+    },
+    "resume.failure" : {
+      "comment" : "Reanudación de copias de ensayo. No se pudo reanudar. Revisa los datos y los tres archivos. No se creó otra copia.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo reanudar. Revisa los datos y los tres archivos. No se creó otra copia."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not resume. Check the data and all three files. No new backup was created."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -24,7 +24,7 @@ final class CounterAutomaticBackupViewModel {
 
     var panelState: PanelState { PanelState(phase: phase, records: recordState) }
 
-    enum PauseReason { case download, conflict, keyChanged, reconstruction }
+    enum PauseReason { case download, conflict, keyChanged, reconstruction, resume }
 
     private let make: @MainActor (URL, URL) -> CounterBackupCheck
     private var operation: CounterBackupCheck?
@@ -45,6 +45,7 @@ final class CounterAutomaticBackupViewModel {
     private var copies: URL?
     private var awaitingSelection = false
     private var inFlight = false
+    private var resumingDate: Date?
     private var downloadWaits = 0
     private(set) var waitID: UUID?
     private(set) var checkedAt: Date?
@@ -94,7 +95,7 @@ final class CounterAutomaticBackupViewModel {
         model.pauseReason = pauseReason
         model.recordState = recordState
         model.recordUpload = recordState == .verified ? recordUpload : nil
-        if phase == .active || phase == .failed || phase == .waiting {
+        if phase == .active || (phase == .failed && pauseReason != .resume) || phase == .waiting {
             let date = Date(timeIntervalSince1970: 1_790_640_000)
             model.checkedAt = date.addingTimeInterval(95)
             model.receipt = CounterBackupReceipt(
@@ -130,6 +131,25 @@ final class CounterAutomaticBackupViewModel {
     }
 
     var canStopRecords: Bool { !inFlight && phase == .active && !awaitingSelection }
+
+    /// Install a read-only first check only while idle. The window owns the monitor and its cancellation.
+    func resume(
+        from date: Date,
+        _ makeCheck: @MainActor () -> CounterBackupCheck
+    ) {
+        guard phase == .off else { return }
+        operation = makeCheck()
+        resumingDate = date
+        phase = .checking
+        requestID = UUID()
+    }
+
+    /// A later review invalidates a pending grant, including a queued download retry, but never a confirmed cycle.
+    func stopPendingResume(ifOlderThan date: Date) -> Bool {
+        guard let resumingDate, resumingDate < date else { return false }
+        stop()
+        return true
+    }
 
     func start() {
         guard phase == .off else { return }
@@ -199,6 +219,7 @@ final class CounterAutomaticBackupViewModel {
         records = nil
         recordState = .off
         operation = nil
+        resumingDate = nil
         downloadWaits = 0
         receipt = nil
         checkedAt = nil
@@ -292,6 +313,7 @@ final class CounterAutomaticBackupViewModel {
                 recordUpload = upload
             }
             downloadWaits = 0
+            resumingDate = nil
             receipt = result
             checkedAt = now()
             copies = nil
@@ -321,6 +343,9 @@ final class CounterAutomaticBackupViewModel {
             case CounterBackupFailure.denied:
                 stop()
                 phase = .denied
+            case _ where resumingDate != nil:
+                pauseReason = .resume
+                phase = .failed
             case CounterBackupFailure.sameFolder where receipt == nil:
                 self.operation = nil
                 phase = .sameFolder

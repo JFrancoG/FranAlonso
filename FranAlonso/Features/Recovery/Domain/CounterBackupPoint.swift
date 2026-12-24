@@ -82,11 +82,19 @@ enum CounterTransferAction {
     case denied
 }
 
+/// An offer is scoped to the reviewed folders. Activation must authenticate the files and compare the store again.
+enum CounterBackupResumption {
+    case unavailable
+    case different
+    case ready(@MainActor () -> CounterBackupCheck)
+}
+
 struct CounterTransferReview {
     let date: Date
     let report: CounterBackupReport
     var reference: String?
     var matchedProof = false
+    var resumption = CounterBackupResumption.unavailable
 }
 
 /// Provider metadata for one file. Positive signals cannot prove a remote restore.

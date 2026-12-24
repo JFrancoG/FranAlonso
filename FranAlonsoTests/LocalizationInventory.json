@@ -581,6 +581,7 @@
     "recovery.unconfirmed",
     "recovery.voided",
     "recovery.withRequest",
+    "resume.failure",
     "sales.action.accepted",
     "sales.action.error.message",
     "sales.action.error.title",

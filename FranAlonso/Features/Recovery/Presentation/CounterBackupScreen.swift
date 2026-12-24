@@ -83,6 +83,8 @@ struct CounterBackupScreen: View {
                         transferFocused = step
                     } else if model.status != .denied {
                         switch model.origin {
+                        case .resume:
+                            break
                         case .checkedLookup:
                             reader.scrollTo("compare")
                             compareFocused = true
@@ -374,6 +376,7 @@ struct CounterBackupScreen: View {
         case .download: .automaticDownloadFailure
         case .keyChanged: .automaticKeyChanged
         case .reconstruction: .automaticRebuildFailure
+        case .resume: .resumeFailure
         case nil: .automaticFailure
         }
     }

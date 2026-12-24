@@ -55,7 +55,15 @@ struct CounterBackupService {
     }
 
     func automaticCheck(copies: URL, keys: URL) -> CounterBackupCheck {
-        let schedule = CounterBackupSchedule(service: self, copies: copies, keys: keys)
+        automaticCheck(copies: copies, keys: keys, reopening: nil)
+    }
+
+    private func automaticCheck(
+        copies: URL,
+        keys: URL,
+        reopening: CounterBackupSchedule.Reopening?
+    ) -> CounterBackupCheck {
+        let schedule = CounterBackupSchedule(service: self, copies: copies, keys: keys, reopening: reopening)
         return CounterBackupCheck(
             cancel: schedule.cancel,
             makeRecords: schedule.records,
@@ -123,13 +131,23 @@ struct CounterBackupService {
         return .lookup(reference: reference) { selection in
             try requireAccess()
             let archive: Data
+            var resume: (@MainActor () -> CounterBackupCheck)?
             switch selection {
             case let .folder(folder):
-                archive = try await CounterTransferFiles.locateCopy(
+                let located = try await CounterTransferFiles.locateCopy(
                     in: folder,
                     checkpoint: selected.checkpoint,
                     inspectDownload: inspectDownload
                 )
+                archive = located.archive
+                if let expected, let keys = selected.folder, !keys.location.overlaps(located.location) {
+                    let point = CounterBackupSchedule.Reopening(
+                        folders: .init(copies: located.location, keys: keys.location),
+                        record: expected,
+                        keyDigest: selected.digest
+                    )
+                    resume = { automaticCheck(copies: folder, keys: keys.url, reopening: point) }
+                }
             case let .file(file):
                 archive = try await CounterTransferFiles.readCopy(file, inspectDownload: inspectDownload)
             }
@@ -149,7 +167,7 @@ struct CounterBackupService {
                 try requireAccess()
                 guard matches else { throw CounterBackupFailure.proofMismatch }
             }
-            var review = try await reconstruct(archive, using: protection)
+            var review = try await reconstruct(archive, using: protection, resume: resume)
             review.matchedProof = expected != nil
             return .review(review)
         }
@@ -176,16 +194,24 @@ struct CounterBackupService {
 
     private func reconstruct(
         _ archive: Data,
-        using protection: ProtectedCounterBackup
+        using protection: ProtectedCounterBackup,
+        resume: (@MainActor () -> CounterBackupCheck)? = nil
     ) async throws -> CounterTransferReview {
         try requireAccess()
         let payload = try await protection.openSnapshot(archive)
         let report = try rebuild(payload, checking: requireAccess)
-        return CounterTransferReview(
+        var review = CounterTransferReview(
             date: payload.date,
             report: report,
             reference: String(protection.checkpoint.uuidString.prefix(8))
         )
+        if let resume {
+            if let local = try? read() {
+                review.resumption = local == payload.snapshot ? .ready(resume) : .different
+            }
+            try requireAccess()
+        }
+        return review
     }
 
     /// Rebuild the opened payload into a fresh in-memory store and read it back in full.

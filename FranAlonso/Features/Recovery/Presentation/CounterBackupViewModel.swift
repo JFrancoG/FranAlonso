@@ -22,6 +22,7 @@ final class CounterBackupViewModel {
     private let importCopy: CounterTransferAction?
     private(set) var transfer: CounterTransferViewModel?
     private var latestReviewDate: Date?
+    private(set) var stoppedEarlierResume = false
 
     /// A comparison within this authorized window, never proof of which checkpoint is current.
     var isEarlierReview: Bool {
@@ -81,16 +82,50 @@ final class CounterBackupViewModel {
         return notice
     }
 
-    enum Origin { case export, files, lookup, proofExport, checkedLookup }
+    enum Origin { case export, files, lookup, proofExport, checkedLookup, resume }
     private(set) var origin = Origin.files
     var canLookup: Bool { lookupCopy != nil }
 
     var canCompare: Bool { checkedLookup != nil }
 
+    private var resumption: CounterBackupResumption {
+        guard automatic?.phase == .off, !isBusy, !confirmsReplacement, !isEarlierReview,
+              status != .denied, let review = transfer?.review, review.matchedProof else { return .unavailable }
+        return review.resumption
+    }
+
+    var canResumeCopies: Bool {
+        if case .ready = resumption { return true }
+        return false
+    }
+
+    var resumeMismatch: Bool {
+        if case .different = resumption { return true }
+        return false
+    }
+
+    /// Keep a review read-only until the user expressly asks to reuse both folders for future changes.
+    func resumeCopies() {
+        guard case let .ready(makeCheck) = resumption, let date = transfer?.review?.date, let automatic else {
+            return
+        }
+        automatic.resume(from: date, makeCheck)
+        origin = .resume
+        endTransfer()
+    }
+
+    /// Cancel obsolete retries as soon as the review is visible, even if the sheet stays open.
+    private func reader(_ action: CounterTransferAction) -> CounterTransferViewModel {
+        CounterTransferViewModel(action: action) { [weak self] date in
+            guard let self else { return }
+            stoppedEarlierResume = automatic?.stopPendingResume(ifOlderThan: date) == true
+        }
+    }
+
     func startCheckedLookup() {
         guard let checkedLookup, status != .denied, !isBusy, !confirmsReplacement, transfer == nil else { return }
         origin = .checkedLookup
-        transfer = CounterTransferViewModel(action: checkedLookup)
+        transfer = reader(checkedLookup)
     }
 
     func startProofExport() {
@@ -103,7 +138,7 @@ final class CounterBackupViewModel {
     func startLookup() {
         guard let lookupCopy, status != .denied, !isBusy, !confirmsReplacement, transfer == nil else { return }
         origin = .lookup
-        transfer = CounterTransferViewModel(action: lookupCopy)
+        transfer = reader(lookupCopy)
     }
 
     func startExport() {
@@ -115,7 +150,7 @@ final class CounterBackupViewModel {
     func startImport() {
         guard let importCopy, status != .denied, !isBusy, !confirmsReplacement, transfer == nil else { return }
         origin = .files
-        transfer = CounterTransferViewModel(action: importCopy)
+        transfer = reader(importCopy)
     }
 
     func endTransfer() {
@@ -129,6 +164,7 @@ final class CounterBackupViewModel {
             latestReviewDate = max(latestReviewDate ?? date, date)
         }
         transfer.invalidate()
+        stoppedEarlierResume = false
         self.transfer = nil
     }
 

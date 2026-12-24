@@ -6,6 +6,13 @@ import Foundation
 /// Backup contents, key material and scoped permissions are released after each check.
 @MainActor
 final class CounterBackupSchedule {
+    /// A read-only starting point, never a pending write. Keep it through every failed first check.
+    struct Reopening {
+        let folders: CounterTransferFiles.Folders
+        let record: CounterTransferFiles.SelectedProof
+        let keyDigest: SHA256.Digest
+    }
+
     private struct WrittenPair {
         let files: CounterTransferFiles
         let digest: SHA256.Digest
@@ -20,13 +27,16 @@ final class CounterBackupSchedule {
     private var last: WrittenPair?
     private var pending: WrittenPair?
     private var stopped = false
+    private var reopening: Reopening?
 
     init(
         service: CounterBackupService,
         copies: URL,
         keys: URL,
+        reopening: Reopening? = nil,
         inspectUpload: @escaping @Sendable (URL) -> CounterBackupUpload = CounterUploadSignals.read
     ) {
+        self.reopening = reopening
         self.inspectUpload = inspectUpload
         self.service = service
         self.copies = copies
@@ -35,6 +45,7 @@ final class CounterBackupSchedule {
 
     func cancel() {
         stopped = true
+        reopening = nil
         pending = nil
         last = nil
     }
@@ -105,6 +116,10 @@ final class CounterBackupSchedule {
         let current = try await CounterTransferFiles.folders(copies, keys)
         try requireAccess()
         guard folders == nil || folders == current else { throw CounterBackupFailure.invalid }
+        if let reopening {
+            guard reopening.folders == current else { throw CounterBackupFailure.invalid }
+            return try await resume(reopening)
+        }
         folders = current
         let previous: (CounterBackupPayload, CounterBackupReceipt)?
         if let last {
@@ -154,6 +169,44 @@ final class CounterBackupSchedule {
         try requireAccess()
         guard result.snapshot == payload.snapshot else { throw CounterBackupFailure.invalid }
         return try confirm(written, payload: result, receipt: updated)
+    }
+
+    /// Only a complete, authenticated match can enable future writes. Never fall through to a fresh export.
+    private func resume(_ point: Reopening) async throws -> CounterBackupReceipt {
+        let files = CounterTransferFiles(id: point.record.proof.checkpoint)
+        let (archive, protection, upload, keyUpload) = try await files.readBack(
+            copies: copies,
+            keys: keys,
+            principal: service.principal,
+            expected: point.folders,
+            expectedKey: point.keyDigest,
+            inspectDownload: service.inspectDownload,
+            inspectUpload: inspectUpload
+        )
+        try requireAccess()
+        let digest = try await fingerprint(archive)
+        guard Data(digest) == point.record.proof.digest else { throw CounterBackupFailure.invalid }
+        let payload = try await protection.openSnapshot(archive)
+        try requireAccess()
+        let record = try await CounterTransferFiles.selectProof(
+            point.record.url,
+            inspectDownload: service.inspectDownload
+        )
+        try requireAccess()
+        guard record.fingerprint == point.record.fingerprint, try service.read() == payload.snapshot else {
+            throw CounterBackupFailure.invalid
+        }
+        let receipt = CounterBackupReceipt(
+            date: payload.date,
+            reference: files.name,
+            upload: upload,
+            keyUpload: keyUpload
+        )
+        let pair = WrittenPair(files: files, digest: digest, receipt: receipt)
+        let verified = try confirm(pair, payload: payload, receipt: receipt)
+        folders = point.folders
+        reopening = nil
+        return verified
     }
 
     /// Rehearse only when promoting a pair. Subsequent checks still authenticate both files.

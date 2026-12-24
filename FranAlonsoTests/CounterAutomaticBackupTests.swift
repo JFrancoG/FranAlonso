@@ -2269,6 +2269,254 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    @Test
+    func reopeningTheSameCounterAdoptsOnlyTheCheckedPairBeforeBackingUpNewChanges() async throws {
+        try await withFolders { firstSession, first, copies, keys in
+            let previous = try #require(first.automatic)
+            configure(previous, copies, keys)
+            await previous.check()
+            let receipt = try #require(previous.receipt)
+            let proof = try await exportProof(first, beside: copies)
+            previous.stop()
+            await firstSession.signOut()
+
+            let next = try await DemoTestSession.make(configuration: .counter)
+            defer { next.observation.cancel() }
+            let panel = try #require(next.composition.dependencies.makeCounterBackup?())
+            let auto = try #require(panel.automatic)
+            try await reviewFolders(panel, proof: proof, keys: keys, copies: copies)
+            try #require(panel.canResumeCopies && auto.phase == .off)
+            panel.resumeCopies()
+            try #require(panel.transfer == nil && auto.phase == .checking && auto.receipt == nil)
+            await auto.check()
+            try #require(auto.phase == .active && auto.receipt == receipt && auto.recordState == .off)
+            await auto.check()
+            #expect(try files(copies).count == 1)
+            #expect(try files(keys).count == 1)
+            try addUnit(in: next)
+            await auto.check()
+            #expect(auto.receipt?.checkpoint != receipt.checkpoint)
+            #expect(try files(copies).count == 2)
+            #expect(try files(keys).count == 2)
+            auto.stop()
+        }
+    }
+
+    @Test
+    func changesAfterReviewNeverTurnReopeningIntoANewBackupEvenOnRetry() async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let record = try await exportProof(panel, beside: copies)
+            auto.stop()
+            try await reviewFolders(panel, proof: record, keys: keys, copies: copies)
+            try #require(panel.canResumeCopies)
+            try addUnit(in: session)
+            panel.resumeCopies()
+            await auto.check()
+            #expect(auto.phase == .failed && auto.pauseReason == .resume && auto.receipt == nil)
+            auto.retry()
+            await auto.check()
+            #expect(auto.phase == .failed && auto.receipt == nil)
+            #expect(try files(copies).count == 1)
+            #expect(try files(keys).count == 1)
+            auto.stop()
+            try await reviewFolders(panel, proof: record, keys: keys, copies: copies)
+            #expect(panel.resumeMismatch && !panel.canResumeCopies)
+            panel.resumeCopies()
+            #expect(panel.transfer?.review?.matchedProof == true && auto.phase == .off)
+        }
+    }
+
+    private func reviewFolders(
+        _ panel: CounterBackupViewModel,
+        proof: URL,
+        keys: URL,
+        copies: URL
+    ) async throws {
+        panel.startCheckedLookup()
+        let transfer = try #require(panel.transfer)
+        await select(proof, in: transfer)
+        transfer.switchKeyMode()
+        await select(keys, in: transfer)
+        await select(copies, in: transfer)
+        try #require(transfer.review?.matchedProof == true)
+    }
+
+    @Test(arguments: ["copies", "keys", "record", "credential", "archive", "session"])
+    func reopeningRechecksAllGrantsBeforeAllowingFutureWrites(change: String) async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let record = try await exportProof(panel, beside: copies)
+            auto.stop()
+            try await reviewFolders(panel, proof: record, keys: keys, copies: copies)
+            try #require(panel.canResumeCopies)
+            let manager = FileManager.default
+            switch change {
+            case "copies", "keys":
+                let folder = change == "copies" ? copies : keys
+                let other = folder.deletingLastPathComponent().appending(component: "previous")
+                try manager.moveItem(at: folder, to: other)
+                try manager.copyItem(at: other, to: folder)
+            case "record":
+                try manager.removeItem(at: record)
+            case "session":
+                await session.signOut()
+            default:
+                let file = try #require(files(change == "credential" ? keys : copies).first)
+                try (Data(contentsOf: file) + Data([32])).write(to: file)
+            }
+            panel.resumeCopies()
+            await auto.check()
+            #expect(auto.phase == (change == "session" ? .denied : .failed))
+            auto.retry()
+            await auto.check()
+            #expect(auto.phase == (change == "session" ? .denied : .failed))
+            #expect(auto.receipt == nil)
+            #expect(try files(copies).count == 1)
+            #expect(try files(keys).count == 1)
+        }
+    }
+
+    @Test
+    func aReviewCannotReplaceAnActiveCycleOrReuseIndividualFileGrants() async throws {
+        try await withFolders { _, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let record = try await exportProof(panel, beside: copies)
+            let request = try #require(auto.requestID)
+            try await reviewFolders(panel, proof: record, keys: keys, copies: copies)
+            #expect(!panel.canResumeCopies)
+            panel.resumeCopies()
+            #expect(auto.requestID == request && panel.transfer?.review != nil)
+            panel.endTransfer()
+            auto.stop()
+            for byFile in [true, false] {
+                panel.startCheckedLookup()
+                let transfer = try #require(panel.transfer)
+                await select(record, in: transfer)
+                if byFile {
+                    let key = try #require(files(keys).first)
+                    await select(key, in: transfer)
+                    await select(copies, in: transfer)
+                } else {
+                    transfer.switchKeyMode()
+                    await select(keys, in: transfer)
+                    transfer.switchLookupMode()
+                    let copy = try #require(files(copies).first)
+                    await select(copy, in: transfer)
+                }
+                #expect(transfer.review?.matchedProof == true && !panel.canResumeCopies)
+                panel.resumeCopies()
+                #expect(auto.phase == .off)
+                panel.endTransfer()
+            }
+        }
+    }
+
+    @Test
+    func identicalBalancesDoNotHideDifferentMovementsAfterReopening() async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let record = try await exportProof(panel, beside: copies)
+            auto.stop()
+            try addUnit(in: session)
+            let adjustment = try PrepareStockAdjustmentUseCase()(
+                id: StockMovementID(rawValue: viewModelUUID(2222)),
+                productID: DevelopDemoProductScenario.primaryProductID,
+                quantityDelta: -1,
+                reason: "Synthetic correction",
+                occurredAt: Date(timeIntervalSince1970: 1_790_641_100)
+            )
+            let context = ModelContext(session.composition.modelContainer)
+            let stock = StockLocalDataSource()
+            _ = try stock.append(adjustment, in: context)
+            try #require(stock.quantity(for: DevelopDemoProductScenario.primaryProductID, in: context) == 8)
+            try await reviewFolders(panel, proof: record, keys: keys, copies: copies)
+            #expect(panel.transfer?.review?.report.stock.map(\.units).sorted() == [2, 8])
+            #expect(panel.resumeMismatch && !panel.canResumeCopies)
+            panel.resumeCopies()
+            #expect(auto.phase == .off)
+            #expect(try files(copies).count == 1)
+        }
+    }
+
+    @Test(arguments: ["failed", "waiting", "active"])
+    func aNewerReviewCancelsOnlyAnUnconfirmedResumption(state: String) async throws {
+        try await withFolders { session, _, copies, keys in
+            let root = copies.deletingLastPathComponent()
+            let pending = root.appending(component: "pending")
+            let service = try practiceService(session) { _ in
+                if FileManager.default.fileExists(atPath: pending.path()) {
+                    return CounterDownloadSignals(ubiquitous: true, conflict: false, downloading: true)
+                }
+                return CounterDownloadSignals()
+            }
+            let auto = CounterAutomaticBackupViewModel(make: service.automaticCheck)
+            let panel = CounterBackupViewModel(
+                create: service.capture,
+                importCopy: service.importCopy,
+                checkedLookup: service.checkedLookup,
+                automatic: auto
+            )
+            configure(auto, copies, keys)
+            await auto.check()
+            let receipt = try #require(auto.receipt)
+            let older = try await exportProof(panel, beside: copies)
+            auto.stop()
+            configure(auto, copies, keys)
+            await auto.check()
+            let later = try #require(auto.receipt)
+            try #require(later.date > receipt.date)
+            auto.stop()
+            try await reviewFolders(panel, proof: older, keys: keys, copies: copies)
+            panel.resumeCopies()
+            let manager = FileManager.default
+            let moved = root.appending(component: "held")
+            if state == "failed" {
+                try manager.moveItem(at: older, to: moved)
+            } else if state == "waiting" {
+                try Data().write(to: pending)
+            }
+            await auto.check()
+            if state == "failed" {
+                try #require(auto.phase == .failed)
+            } else if state == "waiting" {
+                try #require(auto.phase == .waiting)
+                try manager.removeItem(at: pending)
+            } else {
+                try #require(auto.phase == .active)
+            }
+
+            panel.startImport()
+            let transfer = try #require(panel.transfer)
+            let copy = try #require(files(copies).first { $0.lastPathComponent.hasPrefix(later.reference) })
+            let key = try #require(files(keys).first { $0.lastPathComponent.hasPrefix(later.reference) })
+            await select(copy, in: transfer)
+            await select(key, in: transfer)
+            try #require(transfer.review?.date == later.date)
+            #expect(panel.stoppedEarlierResume == (state != "active"))
+            #expect(auto.phase == (state == "active" ? .active : .off))
+            panel.endTransfer()
+            #expect(!panel.stoppedEarlierResume)
+            if state == "failed" {
+                try manager.moveItem(at: moved, to: older)
+            }
+            auto.retry()
+            await auto.check()
+            #expect(auto.phase == (state == "active" ? .active : .off))
+            #expect(auto.receipt == (state == "active" ? receipt : nil))
+            #expect(try files(copies).count == 2)
+            auto.stop()
+        }
+    }
+
     private func practiceService(
         _ session: DemoTestSession,
         inspect: @escaping CounterDownloadSignals.Inspect

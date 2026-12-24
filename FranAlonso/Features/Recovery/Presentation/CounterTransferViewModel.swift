@@ -22,8 +22,14 @@ final class CounterTransferViewModel {
     private(set) var failure: Failure?
     var showsPicker = false
 
-    init(action: CounterTransferAction) {
+    private let reviewed: (@MainActor (Date) -> Void)?
+
+    init(
+        action: CounterTransferAction,
+        reviewed: (@MainActor (Date) -> Void)? = nil
+    ) {
         self.action = action
+        self.reviewed = reviewed
         switch action {
         case .openCopy, .trustedKey, .openProof: restart = action
         default: break
@@ -212,8 +218,9 @@ final class CounterTransferViewModel {
             try Task.checkCancellation()
             guard requestID == id else { return }
             action = next
-            if step == .review {
+            if let review {
                 restart = nil
+                reviewed?(review.date)
             }
         } catch {
             guard requestID == id else { return }
