@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-24 | ✨ feat(restore): open a renamed backup by key
+
 - 2026-12-24 | ✨ feat(backup): show key upload status
 
 - 2026-12-24 | ✨ feat(recovery): verify automatic payment counts

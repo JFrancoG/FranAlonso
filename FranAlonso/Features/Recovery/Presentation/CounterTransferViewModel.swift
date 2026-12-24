@@ -5,7 +5,7 @@ import Observation
 /// Owns one two-step file exchange. A cancelled picker keeps the current step for retry.
 @MainActor @Observable
 final class CounterTransferViewModel {
-    enum Step { case saveCopy, saveKey, saved, openCopy, openKey, trustedKey, copyFolder, review, denied }
+    enum Step { case saveCopy, saveKey, saved, openCopy, openKey, trustedKey, copyFolder, copyFile, review, denied }
     enum Failure { case sameFolder, changed, download, conflict, unavailable }
 
     private var action: CounterTransferAction
@@ -13,6 +13,7 @@ final class CounterTransferViewModel {
     private var awaitingSelection = false
     private var selection: URL?
     private var retryFolder: URL?
+    private var usesFile = false
     private(set) var requestID: UUID?
     private(set) var failure: Failure?
     var showsPicker = false
@@ -35,9 +36,12 @@ final class CounterTransferViewModel {
             model = CounterTransferViewModel(action: .openCopy { _ in throw CounterBackupFailure.invalid })
         } else {
             model = CounterTransferViewModel(
-                action: .copyFolder(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
+                action: .lookup(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
             )
-            model.retryFolder = failure == .download ? FileManager.default.temporaryDirectory : nil
+            model.usesFile = step == .copyFile
+            if step == .copyFolder, failure == .download {
+                model.retryFolder = FileManager.default.temporaryDirectory
+            }
         }
         model.failure = failure
         return model
@@ -50,7 +54,7 @@ final class CounterTransferViewModel {
         case .openCopy: .openCopy
         case .openKey: .openKey
         case .trustedKey: .trustedKey
-        case .copyFolder: .copyFolder
+        case .lookup: usesFile ? .copyFile : .copyFolder
         case .review: .review
         case .saved: .saved
         case .denied: .denied
@@ -65,7 +69,7 @@ final class CounterTransferViewModel {
     var reference: String? {
         switch action {
         case let .openKey(reference, _): reference
-        case let .copyFolder(reference, _): reference
+        case let .lookup(reference, _): reference
         default: nil
         }
     }
@@ -74,6 +78,14 @@ final class CounterTransferViewModel {
 
     var canRetryFolder: Bool {
         step == .copyFolder && failure == .download && retryFolder != nil && requestID == nil && !awaitingSelection
+    }
+
+    /// Switching the second picker discards any folder retry but keeps the key selection for revalidation.
+    func switchLookupMode() {
+        guard case .lookup = action, requestID == nil, !awaitingSelection else { return }
+        retryFolder = nil
+        failure = nil
+        usesFile.toggle()
     }
 
     func retryInFolder() {
@@ -136,7 +148,9 @@ final class CounterTransferViewModel {
             try Task.checkCancellation()
             let next: CounterTransferAction
             switch action {
-            case let .trustedKey(run), let .copyFolder(_, run):
+            case let .lookup(_, run):
+                next = try await run(usesFile ? .file(url) : .folder(url))
+            case let .trustedKey(run):
                 next = try await run(url)
             case let .saveCopy(run), let .saveKey(run), let .openCopy(run), let .openKey(_, run):
                 next = try await run(url)
@@ -158,6 +172,7 @@ final class CounterTransferViewModel {
                     return
                 }
                 retryFolder = nil
+                usesFile = false
                 action = restart
                 failure = switch selectionError {
                 case .changed: .changed

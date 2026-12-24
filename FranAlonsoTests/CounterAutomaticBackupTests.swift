@@ -798,8 +798,8 @@ struct CounterAutomaticBackupTests {
     func folderRetryCannotOutliveTheSelectionOrTransfer() async throws {
         try await withFolders { _, _, copies, keys in
             let model = CounterTransferViewModel(
-                action: .copyFolder(reference: "C7A426F8") { folder in
-                    guard folder == copies else { throw CounterBackupFailure.invalid }
+                action: .lookup(reference: "C7A426F8") { folder in
+                    guard case let .folder(url) = folder, url == copies else { throw CounterBackupFailure.invalid }
                     throw CounterBackupFailure.download
                 }
             )
@@ -825,7 +825,7 @@ struct CounterAutomaticBackupTests {
     @Test
     func repeatedPickerFailuresEachExposeANewErrorForFocus() {
         let model = CounterTransferViewModel(
-            action: .copyFolder(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
+            action: .lookup(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
         )
         for _ in 0..<2 {
             model.choose()
@@ -925,7 +925,7 @@ struct CounterAutomaticBackupTests {
             let earlier = Date(timeIntervalSince1970: 1_790_640_000)
             let later = earlier.addingTimeInterval(60)
             let lookup = CounterTransferAction.trustedKey { _ in
-                .copyFolder(reference: "AB12AB12") { _ in
+                .lookup(reference: "AB12AB12") { _ in
                     .review(CounterTransferReview(date: later, report: report))
                 }
             }
@@ -1384,6 +1384,103 @@ struct CounterAutomaticBackupTests {
             #expect(try files(copies).count == 1)
             #expect(try files(keys).count == 1)
             auto.stop()
+        }
+    }
+
+    @Test
+    func lookupCanReadARenamedCopyFromAnIndividualFileGrant() async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let wrong = try #require(files(copies).first)
+            try addUnit(in: session)
+            await auto.check()
+            let receipt = try #require(auto.receipt)
+            auto.stop()
+            let key = try #require(files(keys).first { $0.lastPathComponent.hasPrefix(receipt.reference) })
+            let copy = try #require(files(copies).first { $0.lastPathComponent.hasPrefix(receipt.reference) })
+            let renamed = copies.appending(component: "renamed.bin")
+            try FileManager.default.moveItem(at: copy, to: renamed)
+            panel.startLookup()
+            let transfer = try #require(panel.transfer)
+            await select(key, in: transfer)
+            await select(copies, in: transfer)
+            #expect(transfer.failure == .unavailable)
+            transfer.switchLookupMode()
+            #expect(transfer.step == .copyFile && !transfer.selectsFolder && transfer.failure == nil)
+            transfer.choose()
+            transfer.switchLookupMode()
+            transfer.cancelPicker()
+            #expect(transfer.step == .copyFile && transfer.reference == receipt.reference)
+            await select(wrong, in: transfer)
+            #expect(transfer.review == nil && transfer.failure == .unavailable)
+            await select(renamed, in: transfer)
+            #expect(transfer.review?.reference == receipt.reference)
+            #expect(transfer.review?.report.stock.map(\.units).sorted() == [2, 9])
+        }
+    }
+
+    @Test(arguments: [true, false])
+    func explicitCopyRechecksTheKeyAndTheSession(revoke: Bool) async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let key = try #require(files(keys).first)
+            let copy = try #require(files(copies).first)
+            auto.stop()
+            panel.startLookup()
+            let transfer = try #require(panel.transfer)
+            await select(key, in: transfer)
+            transfer.switchLookupMode()
+            transfer.choose()
+            if revoke {
+                await session.signOut()
+            } else {
+                let data = try Data(contentsOf: key)
+                try (data + Data([32])).write(to: key, options: .atomic)
+            }
+            transfer.selected(.success([copy]))
+            transfer.switchLookupMode()
+            await transfer.perform()
+            #expect(transfer.review == nil && transfer.reference == nil)
+            #expect(transfer.step == (revoke ? .denied : .trustedKey))
+            if !revoke {
+                #expect(transfer.failure == .changed)
+                await select(key, in: transfer)
+                #expect(transfer.step == .copyFolder)
+            }
+        }
+    }
+
+    @Test
+    func switchingPickerDropsThePreviousRetryAndKeepsDownloadErrorsSeparate() async throws {
+        try await withFolders { session, _, copies, keys in
+            let marker = copies.deletingLastPathComponent().appending(component: "pending")
+            let service = try practiceService(session) { url in
+                guard FileManager.default.fileExists(atPath: marker.path()),
+                      url.lastPathComponent.contains("-Fran-") else { return CounterDownloadSignals() }
+                return CounterDownloadSignals(ubiquitous: true, status: .downloaded, conflict: false)
+            }
+            let receipt = try await service.automaticCheck(copies: copies, keys: keys).perform()
+            let key = try #require(files(keys).first)
+            let copy = try #require(files(copies).first)
+            let lookup = CounterTransferViewModel(action: service.lookupCopy)
+            await select(key, in: lookup)
+            try Data([1]).write(to: marker)
+            await select(copies, in: lookup)
+            try #require(lookup.canRetryFolder)
+            lookup.switchLookupMode()
+            lookup.retryInFolder()
+            #expect(lookup.requestID == nil && !lookup.canRetryFolder)
+            await select(copy, in: lookup)
+            #expect(lookup.failure == .download && !lookup.canRetryFolder)
+            lookup.switchLookupMode()
+            #expect(lookup.failure == nil && !lookup.canRetryFolder && lookup.selectsFolder)
+            try FileManager.default.removeItem(at: marker)
+            await select(copies, in: lookup)
+            #expect(lookup.review?.reference == receipt.reference)
         }
     }
 

@@ -439,14 +439,14 @@ struct CounterBackupScreen: View {
         if failure == .conflict {
             switch step {
             case .trustedKey, .openKey: return .transferKeyConflict
-            case .openCopy: return .transferCopyConflict
+            case .openCopy, .copyFile: return .transferCopyConflict
             default: return .transferConflict
             }
         }
         if failure == .download {
             switch step {
             case .trustedKey, .openKey: return .transferKeyDownload
-            case .openCopy: return .transferCopyDownload
+            case .openCopy, .copyFile: return .transferCopyDownload
             case .copyFolder: return .lookupDownload
             default: return .transferDownloadFailure
             }
@@ -454,6 +454,7 @@ struct CounterBackupScreen: View {
         guard failure != .sameFolder else { return .transferSameFolder }
         switch step {
         case .copyFolder: return .lookupMissing
+        case .copyFile: return .lookupFileFailure
         case .trustedKey: return .lookupInvalid
         case .saveCopy, .saveKey: return .transferWriteFailure
         default: return .transferReadFailure
@@ -467,6 +468,7 @@ struct CounterBackupScreen: View {
         case .saved: .transferSaved
         case .trustedKey: .lookupKey
         case .copyFolder: .lookupFolder
+        case .copyFile: .lookupFile
         case .openCopy: .transferOpenCopy
         case .openKey: .transferOpenKey
         case .review: model.isEarlierReview ? .transferEarlierReview : .transferReview
@@ -491,13 +493,21 @@ struct CounterBackupScreen: View {
             if transfer.failure != nil {
                 action(transfer.failure == .conflict ? .lookupFind : .lookupAnother, perform: transfer.choose)
             }
+            if transfer.failure == nil {
+                action(.lookupFind, perform: transfer.choose)
+            }
+            action(.lookupFileMode, perform: transfer.switchLookupMode)
             if let code = transfer.reference {
                 reference(.lookupReference, code)
             }
             Text(.lookupFolderAdvice)
-            if transfer.failure == nil {
-                action(.lookupFind, perform: transfer.choose)
+        case .copyFile:
+            action(.transferCopyFile, perform: transfer.choose)
+            action(.lookupFolderMode, perform: transfer.switchLookupMode)
+            if let code = transfer.reference {
+                reference(.lookupReference, code)
             }
+            Text(.lookupFileAdvice)
         case .openCopy:
             fileChoice(transfer, advice: .transferOpenAdvice, title: .transferCopyFile)
         case .openKey:
@@ -659,12 +669,12 @@ struct CounterBackupScreen: View {
 }
 
 #Preview("Lookup folder", traits: .modifier(CounterPreviewModifier())) {
-    let action = CounterTransferAction.copyFolder(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
+    let action = CounterTransferAction.lookup(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
     CounterBackupScreen(model: .previewTransfer(action))
 }
 
 #Preview("Lookup unavailable", traits: .modifier(CounterPreviewModifier())) {
-    let action = CounterTransferAction.copyFolder(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
+    let action = CounterTransferAction.lookup(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
     let model = CounterBackupViewModel.previewTransfer(action)
     let _ = model.transfer?.choose()
     let _ = model.transfer?.selected(.failure(CounterBackupFailure.invalid))
@@ -763,6 +773,25 @@ struct CounterBackupScreen: View {
 
 #Preview("Key download unavailable", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .previewFileFailure(.download, step: .trustedKey))
+}
+
+#Preview("Lookup single file", traits: .modifier(CounterPreviewModifier())) {
+    let action = CounterTransferAction.lookup(reference: "C7A426F8") { _ in throw CounterBackupFailure.invalid }
+    let model = CounterBackupViewModel.previewTransfer(action)
+    let _ = model.transfer?.switchLookupMode()
+    CounterBackupScreen(model: model)
+}
+
+#Preview("Lookup wrong file", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.unavailable, step: .copyFile))
+}
+
+#Preview("Lookup file download", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.download, step: .copyFile))
+}
+
+#Preview("Lookup file conflict", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.conflict, step: .copyFile))
 }
 
 #Preview("Both files reported", traits: .modifier(CounterPreviewModifier())) {

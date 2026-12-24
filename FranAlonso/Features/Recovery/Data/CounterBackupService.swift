@@ -92,13 +92,19 @@ struct CounterBackupService {
             )
             try requireAccess()
             let reference = String(selected.checkpoint.uuidString.prefix(8))
-            return .copyFolder(reference: reference) { folder in
+            return .lookup(reference: reference) { selection in
                 try requireAccess()
-                let archive = try await CounterTransferFiles.locateCopy(
-                    in: folder,
-                    checkpoint: selected.checkpoint,
-                    inspectDownload: inspectDownload
-                )
+                let archive: Data
+                switch selection {
+                case let .folder(folder):
+                    archive = try await CounterTransferFiles.locateCopy(
+                        in: folder,
+                        checkpoint: selected.checkpoint,
+                        inspectDownload: inspectDownload
+                    )
+                case let .file(file):
+                    archive = try await CounterTransferFiles.readCopy(file, inspectDownload: inspectDownload)
+                }
                 let protection = try await recheck {
                     try await CounterTransferFiles.readKey(
                         key,

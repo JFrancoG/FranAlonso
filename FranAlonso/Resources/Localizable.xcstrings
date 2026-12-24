@@ -11467,6 +11467,78 @@
         }
       }
     },
+    "lookup.file" : {
+      "comment" : "Comprobación de copias de ensayo. 2 de 2. Elige la copia para esta llave",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 de 2. Elige la copia para esta llave"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 of 2. Choose the backup for this key"
+          }
+        }
+      }
+    },
+    "lookup.fileAdvice" : {
+      "comment" : "Comprobación de copias de ensayo. Elige la copia cifrada aunque haya cambiado de nombre. Se comprobará con la llave elegida. El inventario de este iPad seguirá igual.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige la copia cifrada aunque haya cambiado de nombre. Se comprobará con la llave elegida. El inventario de este iPad seguirá igual."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the encrypted backup even if it was renamed. It will be checked against the selected key. Inventory on this iPad will stay unchanged."
+          }
+        }
+      }
+    },
+    "lookup.fileFailure" : {
+      "comment" : "Comprobación de copias de ensayo. No se pudo abrir la copia con esta llave. Revisa la conexión y elige el archivo de la misma versión que la llave.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo abrir la copia con esta llave. Revisa la conexión y elige el archivo de la misma versión que la llave."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not open the backup with this key. Check your connection and choose the file that matches the key’s version."
+          }
+        }
+      }
+    },
+    "lookup.fileMode" : {
+      "comment" : "Comprobación de copias de ensayo. Buscar por archivo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar por archivo"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find by file"
+          }
+        }
+      }
+    },
     "lookup.find" : {
       "comment" : "Comprobación de copias de ensayo. Elegir carpeta y buscar copia",
       "extractionState" : "manual",
@@ -11504,19 +11576,37 @@
       }
     },
     "lookup.folderAdvice" : {
-      "comment" : "Comprobación de copias de ensayo. Si ves las llaves, vuelve atrás en Archivos y elige la carpeta de copias. La copia puede ser antigua. El inventario de este iPad seguirá igual.",
+      "comment" : "Comprobación de copias de ensayo. Elige la carpeta de copias. Si la copia cambió de nombre o solo puedes elegir un archivo, usa «Buscar por archivo». El inventario de este iPad seguirá igual.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si ves las llaves, vuelve atrás en Archivos y elige la carpeta de copias. La copia puede ser antigua. El inventario de este iPad seguirá igual."
+            "value" : "Elige la carpeta de copias. Si la copia cambió de nombre o solo puedes elegir un archivo, usa «Buscar por archivo». El inventario de este iPad seguirá igual."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If you see the keys, go back in Files and choose the backup folder. The backup may be old. This iPad’s inventory will stay unchanged."
+            "value" : "Choose the backup folder. If the backup was renamed or you can only choose a file, use Find by file. Inventory on this iPad will stay unchanged."
+          }
+        }
+      }
+    },
+    "lookup.folderMode" : {
+      "comment" : "Comprobación de copias de ensayo. Buscar por carpeta",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar por carpeta"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find by folder"
           }
         }
       }
@@ -11576,19 +11666,19 @@
       }
     },
     "lookup.missing" : {
-      "comment" : "Comprobación de copias de ensayo. No se ha podido abrir la copia. Revisa la carpeta y la conexión. Si cambió el nombre o es de una demo anterior, cancela y usa «Restaurar desde archivos».",
+      "comment" : "Comprobación de copias de ensayo. No se pudo abrir la copia. Revisa la carpeta y la conexión. Si cambió de nombre, usa «Buscar por archivo».",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se ha podido abrir la copia. Revisa la carpeta y la conexión. Si cambió el nombre o es de una demo anterior, cancela y usa «Restaurar desde archivos»."
+            "value" : "No se pudo abrir la copia. Revisa la carpeta y la conexión. Si cambió de nombre, usa «Buscar por archivo»."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Could not open the backup. Check the folder and connection. If the file was renamed or is from an earlier demo, cancel and use Restore from files."
+            "value" : "Could not open the backup. Check the folder and connection. If the backup was renamed, use Find by file."
           }
         }
       }
