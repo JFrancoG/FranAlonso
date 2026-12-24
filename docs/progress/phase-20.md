@@ -1,5 +1,73 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-24 · 20.7 · Estado de la llave y consulta por archivo en el borrador
+
+Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)
+sobre `6d366f0`. En `ad26338` se muestran por separado las señales de subida de
+la copia y la llave de ensayo. En `3284bee` se permite elegir una copia renombrada
+desde la búsqueda por llave. La [guía](20-7-guia-fran.md) y el
+[ensayo](20-6-ensayo-recuperacion.md) detallan la comprobación en otro dispositivo.
+
+Se reutilizan los resultados de Xcode MCP y las revisiones del registro siguiente
+tras cotejar las 1290 rutas del cierre local
+(`3fbcfdbe91fe56f343ae104e60540b47b8ac00f0369e16f6a9af544395ec0f53`).
+Se validan gobernanza y catálogos sobre una copia aislada de cada bloque. Los
+ajustes locales de proyecto, esquema e InfoPlist quedan fuera de la PR. Xcode N/A
+para esta anotación documental. PLU-112 y PLU-25 siguen en curso según Linear.
+La 20.7 y la fase 20 permanecen abiertas.
+
+## 2026-12-24 · 20.7 local · Copia y llave por separado y consulta por archivo
+
+[PLU-112](https://linear.app/plusprojects/issue/PLU-112) y
+[PLU-25](https://linear.app/plusprojects/issue/PLU-25) en curso según Linear.
+[Propuesta](20-7-llave-externa-propuesta.md) sobre `6d366f0` de la PR 63.
+PRE independiente favorable. Huella idéntica en las 1290 rutas antes y después
+`6ad3fa0f5c688c086b91b54144e02c2b9e0cff571ab307ecf1eac25196a37e67`.
+Proyecto, esquema e InfoPlist locales presentes durante la validación y sin editar.
+
+- Debug-Develop. Se leen metadatos de la llave dentro de su segunda lectura
+  coordinada. En cada verificación se actualizan por separado las señales de la
+  copia y de la llave sin otras escrituras. Con la llave elegida se puede cambiar
+  entre carpeta y archivo conservando los controles de sesión, acceso y contenido.
+  No se enumeran archivos ni se usa el nombre para autenticar la selección.
+- Swift Testing con Xcode MCP. RED `014C9AFB`, dos fallos entre 49 casos. No se
+  consultaba la señal de la llave ni se podía abrir un archivo renombrado desde
+  la búsqueda. GREEN `B60030DA` 59/59 con cancelación, sustitución, revocación y
+  cambio de modalidad durante una descarga. Después se amplió la prueba de
+  avisos para retirar la señal de subida de la llave tras recibirla.
+- [Ensayo entre simuladores](20-6-ensayo-recuperacion.md) con estados de iCloud
+  y autorización inyectados. 53/53 con sonda temporal en Air M4 de 13 pulgadas
+  (`15C3BAD9`) y 53/53 en mini A17 Pro (`D51C2C72`), ambos con 27.2.
+  Se conservó una pareja, se cambió el nombre de la copia en el Mac y se abrió
+  desde la consulta por llave y archivo. Destino sin cambios. Sonda retirada,
+  huella del test restituida y archivos sintéticos eliminados.
+- Xcode MCP en mini A17 Pro 27.2 simulado, 10/10 Swift sin diagnósticos.
+  Builds para pruebas Develop `115922` y Production `120019` correctas. En cada
+  registro solo los dos avisos conocidos del extractor de AppIntents sin dependencia.
+  Diez suites `2B56E7DB` 134/134 y Develop completo `5DD375C9` 3387/3387.
+  Ajustado el texto ES para ver Detener completo en AX 5. Con el catálogo final,
+  nuevos builds Develop `120718` y Production `120817` con los mismos dos avisos
+  por registro, 134/134 (`143B1B38`) y 3387/3387 (`A2EEC944`).
+  947 entradas ES/EN. Estilo auditado con cinco candidatos multilínea preexistentes.
+- [Guía](20-7-guia-fran.md) y [control de entrega](20-7-calidad-candidato.md) actualizados.
+  [E14 y P14](../accessibility/evidence/20-7-copias.md) cubren la separación de señales,
+  aviso conjunto y cambio de modalidad. Equipo iOS en PLU-25 al estabilizar con Fran
+  y antes del candidato real. Pendientes Inspector, ayudas, foco, anuncios y dispositivo.
+
+POST técnico y de accesibilidad independientes favorables para demo parcial,
+sin hallazgos. Solo lectura operacional, 1290 rutas con la misma huella antes
+y después de las revisiones
+`f7bf15507f6ce5b895822ecc099c2646b1812a1c8299f81582c5e15214105b4f`.
+45 previews vigentes y 55 criterios con el resultado previo. En AX 5 se ven
+las dos señales y las acciones Comprobar y Detener. La ayuda y el comprobante
+pueden requerir desplazamiento. Gobernanza, catálogos y diff comprobados.
+Xcode N/A para esta anotación documental.
+
+20.7 y fase 20 abiertas. La llave de ensayo se guarda en claro y requiere protección
+separada. La app no inicia subidas. Las señales no acreditan custodia ni acceso desde
+otro iPad. Sin activación, entrega ni cambios en Linear. Quedan la decisión de custodia
+con Fran, permisos reales, titular verificado y recuperación operativa.
+
 ## 2026-12-24 · 20.7 · Relectura en el borrador
 
 Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)

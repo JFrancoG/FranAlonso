@@ -5,6 +5,31 @@ de las dos ventas con ambos PDF locales y el acuse de subida de la factura todav
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. Hay un traslado de archivos para consulta en la demo.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
 
+## Llave pendiente y copia con nombre cambiado
+
+24 de diciembre de 2026. [Propuesta](20-7-llave-externa-propuesta.md). Con Xcode MCP
+y una sonda temporal de Swift Testing sobre el servicio de ensayo, dos simuladores
+27.2 y dos carpetas privadas distintas del mismo Mac.
+
+1. El Air M4 de 13 pulgadas añadió una unidad y escribió una pareja automática.
+   Se simuló que iCloud informaba de datos de la copia mientras la llave estaba
+   pendiente. Al cambiar únicamente la señal de la llave se mantuvieron la fecha,
+   la referencia y un solo archivo en cada carpeta. Se detuvo el ensayo y se
+   cerró la sesión de origen.
+2. En el Mac se cambió el nombre de la copia cifrada sin alterar sus bytes.
+   En el mini A17 Pro la consulta por llave y carpeta falló como se esperaba.
+   Al cambiar a archivo individual se comprobó la misma llave y se obtuvo la
+   referencia esperada con saldos de 9 y 2. El producto del destino conservó 8.
+3. En las pruebas permanentes se rechazan la copia de otra versión, la llave
+   modificada y el acceso revocado. Cambiar de modalidad descarta el reintento
+   de carpeta anterior. Los cambios de señal se difieren mientras la consulta
+   manual ocupa la pantalla y solo se ofrece el último aviso al regresar.
+
+Los archivos, el cambio de nombre y la reconstrucción en memoria fueron reales
+dentro del ensayo. Los estados de iCloud y la autorización del servicio fueron
+dobles de prueba. Se retiraron archivos y sonda. Pendientes Archivos, permisos
+reales, proveedor, custodia, acceso independiente y reanudación del trabajo.
+
 ## Pérdida del primer archivo entre selecciones
 
 24 de diciembre de 2026. [Relectura](20-7-relectura-propuesta.md) con Xcode MCP.

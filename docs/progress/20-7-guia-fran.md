@@ -165,16 +165,21 @@ con el primero desconectado. Dos carpetas de «En mi iPad» se pierden con ese i
 
 ## Comprueba que la copia está fuera del iPad
 
-Mientras el mostrador esté activo, la app vuelve a consultar el estado de subida del archivo
-cifrado aunque no hayas cambiado las existencias. La llave se comprueba por separado.
+Busca los dos avisos debajo de **Copias automáticas activadas**. El primero habla
+de la copia cifrada y el segundo, de la llave. Se actualizan aunque no cambies las
+existencias. También puedes pulsar **Comprobar cambios ahora**.
 
-- **Sin confirmación de subida.** Puede estar solo en este iPad. Otros proveedores pueden
-  no informar de la subida. Comprueba el acceso desde el segundo dispositivo.
-- **Subida pendiente.** Mantén la conexión y espera. No borres nada del primero.
-- **Error o conflicto.** Conserva las versiones, revisa el proveedor con Jesús y evita
-  sustituir archivos.
-- **Hay datos en la nube.** iCloud informa de que hay datos. Aún hay que abrir la versión
-  esperada en el segundo iPad. Ese mensaje no confirma la disponibilidad de la llave.
+- **Sin confirmación de subida.** El archivo puede estar solo en este iPad. Algunos
+  proveedores no informan del estado. Comprueba que tienes acceso desde otro equipo.
+- **Pendiente de subir.** Si se trata de la copia, conserva el iPad y espera. Si
+  se trata de la llave de ensayo, revisa con Jesús quién tiene acceso. Está sin cifrar.
+- **Error o conflicto.** Conserva todas las versiones y revisa el proveedor con Jesús.
+- **Hay datos en iCloud.** Comprueba la referencia y la fecha en el otro iPad.
+  Aunque los dos avisos indiquen que hay datos, falta abrir la versión esperada.
+
+Mantén la llave en un lugar protegido e independiente. No la subas para cambiar
+el aviso. Si aparece en iCloud sin que lo esperases, detén las copias automáticas
+y revisa con Jesús los permisos de la carpeta. Detenerlas no retira lo ya guardado.
 
 ## Busca una copia con la llave en otro iPad
 
@@ -188,26 +193,31 @@ cifrado aunque no hayas cambiado las existencias. La llave se comprueba por sepa
    sin abrir ningún archivo. Si Archivos abre de nuevo la carpeta de llaves, vuelve atrás y
    elige la de copias. Puedes corregir la carpeta mientras la llave siga disponible
    y sin cambios. Si has elegido otra llave, cancela y empieza de nuevo.
+   Si el archivo cambió de nombre o no puedes elegir una carpeta, pulsa
+   **Buscar por archivo** y después **Elegir archivo de copia**. Selecciona la
+   copia cifrada que corresponde a la llave. Puedes volver con **Buscar por carpeta**.
+   Al cambiar de modalidad tendrás que volver a elegir la carpeta si quieres usarla.
 4. Si aparece un aviso de versión local de iCloud, comprueba el estado en Archivos.
    Cuando termine la descarga de la copia, pulsa **Reintentar en esta carpeta**.
    Si te equivocaste de carpeta, pulsa **Elegir otra carpeta**. En ambos casos se
    vuelve a comprobar la llave elegida. Si falló la descarga de la llave, vuelve a elegirla
    al terminar. Si ves **Hay versiones en conflicto**, detente y avisa a Jesús.
    Conserva todas las versiones. La app no escoge una ni reintenta por su cuenta.
-   Una vez resuelto, pulsa **Elegir carpeta y buscar copia** si falló la copia.
+   Una vez resuelto, si falló la copia, vuelve a elegir su carpeta o su archivo
+   según la modalidad en la que estés.
    Si falló la llave, vuelve a elegir su archivo.
 5. Comprueba la referencia, la **fecha de creación**, los movimientos y los saldos con tus anotaciones.
    Si ya consultaste en esta ventana una copia de fecha posterior, la app te avisa.
    Puede faltar una versión más reciente aunque no aparezca el aviso. Comprueba siempre
    tus anotaciones. Si falta la esperada, conserva los originales.
 6. Pulsa **Volver al mostrador** y comprueba que las existencias del destino siguen igual.
-   Si el archivo cambió de nombre o se creó con una demo antigua, usa **Restaurar desde
-   archivos** y elige los dos archivos como en el ensayo anterior.
+   Si prefieres empezar por la copia, usa **Restaurar desde archivos** y elige
+   los dos archivos como en el ensayo anterior.
 
 Si al elegir el segundo archivo o la carpeta la app vuelve al primer paso,
 lee qué archivo indica el aviso. Si cambió o ya no está disponible, conserva
 todas las versiones y revisa con Jesús cuál corresponde a la anotación.
-En **Buscar copia con la llave**, elige de nuevo la llave y después la carpeta.
+En **Buscar copia con la llave**, elige de nuevo la llave y después la carpeta o el archivo.
 En **Restaurar desde archivos**, elige de nuevo la copia y después su llave.
 
 Esta consulta no activa el negocio en el segundo iPad. No repitas un cobro ni emitas otro
