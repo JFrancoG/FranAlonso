@@ -9,16 +9,15 @@ Servicios y Caja con rótulos persistentes. En Caja se toca el campo directament
 [Cantidad y selección](accessibility/evidence/20-7-cantidad.md) con botones de 68 × 58 pt en el iPad
 simulado y títulos completos en las muestras AX 5. Probada la cancelación de la espera en SwiftData.
 [Formularios](accessibility/evidence/20-7-formularios.md) con títulos distintos, opciones en filas
-y avisos de consumo, vínculo y destinatario. Pasan 3357/3357 pruebas Develop y 912 textos.
+y avisos de consumo, vínculo y destinatario. Pasan 3362/3362 pruebas Develop y 915 textos.
 Ambos esquemas compilan para pruebas con dos avisos de AppIntents por registro.
-[Revisiones favorables al avance parcial](progress/phase-20.md).
+[Pruebas y revisiones](progress/phase-20.md).
 Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas de Fran, emisión y recuperación reales.
 
 [20.6 · Recuperación](progress/20-6-ensayo-recuperacion.md) sigue parcial.
-El Air simulado escribió la copia en el Mac. El mini la abrió con llave y carpeta. Coinciden 2 grupos, 2 envases,
-2 pagos por 70,70 €, ticket y factura. En [Inventario de demo](accessibility/evidence/20-7-copias.md)
-hay copias manuales y automáticas con avisos de subida y descarga. Reintento sin duplicar la pareja
-pendiente ni volver a elegir la carpeta tras una descarga.
+El Air simulado guardó en el Mac dos versiones con ticket y factura. El mini abrió primero
+la posterior y reconoció la anterior. En [Copias de demo](accessibility/evidence/20-7-copias.md)
+se prueba la reconstrucción de cada pareja automática nueva en memoria antes de confirmarla.
 Solo consulta. Pendientes custodia con Fran, titular verificado y recuperación operativa en otro iPad.
 [Evidencia](progress/phase-20.md) · [Plan](progress/20-plan-entrega-fran.md).
 

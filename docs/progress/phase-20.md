@@ -1,5 +1,82 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-24 · 20.7 · Reconstrucción y aviso de copia anterior en el borrador
+
+Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63) sobre
+`1da8022`. El commit `603a328` prueba la reconstrucción en memoria antes de confirmar
+una pareja automática y adelanta las acciones de comprobación y parada. El commit
+`2dfc1ea` avisa al consultar una copia anterior y facilita volver a elegir el archivo
+tras un error. Cada bloque incorpora sus pruebas. El tercero reúne la [guía](20-7-guia-fran.md),
+el [ensayo](20-6-ensayo-recuperacion.md) y la [matriz](../accessibility/evidence/20-7-copias.md).
+
+Se reprodujo la huella de las 1285 rutas de la revisión independiente al descontar
+el registro del dictamen y, tras los dos commits funcionales, sus entradas del historial
+de cambios. Se reutilizan las validaciones locales de Xcode que figuran a continuación,
+incluidas 109 pruebas específicas y 3362 de regresión. La ejecución local incluía los
+tres ajustes de nombre y lanzamiento de la demo que quedan fuera de la PR. Se comprueban
+gobernanza, localización y diff en cada bloque. Xcode N/A para el registro documental.
+PLU-112, PLU-25, la 20.7 y la fase 20 siguen abiertos. Sin distribución ni activación real.
+
+## 2026-12-24 · 20.7 local · Reconstrucción automática y consulta anterior
+
+[PLU-112](https://linear.app/plusprojects/issue/PLU-112) y
+[PLU-25](https://linear.app/plusprojects/issue/PLU-25) en curso. Ampliación local sobre
+`1da8022` de la PR 63. [Propuesta](20-7-reconstruccion-automatica-propuesta.md),
+[ensayo de dos versiones](20-6-ensayo-recuperacion.md), [guía](20-7-guia-fran.md) y
+[matriz de copias](../accessibility/evidence/20-7-copias.md). La validación incorpora
+los tres cambios locales de proyecto, esquema e InfoPlist, sin editarlos.
+
+- PRE técnico independiente favorable, 1285 rutas idénticas antes y después,
+  `0c0989530505e77aeff85cbe18966d22698a40cbbcae1802cbde2a41a7d3f4d9`.
+- En Debug-Develop, antes de confirmar una pareja nueva o pendiente se reconstruye
+  el archivo reabierto en un destino SwiftData vacío en memoria, igual que en el
+  receptor. Se verifica la igualdad completa tras guardar y releer y se vuelve
+  a comprobar el origen. Una reconstrucción fallida conserva el último comprobante
+  correcto y la pareja pendiente. Un ciclo sin cambios relee y autentica los archivos
+  sin repetir la reconstrucción. Se mantienen los límites de la demo en primer plano.
+- En la consulta externa se avisa en el encabezado si ya se vio en esa ventana una
+  fecha posterior. Se conserva solo la mayor fecha de consulta correcta, en memoria.
+  Ambas vías admiten versiones anteriores. Sin índice global ni selección por fecha.
+- Swift Testing con Xcode MCP. RED por aceptación sin reconstruir y por revocación en
+  `RunSomeTests/9D926917-EAB4-41E7-8FDA-CAC4AC648D4D.txt`. GREEN 28/28 con los dos
+  cierres de facturación en `RunSomeTests/35AB9397-6CDF-43A1-B261-77E6311A6A8F.txt`.
+  RED por estados de antigüedad y pausa ausentes en
+  `GetBuildLog/6DEB6B64-E08E-4661-87D9-F3210179BD75.txt`. GREEN 75/75 en
+  `RunSomeTests/33487557-BF48-4E80-BE4E-190DDA8E52AE.txt`.
+- La primera compilación del ensayo temporal rechazó una captura mutable. El estado
+  de prueba pasó a un objeto aislado al actor principal. Origen 1/1 en Air M4,
+  receptor 1/1 en dos ejecuciones en mini A17 Pro, ambos simulados con 27.2.
+  Dos versiones con ticket y factura, dos órdenes de selección y vuelta a la posterior.
+  Retirada verificada por huella del archivo de tests y ausencia de la carpeta de ensayo.
+- E10 y P10, 39 vistas previas vigentes. En AX 5 se ven Comprobar y Detener
+  antes de las fechas. Tras un error se adelanta la elección de archivo. Mensajes
+  de conflicto, descarga y reconstrucción diferenciados. Se conservan las comprobaciones
+  pendientes de PLU-25 para el equipo iOS tras estabilizar los flujos y antes del
+  primer candidato de uso real, incluidas ayudas, foco, barra, contraste y multitarea.
+
+Xcode MCP, Swift 6 estricto, iPad mini A17 Pro 27.2 simulado. Nueve archivos Swift
+sin diagnósticos. Compilación para pruebas en Develop y Production con
+`BuildProject-Log-20261224-095939.txt` y `BuildProject-Log-20261224-100031.txt`.
+Sin avisos Swift. En cada registro aparecen los dos avisos conocidos por omitir
+la extracción de AppIntents al no enlazar ese framework. Diez suites específicas
+109/109 en `RunSomeTests/EF5EE64E-101C-4CCD-BC83-21144C9E188F.txt` y regresión
+Develop 3362/3362 sin omisiones en `RunAllTests/144F420F-E61F-4F08-8B2B-F7345C04B2C4.txt`.
+915 entradas ES/EN. Gobernanza, enlaces, diff y rutas sensibles revisados.
+Xcode N/A para el registro documental posterior, sin cambios de código ni configuración.
+
+Siguen abiertas la 20.7 y la fase 20. Falta la decisión de custodia con Fran,
+proveedor y conservación, comprobar la versión fiable y el titular en destino,
+dos dispositivos físicos y la recuperación para seguir trabajando. La llave
+sintética de ensayo se guarda sin cifrar. Consulta aislada, sin servicios reales,
+emisión, distribución ni publicación de este avance.
+
+POST independientes técnico y de accesibilidad favorables al avance de demo,
+sin hallazgos. Huella idéntica antes y después en las 1285 rutas,
+`c4140e141d89728267f7481d586a418db2a2e167ac39f4fa0bd88f815c187da8`.
+Los tres candidatos de estilo son previos al cambio. Solo se añade después este
+registro documental. La revisión de las 39 capturas mantiene pendiente la validación
+integral en PLU-25.
+
 ## 2026-12-24 · 20.7 · Reintentos en el borrador
 
 Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63) sobre

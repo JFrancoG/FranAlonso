@@ -138,14 +138,20 @@ ensayo se guarda sin cifrar. No utilices datos del salón ni envíes la llave po
    cuando se resuelva la descarga. La app vuelve a comprobarlos. Si los datos siguen
    iguales y ambos archivos son válidos, conserva la misma pareja. Si solo se llegó a
    guardar un archivo, consérvalo y pide ayuda a Jesús.
+   Si ves **No se pudo reconstruir la copia**, conserva ambos archivos y pulsa
+   **Reintentar**. La fecha anterior sigue siendo la de la última comprobación
+   correcta. Si el fallo se repite, avisa a Jesús antes de seguir.
 5. Pulsa **Detener copias automáticas**. Los archivos ya creados se conservan. Cerrar la
    ventana o salir de la cuenta también detiene el ensayo. La app no guarda las carpetas
    para el siguiente inicio. Cuando la ventana está inactiva se interrumpen las comprobaciones.
 6. En el otro iPad, usa la búsqueda con la llave que se explica a continuación. Compara la última
    referencia anotada, la fecha y las existencias de 9 y 2. Abre también la primera pareja
-   y comprueba que recupera 8 y 2. Si no coinciden, detente y avisa a Jesús.
+   sin salir de esa ventana. Debes ver **Consulta de una copia anterior** y 8 y 2.
+   Vuelve a abrir la segunda. Comprueba que se ven 9 y 2 otra vez y que el aviso
+   desaparece. Si algo no coincide, detente y avisa a Jesús.
 
-La verificación en el primer dispositivo confirma que se han podido leer los dos archivos.
+En el primer dispositivo la app prueba cada pareja nueva reconstruyendo los datos
+por separado. En las siguientes comprobaciones vuelve a leer los dos archivos.
 Para saber si sobrevivirían a la pérdida de ese iPad, comprueba el acceso desde el segundo
 con el primero desconectado. Dos carpetas de «En mi iPad» se pierden con ese iPad.
 
@@ -180,7 +186,9 @@ cifrado aunque no hayas cambiado las existencias. La llave se comprueba por sepa
    mantiene la llave elegida. Si falló la descarga de la llave, vuelve a elegirla
    al terminar. Ante un conflicto, detente y avisa a Jesús. No sustituyas los originales.
 5. Comprueba la referencia, la **fecha de creación**, los movimientos y los saldos con tus anotaciones.
-   También se puede abrir una versión antigua. Si falta la esperada, conserva los originales.
+   Si ya consultaste en esta ventana una copia de fecha posterior, la app te avisa.
+   Puede faltar una versión más reciente aunque no aparezca el aviso. Comprueba siempre
+   tus anotaciones. Si falta la esperada, conserva los originales.
 6. Pulsa **Volver al mostrador** y comprueba que las existencias del destino siguen igual.
    Si el archivo cambió de nombre o se creó con una demo antigua, usa **Restaurar desde
    archivos** y elige los dos archivos como en el ensayo anterior.

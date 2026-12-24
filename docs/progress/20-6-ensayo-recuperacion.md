@@ -5,6 +5,43 @@ de las dos ventas con ambos PDF locales y el acuse de subida de la factura todav
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. Hay un traslado de archivos para consulta en la demo.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
 
+## Reconstrucción automática y consulta en orden inverso
+
+El 24 de diciembre de 2026 se probaron dos cortes de una misma jornada sintética.
+Se usaron Xcode MCP y dos simuladores con iPadOS 27.2 en el mismo Mac.
+
+En el iPad Air de 13 pulgadas M4, la operación de copia automática recibió primero la
+imagen guardada tras el ticket y después la imagen guardada tras la factura con la
+subida interrumpida. Las dos procedían del almacén de prueba en disco. La primera
+comprobación, una repetición sin cambios y la comprobación inmediata de la factura
+produjeron dos copias cifradas y dos llaves sintéticas en carpetas privadas distintas
+del Mac. Hubo dos reconstrucciones locales en memoria. Terminó la prueba de origen
+antes de consultar en destino. Origen 1/1 en
+`RunSomeTests/5EA1F956-BA9B-4265-92CC-D80C83026D1D.txt`.
+
+El mini A17 Pro abrió los archivos con el titular de prueba simulado. Las tres consultas
+usaron destinos vacíos independientes y se comprobaron también los PDF no vacíos.
+
+| Consulta | Vía | Existencias | Pagos | PDF | Pendientes | Aviso de fecha anterior |
+|---|---|---:|---:|---:|---:|---|
+| Tras la factura | Llave y carpeta | 2 | 2 | 2 | 1 | No |
+| Tras el ticket | Selección manual de ambos archivos | 4 | 1 | 1 | 0 | Sí |
+| Tras la factura otra vez | Llave y carpeta | 2 | 2 | 2 | 1 | No |
+
+En las tres lecturas se conservaron los dos grupos. Las imágenes reconstruidas de la
+primera y tercera consulta coincidieron íntegramente. El almacén de la demo receptora
+permaneció igual. Destino 1/1 en `RunSomeTests/616EE360-1F53-4596-BE39-AECEAC0C99B3.txt`
+y 1/1 en otra ejecución, `RunSomeTests/8E481DA3-27F2-4122-8FB4-8405DF0FA15C.txt`.
+Se eliminaron las parejas y el índice de ensayo y se verificó la restauración de la
+fuente de tests por huella. Las pruebas permanentes cubren por separado la reconstrucción
+del cierre con los dos PDF y el orden de las consultas.
+
+La prueba ejercita los modelos de presentación y los adaptadores. La comparación solo
+recuerda en memoria la fecha mayor consultada en la ventana autorizada. Una copia
+antigua abierta primero o con la misma fecha no dispara el aviso. El reloj no acredita
+vigencia. Quedan pendientes proveedor externo, custodia, comprobación independiente
+del titular, dos iPad físicos y reanudación operativa. No se emitieron documentos reales.
+
 ## Reintento sin duplicados al escribir y sin volver al selector al leer
 
 El 23 de diciembre de 2026 se repitió el traslado con Xcode MCP 27.3 entre un
