@@ -181,6 +181,28 @@ Mantén la llave en un lugar protegido e independiente. No la subas para cambiar
 el aviso. Si aparece en iCloud sin que lo esperases, detén las copias automáticas
 y revisa con Jesús los permisos de la carpeta. Detenerlas no retira lo ya guardado.
 
+## Guarda un comprobante por cada copia automática
+
+Usa solo datos de ensayo. Esta opción es voluntaria. Si prefieres guardar un
+único comprobante, sigue el apartado siguiente.
+
+1. Cuando se confirme la primera copia, busca **Automatizar comprobantes** bajo
+   la referencia. Elige una tercera carpeta de confianza fuera del iPad. Ninguna
+   de las tres carpetas debe contener a otra. Comprueba con Jesús quién puede
+   acceder a cada una.
+2. Espera a que aparezca **Comprobante automático leído en este iPad**. Al cambiar
+   las existencias, pulsa **Comprobar cambios ahora**. La nueva versión debe tener
+   su propio archivo **Check-DEMO**. Repetir la comprobación sin cambios mantiene
+   el mismo archivo. Comprueba desde el otro iPad que puedes consultar la versión
+   esperada. No te fíes solo del nombre ni de que el archivo se lea en origen.
+3. Si ves **Revisar comprobantes en pausa**, ábrelo. Las copias siguen activas.
+   Conserva los archivos, revisa el aviso y vuelve a elegir una carpeta de
+   confianza. Si hay conflicto, pide ayuda antes de elegir. Se comprobará la
+   versión actual. Revisa por separado las versiones del intervalo sin comprobantes.
+4. **Desactivar solo los comprobantes** mantiene las copias y sus llaves.
+   **Detener copias automáticas** detiene también los comprobantes. Se conservan
+   los archivos ya guardados. Al cerrar la ventana hay que configurarlo de nuevo.
+
 ## Comprueba una versión sin el iPad de origen
 
 Solo para el ensayo con datos de prueba. Haz el primer paso antes de detener
@@ -189,8 +211,8 @@ las copias automáticas, cuando veas la fecha y la referencia que quieres conser
 1. Pulsa **Guardar comprobante de esta copia**. Revisa la fecha y la referencia.
    Elige una tercera carpeta de confianza, fuera del iPad y separada de las otras dos.
    Guarda allí el archivo **Check-DEMO**. Si la copia cambia mientras eliges la
-   carpeta, cancela y revisa la nueva fecha. El comprobante se guarda a petición.
-   Para comprobar otra versión necesitas guardar su propio comprobante.
+   carpeta, cancela y revisa la nueva fecha. Si ya guardaste el comprobante
+   automático de esa versión, puedes pasar directamente al segundo paso.
 2. En el otro iPad abre **Copias de seguridad** y pulsa **Restaurar con comprobante**.
    Elige el **Check-DEMO** que guardaste por separado. Después elige su **Key-DEMO**.
 3. Pulsa **Elegir carpeta y buscar copia**. Si la copia cambió de nombre, pulsa

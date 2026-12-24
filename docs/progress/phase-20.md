@@ -1,5 +1,74 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-24 · 20.7 · Comprobantes automáticos en el borrador
+
+Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)
+sobre `50a28c8`. En `d0ab01b` se automatiza el guardado del comprobante
+por versión sin interrumpir una copia en curso. En `786989a` se incorporan
+los controles, el foco y los avisos que distinguen una pausa de comprobantes
+de una pausa de copias. Ambos bloques incluyen sus pruebas.
+
+Se reutilizan los resultados de Xcode MCP y las revisiones del apartado siguiente
+tras cotejar las 1292 rutas del cierre local
+(`360a685d56d98830517c4b63fc0fdb9fd7a72a1c785c07bb8447ae4d503b4f33`).
+Los ajustes locales de proyecto, esquema e InfoPlist estaban presentes durante
+las pruebas y quedan fuera de la PR. Se comprueban gobernanza y catálogos
+en una copia aislada de cada bloque. Xcode N/A para esta anotación documental.
+PLU-112 y PLU-25 continúan en curso. La 20.7 y la fase 20 permanecen abiertas.
+
+## 2026-12-24 · 20.7 local · Comprobantes automáticos por ventana
+
+[Propuesta](20-7-comprobantes-automaticos-propuesta.md) sobre `50a28c8` de la PR 63.
+Avance de demo con datos sintéticos, PLU-112 y PLU-25 en curso. PRE técnico
+independiente favorable, solo lectura, 1292 rutas idénticas antes y después
+(`42783f56…d4e121e`).
+
+- Tercera carpeta opcional para el punto actual y los siguientes del ciclo.
+  Se comprueban identidad y separación de directorios, escritura sin reemplazar
+  y relectura de Check-DEMO. Ante fallo se suspende solo el complemento hasta
+  que se vuelva a elegir carpeta. No se cubren retroactivamente los intervalos
+  sin comprobantes. Se conserva el guardado puntual. [Guía](20-7-guia-fran.md),
+  [control](20-7-calidad-candidato.md) y [dos versiones en el mini con el Air
+  desconectado](20-6-ensayo-recuperacion.md).
+- Xcode MCP en iPad mini A17 Pro 27.2 simulado, salvo origen del traslado.
+  RED de compilación `217935D7` por faltar la selección. GREEN `7EC89B2C`
+  71/71 y `FAC5414C` 150/150. RED de comportamiento `D2B523BC` 77/78.
+  La cancelación de la relectura por el proveedor detenía las copias.
+  Se distingue del cierre del monitor. Ahora mantiene las copias activas y
+  al elegir de nuevo la carpeta comprueba el archivo escrito sin duplicarlo.
+  GREEN `022BC279` 153/153. Después de ajustar el foco y cubrir la autorización
+  al resolver la carpeta, 153/153 en diez suites (`217B2A52`).
+- Develop completo `B3BB69A1` 3406/3406 sin omisiones. Diagnósticos limpios
+  en 10/10 Swift tras reintentar el de pruebas. Builds para pruebas Develop
+  `133043` y Production `133140` con dos avisos conocidos por registro del
+  extractor de AppIntents. Catálogos ES/EN 981 entradas. Ocho candidatos de
+  formato anteriores.
+- [E16 y P16](../accessibility/evidence/20-7-copias.md). El equipo iOS retomará
+  PLU-25 al estabilizar el flujo con Fran y antes del candidato real. Faltan
+  Inspector, ayudas, foco, teclado y pruebas físicas. Pendientes custodia,
+  proveedor, titular real y restauración operativa. Sin Release ni activación.
+  Proyecto, esquema e InfoPlist locales ajenos fuera del cambio.
+- Primer POST sobre 1292 rutas idénticas antes y después (`12e6062b…00d4af1`).
+  Accesibilidad favorable para demo según ADR 0029, 55 criterios sin cambios
+  de aplicabilidad ni resultado. Comprobar además si al fallar el alta coinciden
+  la lectura del encabezado y el anuncio del mostrador. POST técnico con un P2.
+  Al terminar de elegir la carpeta durante una escritura, el cambio de identificador
+  del monitor podía cancelar la tarea de copia antes de guardar su llave.
+- RED `D23A10DC` 78/80 con la operación suspendida, tanto si terminaba bien
+  como si fallaba. Se conserva la tarea en vuelo y solo se despierta el monitor
+  si estaba en espera. GREEN `12DDB6FE` 155/155 con los dos casos. Diagnósticos
+  limpios en 10/10 Swift. Sin cambios en controles, localización, avisos ni foco.
+  Builds para pruebas Develop `133633` y Production `133715` con los mismos
+  dos avisos de AppIntents por registro. Develop completo `D8ABF2BF` 3408/3408
+  sin fallos ni omisiones.
+
+POST técnico incremental favorable para demo. P2 corregido, sin hallazgos
+adicionales. Solo lectura operacional, 1292 rutas idénticas antes y después
+(`de65df3c2cfae402895a52e0ebb6170cb9b06138ccb0bd1e065dc905839bb770`).
+Se conserva el dictamen accesible al no cambiar la interfaz ni los avisos.
+Gobernanza, enlaces, localizaciones y espacios comprobados. Xcode N/A para
+esta anotación documental. La 20.7 y la fase 20 permanecen abiertas.
+
 ## 2026-12-24 · 20.7 · Comprobante y restauración en el borrador
 
 Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)

@@ -5,6 +5,35 @@ de las dos ventas con ambos PDF locales y el acuse de subida de la factura todav
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. Hay un traslado de archivos para consulta en la demo.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
 
+## Un comprobante automático por versión
+
+24 de diciembre de 2026. [Propuesta](20-7-comprobantes-automaticos-propuesta.md)
+sobre la consulta con comprobante. Sonda temporal de Swift Testing por Xcode MCP.
+Tres carpetas privadas del mismo Mac, dos simuladores con iPadOS 27.2.
+
+1. El Air de 13 pulgadas M4 activó la tercera carpeta después de verificar la
+   primera pareja. Al sumar una unidad y repetir la comprobación sin cambios
+   quedaron dos copias, dos llaves y dos comprobantes. Se detuvo el ciclo y se
+   cerró la sesión de origen antes de acceder desde el mini.
+2. En el mini A17 Pro se probaron ambos comprobantes, uno con la carpeta de
+   copias y otro con un archivo individual. En los dos intentos se rechazó
+   primero la llave cruzada sin mostrar saldos. Con la llave correcta se
+   obtuvieron 8 y 9 unidades entre ambas consultas. El producto del destino
+   mantuvo sus 8 unidades después de cada una.
+3. Air `0FB65D2B` y mini `02FECD65`, 1/1 por destino. Se retiró la sonda, se
+   cotejó la huella previa del archivo de pruebas y se eliminaron los seis
+   archivos de ensayo. No se usó el selector nativo ni un proveedor remoto.
+
+La tercera carpeta es voluntaria por ventana. En el siguiente ciclo se relee el
+comprobante del mismo punto sin sobrescribirlo. Al cambiar los datos se genera
+uno para la versión verificada. Una interrupción del proveedor puede dejar el
+archivo escrito. Al elegir de nuevo la carpeta se admite solo si coincide con
+el esperado. Ante pérdida, sustitución o conflicto se pausa el complemento.
+Mientras tanto pueden generarse parejas nuevas sin comprobante. Al reactivar
+se comprueba el punto actual, sin rellenar los huecos. No se conservan permisos
+al cerrar ni se garantiza que una carpeta esté fuera del iPad. Permanecen los
+límites de la consulta y las condiciones de custodia indicadas más abajo.
+
 ## Comprobar la versión con el origen desconectado
 
 24 de diciembre de 2026. [Propuesta](20-7-comprobante-propuesta.md). En Xcode MCP
