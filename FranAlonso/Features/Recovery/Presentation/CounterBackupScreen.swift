@@ -601,6 +601,9 @@ struct CounterBackupScreen: View {
         switch transfer.step {
         case .openProof:
             fileChoice(transfer, advice: .proofAdvice, title: .proofPick)
+            if model.automatic?.phase == .off {
+                Text(.resumeHint)
+            }
         case .saveProof, .proofSaved:
             if transfer.step == .saveProof, let failure = transfer.failure, failure != .staleProof {
                 action(.proofFolder, perform: transfer.choose)
@@ -670,7 +673,16 @@ struct CounterBackupScreen: View {
             Text(.transferSavedAdvice)
         case .review:
             if let review = transfer.review {
-                Text(model.isEarlierReview ? LocalizedStringResource.transferEarlierAdvice : .transferReviewAdvice)
+                if model.stoppedEarlierResume {
+                    Text(.resumeSuperseded)
+                        .font(.headline)
+                }
+                if model.resumeMismatch {
+                    Text(.resumeDifferent)
+                        .font(.headline)
+                } else if !model.canResumeCopies {
+                    Text(model.isEarlierReview ? LocalizedStringResource.transferEarlierAdvice : .transferReviewAdvice)
+                }
                 if review.matchedProof {
                     Text(.proofMatch)
                         .font(.headline)
@@ -681,6 +693,10 @@ struct CounterBackupScreen: View {
                     if !review.matchedProof {
                         Text(.automaticCompare)
                     }
+                }
+                if model.canResumeCopies {
+                    Text(.resumeAdvice)
+                    action(.resumeBegin, perform: model.resumeCopies)
                 }
                 CounterBackupBillingSummary(title: .recoveryExternalBilling, billing: review.report.billing)
                 metrics(review.report)
@@ -1077,5 +1093,24 @@ struct CounterBackupScreen: View {
 
 #Preview("Key file for a record", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .previewFileFailure(nil, step: .trustedKey))
+}
+
+#Preview("Resume verified folders", traits: .modifier(CounterPreviewModifier())) {
+    let model = CounterBackupViewModel.previewTransfer(nil, matchedProof: true, resumption: .ready {
+        CounterBackupCheck { throw CounterBackupFailure.invalid }
+    })
+    CounterBackupScreen(model: model)
+}
+
+#Preview("Different local counter", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewTransfer(nil, matchedProof: true, resumption: .different))
+}
+
+#Preview("Resume blocked", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .preview(.idle, automatic: .failed, pauseReason: .resume))
+}
+
+#Preview("Newer review stops pending resume", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewNewerReview())
 }
 #endif

@@ -16182,6 +16182,60 @@
         }
       }
     },
+    "resume.advice" : {
+      "comment" : "Reanudación de copias de ensayo. Coinciden los datos. Comprueba que sea la última versión. Los cambios se guardarán en ambas carpetas con la llave sin cifrar. Vuelve a activar los comprobantes aparte.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coinciden los datos. Comprueba que sea la última versión. Los cambios se guardarán en ambas carpetas con la llave sin cifrar. Vuelve a activar los comprobantes aparte."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data matches. Check this is the latest version. Changes will be saved in both folders with an unencrypted key. Turn records back on separately."
+          }
+        }
+      }
+    },
+    "resume.begin" : {
+      "comment" : "Reanudación de copias de ensayo. Reanudar copias en estas carpetas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reanudar copias en estas carpetas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resume backups in these folders"
+          }
+        }
+      }
+    },
+    "resume.different" : {
+      "comment" : "Reanudación de copias de ensayo. El mostrador y la copia son distintos. Solo puedes consultar esta versión. Conserva los archivos.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El mostrador y la copia son distintos. Solo puedes consultar esta versión. Conserva los archivos."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The counter and backup differ. You can only view this version. Keep the files."
+          }
+        }
+      }
+    },
     "resume.failure" : {
       "comment" : "Reanudación de copias de ensayo. No se pudo reanudar. Revisa los datos y los tres archivos. No se creó otra copia.",
       "extractionState" : "manual",
@@ -16196,6 +16250,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Could not resume. Check the data and all three files. No new backup was created."
+          }
+        }
+      }
+    },
+    "resume.hint" : {
+      "comment" : "Reanudación de copias de ensayo. ¿Has vuelto a abrir la demo? Elige el comprobante y después las carpetas de llaves y copias. Solo podrás reanudar si coinciden los datos.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Has vuelto a abrir la demo? Elige el comprobante y después las carpetas de llaves y copias. Solo podrás reanudar si coinciden los datos."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reopened the demo? Choose the record, then the key and backup folders. You can only resume if the data matches."
+          }
+        }
+      }
+    },
+    "resume.superseded" : {
+      "comment" : "Reanudación de copias de ensayo. Esta copia es más reciente. Se ha cancelado la reanudación anterior. Las copias automáticas están desactivadas.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta copia es más reciente. Se ha cancelado la reanudación anterior. Las copias automáticas están desactivadas."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This backup is newer. The earlier request to resume was cancelled. Automatic backups are off."
           }
         }
       }

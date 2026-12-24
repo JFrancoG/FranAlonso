@@ -282,6 +282,12 @@ extension CounterBackupViewModel {
         return model
     }
 
+    static func previewNewerReview() -> CounterBackupViewModel {
+        let model = previewTransfer(nil)
+        model.stoppedEarlierResume = true
+        return model
+    }
+
     static func previewEarlierReview() -> CounterBackupViewModel {
         let model = previewTransfer(nil)
         model.latestReviewDate = model.transfer?.review?.date.addingTimeInterval(60)
@@ -290,7 +296,8 @@ extension CounterBackupViewModel {
 
     static func previewTransfer(
         _ action: CounterTransferAction?,
-        matchedProof: Bool = false
+        matchedProof: Bool = false,
+        resumption: CounterBackupResumption = .unavailable
     ) -> CounterBackupViewModel {
         let model = preview(.ready)
         if let action {
@@ -300,7 +307,8 @@ extension CounterBackupViewModel {
                 date: point.date,
                 report: point.summary,
                 reference: "C7A426F8",
-                matchedProof: matchedProof
+                matchedProof: matchedProof,
+                resumption: resumption
             )
             model.transfer = CounterTransferViewModel(action: .review(review))
         }
