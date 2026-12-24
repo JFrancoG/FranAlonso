@@ -6,10 +6,38 @@ import Observation
 @MainActor @Observable
 final class CounterAutomaticBackupViewModel {
     enum Phase { case off, copy, key, checking, waiting, active, failed, sameFolder, denied }
+    enum RecordState {
+        case off, pending, verified, overlap, conflict, unavailable
+
+        var failed: Bool { self == .overlap || self == .conflict || self == .unavailable }
+    }
+
+    /// A successful enrollment gets focus once. A periodic check of the same grant never moves it.
+    struct PanelState: Equatable {
+        let phase: Phase
+        let records: RecordState
+
+        func showsNewRecord(after previous: PanelState?) -> Bool {
+            phase == .active && records == .verified && previous?.records == .pending
+        }
+    }
+
+    var panelState: PanelState { PanelState(phase: phase, records: recordState) }
+
     enum PauseReason { case download, conflict, keyChanged, reconstruction }
 
     private let make: @MainActor (URL, URL) -> CounterBackupCheck
     private var operation: CounterBackupCheck?
+    private var records: CounterRecordCheck?
+    private var selectingRecords = false
+    private var recordIssueID: UUID?
+    private(set) var recordState = RecordState.off {
+        didSet {
+            if recordState != oldValue || recordState.failed {
+                recordIssueID = recordState.failed ? UUID() : nil
+            }
+        }
+    }
     private var copies: URL?
     private var awaitingSelection = false
     private var inFlight = false
@@ -18,7 +46,9 @@ final class CounterAutomaticBackupViewModel {
     private(set) var checkedAt: Date?
     private(set) var pauseReason: PauseReason?
     private(set) var receipt: CounterBackupReceipt?
-    private(set) var pauseID: UUID?
+    private var primaryPauseID: UUID?
+    var recordAttention: Bool { phase == .active && recordState.failed }
+    var pauseID: UUID? { recordAttention ? recordIssueID : primaryPauseID }
     private(set) var phase: Phase = .off {
         didSet {
             if phase != .waiting {
@@ -26,7 +56,7 @@ final class CounterAutomaticBackupViewModel {
             } else if oldValue != .waiting {
                 waitID = UUID()
             }
-            pauseID = needsAttention ? UUID() : nil
+            primaryPauseID = phase == .failed || phase == .denied ? UUID() : nil
         }
     }
     private(set) var requestID: UUID?
@@ -42,19 +72,22 @@ final class CounterAutomaticBackupViewModel {
         _ phase: Phase,
         upload: CounterBackupUpload = .unknown,
         keyUpload: CounterBackupUpload = .unknown,
-        pauseReason: PauseReason? = nil
+        pauseReason: PauseReason? = nil,
+        recordState: RecordState = .off
     ) -> CounterAutomaticBackupViewModel {
         let model = CounterAutomaticBackupViewModel { _, _ in
             CounterBackupCheck { throw CounterBackupFailure.invalid }
         }
         if phase == .active {
             model.operation = CounterBackupCheck(
+                makeRecords: { _ in CounterRecordCheck { _ in throw CounterBackupFailure.invalid } },
                 saveProof: { receipt in .saveProof(receipt) { _ in throw CounterBackupFailure.invalid } },
                 perform: { throw CounterBackupFailure.invalid }
             )
         }
         model.phase = phase
         model.pauseReason = pauseReason
+        model.recordState = recordState
         if phase == .active || phase == .failed || phase == .waiting {
             let date = Date(timeIntervalSince1970: 1_790_640_000)
             model.checkedAt = date.addingTimeInterval(95)
@@ -70,7 +103,27 @@ final class CounterAutomaticBackupViewModel {
     }
 
     var configuring: Bool { phase == .copy || phase == .key || phase == .sameFolder }
-    var needsAttention: Bool { phase == .failed || phase == .denied }
+    var needsAttention: Bool { phase == .failed || phase == .denied || recordAttention }
+
+    var canChooseRecords: Bool {
+        phase == .active && operation?.makeRecords != nil && records == nil && !awaitingSelection
+    }
+
+    func chooseRecords() {
+        guard canChooseRecords else { return }
+        selectingRecords = true
+        awaitingSelection = true
+        showsPicker = true
+    }
+
+    func stopRecords() {
+        guard !inFlight, phase == .active else { return }
+        cancelPicker()
+        records = nil
+        recordState = .off
+    }
+
+    var canStopRecords: Bool { !inFlight && phase == .active && !awaitingSelection }
 
     func start() {
         guard phase == .off else { return }
@@ -85,10 +138,27 @@ final class CounterAutomaticBackupViewModel {
 
     func cancelPicker() {
         showsPicker = false
+        selectingRecords = false
         awaitingSelection = false
     }
 
     func selected(_ result: Result<[URL], any Error>) {
+        if selectingRecords {
+            cancelPicker()
+            guard phase == .active, let makeRecords = operation?.makeRecords else { return }
+            guard case let .success(urls) = result, urls.count == 1, let folder = urls.first else {
+                recordState = .unavailable
+                return
+            }
+            records = makeRecords(folder)
+            recordState = .pending
+            phase = .checking
+            // Wake a sleeping monitor only. The running check picks up this grant after verifying the pair.
+            if !inFlight {
+                requestID = UUID()
+            }
+            return
+        }
         guard awaitingSelection, configuring else { return }
         cancelPicker()
         guard case let .success(urls) = result, urls.count == 1, let url = urls.first else {
@@ -108,6 +178,9 @@ final class CounterAutomaticBackupViewModel {
 
     /// The panel is transient. Only unfinished enrollment should disappear with it.
     func cancelSetup() {
+        if selectingRecords {
+            cancelPicker()
+        }
         if configuring {
             stop()
         }
@@ -117,6 +190,8 @@ final class CounterAutomaticBackupViewModel {
         cancelPicker()
         requestID = nil
         operation?.cancel()
+        records = nil
+        recordState = .off
         operation = nil
         downloadWaits = 0
         receipt = nil
@@ -131,7 +206,7 @@ final class CounterAutomaticBackupViewModel {
         return operation?.saveProof?(receipt)
     }
 
-    var canCheckNow: Bool { phase == .active && !inFlight }
+    var canCheckNow: Bool { phase == .active && !inFlight && !awaitingSelection }
 
     /// Wake the existing scene monitor without cancelling an in-progress write or replacing its schedule.
     func checkNow() {
@@ -172,6 +247,26 @@ final class CounterAutomaticBackupViewModel {
         }
     }
 
+    /// A failed record suspends only the extra grant. Never continue through a revoked session.
+    private func checkRecord(
+        _ receipt: CounterBackupReceipt,
+        using records: CounterRecordCheck
+    ) async throws -> RecordState {
+        do {
+            try await records.perform(receipt)
+            return .verified
+        } catch {
+            try Task.checkCancellation()
+            switch error {
+            // A provider can cancel its read without cancelling the foreground monitor.
+            case CounterBackupFailure.denied: throw error
+            case CounterBackupFailure.sameFolder: return .overlap
+            case CounterBackupFailure.conflict: return .conflict
+            default: return .unavailable
+            }
+        }
+    }
+
     func check(
         now: () -> Date = Date.init
     ) async {
@@ -181,6 +276,14 @@ final class CounterAutomaticBackupViewModel {
         do {
             let result = try await operation.perform()
             guard requestID == id, !Task.isCancelled else { return }
+            if let records {
+                let state = try await checkRecord(result, using: records)
+                guard requestID == id, !Task.isCancelled else { return }
+                if state.failed {
+                    self.records = nil
+                }
+                recordState = state
+            }
             downloadWaits = 0
             receipt = result
             checkedAt = now()

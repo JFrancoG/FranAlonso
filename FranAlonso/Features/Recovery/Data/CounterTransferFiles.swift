@@ -71,6 +71,19 @@ struct CounterTransferFiles {
         return SelectedProof(url: url, proof: proof, fingerprint: SHA256.hash(data: bytes))
     }
 
+    /// Only a new folder grant may reset the directory identity or repair a missing confirmed record.
+    struct RecordDestination {
+        let location: Location
+        var confirmed: UUID?
+    }
+
+    @concurrent
+    static func recordDestination(_ folder: URL) async throws -> RecordDestination {
+        try access(folder) {
+            RecordDestination(location: try directory(folder))
+        }
+    }
+
     @concurrent
     static func writeProof(
         _ proof: Proof,
@@ -78,10 +91,14 @@ struct CounterTransferFiles {
         copies: URL,
         keys: URL,
         expected: Folders,
+        automatic: RecordDestination? = nil,
         inspectDownload: CounterDownloadSignals.Inspect
     ) async throws {
         try access(folder) {
             let location = try directory(folder)
+            if let automatic, automatic.location != location {
+                throw CounterBackupFailure.invalid
+            }
             guard !location.overlaps(expected.copies), !location.overlaps(expected.keys) else {
                 throw CounterBackupFailure.sameFolder
             }
@@ -91,9 +108,20 @@ struct CounterTransferFiles {
             try access(keys) {
                 guard try directory(keys) == expected.keys else { throw CounterBackupFailure.invalid }
             }
-            let url = folder.appending(component: "\(proof.reference)-Check-DEMO-\(UUID().uuidString).bin")
-            let bytes = try JSONEncoder().encode(proof)
-            try write(bytes, at: url)
+            let id = automatic == nil ? UUID() : proof.checkpoint
+            let url = folder.appending(component: "\(proof.reference)-Check-DEMO-\(id.uuidString).bin")
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = .sortedKeys
+            let bytes = try encoder.encode(proof)
+            if automatic?.confirmed != proof.checkpoint {
+                do {
+                    try write(bytes, at: url)
+                } catch {
+                    // A previous attempt may have completed the write just before cancellation.
+                    try Task.checkCancellation()
+                    guard automatic != nil else { throw error }
+                }
+            }
             guard try read(url, limit: 1024, inspectDownload: inspectDownload).data == bytes else {
                 throw CounterBackupFailure.invalid
             }

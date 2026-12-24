@@ -1748,6 +1748,244 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    @Test
+    func automaticRecordsFollowEachNewPairAndOpenOnAnotherInstallation() async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let folder = try recordFolder(beside: copies)
+            auto.chooseRecords()
+            auto.cancelPicker()
+            auto.selected(.success([folder]))
+            await auto.check()
+            #expect(try files(folder).isEmpty)
+            try #require(auto.recordState == .off)
+            auto.chooseRecords()
+            auto.selected(.success([folder]))
+            let pending = auto.panelState
+            await auto.check()
+            try #require(auto.recordState == .verified)
+            #expect(auto.panelState.showsNewRecord(after: pending))
+            let verified = auto.panelState
+            let first = try #require(files(folder).first)
+            let firstKey = try #require(files(keys).first)
+            let original = try Data(contentsOf: first)
+            await auto.check()
+            #expect(try files(folder).count == 1)
+            #expect(!auto.panelState.showsNewRecord(after: verified))
+            try addUnit(in: session)
+            await auto.check()
+            #expect(!auto.panelState.showsNewRecord(after: verified))
+            let latest = try #require(files(folder).first { $0 != first })
+            let latestKey = try #require(files(keys).first { $0 != firstKey })
+            #expect(try files(folder).count == 2)
+            #expect(try Data(contentsOf: first) == original)
+            auto.stop()
+            await session.signOut()
+            let destination = try await DemoTestSession.make(configuration: .counter)
+            defer { destination.observation.cancel() }
+            let target = try #require(destination.composition.dependencies.makeCounterBackup?())
+            target.startCheckedLookup()
+            let transfer = try #require(target.transfer)
+            await select(latest, in: transfer)
+            await select(firstKey, in: transfer)
+            #expect(transfer.failure == .proofMismatch && transfer.review == nil)
+            await select(latestKey, in: transfer)
+            await select(copies, in: transfer)
+            #expect(transfer.review?.matchedProof == true)
+            #expect(transfer.review?.report.stock.map(\.units).sorted() == [2, 9])
+        }
+    }
+
+    private func recordFolder(beside copies: URL) throws -> URL {
+        let folder = copies.deletingLastPathComponent().appending(component: "records", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+        return folder
+    }
+
+    @Test
+    func recordFolderCanBeCorrectedAndStoppedWithoutInterruptingThePair() async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let folder = try recordFolder(beside: copies)
+            let nested = keys.appending(component: "inside", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: nested, withIntermediateDirectories: false)
+            for unsafe in [copies, keys, nested, copies.deletingLastPathComponent()] {
+                auto.chooseRecords()
+                auto.selected(.success([unsafe]))
+                await auto.check()
+                #expect(auto.phase == .active && auto.recordState == .overlap && auto.recordAttention)
+                #expect(try files(copies).count == 1)
+            }
+            auto.chooseRecords()
+            panel.cancelWork()
+            auto.selected(.success([folder]))
+            #expect(auto.recordState == .overlap && !auto.showsPicker)
+            auto.chooseRecords()
+            auto.selected(.success([folder]))
+            await auto.check()
+            #expect(auto.recordState == .verified && !auto.needsAttention)
+            auto.stopRecords()
+            try addUnit(in: session)
+            await auto.check()
+            #expect(auto.phase == .active && auto.recordState == .off)
+            #expect(try files(copies).count == 2)
+            #expect(try files(folder).count == 1)
+            auto.stop()
+            #expect(!auto.canChooseRecords)
+        }
+    }
+
+    @Test
+    func replacedRecordDirectoryCannotReceiveNewVersions() async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let folder = try recordFolder(beside: copies)
+            auto.chooseRecords()
+            auto.selected(.success([folder]))
+            await auto.check()
+            let old = folder.deletingLastPathComponent().appending(component: "old", directoryHint: .isDirectory)
+            try FileManager.default.moveItem(at: folder, to: old)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+            try addUnit(in: session)
+            await auto.check()
+            #expect(auto.recordState == .unavailable && auto.phase == .active)
+            #expect(try files(copies).count == 2)
+            #expect(try files(folder).isEmpty)
+            #expect(try files(old).count == 1)
+            auto.stop()
+        }
+    }
+
+    @Test
+    func interruptedRecordReadBackResumesOnceAndConflictsPauseOnlyRecords() async throws {
+        try await withFolders { session, _, copies, keys in
+            let root = copies.deletingLastPathComponent()
+            let interrupted = root.appending(component: "cancel")
+            let blocked = root.appending(component: "conflict")
+            let service = try practiceService(session) { url in
+                guard url.lastPathComponent.contains("-Check-") else { return CounterDownloadSignals() }
+                if FileManager.default.fileExists(atPath: interrupted.path()) {
+                    throw CancellationError()
+                }
+                if FileManager.default.fileExists(atPath: blocked.path()) {
+                    return CounterDownloadSignals(ubiquitous: true, status: .current, conflict: true)
+                }
+                return CounterDownloadSignals()
+            }
+            let folder = try recordFolder(beside: copies)
+            let auto = CounterAutomaticBackupViewModel(make: service.automaticCheck)
+            configure(auto, copies, keys)
+            await auto.check()
+            let receipt = try #require(auto.receipt)
+            try Data([1]).write(to: interrupted)
+            auto.chooseRecords()
+            auto.selected(.success([folder]))
+            await auto.check()
+            #expect(auto.recordState == .unavailable && auto.phase == .active)
+            #expect(auto.receipt == receipt && auto.requestID != nil)
+            let url = try #require(files(folder).first)
+            let saved = try Data(contentsOf: url)
+            try FileManager.default.removeItem(at: interrupted)
+            auto.chooseRecords()
+            auto.selected(.success([folder]))
+            await auto.check()
+            #expect(auto.recordState == .verified && auto.receipt == receipt)
+            #expect(try files(folder).count == 1)
+            try Data([1]).write(to: blocked)
+            await auto.check()
+            #expect(auto.recordState == .conflict && auto.phase == .active)
+            try FileManager.default.removeItem(at: blocked)
+            await auto.check()
+            #expect(auto.recordState == .conflict)
+            auto.chooseRecords()
+            auto.selected(.success([folder]))
+            await auto.check()
+            #expect(auto.recordState == .verified && auto.receipt == receipt)
+            #expect(try files(folder).count == 1)
+            #expect(try Data(contentsOf: url) == saved)
+        }
+    }
+
+    @Test(arguments: [true, false])
+    func revocationOrStopBeforeRecordCheckReleasesTheSelection(revoke: Bool) async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let folder = try recordFolder(beside: copies)
+            auto.chooseRecords()
+            auto.selected(.success([folder]))
+            if revoke {
+                await session.signOut()
+            } else {
+                auto.stop()
+            }
+            await auto.check()
+            #expect(auto.phase == (revoke ? .denied : .off))
+            #expect(auto.receipt == nil && auto.recordState == .off)
+            #expect(try files(folder).isEmpty)
+        }
+    }
+
+    @Test(arguments: [true, false])
+    func choosingRecordsWhileThePairIsBeingWrittenKeepsTheSameMonitor(fail: Bool) async throws {
+        let folder = FileManager.default.temporaryDirectory
+        let (entered, signal) = AsyncStream<Void>.makeStream()
+        let (resume, gate) = AsyncStream<Void>.makeStream()
+        var calls = 0
+        var recorded: CounterBackupReceipt?
+        let first = CounterBackupReceipt(date: .distantPast, reference: "AB12AB12")
+        let next = CounterBackupReceipt(date: .distantFuture, reference: "CD34CD34")
+        let auto = CounterAutomaticBackupViewModel { _, _ in
+            CounterBackupCheck(
+                makeRecords: { _ in
+                    CounterRecordCheck { receipt in
+                        recorded = receipt
+                    }
+                },
+                perform: {
+                    calls += 1
+                    if calls == 1 {
+                        return first
+                    }
+                    signal.finish()
+                    var wait = resume.makeAsyncIterator()
+                    _ = await wait.next()
+                    if fail {
+                        throw CounterBackupFailure.keyChanged
+                    }
+                    return next
+                }
+            )
+        }
+        configure(auto, folder, folder)
+        await auto.check()
+        let original = try #require(auto.requestID)
+        auto.chooseRecords()
+        let periodic = Task { await auto.check() }
+        var ready = entered.makeAsyncIterator()
+        _ = await ready.next()
+        auto.selected(.success([folder]))
+        #expect(auto.requestID == original)
+        gate.finish()
+        await periodic.value
+        #expect(calls == 2)
+        if fail {
+            #expect(auto.phase == .failed && auto.pauseReason == .keyChanged)
+            #expect(auto.receipt == first && recorded == nil)
+        } else {
+            #expect(auto.phase == .active && auto.recordState == .verified)
+            #expect(auto.receipt == next && recorded == next)
+        }
+        auto.stop()
+    }
+
     private func practiceService(
         _ session: DemoTestSession,
         inspect: @escaping CounterDownloadSignals.Inspect

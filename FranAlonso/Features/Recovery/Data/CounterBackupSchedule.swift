@@ -44,6 +44,38 @@ final class CounterBackupSchedule {
         try service.requireAccess()
     }
 
+    /// Reuse a single name per checkpoint. Losing the record must not stop new backup pairs.
+    func records(in folder: URL) -> CounterRecordCheck {
+        var destination: CounterTransferFiles.RecordDestination?
+        return CounterRecordCheck { [self] receipt in
+            try requireAccess()
+            guard let last, receipt.checkpoint == last.files.id, let folders else {
+                throw CounterBackupFailure.staleProof
+            }
+            let proof = CounterTransferFiles.Proof(version: 1, checkpoint: last.files.id, digest: Data(last.digest))
+            do {
+                if destination == nil {
+                    destination = try await CounterTransferFiles.recordDestination(folder)
+                }
+                try requireAccess()
+                try await CounterTransferFiles.writeProof(
+                    proof,
+                    to: folder,
+                    copies: copies,
+                    keys: keys,
+                    expected: folders,
+                    automatic: destination,
+                    inspectDownload: service.inspectDownload
+                )
+            } catch {
+                try requireAccess()
+                throw error
+            }
+            try requireAccess()
+            destination?.confirmed = proof.checkpoint
+        }
+    }
+
     /// Pin the verified checkpoint while the folder picker is open, even if the monitor advances.
     func saveProof(for receipt: CounterBackupReceipt) -> CounterTransferAction? {
         guard !stopped, let pair = last, let folders, receipt.checkpoint == pair.files.id else { return nil }

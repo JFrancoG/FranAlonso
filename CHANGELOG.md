@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-24 | ✨ feat(backup): automate backup records
+
 - 2026-12-24 | ✨ feat(restore): check the expected backup
 
 - 2026-12-24 | ✨ feat(backup): save a separate backup record

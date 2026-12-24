@@ -104,9 +104,15 @@ struct CounterBackupReceipt: Equatable {
     var checkpoint: UUID?
 }
 
+/// One explicitly chosen record directory. Each call refers to a verified pair from the same window.
+struct CounterRecordCheck {
+    let perform: @MainActor (CounterBackupReceipt) async throws -> Void
+}
+
 /// Stopping revokes subsequent steps even before SwiftUI delivers cancellation to the scene task.
 struct CounterBackupCheck {
     var cancel: @MainActor () -> Void = {}
+    var makeRecords: (@MainActor (URL) -> CounterRecordCheck)?
     var saveProof: (@MainActor (CounterBackupReceipt) -> CounterTransferAction?)?
     let perform: @MainActor () async throws -> CounterBackupReceipt
 }
