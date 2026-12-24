@@ -431,8 +431,7 @@ struct CounterBackupScreen: View {
             Text(.transferCopyAdvice)
             action(.transferCopyFolder, perform: transfer.choose)
         case .saveKey:
-            Text(.transferKeyAdvice)
-            action(.transferKeyFolder, perform: transfer.choose)
+            fileChoice(transfer, advice: .transferKeyAdvice, title: .transferKeyFolder)
         case .trustedKey:
             fileChoice(transfer, advice: .lookupKeyAdvice, title: .lookupSelectKey)
         case .copyFolder:

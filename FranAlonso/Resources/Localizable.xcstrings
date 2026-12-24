@@ -10640,19 +10640,19 @@
       }
     },
     "transfer.sameFolder" : {
-      "comment" : "Traslado de prueba de copias del mostrador. Es la carpeta de la copia. Elige otra ubicación protegida para la llave.",
+      "comment" : "Traslado de prueba de copias del mostrador. Elige otra carpeta protegida para la llave. Las carpetas deben ser distintas y ninguna puede estar dentro de la otra.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es la carpeta de la copia. Elige otra ubicación protegida para la llave."
+            "value" : "Elige otra carpeta protegida para la llave. Las carpetas deben ser distintas y ninguna puede estar dentro de la otra."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This is the backup folder. Choose a separate protected location for the key."
+            "value" : "Choose another protected folder for the key. The folders must be separate, with neither inside the other."
           }
         }
       }

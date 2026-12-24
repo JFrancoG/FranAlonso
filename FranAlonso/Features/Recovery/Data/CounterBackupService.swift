@@ -38,7 +38,12 @@ struct CounterBackupService {
                 try requireAccess()
                 return .saveKey { other in
                     try requireAccess()
-                    try await files.writeKey(portable, to: other, separateFrom: location)
+                    try await files.writeKey(
+                        portable,
+                        to: other,
+                        copyFolder: folder,
+                        separateFrom: location
+                    )
                     try requireAccess()
                     return .saved
                 }

@@ -16,8 +16,13 @@ struct CounterTransferFiles {
         fileprivate let volume: UInt64
         fileprivate let file: UInt64
 
-        fileprivate func sharesFolder(with other: Location) -> Bool {
-            path == other.path || (volume == other.volume && file == other.file)
+        fileprivate func overlaps(_ other: Location) -> Bool {
+            if volume == other.volume, file == other.file {
+                return true
+            }
+            let left = path.lowercased().split(separator: "/")
+            let right = other.path.lowercased().split(separator: "/")
+            return left.starts(with: right) || right.starts(with: left)
         }
     }
 
@@ -31,11 +36,7 @@ struct CounterTransferFiles {
     static func folders(_ copies: URL, _ keys: URL) async throws -> Folders {
         let a = try access(copies) { try directory(copies) }
         let b = try access(keys) { try directory(keys) }
-        let left = a.path.lowercased().split(separator: "/")
-        let right = b.path.lowercased().split(separator: "/")
-        guard !a.sharesFolder(with: b), !left.starts(with: right), !right.starts(with: left) else {
-            throw CounterBackupFailure.sameFolder
-        }
+        guard !a.overlaps(b) else { throw CounterBackupFailure.sameFolder }
         return Folders(copies: a, keys: b)
     }
 
@@ -63,13 +64,18 @@ struct CounterTransferFiles {
     func writeKey(
         _ protection: ProtectedCounterBackup,
         to folder: URL,
+        copyFolder: URL,
         separateFrom copy: Location,
         expected: Location? = nil
     ) async throws {
         try Self.access(folder) {
             let selected = try Self.directory(folder)
-            guard !selected.sharesFolder(with: copy) else { throw CounterBackupFailure.sameFolder }
+            guard !selected.overlaps(copy) else { throw CounterBackupFailure.sameFolder }
             guard expected == nil || selected == expected else { throw CounterBackupFailure.invalid }
+            // The first folder may have moved while the second picker was open.
+            try Self.access(copyFolder) {
+                guard try Self.directory(copyFolder) == copy else { throw CounterBackupFailure.invalid }
+            }
             let credential = try CounterTransferKey.encode(protection)
             try Self.write(credential, at: folder.appending(component: "\(name)-Key-DEMO.bin"))
         }

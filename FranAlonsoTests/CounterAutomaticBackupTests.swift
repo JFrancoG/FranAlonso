@@ -996,6 +996,43 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    @Test(arguments: [true, false])
+    func exportingAKeyRefusesParentAndChildFolders(keyInside: Bool) async throws {
+        try await withFolders { _, model, copies, keys in
+            let child = copies.appending(component: "child")
+            try FileManager.default.createDirectory(at: child, withIntermediateDirectories: false)
+            model.requestCreation()
+            await model.perform()
+            model.startExport()
+            let transfer = try #require(model.transfer)
+            await select(keyInside ? copies : child, in: transfer)
+            await select(keyInside ? child : copies, in: transfer)
+            #expect(transfer.failure == .sameFolder && transfer.step == .saveKey)
+            #expect(try files(copies).count + files(child).count == 2)
+            await select(keys, in: transfer)
+            #expect(transfer.step == .saved)
+            #expect(try files(keys).count == 1)
+        }
+    }
+
+    @Test
+    func manualKeyWriteRechecksTheFirstFolderWhenItsPathIsReused() async throws {
+        try await withFolders { _, model, copies, keys in
+            model.requestCreation()
+            await model.perform()
+            model.startExport()
+            let transfer = try #require(model.transfer)
+            await select(copies, in: transfer)
+            let moved = keys.appending(component: "moved")
+            try FileManager.default.moveItem(at: copies, to: moved)
+            try FileManager.default.createDirectory(at: copies, withIntermediateDirectories: false)
+            await select(keys, in: transfer)
+            #expect(transfer.failure == .unavailable && transfer.step == .saveKey)
+            #expect(try files(keys).count == 1)
+            #expect(try files(moved).count == 1)
+        }
+    }
+
     private func select(_ url: URL, in transfer: CounterTransferViewModel) async {
         transfer.choose()
         transfer.selected(.success([url]))

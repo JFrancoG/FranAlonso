@@ -83,7 +83,13 @@ final class CounterBackupSchedule {
         try requireAccess()
         let location = try await files.writeCopy(bytes, to: copies, expected: current.copies)
         try requireAccess()
-        try await files.writeKey(protection, to: keys, separateFrom: location, expected: current.keys)
+        try await files.writeKey(
+            protection,
+            to: keys,
+            copyFolder: copies,
+            separateFrom: location,
+            expected: current.keys
+        )
         guard !stopped else { throw CancellationError() }
         let receipt = CounterBackupReceipt(date: payload.date, reference: files.name)
         let written = WrittenPair(files: files, digest: digest, receipt: receipt)
