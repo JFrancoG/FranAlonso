@@ -390,6 +390,8 @@ struct CounterBackupScreen: View {
         switch state {
         case .opening: .practiceOpening
         case .ready: .practiceReady
+        case .entering: .practiceEntering
+        case .reviewing: .practiceReviewing
         case .confirming: .practiceConfirming
         case .pending: .practicePending
         case .saved:

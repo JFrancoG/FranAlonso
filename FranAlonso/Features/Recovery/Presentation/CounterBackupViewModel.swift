@@ -353,7 +353,7 @@ extension CounterBackupViewModel {
         }
         let practice = CounterInventoryPractice(
             resume: { CounterBackupCheck { throw CounterBackupFailure.invalid } },
-            finish: { _, _ in throw CounterBackupFailure.invalid }
+            adjust: { _, _, _ in throw CounterBackupFailure.invalid }
         )
         let review = CounterTransferReview(
             date: point.date,

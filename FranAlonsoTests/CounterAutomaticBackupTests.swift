@@ -2647,6 +2647,215 @@ struct CounterAutomaticBackupTests {
     }
 
     @Test
+    func recoveredEntryRequiresPositiveWholeUnitsAndAnExactBalance() throws {
+        typealias Balance = CounterBackupReport.Balance
+        let id = DevelopDemoProductScenario.primaryProductID
+        let zero = Balance(id: id, name: "Gel", units: 0)
+        let negative = Balance(id: id, name: "Gel", units: -3)
+        let other = Balance(id: ProductID(rawValue: viewModelUUID(555)), name: " GEL ", units: 1)
+        let full = Balance(id: id, name: "Gel", units: Int.max)
+        #expect(zero.receiving(" 003 ") == 3)
+        #expect(negative.receiving("2") == -1)
+        #expect(zero.receiving(String(Int.max)) == Int.max)
+        #expect(full.receiving("1") == nil)
+        #expect(zero.matches(in: [zero]))
+        #expect(!zero.matches(in: [negative]))
+        #expect(!zero.matches(in: [zero, other]))
+        for input in ["", "  ", "0", "-1", "+1", "3,5", "2.0", "1e2", "1 000", String(UInt.max)] {
+            #expect(zero.receiving(input) == nil)
+        }
+    }
+
+    @Test
+    func recoveredEntryCreatesOneAutomaticRecordAndReopensInAFreshSession() async throws {
+        try await withFolders { source, original, copies, keys in
+            try addUnit(in: source)
+            let initial = try #require(original.automatic)
+            configure(initial, copies, keys)
+            await initial.check()
+            let proof = try await exportProof(original, beside: copies)
+            initial.stop()
+            await source.signOut()
+
+            let clean = try await DemoTestSession.make(configuration: .counter)
+            defer { clean.observation.cancel() }
+            let panel = try #require(clean.composition.dependencies.makeCounterBackup?())
+            let auto = try #require(panel.automatic)
+            let local = try CounterBackupSnapshot.read(from: clean.composition.modelContainer, principal: "qa")
+            try await reviewFolders(panel, proof: proof, keys: keys, copies: copies)
+            try #require(panel.resumeMismatch)
+            panel.openInventory()
+            let work = try #require(panel.inventory)
+            let id = DevelopDemoProductScenario.primaryProductID
+            let before = work.report
+            work.beginEntry(id)
+            #expect(work.selected == nil)
+            await auto.check()
+            let records = try recordFolder(beside: copies)
+            auto.chooseRecords()
+            auto.selected(.success([records]))
+            await auto.check()
+            let first = try #require(files(records).first)
+            work.beginEntry(id)
+            work.entryText = "0"
+            work.reviewEntry()
+            work.confirm()
+            #expect(work.state == .entering && work.entryError != nil)
+            work.entryText = "2"
+            await auto.check()
+            #expect(work.entryText == "2" && work.entryError == nil)
+            work.reviewEntry()
+            #expect(work.state == .reviewing && work.remaining == 11)
+            work.editEntry()
+            work.confirm()
+            #expect(work.state == .entering && work.entryText == "2")
+            work.cancelSelection()
+            work.confirm()
+            #expect(work.report == before && work.entryText.isEmpty)
+            work.beginEntry(id)
+            work.entryText = "3"
+            work.reviewEntry()
+            try #require(work.entryUnits == 3 && work.remaining == 12)
+            work.confirm()
+            work.confirm()
+            work.beginEntry(id)
+            #expect(work.state == .pending && work.selected == nil)
+            await auto.check()
+            await auto.check()
+            #expect(work.state == .saved && auto.recordState == .verified)
+            #expect(work.report.stock.map(\.units).sorted() == [2, 12])
+            #expect(work.report.movements == before.movements + 1)
+            #expect(work.report.billing == before.billing && work.report.sales == before.sales)
+            #expect(try files(copies).count == 2)
+            #expect(try files(keys).count == 2)
+            #expect(try files(records).count == 2)
+            let latest = try #require(files(records).first { $0 != first })
+            panel.discardInventory()
+            #expect(try CounterBackupSnapshot.read(from: clean.composition.modelContainer, principal: "qa") == local)
+
+            let third = try await DemoTestSession.make(configuration: .counter)
+            defer { third.observation.cancel() }
+            let next = try #require(third.composition.dependencies.makeCounterBackup?())
+            try await reviewFolders(next, proof: latest, keys: keys, copies: copies)
+            next.openInventory()
+            await next.automatic?.check()
+            #expect(next.inventory?.state == .ready)
+            #expect(next.inventory?.report == work.report)
+            next.discardInventory()
+        }
+    }
+
+    @Test(arguments: ["revoked", "retry", "rescue", "discard"])
+    func recoveredEntryCannotBeRepeatedAfterAnInterruption(_ interruption: String) async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let record = try await exportProof(panel, beside: copies)
+            auto.stop()
+            try await reviewFolders(panel, proof: record, keys: keys, copies: copies)
+            panel.openInventory()
+            await auto.check()
+            let work = try #require(panel.inventory)
+            let id = DevelopDemoProductScenario.primaryProductID
+            let before = work.report
+            work.beginEntry(id)
+            work.entryText = "1"
+            work.reviewEntry()
+            work.entryText = "4"
+            work.confirm()
+            #expect(work.report == before && work.state == .entering)
+            work.reviewEntry()
+            try #require(work.canConfirmEntry)
+            if interruption == "revoked" || interruption == "discard" {
+                if interruption == "revoked" {
+                    await session.signOut()
+                } else {
+                    panel.discardInventory()
+                }
+                work.confirm()
+                await auto.check()
+                #expect(work.state == .denied && work.report == before)
+                #expect(try files(copies).count == 1)
+                return
+            }
+            let key = try #require(files(keys).first)
+            let bytes = try Data(contentsOf: key)
+            try FileManager.default.removeItem(at: key)
+            work.confirm()
+            await auto.check()
+            try #require(work.canRescue && work.state == .paused)
+            work.beginEntry(id)
+            work.confirm()
+            if interruption == "retry" {
+                try bytes.write(to: key)
+                auto.retry()
+            } else {
+                let fresh = try newFolders(beside: copies, prefix: "delivery")
+                work.beginRescue()
+                try await selectRescue(fresh, in: auto)
+                auto.confirmRescue()
+            }
+            await auto.check()
+            work.confirm()
+            #expect(work.state == .saved && !work.changePending)
+            #expect(work.report.stock.map(\.units).sorted() == [2, 12])
+            #expect(work.report.movements == before.movements + 1)
+            if interruption == "rescue" {
+                #expect(auto.recordState == .verified)
+            }
+            panel.discardInventory()
+        }
+    }
+
+    @Test
+    func rejectedDeliveryKeepsTheDraftButRequiresAnotherReview() async throws {
+        try await withFolders { _, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let record = try await exportProof(panel, beside: copies)
+            auto.stop()
+            try await reviewFolders(panel, proof: record, keys: keys, copies: copies)
+            let review = try #require(panel.transfer?.review)
+            let isolated = try #require(review.practice)
+            var attempts = 0
+            let practice = CounterInventoryPractice(
+                resume: isolated.resume,
+                adjust: { item, delta, reason in
+                    attempts += 1
+                    if attempts == 2 { throw CounterBackupFailure.invalid }
+                    try isolated.adjust(item, delta, reason)
+                }
+            )
+            let work = CounterInventoryPracticeViewModel(review: review, practice: practice, automatic: auto)
+            defer { work.invalidate() }
+            await auto.check()
+            let id = DevelopDemoProductScenario.primaryProductID
+            work.select(id)
+            work.confirm()
+            await auto.check()
+            try #require(work.state == .saved)
+            let before = work.report
+            work.beginEntry(id)
+            work.entryText = "003"
+            work.reviewEntry()
+            work.confirm()
+            work.confirm()
+            #expect(attempts == 2 && work.report == before && !work.changePending)
+            #expect(work.state == .rejected && !work.canSelect && !work.canConfirmEntry)
+            #expect(work.selected?.id == id && work.entryText == "003" && work.entryUnits == nil)
+            work.reviewEntry()
+            #expect(work.state == .reviewing && work.remaining == 10)
+            work.confirm()
+            await auto.check()
+            #expect(attempts == 3 && work.state == .saved && work.entryText.isEmpty)
+            #expect(work.report.stock.map(\.units).sorted() == [2, 10])
+            #expect(try files(copies).count == 3)
+        }
+    }
+
+    @Test
     func recoveredConsumptionRequiresOneAvailableUnambiguousProduct() {
         let id = DevelopDemoProductScenario.primaryProductID
         let first = CounterBackupReport.Balance(id: id, name: "Gel", units: 1)

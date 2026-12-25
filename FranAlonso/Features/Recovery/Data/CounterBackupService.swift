@@ -222,20 +222,32 @@ struct CounterBackupService {
             )
             review.practice = CounterInventoryPractice(
                 resume: { resume(isolated) },
-                finish: { try isolated.finish($0, reason: $1, in: destination) }
+                adjust: { try isolated.adjust($0, delta: $1, reason: $2, in: destination) }
             )
         }
         return review
     }
 
-    /// Accept exactly one finished unit against the selected balance, without suspending before commit.
-    private func finish(_ balance: CounterBackupReport.Balance, reason: String, in destination: ModelContainer) throws {
+    /// Recheck the selection without suspension. Only deliveries and single finished units are supported.
+    private func adjust(
+        _ balance: CounterBackupReport.Balance,
+        delta: Int,
+        reason: String,
+        in destination: ModelContainer
+    ) throws {
         try requireAccess()
-        guard try balance.canFinish(in: read().report().stock) else { throw CounterBackupFailure.invalid }
+        guard isIsolatedPractice else { throw CounterBackupFailure.invalid }
+        let stock = try read().report().stock
+        if delta == -1 {
+            guard balance.canFinish(in: stock) else { throw CounterBackupFailure.invalid }
+        } else {
+            guard delta > 0, balance.matches(in: stock) else { throw CounterBackupFailure.invalid }
+            _ = try StockQuantityPolicy().quantity(deltas: [balance.units, delta])
+        }
         let movement = try PrepareStockAdjustmentUseCase()(
             id: StockMovementID(rawValue: UUID()),
             productID: balance.id,
-            quantityDelta: -1,
+            quantityDelta: delta,
             reason: reason,
             occurredAt: Date()
         )

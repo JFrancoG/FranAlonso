@@ -101,7 +101,7 @@ struct CounterTransferReview {
 /// A verified isolated destination. The source store and its billing operations are never exposed.
 struct CounterInventoryPractice {
     let resume: @MainActor () -> CounterBackupCheck
-    let finish: @MainActor (CounterBackupReport.Balance, String) throws -> Void
+    let adjust: @MainActor (CounterBackupReport.Balance, Int, String) throws -> Void
 }
 
 extension CounterBackupReport.Balance {
@@ -117,9 +117,19 @@ extension CounterBackupReport.Balance {
 
     /// This rehearsal selects by visible name. Do not guess between homonyms or allow an overdraft.
     func canFinish(in stock: [Self]) -> Bool {
-        guard units > 0 else { return false }
+        units > 0 && matches(in: stock)
+    }
+
+    /// Check the exact balance again at commit time, including when receiving against zero or negative stock.
+    func matches(in stock: [Self]) -> Bool {
         let matches = stock.filter { $0.selectionName == selectionName }
         return matches == [self]
+    }
+
+    /// A receipt adds whole units to the ledger. The input never replaces the existing balance.
+    func receiving(_ text: String) -> Int? {
+        guard let quantity = try? StockAdjustmentQuantity(unitsText: text, direction: .entry) else { return nil }
+        return try? StockQuantityPolicy().quantity(deltas: [units, quantity.delta])
     }
 
     private var selectionName: String {

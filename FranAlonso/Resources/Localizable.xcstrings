@@ -16776,6 +16776,60 @@
         }
       }
     },
+    "practice.entering" : {
+      "comment" : "Entrada de mercancía en inventario recuperado. Entrada de mercancía",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrada de mercancía"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stock delivery"
+          }
+        }
+      }
+    },
+    "practice.entryReason" : {
+      "comment" : "Entrada de mercancía en inventario recuperado. Mercancía recibida en el ensayo de recuperación",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mercancía recibida en el ensayo de recuperación"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delivery received during recovery practice"
+          }
+        }
+      }
+    },
+    "practice.reviewing" : {
+      "comment" : "Entrada de mercancía en inventario recuperado. Revisar entrada",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar entrada"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review delivery"
+          }
+        }
+      }
+    },
     "practice.failure" : {
       "comment" : "Inventario recuperado de práctica. No se pudo verificar la copia. Conserva los archivos y revisa el espacio y los permisos de ambas carpetas antes de reintentar.",
       "extractionState" : "manual",
