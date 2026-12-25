@@ -5,6 +5,34 @@ de las dos ventas con ambos PDF locales y el acuse de subida de la factura todav
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. La demo permite ensayar un ajuste de stock aislado.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
 
+## Si se pierde el acceso a la llave después de descontar
+
+24 de diciembre de 2026. [Propuesta](20-7-rescate-propuesta.md) y
+[guía](20-7-guia-fran.md). Tres ejecuciones separadas de Swift Testing por
+Xcode MCP. Simuladores con iPadOS 27.2 y composición de mostrador nueva
+en memoria en cada proceso. Las carpetas se suministraron a las acciones
+del selector, sin interacción con Archivos.
+
+1. Pro de 11 pulgadas M5, `6BB4D457`, 1/1. Guardó la copia con saldos 2 y 9,
+   la llave y el comprobante automático.
+2. Mini A20 Pro, `2D3999C0`, 1/1. Abrió la versión en un inventario separado.
+   Se retiró la llave de su carpeta una vez elegida la unidad. Tras confirmar
+   la salida, la comprobación entró en pausa. Se eligieron tres carpetas
+   nuevas. Tras confirmar y comprobar de nuevo quedó exactamente un archivo
+   en cada una. Se descartó la práctica y se cerró la sesión.
+3. Pro de 11 pulgadas M5, `F968AEAB`, 1/1. El nuevo comprobante y las
+   carpetas nuevas recuperaron saldos 2 y 8. Se abrió de nuevo el inventario
+   operativo de práctica sin añadir otra copia en origen ni en destino.
+
+Tras reforzar la separación de subcarpetas bajo un directorio renombrado
+se repitieron los tres pasos con otras carpetas. Resultados 1/1 por proceso
+en `5DF69873`, `5CFB129D` y `816F21AD`, con los mismos saldos.
+Se retiraron la prueba temporal y los seis archivos sintéticos de cada pasada.
+Las carpetas
+eran privadas del mismo Mac. Esto no demuestra una subida, una reinstalación
+real, la recuperación de la llave perdida ni la disponibilidad del proveedor.
+El rescate necesita el inventario ya abierto, autenticado y aún en memoria.
+
 ## Continuar el inventario sin reemplazar los datos locales
 
 24 de diciembre de 2026. [Propuesta](20-7-inventario-recuperado-propuesta.md)

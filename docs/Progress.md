@@ -9,7 +9,7 @@ Servicios y Caja con rótulos persistentes. En Caja se toca el campo directament
 [Cantidad y selección](accessibility/evidence/20-7-cantidad.md) con botones de 68 × 58 pt en el iPad
 simulado y títulos completos en las muestras AX 5. Probada la cancelación de la espera en SwiftData.
 [Formularios](accessibility/evidence/20-7-formularios.md) con títulos distintos, opciones en filas
-y avisos de consumo, vínculo y destinatario. Pasan 3434/3434 pruebas Develop y 1027 textos.
+y avisos de consumo, vínculo y destinatario. Pasan 3444/3444 pruebas Develop y 1047 textos.
 Ambos esquemas compilan para pruebas con dos avisos de AppIntents por registro.
 [Pruebas y revisiones](progress/phase-20.md).
 Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas de Fran, emisión y recuperación reales.
@@ -17,8 +17,8 @@ Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas 
 [20.6 · Recuperación](progress/20-6-ensayo-recuperacion.md) sigue parcial.
 [Copias de demo](accessibility/evidence/20-7-copias.md) con avisos de subida separados.
 [Reanudación](progress/20-7-reanudar-propuesta.md) del mostrador solo con datos idénticos.
-[Inventario separado](progress/20-7-inventario-recuperado-propuesta.md) en la demo. Del Air al mini
-simulado se descontó una unidad y se reabrió la copia nueva. Caja en consulta.
+[Inventario separado](progress/20-7-inventario-recuperado-propuesta.md) con
+[rescate de un ajuste](progress/20-7-rescate-propuesta.md) en tres carpetas nuevas. Caja en consulta.
 Pendientes custodia con Fran, titular, proveedor y recuperación operativa real en otro iPad.
 [Evidencia](progress/phase-20.md) · [Plan](progress/20-plan-entrega-fran.md).
 

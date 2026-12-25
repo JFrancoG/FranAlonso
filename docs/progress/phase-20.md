@@ -1,5 +1,64 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-24 · 20.7 local · Rescatar un ajuste con otras carpetas
+
+[Propuesta](20-7-rescate-propuesta.md) sobre `e4947e8` de la PR 63. PLU-112
+y PLU-25 en curso. PRE técnico independiente favorable, en solo lectura.
+1297 rutas idénticas antes y después (`5e1cae45…d6e875e4`).
+
+- Solo en el inventario aislado ya comprobado y con una unidad descontada
+  cuya copia ha quedado en pausa. Tres selecciones independientes y una
+  confirmación permiten cambiar los destinos de la misma práctica sin
+  reiniciar el mostrador ni repetir la salida. Se puede cancelar la elección
+  y conservar el intento anterior. Después de confirmar se mantienen los
+  archivos y se usa la nueva ruta. Se vuelve a verificar la identidad de las
+  carpetas. El ajuste sigue rescatable si el primer intento vuelve a fallar.
+- [Guía](20-7-guia-fran.md), [ensayo](20-6-ensayo-recuperacion.md) y
+  [control](20-7-calidad-candidato.md). Pro M5, mini A20 Pro y Pro M5 en
+  procesos separados con iPadOS 27.2 simulado. Tras retirar la llave del
+  destino anterior se verificaron la pareja nueva y el comprobante. Se
+  reabrió el inventario con 8 unidades en lugar de las 9 de origen.
+  Carpetas temporales del Mac y archivos de prueba retirados de circulación.
+- Swift Testing con Xcode MCP. RED `AFE66864` por faltar la vía de rescate.
+  Se reabrió el espacio de Xcode para reconocer el archivo nuevo. Los
+  intentos en mini A17 Pro y A16 no ejecutaron pruebas por referencias de
+  Xcode a clones ausentes. GREEN `6E2A5092` 113/113 en mini A20 Pro.
+  Se añadieron escenarios de comprobante perdido, cancelación, respuesta
+  tardía del selector y repetición de error. Diez suites `9CD0E9F3`
+  190/190, Develop completo `D5B95A68` 3443/3443 sin omisiones.
+  Diagnósticos limpios en 9/9 Swift. Builds para pruebas Develop `202731`
+  y Production `202830` correctos en mini A20 Pro con dos avisos conocidos
+  por registro del extractor de AppIntents. 1046 textos ES/EN.
+- [Accesibilidad E20 y P20](../accessibility/evidence/20-7-copias.md). Se
+  acercó la nueva selección al error y se adelantaron las opciones de la
+  pausa. PLU-25 del equipo iOS retiene la matriz restante, el selector y
+  las ayudas reales tras estabilizar el flujo y antes del primer candidato.
+- POST inicial de solo lectura con huella idéntica en las 1298 rutas
+  (`ccb0666f4ac58c2baf9767d1416df1c68adb75a2e82684cf4abdfa171a9ddae4`).
+  El POST técnico detectó un P2 al elegir como nueva carpeta de llaves una
+  descendiente de la carpeta de copias después de renombrarla. RED
+  `C34C1F34`, 108/109. Ahora se contrastan también los identificadores de
+  los directorios superiores accesibles, además de las rutas y la identidad
+  directa. GREEN `4F7D6E9D` 1/1. No acredita ancestros ocultos por el proveedor.
+  El POST accesible fue favorable con P3 por pedir otra vez un comprobante
+  verificado. Se corrigió la ayuda y se inspeccionaron las seis muestras
+  de los dos estados afectados. Diagnósticos 10/10 limpios. Xcode MCP en
+  mini A20 Pro 27.2 simulado, `DA01ABBA` 191/191 y `8C5C9A0B` 3444/3444
+  sin omisiones. Compilaciones para pruebas Develop `203708` y Production
+  `203803` correctas con los mismos dos avisos por registro. 1047 textos.
+  Se repitió el ensayo entre Pro y mini con tres procesos correctos.
+  Segundos POST técnico y accesible favorables para demo parcial.
+  P2 y P3 corregidos. Solo lectura, 1298 rutas idénticas antes y después
+  (`d02efd2481c6a4fe98b0fc59be715c9ed4e4efc2392d07115b8c9343c34ab32f`).
+  Xcode N/A para esta última anotación de revisión, solo documental.
+
+Solo demo Debug-Develop con datos inventados. Si se perdió el inventario
+abierto, esta ruta no reconstruye una llave ni recupera un ajuste sin copia.
+Pendientes proveedor, custodia, conservación, titular, instalación limpia
+real y dos iPad físicos. Sin activación, entrega Git ni cambios de Linear.
+Los tres ajustes de proyecto, esquema e InfoPlist siguen fuera del alcance
+y estaban presentes en las pruebas.
+
 ## 2026-12-24 · 20.7 · Inventario recuperado en el borrador
 
 Actualización de la [PR 63](https://github.com/JFrancoG/FranAlonso/pull/63)

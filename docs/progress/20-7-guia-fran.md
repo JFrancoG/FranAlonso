@@ -284,6 +284,27 @@ llave se guarda sin cifrar. Pide a Jesús que confirme la versión antes de segu
 6. Vuelve a abrir la demo con el comprobante nuevo y las dos carpetas. Comprueba
    que queda una unidad menos. No vuelvas a descontarla.
 
+### Si la carpeta deja de funcionar al terminar un envase
+
+Mantén la práctica abierta. No vuelvas a descontar el envase. Si puedes
+recuperar el acceso, pulsa **Reintentar**. Si el ajuste sigue en memoria y
+las carpetas ya no sirven, usa **Guardar ajuste en otras carpetas**.
+
+1. Elige una carpeta nueva de copias fuera del iPad.
+2. Elige otra carpeta protegida para las llaves de prueba sin cifrar.
+3. Elige una tercera para los comprobantes automáticos. Usa carpetas
+   independientes, sin meter unas dentro de otras ni reutilizar las anteriores.
+4. Comprueba el producto y el saldo. **Volver sin cambiar carpetas** mantiene
+   el intento anterior. Si estás seguro, pulsa **Cambiar carpetas y guardar ajuste**.
+   Las siguientes copias de la práctica usarán los destinos nuevos.
+5. Comprueba la referencia nueva, el comprobante y la subida de los tres
+   archivos. Si falla solo el comprobante, cambia su carpeta o guarda uno
+   aparte. Si falla la copia, reintenta o elige otros destinos sin salir.
+   Conserva también los archivos anteriores, aunque parezcan incompletos.
+
+Para verificarlo en otro iPad, elige el comprobante nuevo y las carpetas
+nuevas de llaves y copias. Comprueba que se descontó una sola unidad.
+
 ## Busca una copia con la llave en otro iPad
 
 1. En la misma demo y cuenta de prueba, abre **Inventario → Copias de seguridad →
