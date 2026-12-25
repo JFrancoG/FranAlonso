@@ -332,6 +332,12 @@ extension CounterBackupViewModel {
         return model
     }
 
+    static func previewRejectedEntry() -> CounterBackupViewModel {
+        let model = previewInventory(.reviewing)
+        model.inventory?.confirm()
+        return model
+    }
+
     static func previewInventory(
         _ state: CounterInventoryPracticeViewModel.State?,
         rescueStep: CounterBackupRescueViewModel.Step? = nil,

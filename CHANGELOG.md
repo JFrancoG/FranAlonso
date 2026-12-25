@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-25 | ✨ feat(a11y): guide recovered stock deliveries
+
 - 2026-12-25 | ✨ feat(restore): receive stock after recovery
 
 - 2026-12-25 | ✨ feat(a11y): guide backup folder changes

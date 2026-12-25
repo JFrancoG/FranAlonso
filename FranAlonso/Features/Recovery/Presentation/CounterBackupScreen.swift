@@ -23,6 +23,8 @@ struct CounterBackupScreen: View {
     @AccessibilityFocusState private var setupFocused: Bool
 
     @AccessibilityFocusState private var practiceFocus: CounterInventoryPracticeViewModel.State?
+    @AccessibilityFocusState private var entryErrorFocus: UUID?
+    @FocusState private var editingUnits: Bool
     @State private var confirmsDiscard = false
     @AccessibilityFocusState private var rescueFocus: CounterBackupRescueViewModel.Step?
     @AccessibilityFocusState private var rescueErrorFocus: UUID?
@@ -170,6 +172,11 @@ struct CounterBackupScreen: View {
             guard let id = model.automatic?.rescue?.failureID else { return }
             reader.scrollTo(id, anchor: .top)
             rescueErrorFocus = id
+        }
+        .onChange(of: model.inventory?.entryError) {
+            guard let id = model.inventory?.entryError else { return }
+            reader.scrollTo(id, anchor: .top)
+            entryErrorFocus = id
         }
         .onChange(of: model.inventory?.state) { previous, state in
             guard model.transfer == nil, !confirmsDiscard else { return }
@@ -413,14 +420,26 @@ struct CounterBackupScreen: View {
             .accessibilityHeading(.h1)
             .accessibilityFocused($practiceFocus, equals: work.state)
             .id(work.state)
-        if work.state == .confirming, let item = work.selected, let remaining = work.remaining {
+        if work.state == .entering || work.state == .rejected, let item = work.selected {
+            product(item, quantity: .practiceCurrent)
+            entryForm(work)
+        } else if work.state == .reviewing, let item = work.selected,
+                  let units = work.entryUnits, let remaining = work.remaining {
+            product(item, quantity: .practiceCurrent)
+            metric(.practiceEntryUnits, units)
+            metric(.practiceEntryTotal, remaining)
+            action(.practiceEntryEdit, perform: work.editEntry)
+            action(.practiceEntryCancel, role: .cancel, perform: work.cancelSelection)
+            action(.practiceEntryConfirm, perform: work.confirm)
+                .disabled(!work.canConfirmEntry)
+        } else if work.state == .confirming, let item = work.selected, let remaining = work.remaining {
             product(item, quantity: .practiceCurrent)
             metric(.practiceRemaining, remaining)
             action(.practiceKeep, role: .cancel, perform: work.cancelSelection)
             action(.practiceConfirm, perform: work.confirm)
                 .disabled(!work.canConfirm)
         } else if work.state != .denied, let auto = model.automatic {
-            if let item = work.lastChange {
+            if work.state != .rejected, let item = work.lastChange {
                 product(item, quantity: .practiceRemaining)
             }
             if work.state == .paused && work.changePending {
@@ -440,6 +459,10 @@ struct CounterBackupScreen: View {
                 }
                 ForEach(work.report.stock) { item in
                     product(item, quantity: .practiceCurrent)
+                    if work.availability(of: item) != .ambiguous {
+                        action(.practiceReceive(item.name)) { work.beginEntry(item.id) }
+                            .disabled(!work.canSelect)
+                    }
                     switch work.availability(of: item) {
                     case .available:
                         action(.practiceFinish(item.name)) { work.select(item.id) }
@@ -455,6 +478,45 @@ struct CounterBackupScreen: View {
                 .accessibilityHeading(.h2)
             pointDate(.transferDate, work.date)
             reference(.transferReference, work.reference)
+        }
+    }
+
+    private func entryForm(_ work: CounterInventoryPracticeViewModel) -> some View {
+        @Bindable var work = work
+        return VStack(alignment: .leading, spacing: 12) {
+            if let error = work.entryError {
+                Text(.practiceEntryError)
+                    .font(.headline)
+                    .accessibilityFocused($entryErrorFocus, equals: error)
+                    .id(error)
+            }
+            Text(.practiceEntryUnits)
+                .accessibilityHidden(true)
+            TextField(text: $work.entryText) { EmptyView() }
+                .textFieldStyle(.plain)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 4)
+                .keyboardType(.numberPad)
+                .focused($editingUnits)
+                .accessibilityLabel(.practiceEntryUnits)
+                .accessibilityHint(.practiceEntryError, isEnabled: work.entryError != nil)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .overlay {
+                    RoundedRectangle(cornerRadius: 10)
+                        .strokeBorder(.textPrimary)
+                        .allowsHitTesting(false)
+                }
+                .contentShape(Rectangle())
+                .onTapGesture { editingUnits = true }
+                .onSubmit {
+                    editingUnits = false
+                    work.reviewEntry()
+                }
+            action(.practiceEntryReview) {
+                editingUnits = false
+                work.reviewEntry()
+            }
+            action(.practiceEntryCancel, role: .cancel, perform: work.cancelSelection)
         }
     }
 
@@ -1403,5 +1465,17 @@ struct CounterBackupScreen: View {
 
 #Preview("Practice with verified record", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .previewInventory(.ready, recordState: .verified))
+}
+
+#Preview("Stock entry error", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.entering))
+}
+
+#Preview("Review stock entry", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.reviewing))
+}
+
+#Preview("Rejected stock entry", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewRejectedEntry())
 }
 #endif

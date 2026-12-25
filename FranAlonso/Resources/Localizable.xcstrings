@@ -16561,37 +16561,37 @@
       }
     },
     "practice.unsaved" : {
-      "comment" : "Inventario recuperado de práctica. Ajuste en memoria. Ninguna opción volverá a descontar.",
+      "comment" : "Inventario recuperado de práctica. Ajuste en memoria. Ninguna opción repetirá el movimiento.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajuste en memoria. Ninguna opción volverá a descontar."
+            "value" : "Ajuste en memoria. Ninguna opción repetirá el movimiento."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adjustment in memory. Neither option deducts again."
+            "value" : "Adjustment in memory. Neither option repeats the movement."
           }
         }
       }
     },
     "practice.rejected" : {
-      "comment" : "Inventario recuperado de práctica. No se descontó ninguna unidad. Revisa las existencias y vuelve a intentarlo.",
+      "comment" : "Inventario recuperado de práctica. No se registró el movimiento. Revisa las existencias y vuelve a intentarlo.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se descontó ninguna unidad. Revisa las existencias y vuelve a intentarlo."
+            "value" : "No se registró el movimiento. Revisa las existencias y vuelve a intentarlo."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No units deducted. Check stock and try again."
+            "value" : "Movement not recorded. Check stock and try again."
           }
         }
       }
@@ -16723,19 +16723,19 @@
       }
     },
     "practice.remaining" : {
-      "comment" : "Inventario recuperado de práctica. Unidades restantes",
+      "comment" : "Inventario recuperado de práctica. Saldo tras el ajuste",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unidades restantes"
+            "value" : "Saldo tras el ajuste"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Units left"
+            "value" : "Stock after adjustment"
           }
         }
       }
@@ -16794,6 +16794,78 @@
         }
       }
     },
+    "practice.entryCancel" : {
+      "comment" : "Entrada de mercancía en inventario recuperado. Volver sin sumar",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver sin sumar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go back without adding"
+          }
+        }
+      }
+    },
+    "practice.entryConfirm" : {
+      "comment" : "Entrada de mercancía en inventario recuperado. Sumar al inventario de práctica",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sumar al inventario de práctica"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to practice inventory"
+          }
+        }
+      }
+    },
+    "practice.entryEdit" : {
+      "comment" : "Entrada de mercancía en inventario recuperado. Corregir cantidad",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corregir cantidad"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit quantity"
+          }
+        }
+      }
+    },
+    "practice.entryError" : {
+      "comment" : "Entrada de mercancía en inventario recuperado. Escribe un entero mayor que cero. Revisa si sobran cifras.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe un entero mayor que cero. Revisa si sobran cifras."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a positive whole number. Check for extra digits."
+          }
+        }
+      }
+    },
     "practice.entryReason" : {
       "comment" : "Entrada de mercancía en inventario recuperado. Mercancía recibida en el ensayo de recuperación",
       "extractionState" : "manual",
@@ -16808,6 +16880,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delivery received during recovery practice"
+          }
+        }
+      }
+    },
+    "practice.entryReview" : {
+      "comment" : "Entrada de mercancía en inventario recuperado. Revisar antes de sumar",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar antes de sumar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review before adding"
+          }
+        }
+      }
+    },
+    "practice.entryTotal" : {
+      "comment" : "Entrada de mercancía en inventario recuperado. Nuevo saldo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuevo saldo"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New stock balance"
+          }
+        }
+      }
+    },
+    "practice.entryUnits" : {
+      "comment" : "Entrada de mercancía en inventario recuperado. Unidades recibidas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidades recibidas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Units received"
+          }
+        }
+      }
+    },
+    "practice.receive %@" : {
+      "comment" : "Entrada de mercancía en inventario recuperado. Recibir unidades de",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recibir unidades de %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receive units of %@"
           }
         }
       }
@@ -16993,19 +17137,19 @@
       }
     },
     "rescue.confirmAdvice" : {
-      "comment" : "Rescate de un ajuste de práctica. Se guardará el ajuste sin volver a descontar. Las copias, las llaves sin cifrar y los comprobantes siguientes usarán las tres carpetas nuevas. Conserva los archivos anteriores.",
+      "comment" : "Rescate de un ajuste de práctica. Se guardará el ajuste sin repetir el movimiento. Las copias, las llaves sin cifrar y los comprobantes siguientes usarán las tres carpetas nuevas. Conserva los archivos anteriores.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se guardará el ajuste sin volver a descontar. Las copias, las llaves sin cifrar y los comprobantes siguientes usarán las tres carpetas nuevas. Conserva los archivos anteriores."
+            "value" : "Se guardará el ajuste sin repetir el movimiento. Las copias, las llaves sin cifrar y los comprobantes siguientes usarán las tres carpetas nuevas. Conserva los archivos anteriores."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The adjustment will be saved without deducting again. Future backups, unencrypted keys and records will use the three new folders. Keep the previous files."
+            "value" : "The adjustment will be saved without repeating the movement. Future backups, unencrypted keys and records will use the three new folders. Keep the previous files."
           }
         }
       }
