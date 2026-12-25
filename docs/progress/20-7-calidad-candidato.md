@@ -6,6 +6,12 @@ La [guía de práctica](20-7-guia-fran.md) usa exclusivamente datos ficticios. E
 debe empezar en Inventario y terminar conciliando las dos ventas. El ejercicio de documentos requiere
 un entorno autorizado aparte. [Resultados y artefactos](phase-20.md) · [Plan de entrega](20-plan-entrega-fran.md).
 
+## Categorías propias
+
+[Práctica de edición y traslado](20-7-guia-fran.md) y [matriz G](../accessibility/evidence/20-3-categorias.md).
+Comprobar el saldo antes y después del traslado, eliminar una categoría vacía y buscar el nuevo grupo.
+Probar nombre largo y cancelación con teclado y ayudas. Pendiente el recorrido físico.
+
 ## Recuperación con la referencia acordada
 
 25 de diciembre. [Ensayo de cuatro procesos](20-6-ensayo-recuperacion.md) y

@@ -1,4 +1,4 @@
-# 20.3 · Crear y buscar categorías
+# 20.3 · Crear, editar, eliminar y buscar categorías
 
 ## E · Alcance y responsables
 
@@ -16,6 +16,60 @@ obligatoria tras la revisión de Fran y antes del primer candidato de uso real. 
   nombres largos, desplazamiento y foco después de filtrar. Medir objetivos, contraste normal y aumentado,
   color, movimiento y transparencia reducidos, RTL, ventanas y rotación. Registrar hallazgos por criterio.
   Las pruebas automáticas y las capturas no verifican el uso de ayudas.
+
+## G · Edición y eliminación · 25 de diciembre de 2026
+
+[Alcance](../../progress/20-3-gestion-propuesta.md). Mismos responsables, vínculos y plazo de E.
+G amplía C, T y P. Se conserva la clasificación por criterio de la matriz. Validación parcial de demo.
+
+- C. Nombre y búsqueda con rótulos persistentes, borde primario y trazo más grueso con foco.
+  La acción de revisión ocupa una fila propia. Si hay cambios, una indicación explica cómo proceder.
+  No hay destino preseleccionado. Elegir muestra origen, número total y destino antes de la acción
+  destructiva. Hay botones para volver, conservar el grupo y cambiar de destino. El gestor ofrece
+  foco en el nombre, resumen, error, resultado y retorno de la revisión. El resultado se anuncia.
+- T. [Pruebas del editor y persistencia](../../../FranAlonsoTests/CatalogueCategoryTests.swift).
+  Rechazo de duplicados, revisión cancelada, traslado con inactivos y fallo al cambiar el catálogo.
+  No se permite guardar durante la revisión. Sin pruebas de locución ni de orden real de foco.
+- P. RenderPreview en iPad mini A20 Pro simulado, iPadOS 27.2, Develop. Horas de los PNG del 25
+  de diciembre en RenderPreview, en orden Large ES claro vertical, XXX Large EN claro horizontal
+  y AX 5 ES oscuro vertical con contraste aumentado.
+
+| Estado | Large | XXX Large | AX 5 |
+|---|---|---|---|
+| Nombre y acceso a la revisión | 151009 | 151014 | 151019 |
+| Nombre largo sin guardar | 151103 | 151108 | 151113 |
+| Elección de destino | 150703 | 150745 | 150750 |
+| Confirmación de traslado | 150641 | 150646 | 150652 |
+
+Muestras del borde superior del nombre en los PNG sRGB originales de 979 × 1500, sin redimensionar.
+A x = 500 se tomó el píxel de mayor contraste del trazo respecto al fondo superior próximo,
+por luminancia relativa sRGB. En 151103, y = 217 frente a 210, #29292B sobre #FFFFFF, 14,52 a 1.
+En 151113, y = 301 frente a 291, #F4F4F4 sobre #242426, 14,09 a 1. Medición puntual del campo
+en reposo. No acredita su estado activo ni los bordes de la barra.
+
+En AX 5, el nombre largo ocupa tres líneas. El aviso y el destino se ajustan sin elipsis.
+El listado continúa por desplazamiento. Las muestras de elección y confirmación preceden al
+ajuste de contorno en los campos del editor, ocultos en esos dos estados. No se midió el contraste
+de todos los controles. D sigue pendiente. Probar también el borrado en vacío, los avisos de
+bloqueo, la cancelación y el retorno al botón de revisión, fallo y éxito con ayudas, nombres
+largos y teclado visible dentro de la hoja real. No se acredita cierre integral.
+
+POST independiente de accesibilidad favorable para la demo parcial, con inspección de las doce
+capturas de G y jerarquías del simulador. Sin Inspector ni validación integral. Seguimiento en E.
+
+### G · Recorrido en la hoja del simulador
+
+DeviceInteractionSynthesize en el mismo iPad mini con la demo aislada de mostrador, datos ficticios.
+Capturas y jerarquías de `Fran QA Category Transfer Trial`. Sesión cerrada.
+
+- 15_16_28_648 y 15_16_31_926. Origen con un champú, destino vacío y revisión con origen, cantidad
+  y destino. Las acciones de revisión y traslado miden 508 × 74 pt. 15_16_37_934, tras conservar
+  la categoría el champú sigue seleccionado en el origen.
+- 15_16_41_141 y 15_16_42_177. Origen eliminado y champú en el destino. 15_17_00_613, al buscar
+  el destino aparece solo el champú, con 8 unidades y 20 € en esta muestra.
+- 15_16_49_991. Un toque 18 pt por debajo del centro del nombre (384, 472,5) activa teclado y foco
+  pese al marco interno de 22 pt. Búsqueda de 44 pt. Faltan los demás bordes y los de la barra de
+  36 pt. El ensayo no mide el uso real de VoiceOver.
 
 ## P y R · Muestras locales
 
@@ -206,7 +260,7 @@ del primer encuadre. Pendientes desplazamiento, ventana mínima y teclado con la
 | 1.4.4 | Aplicable | Texto escalable en detalles. Verificar títulos y campos dentro de la hoja real. | Limitado | C y P | E | Completar D | Equipo iOS |
 | 1.4.5 | N/A | Sin imágenes que sustituyan texto. | — | Inspección C | E | Sin función asociada | Equipo iOS |
 | 1.4.10 | Aplicable | Lista desplazable y nombres multilínea. Probar teclado y ventana estrecha. | Limitado | C y P | E | Completar D | Equipo iOS |
-| 1.4.11 | Aplicable | Medir contorno de selección y controles de barra en ambos temas. | Pendiente | C | E | Completar D | Equipo iOS |
+| 1.4.11 | Aplicable | Borde del nombre medido en G. Faltan selección y controles de barra en ambos temas. | Pendiente | C | E | Completar D | Equipo iOS |
 | 1.4.12 | N/A | SwiftUI nativo sin marcado que permita ajustar el espaciado. Revisar 1.4.4 y 1.4.10. | — | Inspección C | E | Sin función asociada | Equipo iOS |
 | 1.4.13 | Condicional | Comprobar ayuda nativa de botones al mantener el puntero o el foco. | Pendiente | C | E | Completar D | Equipo iOS |
 | 2.1.1 | Aplicable | Recorrer alta, selección, filtro y confirmación con teclado externo. | Pendiente | C | E | Completar D | Equipo iOS |
@@ -217,7 +271,7 @@ del primer encuadre. Pendientes desplazamiento, ventana mínima y teclado con la
 | 2.3.1 | Aplicable | Sin destellos propios. Revisar transiciones del sistema con movimiento reducido. | Limitado | C | E | Completar D | Equipo iOS |
 | 2.4.1 | Condicional | Verificar navegación por secciones y salto de listas largas. | Pendiente | C | E | Completar D | Equipo iOS |
 | 2.4.2 | Aplicable | Títulos distintos para productos y servicios. Revisar modo de edición y nombre existente. | Limitado | C y P | E | Completar D | Equipo iOS |
-| 2.4.3 | Aplicable | Se conserva foco de teclado al filtrar y borrar en las listas. Falta comprobar retornos y ayudas. | Limitado | C2 | E | Completar D | Equipo iOS |
+| 2.4.3 | Aplicable | Se conserva foco de teclado al filtrar y borrar en las listas. En G comprobar retornos de revisión y ayudas. | Limitado | C2 | E | Completar D | Equipo iOS |
 | 2.4.4 | Aplicable | Verificar destino de los controles de apertura en ambos catálogos. | Pendiente | C | E | Completar D | Equipo iOS |
 | 2.4.5 | Condicional | El gestor se abre en cada lista. Comprobar búsqueda y acceso por navegación. | Limitado | C | E | Completar D | Equipo iOS |
 | 2.4.6 | Aplicable | Encabezado de selección y campos con nombres explícitos. | Limitado | C | E | Completar D | Equipo iOS |
@@ -228,7 +282,7 @@ del primer encuadre. Pendientes desplazamiento, ventana mínima y teclado con la
 | 2.5.3 | Aplicable | Probar nombres de botones y campos con Control por voz, incluidos homónimos. | Pendiente | C | E | Completar D | Equipo iOS |
 | 2.5.4 | N/A | Sin activación por movimiento del dispositivo. | — | Inspección C | E | Sin función asociada | Equipo iOS |
 | 2.5.7 | N/A | Sin acciones que exijan arrastrar. | — | Inspección C | E | Sin función asociada | Equipo iOS |
-| 2.5.8 | Aplicable | Lupa y borrado en los puntos ensayados. Quedan campos y barras del gestor y caja en dispositivo. | Limitado | R y C2 | E | Completar D | Equipo iOS |
+| 2.5.8 | Aplicable | G comprueba un punto del margen de nombre. Faltan los demás bordes y barras en dispositivo. | Limitado | R y C2 | E | Completar D | Equipo iOS |
 | 3.1.1 | Aplicable | Recursos de sistema y catálogo ES/EN. Verificar locución de ambos idiomas. | Limitado | C y P | E | Completar D | Equipo iOS |
 | 3.1.2 | Condicional | Probar pronunciación de marcas y precios junto al nombre de grupo libre. | Pendiente | C | E | Completar D | Equipo iOS |
 | 3.2.1 | Aplicable | Comprobar que enfocar una fila no cambia pertenencias. | Pendiente | C | E | Completar D | Equipo iOS |
@@ -239,11 +293,11 @@ del primer encuadre. Pendientes desplazamiento, ventana mínima y teclado con la
 | 3.3.1 | Aplicable | Nombre vacío y duplicado, conflicto y fallo de persistencia con texto. | Limitado | C y T | E | Completar D | Equipo iOS |
 | 3.3.2 | Aplicable | Falla inicial corregida en los rótulos persistentes. Revisar ayuda de reasignación. | Limitado | P y R2 | E | Completar D | Equipo iOS |
 | 3.3.3 | Aplicable | Probar corrección de nombre y recuperación de catálogo cambiado. | Pendiente | C | E | Completar D | Equipo iOS |
-| 3.3.4 | Aplicable | Descarte con confirmación y reasignación explícita. Los cambios de grupo son reversibles, el alta no tiene borrado. | Limitado | C y T | E | Completar D | Equipo iOS |
+| 3.3.4 | Aplicable | Descarte con confirmación y reasignación explícita. G exige revisar el destino y confirmar el borrado. | Limitado | C y T | E | Completar D | Equipo iOS |
 | 3.3.7 | Aplicable | Conservar selecciones al filtrar y tras fallo de escritura. | Limitado | C y T | E | Completar D | Equipo iOS |
 | 3.3.8 | N/A | El recorrido comienza con sesión autorizada. Sin reto nuevo de autenticación en estas pantallas. | — | Inspección C | E | Sin función asociada | Equipo iOS |
 | 4.1.2 | Aplicable | Revisar estado seleccionado, importe, tipo, inactivo, grupo ajeno y recuento en VoiceOver. | Pendiente | C | E | Completar D | Equipo iOS |
-| 4.1.3 | Aplicable | Revisar anuncios de error y guardado, ausencia de resultados y repeticiones. | Pendiente | C | E | Completar D | Equipo iOS |
+| 4.1.3 | Aplicable | Verificar anuncios de error, guardado, borrado y búsquedas sin resultados. | Pendiente | C | E | Completar D | Equipo iOS |
 
 ## Artefactos de las superficies afectadas
 

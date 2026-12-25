@@ -317,6 +317,8 @@ All notable changes to this project are documented in this file.
 
 ### Documentation
 
+- 2026-12-26 | 📝 docs(qa): record category transfer checks
+
 - 2026-12-25 | 📝 docs(qa): record read-only recovery trials
 
 - 2026-12-25 | 📝 docs(qa): record three-folder recovery trials

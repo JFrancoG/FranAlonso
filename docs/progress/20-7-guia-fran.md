@@ -31,6 +31,21 @@ de ejemplo, *Mechas* y *Baño de brillo*.
 3. En **Inventario** crea *Lavado* y marca el champú. Comprueba que puedes encontrarlo por *Lavado*
    y que siguen quedando 5. Para moverlo, abre su categoría, desmárcalo y guarda antes de elegir otro grupo.
 
+## Cambia o elimina una categoría de prueba
+
+1. En **Inventario**, entra en **Categorías**, abre *Lavado* y cambia su nombre a *Lavado diario*.
+   Pulsa **Guardar**. Busca *Lavado diario* y comprueba que encuentras el champú.
+2. Crea otra categoría de productos llamada *Cuidado*. Déjala vacía y guarda.
+3. Vuelve a abrir *Lavado diario*. Pulsa **Revisar eliminación…** y elige *Cuidado*.
+   Comprueba que se moverá un producto. Pulsa **Conservar categoría** y comprueba que el champú
+   sigue en *Lavado diario*.
+4. Repite la revisión. Si el destino es correcto, pulsa **Mover productos y eliminar categoría**.
+   Cierra la ventana y busca *Cuidado*. Debes encontrar el champú con los mismos cinco envases.
+
+Si eliminas una categoría vacía, basta con revisar su nombre y pulsar **Eliminar categoría**.
+Cada producto o servicio puede estar en un solo grupo. Por ahora, una categoría que contiene servicios
+se puede renombrar y editar, pero no se puede eliminar mientras esté ocupada.
+
 ## Practica dos ventas sin ficha
 
 1. En **Cobrar**, pulsa **Nueva venta** y **Crear borrador**. En **Añadir servicio o producto**,

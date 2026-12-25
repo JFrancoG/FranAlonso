@@ -2,14 +2,15 @@
 
 Última actualización: 2026-12-25
 
+[20.3 local](progress/20-3-gestion-propuesta.md). Renombrar, borrar grupos vacíos y exigir destino al
+eliminar categorías con productos. Pendiente el borrado de grupos con servicios.
+
 **[20.7 · Calidad del mostrador](progress/20-7-calidad-candidato.md) en la [PR 63 en borrador](https://github.com/JFrancoG/FranAlonso/pull/63). Avance parcial.**
 [Apertura](accessibility/evidence/20-2-counter-entry.md), [búsqueda](accessibility/evidence/20-3-categorias.md),
 [cantidad y selección](accessibility/evidence/20-7-cantidad.md) y [formularios](accessibility/evidence/20-7-formularios.md)
 con rótulos y avisos revisados. Probada la cancelación en SwiftData.
-[20.3](progress/phase-20.md) con esquema 6, alta y asignación por ámbito.
-[Práctica para Fran](progress/20-7-guia-fran.md). Pasan 3469/3469 pruebas Develop y 1093 textos.
+[Práctica para Fran](progress/20-7-guia-fran.md). Pasan 3478/3478 pruebas Develop y 1107 textos.
 Ambos esquemas compilan para pruebas con dos avisos de AppIntents por registro.
-[Pruebas y revisiones](progress/phase-20.md).
 Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas de Fran, emisión y recuperación reales.
 
 [20.6 · Recuperación](progress/20-6-ensayo-recuperacion.md) sigue parcial.
@@ -24,10 +25,10 @@ Fran elige a Jesús para acceder a la copia y custodiar la clave. Pendientes pro
 verificación del titular, proveedor y recuperación operativa real en otro iPad.
 
 [Respuestas de Fran del 24 y 25 de diciembre](progress/20-1-counter-workflow.md) y [preguntas pendientes](progress/20-1-preguntas-para-fran.md).
-Una categoría como máximo por elemento y reasignación previa de productos al eliminar. Descuentos por línea
-y total. Solo Fran emite desde un iPad y consultará la numeración con la asesoría antes del cambio sin solapamiento.
+Una categoría como máximo por elemento. Descuentos por línea y total. Solo Fran emite desde un iPad y
+consultará la numeración con la asesoría antes del cambio sin solapamiento.
 Mail y acceso a fórmulas desde el iPhone confirmados por Fran. Sin suplente designado para la recuperación.
-[Evidencia](progress/phase-20.md) · [Plan](progress/20-plan-entrega-fran.md).
+[Plan](progress/20-plan-entrega-fran.md).
 
 [20.4](progress/20-4-ensayo-mostrador.md) conserva el pago y la solicitud local sin emitir.
 [20.5](progress/20-5-ensayo-documentos.md) consulta el PDF del cierre. Solo ofrece correo a petición

@@ -1,5 +1,40 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-25 · 20.3 local · Edición y eliminación de categorías
+
+[Propuesta](20-3-gestion-propuesta.md) sobre 81cfda5 y [criterios de Fran](20-1-counter-workflow.md).
+PLU-112 y PLU-25 siguen en curso. PRE independiente favorable, huella idéntica en 1302 rutas
+(`251a23fec919d6ad42773b94272309842cbc4b670dab0a8f271ca3d51842c7da`).
+
+- Se puede cambiar el nombre manteniendo el identificador, eliminar grupos vacíos y trasladar
+  todos los productos a un destino elegido antes de eliminar el origen. Una categoría como máximo
+  por elemento y ámbito. Revisión y cancelación sin escritura. Un único guardado incluye los
+  productos inactivos y conserva los miembros del destino. No cambia stock, PVP ni documentos.
+  Servicios ocupados protegidos hasta que Fran decida. [Ejercicio](20-7-guia-fran.md).
+- Esquema 6 intacto. Baja local pendiente sin miembros, oculta del índice. Las copias lógicas de
+  demo conservan la baja sin contarla como grupo activo. Una baja sola sigue ocupando el almacén.
+  El lector admite la representación activa anterior. Una versión antigua que requiere
+  `canonicalName` rechazará imágenes con bajas. No volver a ese lector tras la primera baja.
+- Xcode MCP. Dos intentos sin ejecutar por clones ausentes en A16 y Air de 11 pulgadas.
+  En iPad mini A20 Pro simulado 27.2, RED `647BA32B` con dos fallos de ocho al renombrar y
+  leer bajas, `D018962E` por acciones aún ausentes. GREEN `73E21198` 11/11 y `6230286C`
+  66/66 en siete suites, incluidas 15 pruebas de categorías. Tras los ajustes visuales,
+  Develop `C0687D84` 3478/3478 sin omisiones. Once archivos Swift sin diagnósticos.
+  Compilaciones para pruebas de Production `151223` y Develop `151303` correctas. Siguen dos
+  avisos de extracción de AppIntents por registro. Localización ES/EN 1107 entradas, gobernanza
+  y comprobación de diferencias correctas.
+- [Matriz G](../accessibility/evidence/20-3-categorias.md). Editor, selección y revisión en Large,
+  XXX Large y AX 5. Ensayo en simulador con cancelación y traslado de un champú, búsqueda
+  por destino, saldo y precio conservados. Pendientes ayudas y matriz completa en dispositivo.
+  Se mantienen los tres ajustes locales ajenos, la PR en borrador y la fase abierta.
+- POST técnico y accesible independientes favorables para demo parcial. Huella idéntica en
+  1303 rutas antes y después de ambas revisiones
+  (`dac42f9152eb8d772d7ccd85765936c719e7afcd6d17b3a2233eeacb8ec065ba`).
+  Estilo revisado en 11 Swift. Las dos firmas verticales señaladas reciben closures.
+  Seguimiento del equipo iOS en PLU-54 y PLU-65 antes del candidato real.
+  Sesión de interacción cerrada. Se restituyó Develop. El iPhone inicial dejó de figurar
+  como destino disponible al cerrar el espacio temporal de Xcode MCP. Solo se usaron simuladores.
+
 ## 2026-12-25 · 20.7 local · Preparar otra copia antes del primer ajuste
 
 [Propuesta](20-7-nuevos-destinos-propuesta.md) sobre ce22010. PLU-112 y PLU-25

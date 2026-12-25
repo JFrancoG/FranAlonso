@@ -21,7 +21,7 @@ Las casillas son resultados por demostrar. No abren subfases ni autorizan cambio
 | Recorrido | Evidencia reutilizable | Qué impide entregarlo hoy |
 |---|---|---|
 | Entrar y trabajar | [Sesión y persistencia](phases-00-06.md), SwiftData y vínculo del titular. [20.2](phase-20.md) recupera la apertura y limita el mostrador a cuatro secciones. | Probar instalación, reapertura y cambio de titular en iPad. La demo conserva la navegación integrada. |
-| Contar y vender | [Productos](phase-09.md), [servicios](phase-10.md), [venta](phase-11.md) y [salida al pagar](phase-12.md). [20.3](phase-20.md) muestra saldo y PVP, permite buscar variantes y abrir el ajuste. | Categorías y búsqueda por grupo en local. Ensayar el recuento inicial y su recuperación. Los [ajustes](../../FranAlonso/Features/Products/Domain/ValueObjects/StockAdjustmentQuantity.swift) admiten unidades enteras. |
+| Contar y vender | [Productos](phase-09.md), [servicios](phase-10.md), [venta](phase-11.md) y [salida al pagar](phase-12.md). [20.3](phase-20.md) muestra saldo y PVP, permite buscar variantes y abrir el ajuste. | Practicar el cambio de grupo, el recuento inicial y su recuperación en iPad. Los [ajustes](../../FranAlonso/Features/Products/Domain/ValueObjects/StockAdjustmentQuantity.swift) admiten unidades enteras. |
 | Cobrar sin ficha | [20.4](20-4-ensayo-mostrador.md) separa cobro y documento, revisa antes de registrar el pago y conserva la solicitud local sin emitir. | Ensayar en iPad y concretar formato y acumulación de descuentos. La tarjeta solo registra el pago externo. |
 | Emitir | [13.1–13.13](phase-13.md) aportan solicitud, transacción, plantillas, PDF, cierre y administración de series. | La [composición normal](../../FranAlonso/App/Composition/BillingDocumentComposition.swift) deja la reserva y el almacenamiento remoto inactivos. Faltan criterio de la asesoría, plantillas definitivas y permisos comprobados. |
 | Recuperar y entregar | El [cierre](../../FranAlonso/Features/Sales/Domain/Policies/SaleClosureAcceptancePolicy.swift) admite documento confirmado con PDF local, aunque queden pendientes la copia o el correo. | [20.5](20-5-ensayo-documentos.md) abre el original desde Historial y conecta el correo a petición tras la subida. Falta comprobar [Mail](../accessibility/evidence/13-11-native-mail-boundary.md) en iPad, reanudar subidas tras cierre y probar restauración física con custodia acordada. |
@@ -36,8 +36,10 @@ Las casillas son resultados por demostrar. No abren subfases ni autorizan cambio
 - [x] **Consumo compartido.** Fran descuenta una unidad al agotar el envase. El ajuste entero existente
   cubre este consumo. Mientras se usa en varios lavados el saldo sigue incluyendo el envase abierto.
 - [x] **Decisión de catálogo.** Fran quiere crear categorías propias sin ninguna fija. Implementado en local en [20.3](20-3-categorias-propuesta.md).
-- [ ] **Categorías.** Comprobar el límite de una por producto o servicio. Quedan modificación
-  y eliminación. Pedir destino para los productos antes de borrar su categoría. Confirmar el caso de servicios.
+- [x] **Categorías en local.** Una por producto o servicio como máximo. Edición y eliminación de grupos
+  vacíos. [Traslado de productos](20-3-gestion-propuesta.md) con destino obligatorio antes de eliminar.
+- [ ] **Práctica de categorías.** Probar cambio de nombre, cancelación, traslado y búsqueda con Fran.
+  Confirmar el caso de categorías de servicios ocupadas.
 - [ ] **Jesús y Fran.** Ensayar el recuento por nombre y tamaño. Escribir nombres en inglés y probar
   el dictado en español con otros campos. Fran confirma Mail. Probar el envío desde la app con datos ficticios.
 - [ ] **Fran y la asesoría.** Solo Fran emite desde un iPad y dejará la aplicación anterior al cambiar.
