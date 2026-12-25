@@ -6517,19 +6517,271 @@
       }
     },
     "categories.editHint": {
-      "comment": "Local category manager for products and services.",
+      "comment": "Category editor and deletion review.",
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permite elegir qué elementos pertenecen a la categoría."
+            "value": "Permite cambiar el nombre y los elementos de la categoría."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose which items belong to this category."
+            "value": "Change the category name and items."
+          }
+        }
+      }
+    },
+    "categories.openRemoval": {
+      "comment": "Category editor and deletion review.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar eliminación…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review deletion…"
+          }
+        }
+      }
+    },
+    "categories.unsaved": {
+      "comment": "Category editor and deletion review.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda o descarta los cambios antes de eliminar esta categoría."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save or discard your changes before deleting this category."
+          }
+        }
+      }
+    },
+    "categories.occupied": {
+      "comment": "Category editor and deletion review.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No puedes eliminar esta categoría mientras tenga servicios."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can’t delete this category while it contains services."
+          }
+        }
+      }
+    },
+    "categories.needsDestination": {
+      "comment": "Category editor and deletion review.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para eliminar esta categoría, crea primero otra a la que mover los productos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To delete this category, first create another one to move the products to."
+          }
+        }
+      }
+    },
+    "categories.chooseDestination": {
+      "comment": "Category editor and deletion review.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige a qué categoría mover todos los productos, incluidos los inactivos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose where to move all products, including inactive ones."
+          }
+        }
+      }
+    },
+    "categories.toRemove": {
+      "comment": "Category editor and deletion review.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categoría que se eliminará"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category to delete"
+          }
+        }
+      }
+    },
+    "categories.moving": {
+      "comment": "Category editor and deletion review.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Productos que se moverán"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Products to move"
+          }
+        }
+      }
+    },
+    "categories.target": {
+      "comment": "Category editor and deletion review.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categoría de destino"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination category"
+          }
+        }
+      }
+    },
+    "categories.emptyRemoval": {
+      "comment": "Category editor and deletion review.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta categoría está vacía."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This category is empty."
+          }
+        }
+      }
+    },
+    "categories.confirmEmpty": {
+      "comment": "Category editor and deletion review.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar categoría"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete category"
+          }
+        }
+      }
+    },
+    "categories.confirmMove": {
+      "comment": "Category editor and deletion review.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover productos y eliminar categoría"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move products and delete category"
+          }
+        }
+      }
+    },
+    "categories.removed": {
+      "comment": "Category editor and deletion review.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categoría eliminada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category deleted"
+          }
+        }
+      }
+    },
+    "categories.kept": {
+      "comment": "Category editor and deletion review.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservar categoría"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep category"
+          }
+        }
+      }
+    },
+    "categories.chooseAgain": {
+      "comment": "Category editor and deletion review.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar destino"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change destination"
           }
         }
       }

@@ -4,7 +4,7 @@ import SwiftUI
 
 struct CategoryManagerScreen: View {
     private enum Focus: Hashable {
-        case create, name, members, error, saved
+        case create, name, search, error, saved, remove, review
         case group(UUID)
     }
 
@@ -12,6 +12,7 @@ struct CategoryManagerScreen: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @FocusState private var input: Focus?
     @AccessibilityFocusState private var focus: Focus?
 
     var body: some View {
@@ -24,6 +25,23 @@ struct CategoryManagerScreen: View {
                         reader.scrollTo(Focus.error, anchor: .top)
                         focus = .error
                         if let issue = viewModel.issue { announce(issue.message) }
+                    }
+                    .onChange(of: viewModel.removing) {
+                        guard viewModel.editing else { return }
+                        let target: Focus = viewModel.removing ? .review : .remove
+                        reader.scrollTo(target, anchor: .top)
+                        focus = target
+                    }
+                    .onChange(of: viewModel.destination) {
+                        guard viewModel.removing else { return }
+                        reader.scrollTo(Focus.review, anchor: .top)
+                        focus = .review
+                    }
+                    .onChange(of: viewModel.removedName) {
+                        guard viewModel.removedName != nil else { return }
+                        reader.scrollTo(Focus.saved, anchor: .top)
+                        focus = .saved
+                        announce(.categoriesRemoved)
                     }
                     .onChange(of: viewModel.savedID) {
                         guard viewModel.savedID != nil else { return }
@@ -58,7 +76,9 @@ struct CategoryManagerScreen: View {
                     .id(Focus.error)
                     .accessibilityFocused($focus, equals: .error)
             }
-            if viewModel.editing {
+            if viewModel.removing, let original = viewModel.original {
+                review(original)
+            } else if viewModel.editing {
                 editor
             } else if viewModel.loaded {
                 directory
@@ -76,14 +96,10 @@ struct CategoryManagerScreen: View {
 
     @ViewBuilder
     private var directory: some View {
-        if let saved = viewModel.savedID, let group = viewModel.groups.first(where: { $0.id == saved }) {
-            VStack(alignment: .leading) {
-                Text(.categoriesSaved).font(.headline)
-                Text(verbatim: group.name)
-            }
-            .accessibilityElement(children: .combine)
-            .id(Focus.saved)
-            .accessibilityFocused($focus, equals: .saved)
+        if let group = viewModel.savedGroup {
+            result(.categoriesSaved, name: group.name)
+        } else if let removed = viewModel.removedName {
+            result(.categoriesRemoved, name: removed)
         }
         Section {
             Button {
@@ -108,7 +124,7 @@ struct CategoryManagerScreen: View {
         ForEach(viewModel.groups) { group in
             Button {
                 viewModel.edit(group.id)
-                focus = .members
+                focus = .name
             } label: {
                 Text(verbatim: group.name)
                     .fixedSize(horizontal: false, vertical: true)
@@ -125,38 +141,15 @@ struct CategoryManagerScreen: View {
         @Bindable var viewModel = viewModel
 
         Section {
-            if let existing = viewModel.original {
-                Text(verbatim: existing.name)
-                    .font(.headline)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityFocused($focus, equals: .members)
-            } else {
-                VStack(alignment: .leading) {
-                    Text(.categoriesName)
-                        .font(.headline)
-                        .accessibilityHidden(true)
-                    TextField(text: $viewModel.name, axis: .vertical) { EmptyView() }
-                        .textFieldStyle(.roundedBorder)
-                        .frame(minHeight: 44)
-                        .accessibilityLabel(.categoriesName)
-                        .accessibilityFocused($focus, equals: .name)
-                }
-            }
+            field(.categoriesName, text: $viewModel.name, target: .name)
             if viewModel.hasItems {
-                VStack(alignment: .leading) {
-                    Text(.categoriesFind)
-                        .font(.headline)
-                        .accessibilityHidden(true)
-                    TextField(text: $viewModel.query) { EmptyView() }
-                        .textFieldStyle(.roundedBorder)
-                        .frame(minHeight: 44)
-                        .autocorrectionDisabled()
-                        .accessibilityLabel(.categoriesFind)
-                }
+                field(.categoriesFind, text: $viewModel.query, target: .search)
+                    .autocorrectionDisabled()
             } else {
                 Text(.categoriesNone)
             }
         }
+        removalAction
         if viewModel.hasItems {
             let items = viewModel.visibleItems
             Section {
@@ -174,6 +167,145 @@ struct CategoryManagerScreen: View {
                 }
             }
         }
+    }
+
+    private func field(_ title: LocalizedStringResource, text: Binding<String>, target: Focus) -> some View {
+        VStack(alignment: .leading) {
+            Text(title)
+                .font(.headline)
+                .accessibilityHidden(true)
+            TextField(text: text, axis: target == .name ? .vertical : .horizontal) { EmptyView() }
+                .textFieldStyle(.plain)
+                .fixedSize(horizontal: false, vertical: true)
+                .focused($input, equals: target)
+                .padding(8)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    input = target
+                }
+                .overlay {
+                    RoundedRectangle(cornerRadius: 10)
+                        .strokeBorder(.textPrimary, lineWidth: input == target ? 2 : 1)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+                .accessibilityLabel(Text(title))
+                .accessibilityFocused($focus, equals: target)
+        }
+    }
+
+    private func result(_ title: LocalizedStringResource, name: String) -> some View {
+        VStack(alignment: .leading) {
+            Text(title).font(.headline)
+            Text(verbatim: name)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityElement(children: .combine)
+        .id(Focus.saved)
+        .accessibilityFocused($focus, equals: .saved)
+    }
+
+    @ViewBuilder
+    private var removalAction: some View {
+        switch viewModel.removal {
+        case .unavailable:
+            EmptyView()
+        case .unsaved:
+            Text(.categoriesUnsaved)
+        case .servicesInUse:
+            Text(.categoriesOccupied)
+        case .needsDestination:
+            Text(.categoriesNeedsDestination)
+        case .empty, .transfer:
+            Button {
+                viewModel.beginRemoval()
+            } label: {
+                Label {
+                    actionLabel(.categoriesOpenRemoval)
+                } icon: {
+                    Image(systemName: "trash")
+                        .foregroundStyle(.textPrimary)
+                        .accessibilityHidden(true)
+                }
+            }
+            .id(Focus.remove)
+            .accessibilityFocused($focus, equals: .remove)
+        }
+    }
+
+    @ViewBuilder
+    private func review(_ group: CatalogueCategory) -> some View {
+        Section {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(.categoriesToRemove).font(.headline)
+                Text(verbatim: group.name)
+                if viewModel.removal == .transfer {
+                    Text(.categoriesMoving).font(.headline)
+                    Text(group.members.count, format: .number)
+                } else {
+                    Text(.categoriesEmptyRemoval)
+                }
+                if let target = viewModel.destination {
+                    Text(.categoriesTarget).font(.headline)
+                    Text(verbatim: target.name)
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+            .id(Focus.review)
+            .accessibilityFocused($focus, equals: .review)
+        }
+        if viewModel.removal == .transfer && viewModel.destination == nil {
+            Section {
+                Text(.categoriesChooseDestination)
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                ForEach(viewModel.destinations) { group in
+                    Button {
+                        viewModel.chooseDestination(group.id)
+                    } label: {
+                        Text(verbatim: group.name)
+                            .foregroundStyle(.textPrimary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }
+                }
+            }
+        } else {
+            Section {
+                if viewModel.destination != nil {
+                    Button {
+                        viewModel.resetDestination()
+                    } label: {
+                        actionLabel(.categoriesChooseAgain)
+                    }
+                }
+                Button {
+                    viewModel.cancelRemoval()
+                } label: {
+                    actionLabel(.categoriesKept)
+                }
+                Button(role: .destructive) {
+                    viewModel.confirmRemoval(in: context)
+                } label: {
+                    Label {
+                        actionLabel(viewModel.destination == nil ? .categoriesConfirmEmpty : .categoriesConfirmMove)
+                    } icon: {
+                        Image(systemName: "trash")
+                            .accessibilityHidden(true)
+                    }
+                }
+            }
+        }
+    }
+
+    private func actionLabel(_ title: LocalizedStringResource) -> some View {
+        Text(title)
+            .foregroundStyle(.textPrimary)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
     }
 
     @ViewBuilder
@@ -225,7 +357,9 @@ struct CategoryManagerScreen: View {
     private var actions: some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
             Button {
-                if !viewModel.editing {
+                if viewModel.removing {
+                    viewModel.cancelRemoval()
+                } else if !viewModel.editing {
                     dismiss()
                 } else if viewModel.hasChanges {
                     viewModel.cancelEditing()
@@ -237,7 +371,7 @@ struct CategoryManagerScreen: View {
                     .frame(minWidth: 44, minHeight: 44)
             }
         }
-        if viewModel.editing {
+        if viewModel.editing && !viewModel.removing {
             ToolbarItem(placement: .confirmationAction) {
                 Button {
                     viewModel.save(in: context)
@@ -253,7 +387,11 @@ struct CategoryManagerScreen: View {
         let target = viewModel.original?.id
         viewModel.discard()
         viewModel.load(in: context)
-        focus = target.map(Focus.group) ?? .create
+        if let target, viewModel.groups.contains(where: { $0.id == target }) {
+            focus = .group(target)
+        } else {
+            focus = viewModel.loaded ? .create : .error
+        }
     }
 
     private func announce(_ message: LocalizedStringResource) {
@@ -309,6 +447,68 @@ private extension CategoryManagerViewModel {
         editor.beginCreating()
         editor.name = "Color"
         if let item = items.first { editor.toggle(item.id) }
+        return editor
+    }
+}
+
+#Preview("Review transfer", traits: .modifier(CounterPreviewModifier())) {
+    @Previewable @Environment(\.modelContext) var context
+    CategoryManagerScreen(preview: .productsPreview(in: context, step: .confirm))
+}
+
+#Preview("Choose destination", traits: .modifier(CounterPreviewModifier())) {
+    @Previewable @Environment(\.modelContext) var context
+    CategoryManagerScreen(preview: .productsPreview(in: context, step: .choose))
+}
+
+#Preview("Rename", traits: .modifier(CounterPreviewModifier())) {
+    @Previewable @Environment(\.modelContext) var context
+    CategoryManagerScreen(preview: .productsPreview(in: context, step: .edit))
+}
+
+private extension CategoryManagerViewModel {
+    enum PreviewStep {
+        case edit, choose, confirm
+    }
+
+    static func productsPreview(in context: ModelContext, step: PreviewStep) -> CategoryManagerViewModel {
+        let products = ProductPreviewFixtures.standard.products
+        let items = products.map {
+            CategoryItem(id: $0.id.rawValue, name: $0.name, inactive: $0.status == .inactive)
+        }
+        let ids = ProductPreviewFixtures.list250.map { $0.id.rawValue }
+        let store = CatalogueCategoryStore(
+            read: { _, _ in
+                let source = try CatalogueCategory(
+                    id: ids[0],
+                    scope: .products,
+                    name: "Color y cuidado del cabello",
+                    members: Set(items.map(\.id)),
+                    operationID: ids[1]
+                )
+                let target = try CatalogueCategory(
+                    id: ids[2],
+                    scope: .products,
+                    name: "Hidratación y tratamientos para cabello teñido",
+                    members: [],
+                    operationID: ids[3]
+                )
+                return CategorySnapshot(groups: [source, target], items: items)
+            },
+            write: { _, _, _ in throw CategoryError.unavailable },
+            remove: { _, _, _ in throw CategoryError.unavailable }
+        )
+        let editor = CategoryManagerViewModel(scope: .products, store: store)
+        editor.load(in: context)
+        editor.edit(ids[0])
+        if step == .edit {
+            editor.name = "Color y cuidado del cabello teñido con tratamientos de hidratación y brillo"
+        } else {
+            editor.beginRemoval()
+        }
+        if step == .confirm {
+            editor.chooseDestination(ids[2])
+        }
         return editor
     }
 }

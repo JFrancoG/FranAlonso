@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-26 | ✨ feat(a11y): guide category transfers and deletion
+
 - 2026-12-26 | ✨ feat(categories): rename and retire groups safely
 
 - 2026-12-25 | ✨ feat(a11y): guide independent backup setup
