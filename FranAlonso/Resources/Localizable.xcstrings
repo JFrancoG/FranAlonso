@@ -16561,19 +16561,19 @@
       }
     },
     "practice.unsaved" : {
-      "comment" : "Inventario recuperado de práctica. El ajuste sigue en memoria. La copia nueva aún no está verificada. Reintentar no volverá a descontar.",
+      "comment" : "Inventario recuperado de práctica. Ajuste en memoria. Ninguna opción volverá a descontar.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El ajuste sigue en memoria. La copia nueva aún no está verificada. Reintentar no volverá a descontar."
+            "value" : "Ajuste en memoria. Ninguna opción volverá a descontar."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The adjustment is in memory. The new backup is still unverified. Retrying won’t deduct another unit."
+            "value" : "Adjustment in memory. Neither option deducts again."
           }
         }
       }
@@ -16790,6 +16790,366 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Could not verify the backup. Keep the files and check available space and access to both folders before retrying."
+          }
+        }
+      }
+    },
+    "rescue.begin" : {
+      "comment" : "Rescate de un ajuste de práctica. Guardar ajuste en otras carpetas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar ajuste en otras carpetas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save adjustment in other folders"
+          }
+        }
+      }
+    },
+    "rescue.copies" : {
+      "comment" : "Rescate de un ajuste de práctica. 1 de 3. Copias de seguridad",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 de 3. Copias de seguridad"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 of 3. Backups"
+          }
+        }
+      }
+    },
+    "rescue.keys" : {
+      "comment" : "Rescate de un ajuste de práctica. 2 de 3. Llaves de prueba",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 de 3. Llaves de prueba"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 of 3. Practice keys"
+          }
+        }
+      }
+    },
+    "rescue.records" : {
+      "comment" : "Rescate de un ajuste de práctica. 3 de 3. Comprobantes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 de 3. Comprobantes"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 of 3. Records"
+          }
+        }
+      }
+    },
+    "rescue.ready" : {
+      "comment" : "Rescate de un ajuste de práctica. ¿Cambiar las carpetas de la práctica?",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cambiar las carpetas de la práctica?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change practice folders?"
+          }
+        }
+      }
+    },
+    "rescue.copyAdvice" : {
+      "comment" : "Rescate de un ajuste de práctica. Elige una carpeta nueva fuera de este iPad. El ajuste sigue en memoria. Podrás volver al intento anterior hasta que confirmes el cambio.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una carpeta nueva fuera de este iPad. El ajuste sigue en memoria. Podrás volver al intento anterior hasta que confirmes el cambio."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a new folder outside this iPad. The adjustment is still in memory. You can return to the previous attempt until you confirm the change."
+          }
+        }
+      }
+    },
+    "rescue.keyAdvice" : {
+      "comment" : "Rescate de un ajuste de práctica. Elige otra carpeta protegida. La llave de prueba se guarda sin cifrar. No la compartas ni la guardes junto a las copias.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige otra carpeta protegida. La llave de prueba se guarda sin cifrar. No la compartas ni la guardes junto a las copias."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a separate protected folder. The practice key is saved unencrypted. Do not share it or store it with backups."
+          }
+        }
+      }
+    },
+    "rescue.recordAdvice" : {
+      "comment" : "Rescate de un ajuste de práctica. Elige una tercera carpeta de confianza para guardar automáticamente el comprobante de cada versión.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una tercera carpeta de confianza para guardar automáticamente el comprobante de cada versión."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a third trusted folder to save a record of each version automatically."
+          }
+        }
+      }
+    },
+    "rescue.confirmAdvice" : {
+      "comment" : "Rescate de un ajuste de práctica. Se guardará el ajuste sin volver a descontar. Las copias, las llaves sin cifrar y los comprobantes siguientes usarán las tres carpetas nuevas. Conserva los archivos anteriores.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se guardará el ajuste sin volver a descontar. Las copias, las llaves sin cifrar y los comprobantes siguientes usarán las tres carpetas nuevas. Conserva los archivos anteriores."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The adjustment will be saved without deducting again. Future backups, unencrypted keys and records will use the three new folders. Keep the previous files."
+          }
+        }
+      }
+    },
+    "rescue.pickCopy" : {
+      "comment" : "Rescate de un ajuste de práctica. Elegir carpeta nueva de copias",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir carpeta nueva de copias"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose new backup folder"
+          }
+        }
+      }
+    },
+    "rescue.pickKey" : {
+      "comment" : "Rescate de un ajuste de práctica. Elegir carpeta nueva de llaves",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir carpeta nueva de llaves"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose new key folder"
+          }
+        }
+      }
+    },
+    "rescue.pickRecord" : {
+      "comment" : "Rescate de un ajuste de práctica. Elegir carpeta nueva de comprobantes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir carpeta nueva de comprobantes"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose new record folder"
+          }
+        }
+      }
+    },
+    "rescue.confirm" : {
+      "comment" : "Rescate de un ajuste de práctica. Cambiar carpetas y guardar ajuste",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar carpetas y guardar ajuste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change folders and save adjustment"
+          }
+        }
+      }
+    },
+    "rescue.back" : {
+      "comment" : "Rescate de un ajuste de práctica. Volver sin cambiar carpetas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver sin cambiar carpetas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go back without changing folders"
+          }
+        }
+      }
+    },
+    "rescue.overlap" : {
+      "comment" : "Rescate de un ajuste de práctica. Elige otra carpeta. No reutilices las anteriores ni elijas carpetas que estén dentro de otra seleccionada o la contengan.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige otra carpeta. No reutilices las anteriores ni elijas carpetas que estén dentro de otra seleccionada o la contengan."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a different folder. Avoid previous folders and folders nested inside or containing another selected folder."
+          }
+        }
+      }
+    },
+    "rescue.unavailable" : {
+      "comment" : "Rescate de un ajuste de práctica. No se pudo comprobar la carpeta. Revisa los permisos y elige de nuevo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo comprobar la carpeta. Revisa los permisos y elige de nuevo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not verify the folder. Check access and choose again."
+          }
+        }
+      }
+    },
+    "rescue.checking" : {
+      "comment" : "Rescate de un ajuste de práctica. Comprobando la carpeta…",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando la carpeta…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking folder…"
+          }
+        }
+      }
+    },
+    "rescue.saved" : {
+      "comment" : "Rescate de un ajuste de práctica. Ajuste guardado. Copia y comprobante verificados en este iPad. Comprueba la subida de los tres archivos.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuste guardado. Copia y comprobante verificados en este iPad. Comprueba la subida de los tres archivos."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjustment saved. Backup and record verified on this iPad. Check that all three files uploaded."
+          }
+        }
+      }
+    },
+    "rescue.recordIssue" : {
+      "comment" : "Rescate de un ajuste de práctica. Ajuste guardado. La copia está verificada, pero falta confirmar el comprobante. Revisa su carpeta o guarda uno aparte.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuste guardado. La copia está verificada, pero falta confirmar el comprobante. Revisa su carpeta o guarda uno aparte."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjustment saved. Backup verified, but the record is unconfirmed. Check its folder or save a separate record."
+          }
+        }
+      }
+    },
+    "rescue.info" : {
+      "comment" : "Inventario recuperado de práctica. Solo cambias esta práctica en memoria. El mostrador queda intacto.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo cambias esta práctica en memoria. El mostrador queda intacto."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes apply only to this practice session in memory. The counter stays unchanged."
           }
         }
       }

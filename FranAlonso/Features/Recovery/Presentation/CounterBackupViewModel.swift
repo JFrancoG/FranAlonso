@@ -332,7 +332,12 @@ extension CounterBackupViewModel {
         return model
     }
 
-    static func previewInventory(_ state: CounterInventoryPracticeViewModel.State?) -> CounterBackupViewModel {
+    static func previewInventory(
+        _ state: CounterInventoryPracticeViewModel.State?,
+        rescueStep: CounterBackupRescueViewModel.Step? = nil,
+        failure: CounterBackupRescueViewModel.Failure? = nil,
+        recordState: CounterAutomaticBackupViewModel.RecordState = .off
+    ) -> CounterBackupViewModel {
         let phase: CounterAutomaticBackupViewModel.Phase = switch state {
         case nil: .off
         case .paused: .failed
@@ -341,8 +346,11 @@ extension CounterBackupViewModel {
         case .denied: .denied
         default: .active
         }
-        let model = preview(.ready, automatic: phase)
+        let model = preview(.ready, automatic: phase, recordState: recordState)
         guard let point = model.point, let auto = model.automatic else { return model }
+        if state == .paused {
+            auto.previewRescue(rescueStep, failure: failure)
+        }
         let practice = CounterInventoryPractice(
             resume: { CounterBackupCheck { throw CounterBackupFailure.invalid } },
             finish: { _, _ in throw CounterBackupFailure.invalid }

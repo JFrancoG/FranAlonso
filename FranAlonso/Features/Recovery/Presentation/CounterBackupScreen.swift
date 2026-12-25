@@ -24,6 +24,9 @@ struct CounterBackupScreen: View {
 
     @AccessibilityFocusState private var practiceFocus: CounterInventoryPracticeViewModel.State?
     @State private var confirmsDiscard = false
+    @AccessibilityFocusState private var rescueFocus: CounterBackupRescueViewModel.Step?
+    @AccessibilityFocusState private var rescueErrorFocus: UUID?
+    @AccessibilityFocusState private var rescueStartFocused: Bool
 
     var body: some View {
         NavigationStack {
@@ -137,6 +140,8 @@ struct CounterBackupScreen: View {
             VStack(alignment: .leading, spacing: model.status == .idle ? 12 : 20) {
                 if let transfer = model.transfer {
                     transferPanel(transfer)
+                } else if let automatic = model.automatic, let rescue = automatic.rescue {
+                    rescuePanel(rescue, automatic: automatic)
                 } else if let inventory = model.inventory {
                     inventoryPanel(inventory)
                 } else if model.confirmsReplacement {
@@ -152,6 +157,20 @@ struct CounterBackupScreen: View {
             .padding()
             .frame(maxWidth: .infinity)
         }
+        .onChange(of: model.automatic?.rescue?.step) { _, step in
+            if let step {
+                reader.scrollTo(step, anchor: .top)
+                rescueFocus = step
+            } else if model.inventory?.canRescue == true {
+                reader.scrollTo("rescueStart")
+                rescueStartFocused = true
+            }
+        }
+        .onChange(of: model.automatic?.rescue?.failureID) {
+            guard let id = model.automatic?.rescue?.failureID else { return }
+            reader.scrollTo(id, anchor: .top)
+            rescueErrorFocus = id
+        }
         .onChange(of: model.inventory?.state) { previous, state in
             guard model.transfer == nil, !confirmsDiscard else { return }
             if let state {
@@ -164,7 +183,7 @@ struct CounterBackupScreen: View {
         }
         .onChange(of: model.automatic?.panelState) { previous, current in
             guard let current, model.transfer == nil, !model.confirmsReplacement, !model.isBusy else { return }
-            if current.showsNewRecord(after: previous) {
+            if model.inventory == nil, current.showsNewRecord(after: previous) {
                 reader.scrollTo("recordResult", anchor: .top)
                 recordResultFocused = true
                 return
@@ -180,7 +199,10 @@ struct CounterBackupScreen: View {
             }
         }
         .onAppear {
-            if let state = model.inventory?.state, model.transfer == nil {
+            if let step = model.automatic?.rescue?.step {
+                reader.scrollTo(step, anchor: .top)
+                rescueFocus = step
+            } else if let state = model.inventory?.state, model.transfer == nil {
                 reader.scrollTo(state, anchor: .top)
                 practiceFocus = state
             } else if let auto = model.automatic,
@@ -295,14 +317,88 @@ struct CounterBackupScreen: View {
         }
     }
 
+    private func rescuePanel(
+        _ rescue: CounterBackupRescueViewModel,
+        automatic: CounterAutomaticBackupViewModel
+    ) -> some View {
+        @Bindable var rescue = rescue
+        let title: LocalizedStringResource = switch rescue.step {
+        case .copies: .rescueCopies
+        case .keys: .rescueKeys
+        case .records: .rescueRecords
+        case .ready: .rescueReady
+        }
+        let advice: LocalizedStringResource = switch rescue.step {
+        case .copies: .rescueCopyAdvice
+        case .keys: .rescueKeyAdvice
+        case .records: .rescueRecordAdvice
+        case .ready: .rescueConfirmAdvice
+        }
+        let button: LocalizedStringResource = switch rescue.step {
+        case .copies: .rescuePickCopy
+        case .keys: .rescuePickKey
+        case .records: .rescuePickRecord
+        case .ready: .rescueConfirm
+        }
+        return VStack(alignment: .leading, spacing: 16) {
+            Text(title)
+                .font(.title2.bold())
+                .accessibilityHeading(.h1)
+                .accessibilityFocused($rescueFocus, equals: rescue.step)
+                .id(rescue.step)
+            if let failure = rescue.failure, let id = rescue.failureID {
+                Text(failure == .overlap ? LocalizedStringResource.rescueOverlap : .rescueUnavailable)
+                    .font(.headline)
+                    .accessibilityFocused($rescueErrorFocus, equals: id)
+                    .id(id)
+            }
+            if rescue.failure == nil {
+                Text(advice)
+            }
+            if rescue.requestID != nil {
+                Text(.rescueChecking)
+                    .font(.headline)
+            } else if rescue.step == .ready {
+                if let item = model.inventory?.lastChange {
+                    product(item, quantity: .practiceRemaining)
+                }
+                action(button, perform: automatic.confirmRescue)
+            } else {
+                action(button, perform: rescue.choose)
+            }
+            action(.rescueBack, role: .cancel, perform: automatic.cancelRescue)
+            if rescue.failure != nil {
+                Text(advice)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .fileImporter(
+            isPresented: $rescue.showsPicker,
+            allowedContentTypes: [.folder],
+            allowsMultipleSelection: false,
+            onCompletion: { rescue.selected($0) },
+            onCancellation: { rescue.cancelPicker() }
+        )
+        .task(id: rescue.requestID) {
+            guard rescue.requestID != nil else { return }
+            announce(.rescueChecking)
+            await automatic.performRescueSelection()
+        }
+    }
+
     private func practiceTitle(_ state: CounterInventoryPracticeViewModel.State) -> LocalizedStringResource {
         switch state {
         case .opening: .practiceOpening
         case .ready: .practiceReady
         case .confirming: .practiceConfirming
         case .pending: .practicePending
-        case .saved: .practiceSaved
-        case .paused: .practicePaused
+        case .saved:
+            switch model.automatic?.recordState {
+            case .verified: .rescueSaved
+            case .overlap, .conflict, .unavailable: .rescueRecordIssue
+            default: .practiceSaved
+            }
+        case .paused: model.inventory?.changePending == true ? .automaticPause : .practicePaused
         case .rejected: .practiceRejected
         case .denied: .recoveryDenied
         }
@@ -328,9 +424,15 @@ struct CounterBackupScreen: View {
             if work.state == .paused && work.changePending {
                 Text(.practiceUnsaved)
                     .font(.headline)
+                if work.canRescue {
+                    action(.automaticRetry, perform: auto.retry)
+                    action(.rescueBegin, perform: work.beginRescue)
+                        .accessibilityFocused($rescueStartFocused)
+                        .id("rescueStart")
+                }
             }
             if work.state == .ready || work.state == .saved || work.state == .rejected {
-                Text(.practiceInfo)
+                Text(auto.recordState == .verified ? LocalizedStringResource.rescueInfo : .practiceInfo)
                 if work.report.stock.isEmpty {
                     Text(.recoveryEmpty)
                 }
@@ -366,11 +468,13 @@ struct CounterBackupScreen: View {
     private func automation(_ auto: CounterAutomaticBackupViewModel) -> some View {
         @Bindable var auto = auto
         return VStack(alignment: .leading, spacing: 14) {
-            Text(auto.recordAttention ? .recordsIssue : automaticTitle(auto.phase))
-                .font(.title2.bold())
-                .accessibilityHeading(.h2)
-                .accessibilityFocused($automaticFocused)
-                .id("automatic")
+            if model.inventory?.canRescue != true {
+                Text(auto.recordAttention ? .recordsIssue : automaticTitle(auto.phase))
+                    .font(.title2.bold())
+                    .accessibilityHeading(.h2)
+                    .accessibilityFocused($automaticFocused)
+                    .id("automatic")
+            }
             switch auto.phase {
             case .off:
                 Text(.automaticIntro)
@@ -412,7 +516,9 @@ struct CounterBackupScreen: View {
             case .failed:
                 Text(pauseMessage(auto.pauseReason))
                     .font(.headline)
-                action(.automaticRetry, perform: auto.retry)
+                if model.inventory?.canRescue != true {
+                    action(.automaticRetry, perform: auto.retry)
+                }
                 if model.inventory == nil {
                     action(.automaticStop, perform: auto.stop)
                 }
@@ -1259,5 +1365,41 @@ struct CounterBackupScreen: View {
 
 #Preview("Practice denied", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .previewInventory(.denied))
+}
+
+#Preview("Rescue copies", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.paused, rescueStep: .copies, failure: nil))
+}
+
+#Preview("Rescue keys", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.paused, rescueStep: .keys, failure: nil))
+}
+
+#Preview("Rescue records", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.paused, rescueStep: .records, failure: nil))
+}
+
+#Preview("Rescue confirm", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.paused, rescueStep: .ready, failure: nil))
+}
+
+#Preview("Rescue separation", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.paused, rescueStep: .keys, failure: .overlap))
+}
+
+#Preview("Rescue missing", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.paused, rescueStep: .records, failure: .unavailable))
+}
+
+#Preview("Rescue verified", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.saved, recordState: .verified))
+}
+
+#Preview("Rescue record paused", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.saved, recordState: .unavailable))
+}
+
+#Preview("Practice with verified record", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.ready, recordState: .verified))
 }
 #endif
