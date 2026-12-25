@@ -164,7 +164,7 @@ struct CounterBackupScreen: View {
             if let step {
                 reader.scrollTo(step, anchor: .top)
                 rescueFocus = step
-            } else if model.inventory?.canRescue == true {
+            } else if model.inventory?.canRescue == true || model.inventory?.offersRelocation == true {
                 reader.scrollTo("rescueStart")
                 rescueStartFocused = true
             }
@@ -334,19 +334,19 @@ struct CounterBackupScreen: View {
         case .copies: .rescueCopies
         case .keys: .rescueKeys
         case .records: .rescueRecords
-        case .ready: .rescueReady
+        case .ready: rescue.relocating ? .relocateReady : .rescueReady
         }
         let advice: LocalizedStringResource = switch rescue.step {
-        case .copies: .rescueCopyAdvice
+        case .copies: rescue.relocating ? .relocateCopies : .rescueCopyAdvice
         case .keys: .rescueKeyAdvice
         case .records: .rescueRecordAdvice
-        case .ready: .rescueConfirmAdvice
+        case .ready: rescue.relocating ? .relocateConfirmAdvice : .rescueConfirmAdvice
         }
         let button: LocalizedStringResource = switch rescue.step {
         case .copies: .rescuePickCopy
         case .keys: .rescuePickKey
         case .records: .rescuePickRecord
-        case .ready: .rescueConfirm
+        case .ready: rescue.relocating ? .relocateConfirm : .rescueConfirm
         }
         return VStack(alignment: .leading, spacing: 16) {
             Text(title)
@@ -367,7 +367,9 @@ struct CounterBackupScreen: View {
                 Text(.rescueChecking)
                     .font(.headline)
             } else if rescue.step == .ready {
-                if let item = model.inventory?.lastChange {
+                if rescue.relocating, let inventory = model.inventory {
+                    reference(.relocateOriginal, inventory.reference)
+                } else if let item = model.inventory?.lastChange {
                     product(item, quantity: .practiceRemaining)
                 }
                 action(button, perform: automatic.confirmRescue)
@@ -396,7 +398,10 @@ struct CounterBackupScreen: View {
 
     private func practiceTitle(_ state: CounterInventoryPracticeViewModel.State) -> LocalizedStringResource {
         switch state {
+        case .opening where model.automatic?.relocation == .preparing: .relocatePreparing
         case .opening: .practiceOpening
+        case .ready where model.automatic?.relocation == .copied:
+            model.automatic?.recordState == .verified ? .relocateCopied : .relocatePartial
         case .ready: .practiceReady
         case .entering: .practiceEntering
         case .reviewing: .practiceReviewing
@@ -408,9 +413,43 @@ struct CounterBackupScreen: View {
             case .overlap, .conflict, .unavailable: .rescueRecordIssue
             default: .practiceSaved
             }
+        case .paused where model.automatic?.relocation == .preparing: .relocateFailed
         case .paused: model.inventory?.changePending == true ? .automaticPause : .practicePaused
         case .rejected: .practiceRejected
         case .denied: .recoveryDenied
+        }
+    }
+
+    @ViewBuilder
+    private func relocationControls(
+        _ work: CounterInventoryPracticeViewModel,
+        auto: CounterAutomaticBackupViewModel
+    ) -> some View {
+        if work.offersRelocation {
+            let retry = auto.relocation == .preparing
+            if retry {
+                if let reason = auto.pauseReason {
+                    Text(pauseMessage(reason))
+                        .font(.headline)
+                }
+                action(.relocateRetry, perform: auto.retry)
+            } else {
+                Text(.relocateAdvice)
+            }
+            action(retry ? .relocateAnother : .relocateBegin, perform: work.beginRelocation)
+                .disabled(!work.canRelocate)
+                .accessibilityFocused($rescueStartFocused)
+                .id("rescueStart")
+            if retry {
+                Text(.relocateRetryAdvice)
+            }
+        } else if work.state == .ready, auto.relocation == .copied, let receipt = auto.receipt {
+            reference(.relocateNewCode, receipt.reference)
+            if auto.recordState == .verified {
+                Text(.relocateSavedAdvice)
+            } else if auto.recordAttention {
+                recordProblem(auto)
+            }
         }
     }
 
@@ -443,6 +482,7 @@ struct CounterBackupScreen: View {
             if work.state != .rejected, let item = work.lastChange {
                 product(item, quantity: .practiceRemaining)
             }
+            relocationControls(work, auto: auto)
             if work.state == .paused && work.changePending {
                 Text(.practiceUnsaved)
                     .font(.headline)
@@ -473,7 +513,9 @@ struct CounterBackupScreen: View {
                     }
                 }
             }
-            automation(auto)
+            if auto.relocation != .preparing || auto.phase != .failed {
+                automation(auto)
+            }
             Text(.practiceOrigin)
                 .font(.title3.bold())
                 .accessibilityHeading(.h2)
@@ -559,7 +601,7 @@ struct CounterBackupScreen: View {
                     Text(.automaticWaitAdvice)
                         .font(.headline)
                 }
-                if auto.recordAttention {
+                if auto.recordAttention && !(auto.relocation == .copied && model.inventory?.state == .ready) {
                     recordProblem(auto)
                 }
                 if auto.phase == .active, let receipt = auto.receipt {
@@ -607,7 +649,7 @@ struct CounterBackupScreen: View {
 
     @ViewBuilder
     private func verifiedCopy(_ auto: CounterAutomaticBackupViewModel) -> some View {
-        if let last = auto.receipt {
+        if let last = auto.receipt, auto.relocation != .preparing {
             if let checkedAt = auto.checkedAt {
                 pointDate(.automaticCheckedAt, checkedAt)
             }
@@ -1575,5 +1617,29 @@ struct CounterBackupScreen: View {
 
 #Preview("Reference key folder", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .previewFileFailure(nil, step: .referenceKey))
+}
+
+#Preview("Independent backup option", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.ready, relocation: .original, recordState: .verified))
+}
+
+#Preview("Independent backup folder", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.ready, relocation: .original, rescueStep: .copies))
+}
+
+#Preview("Confirm independent backup", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.ready, relocation: .original, rescueStep: .ready))
+}
+
+#Preview("Independent backup paused", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.paused, relocation: .preparing, recordState: .pending))
+}
+
+#Preview("Independent backup verified", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.ready, relocation: .copied, recordState: .verified))
+}
+
+#Preview("Independent backup without record", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(.ready, relocation: .copied, recordState: .conflict))
 }
 #endif

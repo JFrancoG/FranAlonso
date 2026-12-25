@@ -23,7 +23,7 @@ final class CounterBackupRescueViewModel {
         self.action = action
     }
 
-    static func preview(_ step: Step, failure: Failure?) -> CounterBackupRescueViewModel {
+    static func preview(_ step: Step, failure: Failure?, relocating: Bool = false) -> CounterBackupRescueViewModel {
         let select: CounterBackupRescue.Select = { _ in throw CounterBackupFailure.invalid }
         let action: CounterBackupRescue = switch step {
         case .copies: .copies(select)
@@ -31,7 +31,7 @@ final class CounterBackupRescueViewModel {
         case .records: .records(select)
         case .ready: .ready { throw CounterBackupFailure.invalid }
         }
-        let model = CounterBackupRescueViewModel(action)
+        let model = CounterBackupRescueViewModel(action, relocating: relocating)
         model.failure = failure
         if failure != nil {
             model.failureID = UUID(uuid: (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7))

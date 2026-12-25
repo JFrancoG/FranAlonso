@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-25 | ✨ feat(a11y): guide independent backup setup
+
 - 2026-12-25 | ✨ feat(backup): relocate recovered inventory backups
 
 - 2026-12-25 | ✨ feat(a11y): clarify backup choices and refocus errors

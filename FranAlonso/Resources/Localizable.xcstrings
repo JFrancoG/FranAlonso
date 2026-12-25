@@ -12278,19 +12278,19 @@
       }
     },
     "proof.sameFolder" : {
-      "comment" : "Comprobación de copias de ensayo. Elige otra carpeta para el comprobante. Debe estar separada de las de copias y llaves, sin que una contenga a otra.",
+      "comment" : "Comprobación de copias de ensayo. Elige otra carpeta para el comprobante. Evita las carpetas de copias, llaves y destinos anteriores. Ninguna puede contener a otra.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige otra carpeta para el comprobante. Debe estar separada de las de copias y llaves, sin que una contenga a otra."
+            "value" : "Elige otra carpeta para el comprobante. Evita las carpetas de copias, llaves y destinos anteriores. Ninguna puede contener a otra."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose a separate folder for the record. None of the three folders can contain another."
+            "value" : "Choose another record folder. Avoid backup, key and previous destination folders. None can contain another."
           }
         }
       }
@@ -12548,19 +12548,19 @@
       }
     },
     "records.overlap" : {
-      "comment" : "Comprobación de copias de ensayo. Elige una tercera carpeta. Ninguna de las tres puede contener a otra.",
+      "comment" : "Comprobación de copias de ensayo. Elige una carpeta separada de las de copias, llaves y destinos anteriores. Ninguna puede contener a otra.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige una tercera carpeta. Ninguna de las tres puede contener a otra."
+            "value" : "Elige una carpeta separada de las de copias, llaves y destinos anteriores. Ninguna puede contener a otra."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use a third folder that neither contains nor sits inside the backup or key folder."
+            "value" : "Choose a folder separate from backups, keys and previous destinations. None can contain another."
           }
         }
       }
@@ -17330,6 +17330,294 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Could not verify the backup. Keep the files and check available space and access to both folders before retrying."
+          }
+        }
+      }
+    },
+    "relocate.advice" : {
+      "comment" : "Copia independiente del inventario de ensayo. Si solo puedes leer las carpetas de origen, prepara una copia nueva antes de cambiar el inventario.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si solo puedes leer las carpetas de origen, prepara una copia nueva antes de cambiar el inventario."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the original folders are read-only, set up a new backup before changing the inventory."
+          }
+        }
+      }
+    },
+    "relocate.another" : {
+      "comment" : "Copia independiente del inventario de ensayo. Elegir otros tres destinos",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir otros tres destinos"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose three other folders"
+          }
+        }
+      }
+    },
+    "relocate.begin" : {
+      "comment" : "Copia independiente del inventario de ensayo. Preparar copias en otras carpetas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparar copias en otras carpetas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set up backups in other folders"
+          }
+        }
+      }
+    },
+    "relocate.confirm" : {
+      "comment" : "Copia independiente del inventario de ensayo. Guardar copia y usar estas carpetas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar copia y usar estas carpetas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save backup and use these folders"
+          }
+        }
+      }
+    },
+    "relocate.confirmAdvice" : {
+      "comment" : "Copia independiente del inventario de ensayo. Se guardarán el inventario y los demás datos de la copia sin registrar movimientos. Esta versión y las siguientes usarán las tres carpetas nuevas. La llave de prueba queda sin cifrar. Conserva los archivos originales.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se guardarán el inventario y los demás datos de la copia sin registrar movimientos. Esta versión y las siguientes usarán las tres carpetas nuevas. La llave de prueba queda sin cifrar. Conserva los archivos originales."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The inventory and other backup data will be saved without recording a stock movement. This and future versions will use the three new folders. The practice key is unencrypted. Keep the original files."
+          }
+        }
+      }
+    },
+    "relocate.copied" : {
+      "comment" : "Copia independiente del inventario de ensayo. Copia independiente verificada en este iPad",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia independiente verificada en este iPad"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Independent backup verified on this iPad"
+          }
+        }
+      }
+    },
+    "relocate.copies" : {
+      "comment" : "Copia independiente del inventario de ensayo. Elige una carpeta nueva fuera de este iPad. La app volverá a leer los tres archivos originales antes de guardar. No borres ni muevas esos archivos.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una carpeta nueva fuera de este iPad. La app volverá a leer los tres archivos originales antes de guardar. No borres ni muevas esos archivos."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a new folder outside this iPad. The app will read all three original files again before saving. Keep those files in place."
+          }
+        }
+      }
+    },
+    "relocate.failed" : {
+      "comment" : "Copia independiente del inventario de ensayo. La copia nueva sigue sin verificar",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La copia nueva sigue sin verificar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New backup still unverified"
+          }
+        }
+      }
+    },
+    "relocate.newCode" : {
+      "comment" : "Copia independiente del inventario de ensayo. Referencia nueva",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Referencia nueva"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New reference"
+          }
+        }
+      }
+    },
+    "relocate.original" : {
+      "comment" : "Copia independiente del inventario de ensayo. Referencia de origen",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Referencia de origen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original reference"
+          }
+        }
+      }
+    },
+    "relocate.partial" : {
+      "comment" : "Copia independiente del inventario de ensayo. Copia y llave verificadas en este iPad",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia y llave verificadas en este iPad"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup and key verified on this iPad"
+          }
+        }
+      }
+    },
+    "relocate.preparing" : {
+      "comment" : "Copia independiente del inventario de ensayo. Preparando la copia independiente",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparando la copia independiente"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparing the independent backup"
+          }
+        }
+      }
+    },
+    "relocate.ready" : {
+      "comment" : "Copia independiente del inventario de ensayo. ¿Guardar una copia independiente?",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Guardar una copia independiente?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save an independent backup?"
+          }
+        }
+      }
+    },
+    "relocate.retry" : {
+      "comment" : "Copia independiente del inventario de ensayo. Reintentar la copia nueva",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar la copia nueva"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry new backup"
+          }
+        }
+      }
+    },
+    "relocate.retryAdvice" : {
+      "comment" : "Copia independiente del inventario de ensayo. Conserva los archivos originales. Revisa los permisos de origen y destino. Puede haber archivos incompletos. Reintenta o elige tres carpetas nuevas antes de ajustar el inventario.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conserva los archivos originales. Revisa los permisos de origen y destino. Puede haber archivos incompletos. Reintenta o elige tres carpetas nuevas antes de ajustar el inventario."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the original files. Check access to both sets of folders. Some files may be incomplete. Retry or choose three new folders before changing the inventory."
+          }
+        }
+      }
+    },
+    "relocate.savedAdvice" : {
+      "comment" : "Copia independiente del inventario de ensayo. Anota la referencia nueva fuera del iPad y comprueba la subida de los tres archivos antes de continuar. El saldo sigue igual.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anota la referencia nueva fuera del iPad y comprueba la subida de los tres archivos antes de continuar. El saldo sigue igual."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the new reference outside the iPad and check that all three files have uploaded before continuing. The balance is unchanged."
           }
         }
       }

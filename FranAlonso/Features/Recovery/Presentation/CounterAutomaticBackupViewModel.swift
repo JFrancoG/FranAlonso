@@ -114,6 +114,26 @@ final class CounterAutomaticBackupViewModel {
         return model
     }
 
+    func previewRelocation(_ status: Relocation, step: CounterBackupRescueViewModel.Step?) {
+        relocation = status
+        if status != .copied {
+            operation = CounterBackupCheck(
+                relocate: { .copies { _ in throw CounterBackupFailure.invalid } },
+                perform: { throw CounterBackupFailure.invalid }
+            )
+            if let original = receipt {
+                receipt = CounterBackupReceipt(
+                    date: original.date,
+                    reference: "A1B2C3D4",
+                    checkpoint: original.checkpoint
+                )
+            }
+        }
+        if let step {
+            rescue = .preview(step, failure: nil, relocating: true)
+        }
+    }
+
     func previewRescue(_ step: CounterBackupRescueViewModel.Step?, failure: CounterBackupRescueViewModel.Failure?) {
         operation = CounterBackupCheck(
             rescue: { .copies { _ in throw CounterBackupFailure.invalid } },
