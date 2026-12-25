@@ -231,6 +231,32 @@ las copias automáticas, cuando veas la fecha y la referencia que quieres conser
    y los pagos. El mostrador del segundo iPad sigue igual. Una versión antigua
    también puede coincidir con su propio comprobante.
 
+## Encuentra la copia con la referencia que guardaste
+
+Si activaste **Automatizar comprobantes**, puedes evitar buscar un archivo entre
+muchas versiones. Al cerrar la demo se pierde el permiso de las carpetas.
+Conserva la última referencia fuera del iPad y compruébala con Jesús. La fecha
+del fichero puede cambiar al trasladarlo. Una copia antigua también puede abrirse.
+
+1. En la demo del otro iPad, con las copias detenidas, abre **Inventario →
+   Copias de seguridad → Restaurar con comprobante**. Pulsa **Usar referencia
+   y tres carpetas**. Escribe o pega los ocho caracteres de la referencia.
+   Pulsa **Continuar con la referencia**.
+2. Elige por orden las carpetas de **llaves**, **comprobantes** y **copias**.
+   Ninguna puede estar dentro de otra. Si falta un archivo, revisa la descarga
+   y los permisos. Si cambiaste los nombres o guardaste el comprobante a mano,
+   cancela y sigue el apartado siguiente.
+3. Comprueba con Jesús la referencia, la fecha y los saldos. Hasta aquí solo
+   has consultado la copia. Si hay dudas, cancela y conserva los archivos.
+4. Si el mostrador es idéntico puedes **Reanudar copias en estas carpetas**.
+   Para trabajar aparte, pulsa **Abrir inventario separado con copias automáticas**.
+   La llave de prueba queda sin cifrar. Espera la verificación de los tres
+   archivos. Ya no tienes que activar los comprobantes otra vez. Sigue el
+   ensayo del inventario separado desde el paso 3 si elegiste esa opción.
+5. Tras cada ajuste comprueba la referencia nueva, anótala fuera del iPad y
+   revisa los tres avisos de subida. Verificar los archivos en el iPad no
+   garantiza que estén disponibles en otro dispositivo.
+
 ## Vuelve a abrir la demo sin duplicar la copia
 
 Practica solo con datos inventados. Al cerrar la app se pierden los cambios del
@@ -269,8 +295,9 @@ llave se guarda sin cifrar. Pide a Jesús que confirme la versión antes de segu
 
 1. Pulsa **Abrir inventario separado con copias automáticas**. Espera a
    **Inventario recuperado**. El mostrador original seguirá igual.
-2. Pulsa **Automatizar comprobantes** y elige de nuevo su carpeta. Comprueba
-   que se guarde el comprobante antes de descontar.
+2. Si abriste por archivo, pulsa **Automatizar comprobantes** y elige de nuevo
+   su carpeta. Si usaste la referencia, ya está elegida. Comprueba que se
+   guarde el comprobante antes de descontar.
 3. Cuando termines un envase, pulsa **Terminé una unidad de** junto a su nombre.
    Revisa el producto y cuántas unidades quedarán. Si tienes dudas, pulsa
    **Volver sin descontar**. Si coincide, pulsa **Descontar una unidad**.
@@ -281,8 +308,9 @@ llave se guarda sin cifrar. Pide a Jesús que confirme la versión antes de segu
    en la tercera carpeta. Apunta la fecha y la referencia. **Salir de la práctica**
    permite volver o descartar. Si descartas o cierras la app antes de guardar,
    puedes perder el cambio. Los archivos ya escritos se conservan.
-6. Vuelve a abrir la demo con el comprobante nuevo y las dos carpetas. Comprueba
-   que queda una unidad menos. No vuelvas a descontarla.
+6. Vuelve a abrir la demo con la referencia nueva y las tres carpetas o elige
+   el archivo del comprobante y las dos carpetas. Comprueba que queda una
+   unidad menos. No vuelvas a descontarla.
 
 ### Si recibes mercancía después de recuperar una copia
 
@@ -299,9 +327,9 @@ están incluidos. Usa los pasos 1 y 2 anteriores. Trabaja solo con ejemplos.
    nuevo antes de sumar. Si lees **Ajuste en memoria**, la entrada ya se
    registró. Mantén la práctica abierta y reintenta solo la copia.
    Espera la copia verificada y comprueba el comprobante y la subida de los tres archivos.
-4. Abre esa versión en otra sesión con sus carpetas, comprueba las 12 unidades
-   y activa de nuevo los comprobantes. Si ahora terminas un envase, descuéntalo
-   una vez. Al volver a abrir la última versión debes ver 11 unidades.
+4. Abre esa versión en otra sesión. Revisa que haya 12 unidades y que estén
+   activos los comprobantes. Si terminas un envase, descuéntalo una vez. Al
+   volver a abrir la última versión debes ver 11 unidades.
 
 No inventes entradas para corregir ventas, pagos o documentos. Si no reconoces
 la última versión o hay nombres repetidos, para y revisa el caso con Jesús.

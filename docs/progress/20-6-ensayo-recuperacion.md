@@ -5,6 +5,30 @@ de las dos ventas con ambos PDF locales y el acuse de subida de la factura todav
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. La demo permite ensayar entradas y salidas de stock en un almacén aislado.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
 
+## Reabrir las tres carpetas por referencia
+
+25 de diciembre de 2026. [Propuesta](20-7-referencia-propuesta.md) y
+[guía de práctica](20-7-guia-fran.md). Cuatro procesos Debug-Develop con Xcode MCP
+en dos simuladores iPadOS 27.2. Cada proceso arranca un mostrador sintético nuevo
+en memoria. Solo se comparten tres carpetas temporales del Mac y una anotación
+de la referencia esperada por versión. Tras el alta inicial, cada proceso pasa
+la referencia y las carpetas al modelo de presentación, sin buscar el comprobante
+por archivo ni volver a activar su guardado.
+
+| Proceso | Operación | Resultado |
+|---|---|---|
+| Pro M5 · C1E563D7 | Crear copia y activar comprobantes. | 9 unidades y una versión. |
+| mini A20 Pro · 59FAD5BD | Abrir aparte con 9 y confirmar una entrada de 3. | 12 unidades y dos versiones. |
+| Pro M5 · FE1FA915 | Abrir con 12 y descontar un envase terminado. | 11 unidades y tres versiones. |
+| mini A20 Pro · AA905DAA | Abrir con 11 sin editar. | Tres copias, tres llaves y tres comprobantes verificados por recuento. |
+
+Cada lectura verificó la versión elegida. En ambos ajustes se comparó el
+mostrador local con su estado anterior y se repitió la confirmación sin duplicar
+el movimiento. Retirados prueba temporal y archivos, con huella del fichero de
+pruebas restituida. No se ejercitaron el selector del sistema, permisos reales,
+desinstalación, sincronización remota ni la custodia. Una versión antigua completa
+puede ser válida. Sigue haciendo falta cotejar la última referencia fuera del iPad.
+
 ## Recibir mercancía y terminar un envase en sesiones distintas
 
 25 de diciembre de 2026. [Propuesta](20-7-entrada-recuperada-propuesta.md)
@@ -563,6 +587,30 @@ las horas de ambas capturas y sus saldos. Conservar ambas parejas y el origen.
 
 Si falla una comprobación, conservar la última pareja verificada. Un ensayo de consulta completo
 sigue dejando pendiente recuperar la operación del negocio y verificar los documentos.
+
+### Variante por referencia en instalación limpia · Pendiente
+
+Preparar con Jesús tres ubicaciones de ensayo independientes y accesibles
+desde ambos dispositivos. Usar material ficticio, sin mezclarlo con el del
+salón. Anotar en un control separado la referencia, fecha, último movimiento
+y saldos de la última versión comprobada en origen. No apuntar la
+llave ni rutas privadas en el informe. Tras sincronizar los archivos, dejar el iPad
+de origen desconectado y arrancar en una instalación de prueba sin selecciones
+previas. No borrar la instalación de Fran.
+
+| Paso | Condición para continuar |
+|---|---|
+| Sin conexión y con el comprobante más reciente sin descargar, seleccionar la referencia, las llaves y los comprobantes. | Se avisa de que falta el archivo o la descarga. Es posible cancelar o repetir. No se guarda ningún archivo. |
+| Recuperar la conexión y seleccionar los tres destinos con la referencia anotada. | Coinciden fecha, referencia, movimientos y saldos. Si el control indica una versión posterior, detenerse y conciliar aunque la copia se abra. |
+| Revocar el acceso al comprobante después de revisar y antes de abrir el inventario. | La primera comprobación falla sin recrearlo. Reintentar tras restaurar el acceso o empezar otra consulta. |
+| Abrir el inventario separado y recibir tres unidades sobre nueve. | Aparecen doce y una única versión nueva en las tres carpetas. El mostrador original y la caja no cambian. |
+| Volver a abrir desde otro dispositivo tras dejar el segundo desconectado. | Se leen doce unidades y el último movimiento con la nueva referencia. Sin repetir la entrada ni activar otra vez los comprobantes. |
+
+Registrar proveedor, versiones del sistema, tiempo hasta la recuperación y
+resultado por paso. Si el proveedor no permite provocar una condición, dejar
+esa fila pendiente. Si hay dudas de vigencia, pérdida de acceso o movimientos
+sin conciliar, conservar las versiones y detener el ensayo. La prueba no
+autoriza emisión ni sustitución del almacén del salón.
 
 ### Límites antes de una restauración real
 

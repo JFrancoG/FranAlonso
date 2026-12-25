@@ -309,6 +309,8 @@ All notable changes to this project are documented in this file.
 
 ### Documentation
 
+- 2026-12-25 | 📝 docs(qa): record three-folder recovery trials
+
 - 2026-12-25 | 📝 docs(qa): record stock delivery recovery trials
 
 - 2026-12-25 | 📝 docs(counter): record Fran’s workflow decisions

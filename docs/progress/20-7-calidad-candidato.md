@@ -6,6 +6,16 @@ La [guía de práctica](20-7-guia-fran.md) usa exclusivamente datos ficticios. E
 debe empezar en Inventario y terminar conciliando las dos ventas. El ejercicio de documentos requiere
 un entorno autorizado aparte. [Resultados y artefactos](phase-20.md) · [Plan de entrega](20-plan-entrega-fran.md).
 
+## Recuperación con la referencia acordada
+
+25 de diciembre. [Ensayo de cuatro procesos](20-6-ensayo-recuperacion.md) y
+[matriz de copias](../accessibility/evidence/20-7-copias.md). En la demo verificar
+que una consulta no escribe, que solo se reanuda con confirmación y que al reabrir
+por referencia se conserva el comprobante automático. Falta repetir con el
+proveedor acordado, permisos del sistema, otra instalación física y un procedimiento
+de identificación, custodia y verificación de la última versión. La referencia
+no acredita ninguno de estos requisitos. PLU-112 y PLU-25 siguen abiertos.
+
 ## Inventario de rutas y deuda
 
 Fuente de alcance del mostrador en [AppDependencies.live](../../FranAlonso/App/Composition/Dependencies/AppDependencies.swift),

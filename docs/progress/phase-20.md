@@ -1,5 +1,48 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-25 · 20.7 local · Reanudar las tres carpetas por referencia
+
+[Propuesta](20-7-referencia-propuesta.md) sobre 64f1d6e. PLU-112 y PLU-25
+en curso. PRE técnico favorable sin ediciones. Huella idéntica de 1300 rutas
+antes y después (`85a51775b34f91b5f421f039cda7ac141c9b901614a4a212d031b6045d687dc7`).
+
+- Solo mostrador sintético Debug-Develop. Referencia externa opcional de ocho
+  caracteres, llave, comprobante automático y copia en carpetas distintas.
+  No se enumeran archivos. Se cotejan identidad de carpetas, titular, UUID,
+  huellas y contenido. Relectura al confirmar, sin recrear un comprobante
+  perdido. El inventario se abre aparte o se reanuda el mostrador si coincide.
+  Se conserva la consulta manual y la facturación de la copia en lectura.
+- [Ensayo](20-6-ensayo-recuperacion.md) con cuatro procesos, Pro M5 y mini A20 Pro
+  simulados en iPadOS 27.2. Entrada de 3 y consumo de 1 en dos reaperturas.
+  Última apertura con 11 unidades y tres versiones, sin reactivar la tercera
+  carpeta ni duplicar movimientos. [Guía](20-7-guia-fran.md) y
+  [control](20-7-calidad-candidato.md) actualizados.
+- Swift Testing con Xcode MCP. RED `206B7B4A` por falta de la entrada de
+  referencia. GREEN `E1F510F2`, 120/120. Selección de once suites `60954345`
+  y `32C0B395`, 280/280 en ambas. La segunda incluye el foco de errores
+  repetidos. Nueve archivos Swift sin diagnósticos. 1077 textos ES/EN.
+  Compilaciones para pruebas Production `125928` y Develop `130026` correctas.
+  Dos avisos del extractor de AppIntents por registro. Regresión completa
+  Develop `0C1627B4` en mini A20 Pro, 3458/3458 sin omisiones.
+- POST independientes favorables para demo parcial. Huella idéntica antes
+  y después de ambas revisiones, 1300 rutas
+  (`aafb53352f607e294a5ea5f09a01cdbc768ba4f8b15c6d6e144ecc5eb66f5d4f`).
+  Sin hallazgos técnicos. Accesibilidad detectó dos primeros pasos con
+  distinto significado. Se corrigieron los textos ES/EN de elección,
+  orden por ruta y reinicio, sin modificar Swift ni la configuración.
+  Repetida solo la revisión de accesibilidad, favorable sin nuevos hallazgos.
+  Huella idéntica de 1300 rutas antes y después
+  (`e9d7974bbd13ce960562d7d08e2e4ddb735d2c746e7e6846c26de3b5f250fd86`).
+  Con los seis textos revisados, regresión Develop `EF06E43D`, 3458/3458,
+  y Production para pruebas `130752` correcta con los dos avisos de AppIntents.
+  Gobernanza, localización y diff limpios. Tres cambios de configuración
+  anteriores conservados sin modificaciones.
+- [Matriz de copias](../accessibility/evidence/20-7-copias.md) E22 y P22.
+  La verificación física con ayudas sigue en PLU-25. Quedan la custodia
+  operativa con Jesús, proveedor, comprobación independiente de vigencia,
+  instalación limpia real y recuperación en otro iPad. Sin activación live,
+  cambio de esquema, entrega, publicación ni cierre.
+
 ## 2026-12-25 · 20.7 local · Recibir mercancía después de recuperar una copia
 
 [Propuesta](20-7-entrada-recuperada-propuesta.md) sobre 3671a8a de la PR 63.
