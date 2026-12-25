@@ -7,7 +7,7 @@
 [cantidad y selección](accessibility/evidence/20-7-cantidad.md) y [formularios](accessibility/evidence/20-7-formularios.md)
 con rótulos persistentes, avisos y controles revisados. Probada la cancelación en SwiftData.
 [20.3](progress/phase-20.md) con esquema 6, alta y asignación por ámbito.
-[Práctica para Fran](progress/20-7-guia-fran.md). Pasan 3444/3444 pruebas Develop y 1047 textos.
+[Práctica para Fran](progress/20-7-guia-fran.md). Pasan 3451/3451 pruebas Develop y 1058 textos.
 Ambos esquemas compilan para pruebas con dos avisos de AppIntents por registro.
 [Pruebas y revisiones](progress/phase-20.md).
 Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas de Fran, emisión y recuperación reales.
@@ -16,7 +16,8 @@ Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas 
 [Copias de demo](accessibility/evidence/20-7-copias.md) con avisos de subida separados.
 [Reanudación](progress/20-7-reanudar-propuesta.md) del mostrador solo con datos idénticos.
 [Inventario separado](progress/20-7-inventario-recuperado-propuesta.md) con
-[rescate de un ajuste](progress/20-7-rescate-propuesta.md) en tres carpetas nuevas. Caja en consulta.
+[rescate de un ajuste](progress/20-7-rescate-propuesta.md) en tres carpetas nuevas.
+[Entradas de mercancía](progress/20-7-entrada-recuperada-propuesta.md) con revisión del saldo. Caja en consulta.
 Fran elige a Jesús para acceder a la copia y custodiar la clave. Pendientes procedimiento de custodia,
 verificación del titular, proveedor y recuperación operativa real en otro iPad.
 

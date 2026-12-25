@@ -1,9 +1,35 @@
 # 20.6 · Qué podemos recuperar hoy
 
-**Ensayos técnicos del 17 al 24 de diciembre de 2026 con datos sintéticos.** El ensayo más completo incluye el cierre
+**Ensayos técnicos del 17 al 25 de diciembre de 2026 con datos sintéticos.** El ensayo más completo incluye el cierre
 de las dos ventas con ambos PDF locales y el acuse de subida de la factura todavía pendiente. Se reabre una copia aislada
-en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. La demo permite ensayar un ajuste de stock aislado.
+en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. La demo permite ensayar entradas y salidas de stock en un almacén aislado.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
+
+## Recibir mercancía y terminar un envase en sesiones distintas
+
+25 de diciembre de 2026. [Propuesta](20-7-entrada-recuperada-propuesta.md)
+y [guía](20-7-guia-fran.md). Cuatro procesos de Swift Testing con Xcode MCP,
+iPadOS 27.2 simulado, Debug-Develop y un nuevo mostrador sintético en memoria
+en cada ejecución. El ensayo conserva la referencia esperada fuera de la app
+para elegir el comprobante correcto. No determina por sí solo cuál es el último.
+
+| Simulador | Comprobación | Resultado |
+|---|---|---|
+| Pro 11 M5 | Prepara 9 unidades y activa los comprobantes automáticos. | 1/1, `4D4D56E6` |
+| mini A20 Pro | Recupera 9. Reactiva comprobantes y confirma una entrada de 3. | 1/1, `77AD9198` |
+| Pro 11 M5 | Recupera 12. Reactiva comprobantes y descuenta un envase terminado. | 1/1, `21E367CD` |
+| mini A20 Pro | Recupera 11. El otro producto sigue en 2. | 1/1, `B9B15915` |
+
+En los dos ajustes se repitieron confirmación y comprobación. El mostrador
+de destino siguió intacto y quedaron tres copias con tres llaves y tres
+comprobantes en total. Las selecciones se entregaron al modelo sin manejar
+Archivos. Se retiraron el test temporal, las tres referencias y los nueve
+archivos sintéticos de las carpetas privadas del mismo Mac.
+
+No se desinstaló la app ni se utilizó un proveedor externo real. Quedan por
+probar la instalación limpia, la subida y la recuperación física, la identidad
+y custodia, y si Fran puede reconstruir el día a partir de sus anotaciones.
+Nunca repetir un movimiento incierto ni recrear un cobro desde esta práctica.
 
 ## Si se pierde el acceso a la llave después de descontar
 

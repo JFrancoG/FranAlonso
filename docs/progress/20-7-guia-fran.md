@@ -274,7 +274,7 @@ llave se guarda sin cifrar. Pide a Jesús que confirme la versión antes de segu
 3. Cuando termines un envase, pulsa **Terminé una unidad de** junto a su nombre.
    Revisa el producto y cuántas unidades quedarán. Si tienes dudas, pulsa
    **Volver sin descontar**. Si coincide, pulsa **Descontar una unidad**.
-   Si el nombre está repetido o no quedan unidades, no se ofrece el ajuste.
+   Si el nombre está repetido o no quedan unidades, no se ofrece la salida.
 4. Si las copias se ponen en pausa, mantén la práctica abierta y pulsa
    **Reintentar**. Esto vuelve a comprobar la copia sin descontar otra vez.
 5. Comprueba la referencia nueva, la subida de copia y llave y el comprobante
@@ -284,9 +284,31 @@ llave se guarda sin cifrar. Pide a Jesús que confirme la versión antes de segu
 6. Vuelve a abrir la demo con el comprobante nuevo y las dos carpetas. Comprueba
    que queda una unidad menos. No vuelvas a descontarla.
 
-### Si la carpeta deja de funcionar al terminar un envase
+### Si recibes mercancía después de recuperar una copia
 
-Mantén la práctica abierta. No vuelvas a descontar el envase. Si puedes
+Antes de empezar, confirma con Jesús el último cierre y qué movimientos ya
+están incluidos. Usa los pasos 1 y 2 anteriores. Trabaja solo con ejemplos.
+
+1. Si hay 9 unidades y han llegado 3, pulsa **Recibir unidades de** junto
+   al producto. Escribe **3** en **Unidades recibidas**. Escribir 12 sumaría 12.
+2. Pulsa **Revisar antes de sumar**. Comprueba el producto, las 9 unidades,
+   la entrada de 3 y el nuevo saldo de 12. Puedes **Corregir cantidad** o
+   **Volver sin sumar**. Solo **Sumar al inventario de práctica** registra la entrada.
+3. Si lees **No se registró el movimiento**, comprueba el producto y la
+   cantidad que sigue en el campo. Puedes corregirla o volver. Revisa de
+   nuevo antes de sumar. Si lees **Ajuste en memoria**, la entrada ya se
+   registró. Mantén la práctica abierta y reintenta solo la copia.
+   Espera la copia verificada y comprueba el comprobante y la subida de los tres archivos.
+4. Abre esa versión en otra sesión con sus carpetas, comprueba las 12 unidades
+   y activa de nuevo los comprobantes. Si ahora terminas un envase, descuéntalo
+   una vez. Al volver a abrir la última versión debes ver 11 unidades.
+
+No inventes entradas para corregir ventas, pagos o documentos. Si no reconoces
+la última versión o hay nombres repetidos, para y revisa el caso con Jesús.
+
+### Si la carpeta deja de funcionar tras un ajuste
+
+Mantén la práctica abierta. No repitas la entrada ni la salida. Si puedes
 recuperar el acceso, pulsa **Reintentar**. Si el ajuste sigue en memoria y
 las carpetas ya no sirven, usa **Guardar ajuste en otras carpetas**.
 
@@ -303,7 +325,7 @@ las carpetas ya no sirven, usa **Guardar ajuste en otras carpetas**.
    Conserva también los archivos anteriores, aunque parezcan incompletos.
 
 Para verificarlo en otro iPad, elige el comprobante nuevo y las carpetas
-nuevas de llaves y copias. Comprueba que se descontó una sola unidad.
+nuevas de llaves y copias. Comprueba que el saldo refleja un solo movimiento.
 
 ## Busca una copia con la llave en otro iPad
 

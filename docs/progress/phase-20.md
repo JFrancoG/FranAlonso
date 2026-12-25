@@ -1,5 +1,64 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-25 · 20.7 local · Recibir mercancía después de recuperar una copia
+
+[Propuesta](20-7-entrada-recuperada-propuesta.md) sobre 3671a8a de la PR 63.
+PLU-112 y PLU-25 en curso. PRE técnico favorable sin ediciones. Huella idéntica
+de 1299 rutas antes y después (`8a610f4da7ed13c9c57c5b6fbcaf2d8d3dd13dc2e7bb0deeb903014f92635b38`).
+
+- Solo en Debug-Develop, con el inventario de práctica ya verificado. La
+  entrada suma unidades enteras incluso si el saldo estaba a cero o en negativo.
+  Revisa el nombre, las unidades y el saldo resultante antes de confirmar.
+  Corregir conserva el borrador. Cambiarlo invalida la confirmación anterior.
+  Se rechazan coincidencias ambiguas, saldo desactualizado y desbordamiento.
+  La entrada usa el libro de movimientos y el ciclo de copias del destino
+  aislado. Reintento y cambio de carpetas conservan una sola entrada.
+- [Guía](20-7-guia-fran.md), [ensayo](20-6-ensayo-recuperacion.md) y
+  [control](20-7-calidad-candidato.md). Pro M5 y mini A20 Pro simulados,
+  cuatro procesos en iPadOS 27.2 y carpetas privadas temporales del Mac.
+  Saldo 9, entrada de 3, reapertura con 12, consumo de 1 y reapertura con 11.
+  Retirados la prueba temporal y sus archivos. Huella del fichero de tests
+  restaurada. La prueba permanente cubre tres sesiones nuevas en memoria.
+- Swift Testing con Xcode MCP. RED `1F6365AC`, faltaba el contrato de entrada.
+  Primera pasada `13562637` con 111 correctas y una prueba añadida tras la
+  compilación sin ejecutar. GREEN `256A9687`, 115/115 incluidas las interrupciones.
+  Diagnósticos limpios en 6/6 archivos Swift. Compilaciones para pruebas de
+  Production `121145` y Develop `121227` correctas. Dos avisos del extractor de
+  AppIntents por registro. Selección de once suites `422418CD`, 272/272.
+  Regresión Develop `75E8EEB5`, 3450/3450 sin omisiones. Localización ES/EN, 1058 entradas.
+- [E21 y P21](../accessibility/evidence/20-7-copias.md). Se reforzó el contorno
+  y el área de enfoque del campo, con revisión y corrección separadas.
+  Xcode interrumpió algunos renders por ambigüedad en la instrumentación
+  de previews. Se registran solo las muestras obtenidas e inspeccionadas.
+  Mantener PLU-25 del equipo iOS hasta verificar la matriz y las ayudas
+  tras estabilizar el recorrido y antes del primer candidato de uso real.
+- Se preservan las respuestas de 20.1 y los tres cambios locales de configuración
+  previos, presentes en el entorno de Xcode. Se resumió Progress para respetar
+  su límite de 8192 bytes y retirar la pregunta ya resuelta sobre categorías.
+- Primer POST en solo lectura sobre 1299 rutas sin cambios
+  (`8319cf02efcfdc047a43789df2bec485643dd84d88e5045e23d1739cc2177637`).
+  Técnico favorable. Accesibilidad detectó un P3. Si la escritura se
+  rechazaba, se perdía la cantidad y se podía mostrar el saldo del ajuste
+  anterior. RED `BAF60C9C`. Se mantiene el borrador del producto tras el
+  rechazo, se oculta el resultado previo y se exige revisar de nuevo.
+  GREEN `8A6CBB9E` 1/1. No se retiene el borrador al revocar la práctica.
+  Probado con una salida anterior y rechazo seguido de reintento.
+- Tras la corrección, 6/6 diagnósticos limpios, tres capturas adicionales
+  de rechazo y 26 inspeccionadas en total. Production `121909` y Develop
+  `121946` compilan para pruebas con los dos avisos conocidos por registro.
+  Selección `2DD77D61` 273/273. Develop `0E1CD6F4` 3451/3451 sin omisiones.
+  El ensayo de cuatro procesos es previo al cambio de rechazo. La regresión
+  incluye la reapertura en otra sesión y las cuatro interrupciones.
+  Segundos POST técnico y accesible favorables para demo parcial, P3
+  corregido sin nuevos hallazgos. Huella idéntica en las 1299 rutas
+  (`e4eadf469eaac42ff2567b0ec6adf9875ca49b04410b3b32e9f74c06c2106ffa`).
+  Xcode N/A para esta anotación final exclusivamente documental.
+
+Sin activación, entrega ni cierre. La prueba no acredita el último punto fiable,
+un proveedor real, la instalación limpia ni la recuperación entre equipos físicos.
+Siguen pendientes el procedimiento de custodia y la comprobación de identidad.
+La caja de la copia sigue en consulta y el ajuste sin copia se pierde al salir.
+
 ## 2026-12-25 · 20.1 · Segunda ronda de respuestas de Fran
 
 Registradas las [15 respuestas](20-1-counter-workflow.md) y revisados [cuestionario](20-1-preguntas-para-fran.md),
