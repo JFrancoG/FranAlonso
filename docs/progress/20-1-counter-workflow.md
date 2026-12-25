@@ -17,9 +17,50 @@ y el champú usados con varias personas se cuentan por envase terminado. Abrirlo
 el saldo intacto. Al agotarlo se registra una sola salida manual de una unidad por uso en el salón.
 No se reparte el consumo entre visitas. Un envase vendido se descuenta al cobrar y queda fuera de
 este ajuste. Fran quiere crear sus propias categorías y confirma que ninguna debe ser fija.
-Faltan los nombres iniciales y las opciones de renombrado y archivo.
 
-**Para la conversación:** [preguntas para Fran](20-1-preguntas-para-fran.md), para usar junto con la lista completa de categorías.
+## Segunda ronda del 25 de diciembre de 2026
+
+Respuestas trasladadas por Jesús. Los números corresponden al cuestionario del día 24 y actualizan la primera ronda.
+
+- **1–3 · Catálogo.** Como máximo una categoría por producto o servicio. Una categoría vacía
+  puede eliminarse. Si contiene productos, hay que pedir otra categoría y reasignarlos antes
+  de eliminarla. Confirmar si se aplica la misma regla a servicios. Fran ya distingue variantes
+  por nombre y tamaño, por ejemplo «Champú Brisa 250 ml» y «Champú Brisa 500 ml».
+- **4–6 · Caja.** Sigue el mismo proceso al vender solo un producto o combinarlo con un servicio.
+  Aplica descuentos por línea y sobre el total. Faltan formato y compatibilidad entre descuentos
+  y promociones. En la aplicación actual, elige ticket o factura pulsando uno de dos botones
+  contiguos. Es una descripción del flujo actual.
+- **7–9 · Facturación.** Solo Fran emite desde un único iPad con la aplicación anterior de Jesús.
+  Recuerda el último número o lo apunta en la agenda. Falta saber si lleva una o dos cuentas.
+  Al adoptar la nueva dejará de emitir con la anterior de inmediato. Fran hablará con la asesoría.
+  Nunca le ha ocurrido un corte de internet en ese momento. Esperaría a recuperar la conexión
+  para enviar el documento por correo, pues no lo entrega en persona. Esto aclara el envío,
+  pero sigue pendiente validar cómo gestionar una emisión interrumpida.
+- **10–12 · Entrada y correo.** Fran confirma que puede enviar desde Mail. Prefiere escribir
+  los nombres en inglés porque prevé tener que corregirlos al dictar. Para el resto, probar
+  con ejemplos ficticios durante la sesión y observar qué le compensa dictar.
+- **13–15 · Continuidad.** Puede consultar las fórmulas desde su iPhone. Cree que podría
+  reconstruir los movimientos desde el cierre anterior, sin tener certeza. Probarlo antes de
+  fijar la pérdida admisible. Jesús sigue siendo el custodio elegido. Fran menciona a la ayudante
+  como posible alternativa, con dudas por rotación, vacaciones y días libres. No la ha designado
+  ni autorizado. Falta acordar cómo verificar la identidad y qué hacer si Jesús no está disponible.
+
+[Preguntas pendientes para Fran](20-1-preguntas-para-fran.md)
+
+## Primera ronda del 24 de diciembre de 2026 (histórico)
+
+- **Categorías.** Sin preferencias iniciales. Quiere crearlas, modificarlas y eliminarlas.
+  Queda decidir la pertenencia múltiple y qué hacer con las asignaciones al eliminar una categoría.
+- **Stock.** Fran hará el recuento inicial. Supone que distinguirá productos por el nombre.
+  La pregunta anterior no le resultó clara. Comprobarlo con dos tamaños del mismo champú.
+- **iPad.** Tanto el sistema como el dictado están siempre en español. Falta comprobar Mail.
+- **Avería.** Llamaría a Jesús. Podría seguir trabajando salvo que necesitara consultar
+  una fórmula de cliente. Verificar el acceso a la agenda desde otro equipo. Las fórmulas
+  siguen fuera de la aplicación y de su copia.
+- **Copias.** Fran no dispone de un lugar donde guarde copias del negocio. Quiere que Jesús
+  pueda acceder a la copia si pierde el iPad y que guarde y custodie la clave de recuperación.
+  Falta concretar el almacenamiento, la verificación de identidad y la recuperación si Jesús
+  no está disponible. Esta respuesta no acredita que se haya entregado una clave ni concedido acceso.
 
 ## El turno de prueba
 
@@ -46,8 +87,7 @@ En la app en vigor, «producto» y «servicio» distinguían los artículos con 
 Se conserva esa distinción aunque cambien los nombres comerciales. Las categorías que añadió Fran resuelven otra
 pregunta: **¿qué servicios presto de este grupo?** El nombre del grupo no debe decidir si una venta descuenta stock.
 
-El propietario ha visto, entre otras, estas cuatro etiquetas. La segunda columna es una **propuesta**, pendiente
-de contrastar con el listado completo y con Fran. No es una importación ni una lista cerrada para V1.
+Estas cuatro etiquetas históricas sirven como ejemplos para la prueba de búsqueda. Fran no pide grupos iniciales concretos.
 
 | Nombre observado | Nombre para mostrar a Fran |
 |---|---|
@@ -61,10 +101,8 @@ y *Diseño de cejas* en **Cejas**. Al escribir «color» deben aparecer juntos l
 esa palabra en el nombre; *Diseño de cejas* no coincide. Buscar un servicio por su nombre debe seguir funcionando.
 Buscar o seleccionar un grupo no cambia precios, existencias ni la venta.
 
-**Siguiente paso:** el propietario extraerá únicamente los nombres de las categorías de la app en vigor. Completar
-la tabla, conservando la correspondencia entre original y propuesta y marcando posibles duplicados sin fusionarlos
-de oficio. Fran revisará nombres y agrupaciones. Ninguna categoría de partida se protegerá como obligatoria.
-La [gestión local](20-3-categorias-propuesta.md) permite crear y asignar grupos. Fran decidirá si un mismo elemento puede pertenecer a varios.
+**Pendiente de implementar.** Modificación y eliminación de categorías.
+La [gestión local](20-3-categorias-propuesta.md) permite crear y asignar grupos. Fran pide como máximo un grupo por elemento.
 
 **Prueba pendiente para 20.3.** Partir de un catálogo sin el grupo ficticio «Color». Fran crea la
 categoría y la elige para los dos servicios del ejemplo. Al reabrir el catálogo, la búsqueda por
@@ -74,7 +112,7 @@ La prueba no presupone que «Color» sea permanente ni que haya que conservar es
 
 ## Qué significa «dictar y corregir»
 
-Probar primero por teclado y después por dictado con los mismos valores. Los ejemplos de alta preparan el catálogo;
+Con Fran, escribir los nombres en inglés y probar el dictado donde le resulte útil. Para el ensayo técnico, comparar teclado y dictado con los mismos valores. Los ejemplos de alta preparan el catálogo;
 no se repite el alta durante el turno. Cada frase pertenece a un formulario abierto, no es una orden general.
 
 | Formulario | Qué podría decir Fran | Propuesta que debe poder revisar |
@@ -100,12 +138,12 @@ sin conservar audio, transcripción ni datos personales. Estas cifras no son res
 
 | Decisión | Punto de partida para la conversación | Quién la contrasta y cuándo |
 |---|---|---|
-| Catálogo y categorías | Acordados catálogo a su PVP, sin línea libre ni precio puntual, y búsqueda de servicios por nombre de categoría. Para un concepto nuevo, darlo de alta primero. Crear categorías propias está confirmado. Ninguna será fija. Validar las iniciales. | Fran y propietario, en 20.1. |
+| Catálogo y categorías | Acordados catálogo a su PVP, sin línea libre ni precio puntual, y búsqueda de servicios por nombre de categoría. Para un concepto nuevo, darlo de alta primero. Crear categorías propias está confirmado. Ninguna será fija. Sin preferencias iniciales. Una como máximo por elemento. Reasignar los productos antes de borrar una categoría ocupada. | Fran y propietario, en 20.1. |
 | Vista de stock | Acordado: solo saldo actual por producto. Se mantienen entradas y salidas con motivo; no se pide historial visible, mínimos, alertas de reposición ni lista de compra. El aviso de stock insuficiente al cobrar sigue su regla de venta. | Decisión del propietario en 20.1; comprobar el saldo en 20.3 y tras un reintento en 20.6. |
 | iPad y dictado | Jesús confirma por captura **iPad de 9.ª generación**. La captura del 27 de noviembre mostraba iPadOS 27.2.1, superior al mínimo 27.0. [Admite iPadOS 27](https://support.apple.com/es-es/148850). El [A13 Bionic](https://support.apple.com/es-es/111898) queda fuera de [Apple Intelligence](https://support.apple.com/es-es/121115). El [intérprete de la app](../../FranAlonso/Features/Assistant/Data/Adapters/FoundationFormInterpreter.swift) exige el modelo local. | Jesús anotará la versión efectiva al instalar. Probar allí el flujo manual con modelo ausente, idioma, teclado y Mail. Distinguir el dictado del teclado si está disponible. Evaluar la extracción de campos solo en hardware compatible. |
 | Entrega del documento | Acordado: PDF por correo a petición tanto para ticket como para factura; impresión fuera de V1. Sin petición no se exige dirección de correo; si se pide, se indica aparte de la identidad fiscal y Fran controla el envío. Cancelar Mail no reemite ni reabre la venta. | Propietario: conectar y verificar 13.11 con Mail configurado y comprobar cancelación/no disponibilidad en 20.5–20.7, incluida PLU-108. |
-| Emisor, sistema actual y continuidad | No se ha identificado el nombre del sistema con el que hoy se emite. Confirmar cómo numera y si se seguirá usando en paralelo. Contrastar en privado datos del emisor de las plantillas y series existentes por familia, último emitido y primer documento tras el cambio. Determinar quién tiene autoridad de emisión y cómo evitar duplicidades durante un corte. No guardar datos del negocio ni valores de series reales en esta ficha. | Fran aporta el procedimiento; la asesoría valida el criterio fiscal y el propietario documenta la decisión sin identificadores. Iniciar consulta en 20.1; antes de habilitar emisión real en 20.5/20.8. |
-| Recuperación | Fran debería poder consultar de nuevo el mismo PDF y su saldo tras un fallo. Acordar quién le ayuda si pierde el iPad y qué antigüedad máxima de copia sería aceptable. | Fran y propietario, requisito en 20.1; ensayo de restauración en 20.6. |
+| Emisor, sistema actual y continuidad | Solo Fran emite en un iPad con la aplicación anterior de Jesús. Cambio sin emisión en paralelo. Confirmar numeración. Contrastar en privado datos del emisor de las plantillas y series existentes por familia, último emitido y primer documento tras el cambio. Determinar quién tiene autoridad de emisión y cómo evitar duplicidades durante un corte. No guardar datos del negocio ni valores de series reales en esta ficha. | Fran consulta a la asesoría y aporta el procedimiento; la asesoría valida el criterio fiscal y el propietario documenta la decisión sin identificadores. Iniciar consulta en 20.1; antes de habilitar emisión real en 20.5/20.8. |
+| Recuperación | Fran debería poder consultar de nuevo el mismo PDF y su saldo tras un fallo. Llamaría a Jesús. Acordar qué antigüedad máxima de copia sería aceptable. | Fran y propietario, requisito en 20.1; ensayo de restauración en 20.6. |
 
 **Para trasladar a la asesoría:** ¿qué datos y menciones se necesitan en el ticket simplificado y en la factura del salón?
 ¿Se continúan o se abren series y cómo se hace el cambio con el sistema anterior? ¿Qué procedimiento se acepta para

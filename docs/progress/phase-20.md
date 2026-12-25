@@ -1,5 +1,23 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-25 · 20.1 · Segunda ronda de respuestas de Fran
+
+Registradas las [15 respuestas](20-1-counter-workflow.md) y revisados [cuestionario](20-1-preguntas-para-fran.md),
+plan y spec 20. Fran confirma una categoría como máximo, reasignación de productos antes de eliminar,
+flujo común de cobro, descuentos por línea y total, cambio de aplicación sin solapamiento y consulta
+a la asesoría a su cargo. Pendientes regla de borrado para servicios, cálculo de descuentos, numeración
+y contingencia si Jesús no está disponible. Ensayar dictado, envío y reconstrucción del día con datos ficticios.
+Xcode N/A por actualización exclusivamente documental. Sin cambios de acceso, emisión ni custodia efectiva.
+
+## 2026-12-24 · 20.1 · Respuestas de Fran y segunda ronda de preguntas
+
+Jesús traslada las [respuestas](20-1-counter-workflow.md). Fran quiere crear, modificar y eliminar categorías
+sin preferencias iniciales. Hará recuento y supone que distinguirá variantes por nombre. iPad y dictado en español.
+Si falla el iPad llamará a Jesús y podría necesitar consultar una fórmula de la agenda. No tiene ubicación de copias.
+Elige a Jesús para acceder a la copia y custodiar la clave. Falta concretar y probar el procedimiento.
+[Cuestionario actualizado](20-1-preguntas-para-fran.md) con ejemplos y decisiones pendientes.
+Validación Xcode N/A. Solo documentación, sin implementar cambios ni configurar accesos.
+
 ## 2026-12-24 · 20.7 local · Rescatar un ajuste con otras carpetas
 
 [Propuesta](20-7-rescate-propuesta.md) sobre `e4947e8` de la PR 63. PLU-112

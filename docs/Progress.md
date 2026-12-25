@@ -1,15 +1,13 @@
 # Project Progress
 
-Última actualización: 2026-12-24
+Última actualización: 2026-12-25
 
 **[20.7 · Calidad del mostrador](progress/20-7-calidad-candidato.md) en la [PR 63 en borrador](https://github.com/JFrancoG/FranAlonso/pull/63). Avance parcial.**
-[Aviso de apertura y reintento](accessibility/evidence/20-2-counter-entry.md) y [Búsqueda accesible](accessibility/evidence/20-3-categorias.md) en Inventario,
-Servicios y Caja con rótulos persistentes. En Caja se toca el campo directamente. [Práctica para Fran](progress/20-7-guia-fran.md).
-[20.3 · Categorías](progress/phase-20.md) con esquema 6, alta y asignación por ámbito.
-[Cantidad y selección](accessibility/evidence/20-7-cantidad.md) con botones de 68 × 58 pt en el iPad
-simulado y títulos completos en las muestras AX 5. Probada la cancelación de la espera en SwiftData.
-[Formularios](accessibility/evidence/20-7-formularios.md) con títulos distintos, opciones en filas
-y avisos de consumo, vínculo y destinatario. Pasan 3444/3444 pruebas Develop y 1047 textos.
+[Apertura](accessibility/evidence/20-2-counter-entry.md), [búsqueda](accessibility/evidence/20-3-categorias.md),
+[cantidad y selección](accessibility/evidence/20-7-cantidad.md) y [formularios](accessibility/evidence/20-7-formularios.md)
+con rótulos persistentes, avisos y controles revisados. Probada la cancelación en SwiftData.
+[20.3](progress/phase-20.md) con esquema 6, alta y asignación por ámbito.
+[Práctica para Fran](progress/20-7-guia-fran.md). Pasan 3444/3444 pruebas Develop y 1047 textos.
 Ambos esquemas compilan para pruebas con dos avisos de AppIntents por registro.
 [Pruebas y revisiones](progress/phase-20.md).
 Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas de Fran, emisión y recuperación reales.
@@ -19,7 +17,13 @@ Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas 
 [Reanudación](progress/20-7-reanudar-propuesta.md) del mostrador solo con datos idénticos.
 [Inventario separado](progress/20-7-inventario-recuperado-propuesta.md) con
 [rescate de un ajuste](progress/20-7-rescate-propuesta.md) en tres carpetas nuevas. Caja en consulta.
-Pendientes custodia con Fran, titular, proveedor y recuperación operativa real en otro iPad.
+Fran elige a Jesús para acceder a la copia y custodiar la clave. Pendientes procedimiento de custodia,
+verificación del titular, proveedor y recuperación operativa real en otro iPad.
+
+[Respuestas de Fran del 24 y 25 de diciembre](progress/20-1-counter-workflow.md) y [preguntas pendientes](progress/20-1-preguntas-para-fran.md).
+Una categoría como máximo por elemento y reasignación previa de productos al eliminar. Descuentos por línea
+y total. Solo Fran emite desde un iPad y consultará la numeración con la asesoría antes del cambio sin solapamiento.
+Mail y acceso a fórmulas desde el iPhone confirmados por Fran. Sin suplente designado para la recuperación.
 [Evidencia](progress/phase-20.md) · [Plan](progress/20-plan-entrega-fran.md).
 
 [20.4](progress/20-4-ensayo-mostrador.md) conserva el pago y la solicitud local sin emitir.
@@ -30,16 +34,13 @@ Pendientes los ensayos de dictado de [catálogo](progress/20-3a-ensayo-ipad.md) 
 **Objetivo actual:** primera entrega en el iPad de Fran con inventario y facturación sin ficha de cliente.
 V1 con categorías, PVP y teclado. Dictado asistido opcional en equipos compatibles.
 [Alcance del dictado](ADRs/0036-reviewed-dictation-for-manual-entry.md).
-La agenda del iPad sigue guardando las recetas. La aplicación integrada y la siguiente demo se preparan después de
-la entrega y de comprobar con Fran cómo le funciona en el salón. [Decisión](ADRs/0035-stock-and-manual-billing-first.md)
+Las recetas siguen en la agenda. La demo integrada vendrá después de V1. [Decisión](ADRs/0035-stock-and-manual-billing-first.md)
 · [Orden de todas las fases](specs/00_index.md) · [Criterios de entrega](specs/20_stock_first_roadmap.md).
 
 **En curso: 20.1 · [PLU-112](https://linear.app/plusprojects/issue/PLU-112)**. La [ficha de mostrador](progress/20-1-counter-workflow.md)
-propone recepción y consumo, ticket mixto y factura con reintento; contiene cifras conciliadas, dictados de muestra y
-criterios propuestos. Acordados catálogo a su PVP sin línea libre y PDF por correo a petición para ambos documentos.
-Fran confirma el 17 de diciembre que registra una salida al terminar cada envase compartido y quiere
-crear categorías. Confirma que ninguna será fija. Faltan lista histórica y pertenencia múltiple.
-Buscar una categoría debe reunir sus servicios. Solo se muestra el saldo actual.
+recoge recepción, consumo, ticket mixto y factura con reintento. Solo catálogo a PVP, sin línea libre.
+PDF por correo a petición. Una salida por envase terminado. Categorías propias sin ninguna fija.
+Buscar por categoría reúne sus servicios. Solo se muestra el saldo actual.
 iPad de 9.ª generación, iPadOS 27.2.1 en noviembre. Ensayar por teclado sin Apple Intelligence.
 [Registro](progress/phase-20.md).
 
@@ -72,6 +73,6 @@ una prueba de extremo a extremo en el entorno previsto.
 - Mantener el [registro de localización](progress/localization-en-es.md), la [organización de la app](progress/app-organization.md)
   y los resultados históricos de cada fase. La evaluación remota 19/PLU-10 continúa en Backlog y es opcional.
 
-[Proyecto en Linear](https://linear.app/plusprojects/project/franalonso-ced946bf6e7e): In Progress, con el nuevo orden en el resumen y la descripción.
-PLU-112 continúa In Progress. Sin issue propia de 20.2, 20.3, 20.3a, 20.4, 20.4a, 20.5, 20.6 o 20.7 al consultar ni cambios de estado. Sin distribución,
+[Proyecto en Linear](https://linear.app/plusprojects/project/franalonso-ced946bf6e7e): In Progress.
+PLU-112 en curso. Sin issue propia de 20.2–20.7 ni cambios de estado. Sin distribución,
 correo real ni emisión. La validación en simulador no acredita el dispositivo de Fran.

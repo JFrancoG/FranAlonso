@@ -547,7 +547,7 @@ sigue dejando pendiente recuperar la operación del negocio y verificar los docu
   la apertura. Presentar juntos una referencia antigua y su copia anterior aún funcionaría. Hace
   falta una referencia fiable del último punto y conciliación de los cambios posteriores. El cifrado
   no acredita la consistencia de un origen ya dañado.
-- Jesús podría custodiar la clave si Fran y él lo acuerdan. Sigue pendiente. Acordar quién tiene la clave fuera del iPad,
+- Fran indica el 24 de diciembre que no tiene dónde guardar copias del negocio y elige a Jesús para acceder a la copia si pierde el iPad y custodiar la clave. Concretar dónde guardar la clave fuera del iPad,
   cómo recuperarla y revocarla, cómo se acredita al titular en un equipo limpio, dónde guardar la
   copia y qué hacer si falta la clave. No transmitir contraseñas ni claves en el cuestionario.
   Antes de conectar la restauración, resolver el vínculo independiente del nuevo dispositivo,

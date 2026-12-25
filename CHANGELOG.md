@@ -301,6 +301,8 @@ All notable changes to this project are documented in this file.
 
 ### Documentation
 
+- 2026-12-25 | 📝 docs(counter): record Fran’s workflow decisions
+
 - 2026-12-25 | 📝 docs(qa): record backup rescue trials
 
 - 2026-12-24 | 📝 docs(qa): record inventory recovery trials

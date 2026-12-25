@@ -22,30 +22,33 @@ Las casillas son resultados por demostrar. No abren subfases ni autorizan cambio
 |---|---|---|
 | Entrar y trabajar | [Sesión y persistencia](phases-00-06.md), SwiftData y vínculo del titular. [20.2](phase-20.md) recupera la apertura y limita el mostrador a cuatro secciones. | Probar instalación, reapertura y cambio de titular en iPad. La demo conserva la navegación integrada. |
 | Contar y vender | [Productos](phase-09.md), [servicios](phase-10.md), [venta](phase-11.md) y [salida al pagar](phase-12.md). [20.3](phase-20.md) muestra saldo y PVP, permite buscar variantes y abrir el ajuste. | Categorías y búsqueda por grupo en local. Ensayar el recuento inicial y su recuperación. Los [ajustes](../../FranAlonso/Features/Products/Domain/ValueObjects/StockAdjustmentQuantity.swift) admiten unidades enteras. |
-| Cobrar sin ficha | [20.4](20-4-ensayo-mostrador.md) separa cobro y documento, revisa antes de registrar el pago y conserva la solicitud local sin emitir. | Ensayar en iPad y confirmar con Fran los descuentos aplicables. La tarjeta solo registra el pago externo. |
+| Cobrar sin ficha | [20.4](20-4-ensayo-mostrador.md) separa cobro y documento, revisa antes de registrar el pago y conserva la solicitud local sin emitir. | Ensayar en iPad y concretar formato y acumulación de descuentos. La tarjeta solo registra el pago externo. |
 | Emitir | [13.1–13.13](phase-13.md) aportan solicitud, transacción, plantillas, PDF, cierre y administración de series. | La [composición normal](../../FranAlonso/App/Composition/BillingDocumentComposition.swift) deja la reserva y el almacenamiento remoto inactivos. Faltan criterio de la asesoría, plantillas definitivas y permisos comprobados. |
 | Recuperar y entregar | El [cierre](../../FranAlonso/Features/Sales/Domain/Policies/SaleClosureAcceptancePolicy.swift) admite documento confirmado con PDF local, aunque queden pendientes la copia o el correo. | [20.5](20-5-ensayo-documentos.md) abre el original desde Historial y conecta el correo a petición tras la subida. Falta comprobar [Mail](../accessibility/evidence/13-11-native-mail-boundary.md) en iPad, reanudar subidas tras cierre y probar restauración física con custodia acordada. |
 | Dictar y corregir | [PLU-47](phase-16.md) propone campos de un servicio a partir de texto escrito en demo. | 20.3a incorpora captura local y revisión en catálogo y movimientos. 20.4a incorpora venta y factura. Faltan categorías y [prueba física](20-4a-ensayo-ipad.md). |
 
 ## Próximas 48 horas propuestas · 20.1
 
-Jesús reenvió las [preguntas para Fran](20-1-preguntas-para-fran.md) el 17 de diciembre. Mientras se completan
-las respuestas, preparar la lista histórica de categorías y los ejemplos de la [ficha de mostrador](20-1-counter-workflow.md).
+[Respuestas del 24 y 25 de diciembre](20-1-counter-workflow.md) y [preguntas pendientes para Fran](20-1-preguntas-para-fran.md).
 
 - [x] **Versión mínima.** Según Jesús, la captura del 27 de noviembre mostraba iPadOS 27.2.1. El proyecto
   requiere 27.0. Basta anotar la versión efectiva al ensayar la instalación, sin pedir otra captura.
 - [x] **Consumo compartido.** Fran descuenta una unidad al agotar el envase. El ajuste entero existente
   cubre este consumo. Mientras se usa en varios lavados el saldo sigue incluyendo el envase abierto.
 - [x] **Decisión de catálogo.** Fran quiere crear categorías propias sin ninguna fija. Implementado en local en [20.3](20-3-categorias-propuesta.md).
-- [ ] **Jesús y Fran.** Probar teclado, idioma y Mail en su iPad de 9.ª generación sin Apple Intelligence. Probar «Color»,
-  distinguir envases y pactar el recuento inicial. Concretar categorías de partida,
-  pertenencia múltiple, renombrado y archivo. No presuponer un importador.
-- [ ] **Consulta con Fran y la asesoría.** Identificar sistema y dispositivos que emiten hoy, transición de series, responsable
-  del corte, emisor, plantillas, conservación, rectificaciones y requisitos aplicables al software. Acordar qué
-  hacer si se cobra sin conexión. Mantener identificadores y numeración real fuera del repositorio.
-- [ ] **En la sesión con Fran, reservar 30 minutos.** Repasar los tres casos, incluido iniciar y terminar cada línea de producto antes del
-  pago. Confirmar descuentos que se necesitan, umbrales de dictado y cuántos cambios sería admisible perder
-  al restaurar. Identificar quién restaura y qué comprobar antes de volver a operar.
+- [ ] **Categorías.** Comprobar el límite de una por producto o servicio. Quedan modificación
+  y eliminación. Pedir destino para los productos antes de borrar su categoría. Confirmar el caso de servicios.
+- [ ] **Jesús y Fran.** Ensayar el recuento por nombre y tamaño. Escribir nombres en inglés y probar
+  el dictado en español con otros campos. Fran confirma Mail. Probar el envío desde la app con datos ficticios.
+- [ ] **Fran y la asesoría.** Solo Fran emite desde un iPad y dejará la aplicación anterior al cambiar.
+  Verificar en privado las series y el último número antes del cambio. Revisar emisor, plantillas,
+  conservación, rectificaciones y procedimiento sin red. Ensayar por separado la emisión pendiente
+  y el envío por correo al recuperar la conexión, sin duplicar el cobro ni el documento.
+- [ ] **Sesión de 30 minutos.** Repasar los tres casos con el mismo flujo para venta simple y mixta.
+  Confirmar formato y acumulación de descuentos por línea y total. Observar qué le resulta útil dictar.
+- [ ] **Recuperación.** Simular la reconstrucción de una jornada desde el cierre anterior antes de
+  aceptar esa pérdida de movimientos. Fran puede consultar las fórmulas en su iPhone. Acordar cómo
+  verificar la identidad y cuánto puede esperar si Jesús no está disponible. Sin suplente designado.
 
 **Al terminar la sesión.** Anotar en la ficha los acuerdos, las dudas con responsable y la fecha de seguimiento.
 Fijar la fecha de ensayo según la disponibilidad de Fran y del iPad. Comprobar la instalación y ensayar
@@ -74,7 +77,7 @@ confirma esos resultados con dos interrupciones alternativas. En 20.7 se protegi
 se comprobó el traslado entre dos iPad simulados ante una subida interrumpida antes de guardar el PDF.
 En el [mostrador de prueba](20-7-guia-fran.md#prueba-la-copia-temporal-con-jesús) ya se pueden guardar archivos
 independientes y restaurar para consulta. El traslado lógico se probó entre simuladores. Para uso real
-faltan custodia y almacenamiento acordados, último punto fiable y reanudación en una instalación nueva.
+Fran elige a Jesús como custodio. Faltan el procedimiento de custodia, almacenamiento, último punto fiable y reanudación en una instalación nueva.
 Falta comprobar el caso con los servicios reales autorizados y recuperar la copia acordada en otro iPad.
 Un destino sin vínculo de titular no permite reclamar datos existentes.
 
