@@ -107,6 +107,12 @@ final class CounterBackupSchedule {
         return Grant(url: url, location: location)
     }
 
+    /// Pin the existing record before the monitor starts. A missing first record must never be recreated.
+    var resumedRecords: CounterRecordCheck? {
+        guard let record = reopening?.record, let folder = record.folder else { return nil }
+        return records(in: folder.url, pinned: .init(location: folder.location, confirmed: record.proof.checkpoint))
+    }
+
     /// Reuse a single name per checkpoint. Losing the record must not stop new backup pairs.
     func records(in folder: URL) -> CounterRecordCheck {
         records(in: folder, pinned: nil)
@@ -250,12 +256,9 @@ final class CounterBackupSchedule {
         guard Data(digest) == point.record.proof.digest else { throw CounterBackupFailure.invalid }
         let payload = try await protection.openSnapshot(archive)
         try requireAccess()
-        let record = try await CounterTransferFiles.selectProof(
-            point.record.url,
-            inspectDownload: service.inspectDownload
-        )
+        try await CounterTransferFiles.recheckProof(point.record, inspectDownload: service.inspectDownload)
         try requireAccess()
-        guard record.fingerprint == point.record.fingerprint, try service.read() == payload.snapshot else {
+        guard try service.read() == payload.snapshot else {
             throw CounterBackupFailure.invalid
         }
         let receipt = CounterBackupReceipt(

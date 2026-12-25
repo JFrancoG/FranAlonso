@@ -59,6 +59,20 @@ struct CounterBackupPoint {
     let restore: @MainActor () async throws -> CounterBackupReport
 }
 
+/// An ASCII filename hint only. The full checkpoint and authenticated payload must still match.
+struct CounterBackupReference: Equatable {
+    private let code: String
+    var value: String { code }
+}
+
+extension CounterBackupReference {
+    init?(_ text: String) {
+        let code = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard code.utf8.count == 8, code.allSatisfy({ $0.isASCII && $0.isHexDigit }) else { return nil }
+        self.init(code: code.uppercased())
+    }
+}
+
 /// A folder grant is only used to locate the single file named by a prior selection.
 enum CounterFileSelection {
     case folder(URL)
@@ -69,7 +83,12 @@ enum CounterFileSelection {
 enum CounterTransferAction {
     case saveProof(CounterBackupReceipt, @MainActor (URL) async throws -> CounterTransferAction)
     case proofSaved(CounterBackupReceipt)
-    case openProof(@MainActor (URL) async throws -> CounterTransferAction)
+    case openProof(
+        byReference: (@MainActor (CounterBackupReference) -> CounterTransferAction)? = nil,
+        @MainActor (URL) async throws -> CounterTransferAction
+    )
+    case referenceKey(CounterBackupReference, @MainActor (URL) async throws -> CounterTransferAction)
+    case referenceRecord(CounterBackupReference, @MainActor (URL) async throws -> CounterTransferAction)
     case proofKey(reference: String, @MainActor (CounterFileSelection) async throws -> CounterTransferAction)
     case saveCopy(@MainActor (URL) async throws -> CounterTransferAction)
     case saveKey(@MainActor (URL) async throws -> CounterTransferAction)
@@ -94,6 +113,7 @@ struct CounterTransferReview {
     let report: CounterBackupReport
     var reference: String?
     var matchedProof = false
+    var resumesRecords = false
     var resumption = CounterBackupResumption.unavailable
     var practice: CounterInventoryPractice?
 }
@@ -172,6 +192,7 @@ enum CounterBackupRescue {
 struct CounterBackupCheck {
     var cancel: @MainActor () -> Void = {}
     var rescue: (@MainActor () -> CounterBackupRescue)?
+    var resumedRecords: CounterRecordCheck?
     var makeRecords: (@MainActor (URL) -> CounterRecordCheck)?
     var saveProof: (@MainActor (CounterBackupReceipt) -> CounterTransferAction?)?
     let perform: @MainActor () async throws -> CounterBackupReceipt

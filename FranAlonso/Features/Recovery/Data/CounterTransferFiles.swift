@@ -59,10 +59,54 @@ struct CounterTransferFiles {
         let url: URL
         let proof: Proof
         let fingerprint: SHA256.Digest
+        var folder: (url: URL, location: Location)?
     }
 
     @concurrent
     static func selectProof(_ url: URL, inspectDownload: CounterDownloadSignals.Inspect) async throws -> SelectedProof {
+        try readProof(url, inspectDownload: inspectDownload)
+    }
+
+    @concurrent
+    static func locateProof(
+        in folder: URL,
+        key: SelectedKey,
+        inspectDownload: CounterDownloadSignals.Inspect
+    ) async throws -> SelectedProof {
+        try access(folder) {
+            let location = try directory(folder)
+            guard let keys = key.folder, !location.overlaps(keys.location) else {
+                throw CounterBackupFailure.sameFolder
+            }
+            let url = proofURL(in: folder, checkpoint: key.checkpoint, id: key.checkpoint)
+            var record = try readProof(url, inspectDownload: inspectDownload)
+            guard record.proof.checkpoint == key.checkpoint else { throw CounterBackupFailure.proofMismatch }
+            record.folder = (folder, location)
+            return record
+        }
+    }
+
+    @concurrent
+    static func recheckProof(
+        _ record: SelectedProof,
+        inspectDownload: CounterDownloadSignals.Inspect
+    ) async throws {
+        func verify() throws {
+            let current = try readProof(record.url, inspectDownload: inspectDownload)
+            guard current.fingerprint == record.fingerprint else { throw CounterBackupFailure.invalid }
+        }
+        guard let folder = record.folder else { return try verify() }
+        try access(folder.url) {
+            guard try directory(folder.url) == folder.location else { throw CounterBackupFailure.invalid }
+            try verify()
+        }
+    }
+
+    private static func proofURL(in folder: URL, checkpoint: UUID, id: UUID) -> URL {
+        folder.appending(component: "\(checkpoint.uuidString.prefix(8))-Check-DEMO-\(id.uuidString).bin")
+    }
+
+    private static func readProof(_ url: URL, inspectDownload: CounterDownloadSignals.Inspect) throws -> SelectedProof {
         let bytes = try read(url, limit: 1024, inspectDownload: inspectDownload).data
         let proof = try JSONDecoder().decode(Proof.self, from: bytes)
         guard proof.version == 1, proof.digest.count == SHA256.Digest.byteCount else {
@@ -110,7 +154,7 @@ struct CounterTransferFiles {
                 guard try directory(keys) == expected.keys else { throw CounterBackupFailure.invalid }
             }
             let id = automatic == nil ? UUID() : proof.checkpoint
-            let url = folder.appending(component: "\(proof.reference)-Check-DEMO-\(id.uuidString).bin")
+            let url = proofURL(in: folder, checkpoint: proof.checkpoint, id: id)
             let encoder = JSONEncoder()
             encoder.outputFormatting = .sortedKeys
             let bytes = try encoder.encode(proof)
@@ -199,10 +243,12 @@ struct CounterTransferFiles {
     static func locateCopy(
         in folder: URL,
         checkpoint: UUID,
+        excluding otherFolders: [Location] = [],
         inspectDownload: CounterDownloadSignals.Inspect
     ) async throws -> (archive: Data, location: Location) {
         try access(folder) {
             let location = try directory(folder)
+            guard !otherFolders.contains(where: location.overlaps) else { throw CounterBackupFailure.sameFolder }
             let filename = String(checkpoint.uuidString.prefix(8)) + copySuffix
             let url = folder.appending(component: filename)
             return (try decodeArchive(url, inspectDownload: inspectDownload).data, location)
@@ -303,6 +349,7 @@ struct CounterTransferFiles {
     static func selectKey(
         _ source: CounterFileSelection,
         expected: UUID?,
+        reference: CounterBackupReference? = nil,
         principal: String,
         inspectDownload: CounterDownloadSignals.Inspect
     ) async throws -> SelectedKey {
@@ -322,11 +369,15 @@ struct CounterTransferFiles {
         case let .file(url):
             return try select(url, folder: nil)
         case let .folder(folder):
-            guard let expected else { throw CounterBackupFailure.invalid }
+            guard let prefix = reference?.value ?? expected.map({ String($0.uuidString.prefix(8)) }) else {
+                throw CounterBackupFailure.invalid
+            }
             return try access(folder) {
                 let location = try directory(folder)
-                let name = String(expected.uuidString.prefix(8)) + "-Key-DEMO.bin"
-                return try select(folder.appending(component: name), folder: (folder, location))
+                let file = folder.appending(component: prefix + "-Key-DEMO.bin")
+                let key = try select(file, folder: (folder, location))
+                guard key.checkpoint.uuidString.hasPrefix(prefix) else { throw CounterBackupFailure.proofMismatch }
+                return key
             }
         }
     }

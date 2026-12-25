@@ -8,6 +8,7 @@ final class CounterTransferViewModel {
     enum Step {
         case saveCopy, saveKey, saved, openCopy, openKey, trustedKey, copyFolder, copyFile, review, denied
         case saveProof, proofSaved, openProof, keyFolder
+        case referenceEntry, referenceKey, referenceRecord
     }
     enum Failure { case sameFolder, changed, download, conflict, unavailable, proofMismatch, staleProof }
 
@@ -16,6 +17,12 @@ final class CounterTransferViewModel {
     private var awaitingSelection = false
     private var selection: URL?
     private var retryFolder: URL?
+    private(set) var usesReference = false
+    var codeText = "" {
+        didSet {
+            if step == .referenceEntry { failure = nil }
+        }
+    }
     private var usesFile = false
     private var usesKeyFolder = false
     private(set) var requestID: UUID?
@@ -47,8 +54,19 @@ final class CounterTransferViewModel {
         } else if step == .saveProof {
             let receipt = CounterBackupReceipt(date: Date(timeIntervalSince1970: 1_790_640_000), reference: "C7A426F8")
             model = CounterTransferViewModel(action: .saveProof(receipt) { _ in throw CounterBackupFailure.invalid })
-        } else if step == .openProof {
-            model = CounterTransferViewModel(action: .openProof { _ in throw CounterBackupFailure.invalid })
+        } else if [.openProof, .referenceEntry, .referenceKey, .referenceRecord].contains(step) {
+            model = CounterTransferViewModel(action: .openProof(byReference: { code in
+                .referenceKey(code) { _ in throw CounterBackupFailure.invalid }
+            }) { _ in throw CounterBackupFailure.invalid })
+            if step != .openProof {
+                model.enterReference()
+                model.codeText = failure == nil ? "C7A426F8" : "C7A426"
+                if step != .referenceEntry, let code = CounterBackupReference("C7A426F8") {
+                    model.action = step == .referenceKey
+                        ? .referenceKey(code) { _ in throw CounterBackupFailure.invalid }
+                        : .referenceRecord(code) { _ in throw CounterBackupFailure.invalid }
+                }
+            }
         } else if step == .saveKey {
             model = CounterTransferViewModel(action: .saveKey { _ in throw CounterBackupFailure.invalid })
         } else if step == .trustedKey {
@@ -76,7 +94,9 @@ final class CounterTransferViewModel {
 
     var step: Step {
         switch action {
-        case .openProof: .openProof
+        case .openProof: usesReference ? .referenceEntry : .openProof
+        case .referenceKey: .referenceKey
+        case .referenceRecord: .referenceRecord
         case .saveProof: .saveProof
         case .proofSaved: .proofSaved
         case .saveCopy: .saveCopy
@@ -90,6 +110,27 @@ final class CounterTransferViewModel {
         case .saved: .saved
         case .denied: .denied
         }
+    }
+
+    var canUseReference: Bool {
+        guard case let .openProof(start, _) = action else { return false }
+        return start != nil && !usesReference && !awaitingSelection && requestID == nil
+    }
+
+    func enterReference() {
+        guard canUseReference else { return }
+        failure = nil
+        usesReference = true
+    }
+
+    func submitReference() {
+        guard usesReference, case let .openProof(start?, _) = action else { return }
+        guard let code = CounterBackupReference(codeText) else {
+            failure = .unavailable
+            return
+        }
+        codeText = ""
+        action = start(code)
     }
 
     var requiresProof: Bool {
@@ -115,6 +156,7 @@ final class CounterTransferViewModel {
 
     var reference: String? {
         switch action {
+        case let .referenceKey(code, _), let .referenceRecord(code, _): code.value
         case let .openKey(reference, _): reference
         case let .lookup(reference, _), let .proofKey(reference, _): reference
         default: nil
@@ -122,7 +164,7 @@ final class CounterTransferViewModel {
     }
 
     var selectsFolder: Bool {
-        step == .saveProof || step == .saveCopy || step == .saveKey || step == .copyFolder || step == .keyFolder
+        [.saveProof, .saveCopy, .saveKey, .copyFolder, .keyFolder, .referenceKey, .referenceRecord].contains(step)
     }
 
     /// The record supplies a lookup hint. Choosing its key folder is always an explicit opt-in.
@@ -138,7 +180,7 @@ final class CounterTransferViewModel {
 
     /// Switching the second picker discards any folder retry but keeps the key selection for revalidation.
     func switchLookupMode() {
-        guard case .lookup = action, requestID == nil, !awaitingSelection else { return }
+        guard case .lookup = action, !usesReference, requestID == nil, !awaitingSelection else { return }
         retryFolder = nil
         failure = nil
         usesFile.toggle()
@@ -157,7 +199,8 @@ final class CounterTransferViewModel {
     }
 
     func choose() {
-        guard !awaitingSelection, requestID == nil, !isTerminal, failure != .staleProof else { return }
+        guard !awaitingSelection, requestID == nil, !isTerminal, step != .referenceEntry,
+              failure != .staleProof else { return }
         if !canRetryFolder {
             failure = nil
         }
@@ -188,6 +231,8 @@ final class CounterTransferViewModel {
         selection = nil
         retryFolder = nil
         restart = nil
+        usesReference = false
+        codeText = ""
         action = .denied
         failure = nil
     }
@@ -208,7 +253,9 @@ final class CounterTransferViewModel {
                 next = try await run(usesFile ? .file(url) : .folder(url))
             case let .proofKey(_, run):
                 next = try await run(usesKeyFolder ? .folder(url) : .file(url))
-            case let .trustedKey(run), let .openProof(run), let .saveProof(_, run):
+            case let .referenceKey(_, run), let .referenceRecord(_, run):
+                next = try await run(url)
+            case let .trustedKey(run), let .openProof(_, run), let .saveProof(_, run):
                 next = try await run(url)
             case let .saveCopy(run), let .saveKey(run), let .openCopy(run), let .openKey(_, run):
                 next = try await run(url)
@@ -233,6 +280,7 @@ final class CounterTransferViewModel {
                 retryFolder = nil
                 usesFile = false
                 usesKeyFolder = false
+                usesReference = false
                 action = restart
                 failure = switch selectionError {
                 case .changed: .changed

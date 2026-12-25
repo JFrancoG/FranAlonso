@@ -16974,6 +16974,348 @@
         }
       }
     },
+    "folderCode.advice" : {
+      "comment" : "Recuperación por referencia. Confirma la última referencia con quien guarda la llave. La referencia solo ayuda a buscar. También puede localizar una copia antigua.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirma la última referencia con quien guarda la llave. La referencia solo ayuda a buscar. También puede localizar una copia antigua."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm the latest reference with the key holder. The reference only helps locate files. It can also find an older backup."
+          }
+        }
+      }
+    },
+    "folderCode.copy" : {
+      "comment" : "Recuperación por referencia. 3 de 3. Copias",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 de 3. Copias"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 of 3. Backups"
+          }
+        }
+      }
+    },
+    "folderCode.folders" : {
+      "comment" : "Recuperación por referencia. Elige carpetas separadas, sin que una contenga a otra. Solo se leerán los archivos de esta referencia.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige carpetas separadas, sin que una contenga a otra. Solo se leerán los archivos de esta referencia."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose separate folders. None can contain another. Only files for this reference will be read."
+          }
+        }
+      }
+    },
+    "folderCode.format" : {
+      "comment" : "Recuperación por referencia. Escribe o pega ocho caracteres del 0 al 9 y de la A a la F.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe o pega ocho caracteres del 0 al 9 y de la A a la F."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type or paste eight characters using 0 to 9 and A to F."
+          }
+        }
+      }
+    },
+    "folderCode.invalid" : {
+      "comment" : "Recuperación por referencia. Referencia no válida. Usa ocho caracteres del 0 al 9 y de la A a la F.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Referencia no válida. Usa ocho caracteres del 0 al 9 y de la A a la F."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid reference. Use eight characters from 0 to 9 and A to F."
+          }
+        }
+      }
+    },
+    "folderCode.key" : {
+      "comment" : "Recuperación por referencia. 1 de 3. Llaves",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 de 3. Llaves"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 of 3. Keys"
+          }
+        }
+      }
+    },
+    "folderCode.label" : {
+      "comment" : "Recuperación por referencia. Referencia de ocho caracteres",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Referencia de ocho caracteres"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eight-character reference"
+          }
+        }
+      }
+    },
+    "folderCode.missingCopy" : {
+      "comment" : "Recuperación por referencia. No se pudo abrir la copia. Revisa la carpeta y la conexión. Si cambió el nombre, cancela y elige los archivos por separado.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo abrir la copia. Revisa la carpeta y la conexión. Si cambió el nombre, cancela y elige los archivos por separado."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not open the backup. Check the folder and connection. If the file was renamed, cancel and choose individual files."
+          }
+        }
+      }
+    },
+    "folderCode.missingKey" : {
+      "comment" : "Recuperación por referencia. No se encontró una llave válida para esta referencia. Revisa la carpeta o cancela para cambiar la referencia.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontró una llave válida para esta referencia. Revisa la carpeta o cancela para cambiar la referencia."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No valid key found for this reference. Check the folder or cancel to change the reference."
+          }
+        }
+      }
+    },
+    "folderCode.missingRecord" : {
+      "comment" : "Recuperación por referencia. No se pudo verificar el comprobante automático. Revisa la carpeta. Si lo guardaste a mano, cancela y elige el archivo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo verificar el comprobante automático. Revisa la carpeta. Si lo guardaste a mano, cancela y elige el archivo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not verify the automatic record. Check the folder. If you saved it manually, cancel and choose the file."
+          }
+        }
+      }
+    },
+    "folderCode.option" : {
+      "comment" : "Recuperación por referencia. Usar referencia y tres carpetas",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar referencia y tres carpetas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use reference and three folders"
+          }
+        }
+      }
+    },
+    "folderCode.pickKey" : {
+      "comment" : "Recuperación por referencia. Elegir carpeta de llaves",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir carpeta de llaves"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose key folder"
+          }
+        }
+      }
+    },
+    "folderCode.pickRecord" : {
+      "comment" : "Recuperación por referencia. Elegir carpeta de comprobantes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir carpeta de comprobantes"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose record folder"
+          }
+        }
+      }
+    },
+    "folderCode.practice" : {
+      "comment" : "Recuperación por referencia. Comprueba que sea la última versión antes de abrir el inventario separado. Cada cambio guardará una copia, una llave de prueba sin cifrar y un comprobante en las tres carpetas elegidas.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba que sea la última versión antes de abrir el inventario separado. Cada cambio guardará una copia, una llave de prueba sin cifrar y un comprobante en las tres carpetas elegidas."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check this is the latest version before opening a separate inventory. Each change will save a backup, an unencrypted practice key and a record in the three selected folders."
+          }
+        }
+      }
+    },
+    "folderCode.record" : {
+      "comment" : "Recuperación por referencia. 2 de 3. Comprobantes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 de 3. Comprobantes"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 of 3. Records"
+          }
+        }
+      }
+    },
+    "folderCode.resume" : {
+      "comment" : "Recuperación por referencia. Los datos coinciden. Comprueba que sea la última versión. Al reanudar, cada cambio guardará una copia, una llave de prueba sin cifrar y un comprobante en las tres carpetas elegidas.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos coinciden. Comprueba que sea la última versión. Al reanudar, cada cambio guardará una copia, una llave de prueba sin cifrar y un comprobante en las tres carpetas elegidas."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The data matches. Check this is the latest version. After you resume, each change will save a backup, an unencrypted practice key and a record in the three selected folders."
+          }
+        }
+      }
+    },
+    "folderCode.separate" : {
+      "comment" : "Recuperación por referencia. Elige otra carpeta. Las tres deben estar separadas y ninguna puede contener a otra.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige otra carpeta. Las tres deben estar separadas y ninguna puede contener a otra."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose another folder. All three must be separate and none can contain another."
+          }
+        }
+      }
+    },
+    "folderCode.start" : {
+      "comment" : "Recuperación por referencia. Continuar con la referencia",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar con la referencia"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue with this reference"
+          }
+        }
+      }
+    },
+    "folderCode.title" : {
+      "comment" : "Recuperación por referencia. Buscar una copia automática",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar una copia automática"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find an automatic backup"
+          }
+        }
+      }
+    },
     "practice.failure" : {
       "comment" : "Inventario recuperado de práctica. No se pudo verificar la copia. Conserva los archivos y revisa el espacio y los permisos de ambas carpetas antes de reintentar.",
       "extractionState" : "manual",

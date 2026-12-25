@@ -3112,6 +3112,220 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    private func startReference(_ panel: CounterBackupViewModel, code: String) throws -> CounterTransferViewModel {
+        panel.startCheckedLookup()
+        let transfer = try #require(panel.transfer)
+        transfer.enterReference()
+        transfer.codeText = code
+        transfer.submitReference()
+        try #require(transfer.step == .referenceKey && transfer.selectsFolder)
+        return transfer
+    }
+
+    private func enableRecords(_ auto: CounterAutomaticBackupViewModel, beside copies: URL) async throws -> URL {
+        let records = try recordFolder(beside: copies)
+        auto.chooseRecords()
+        auto.selected(.success([records]))
+        await auto.check()
+        try #require(auto.recordState == .verified)
+        return records
+    }
+
+    @Test
+    func referenceSelectsOneVersionAndResumesThreeFoldersFromACleanInstallation() async throws {
+        try await withFolders { session, original, copies, keys in
+            let previous = try #require(original.automatic)
+            configure(previous, copies, keys)
+            await previous.check()
+            let records = try await enableRecords(previous, beside: copies)
+            try addUnit(in: session)
+            await previous.check()
+            let code = try #require(previous.receipt?.reference)
+            previous.stop()
+            await session.signOut()
+
+            let clean = try await DemoTestSession.make(configuration: .counter)
+            defer { clean.observation.cancel() }
+            let panel = try #require(clean.composition.dependencies.makeCounterBackup?())
+            let auto = try #require(panel.automatic)
+            let transfer = try startReference(panel, code: " \(code.lowercased())\n")
+            await select(keys, in: transfer)
+            try #require(transfer.step == .referenceRecord && transfer.reference == code)
+            await select(records, in: transfer)
+            transfer.switchLookupMode()
+            try #require(transfer.step == .copyFolder && transfer.selectsFolder)
+            await select(copies, in: transfer)
+            try #require(transfer.review?.resumesRecords == true && panel.resumeMismatch)
+            #expect(auto.phase == .off)
+            panel.openInventory()
+            await auto.check()
+            let work = try #require(panel.inventory)
+            try #require(auto.recordState == .verified && work.state == .ready)
+            #expect(work.report.stock.map(\.units).sorted() == [2, 9])
+            #expect(try files(records).count == 2)
+            work.select(DevelopDemoProductScenario.primaryProductID)
+            work.confirm()
+            await auto.check()
+            await auto.check()
+            #expect(work.state == .saved && auto.recordState == .verified)
+            for folder in [copies, keys, records] {
+                #expect(try files(folder).count == 3)
+            }
+            let nextCode = try #require(auto.receipt?.reference)
+            #expect(nextCode != code)
+            panel.discardInventory()
+            let next = try startReference(panel, code: nextCode)
+            for folder in [keys, records, copies] {
+                await select(folder, in: next)
+            }
+            #expect(next.review?.report == work.report)
+        }
+    }
+
+    @Test(arguments: ["missing", "replaced", "success"])
+    func firstReferenceCheckNeverRepairsOrRecreatesARecord(_ scenario: String) async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let records = try await enableRecords(auto, beside: copies)
+            let code = try #require(auto.receipt?.reference)
+            auto.stop()
+            let transfer = try startReference(panel, code: code)
+            for folder in [keys, records, copies] {
+                await select(folder, in: transfer)
+            }
+            try #require(panel.canResumeCopies)
+            panel.resumeCopies()
+            let file = try #require(files(records).first)
+            if scenario == "missing" {
+                try FileManager.default.removeItem(at: file)
+            } else if scenario == "replaced" {
+                let old = records.deletingLastPathComponent().appending(component: "old")
+                try FileManager.default.moveItem(at: records, to: old)
+                try FileManager.default.copyItem(at: old, to: records)
+            }
+            await auto.check()
+            try addUnit(in: session)
+            if scenario == "success" {
+                try #require(auto.phase == .active && auto.recordState == .verified)
+                await auto.check()
+                #expect(try files(records).count == 2)
+            } else {
+                try #require(auto.phase == .failed && auto.receipt == nil)
+                auto.retry()
+                await auto.check()
+                #expect(auto.phase == .failed && auto.receipt == nil)
+                #expect(try files(records).count == (scenario == "missing" ? 0 : 1))
+                #expect(try files(copies).count == 1)
+                #expect(try files(keys).count == 1)
+            }
+        }
+    }
+
+    @Test
+    func referenceRequiresEightASCIIHexDigitsAndCancellationReleasesTheSelection() async throws {
+        try await withFolders { _, panel, _, _ in
+            panel.startCheckedLookup()
+            let transfer = try #require(panel.transfer)
+            transfer.choose()
+            transfer.enterReference()
+            #expect(transfer.step == .openProof)
+            transfer.cancelPicker()
+            transfer.enterReference()
+            let examples = ["", "12AB345", "123456789", "1234 678", "1234567Ｇ", "１２３４５６７８", "../ABCDE", "1234567g"]
+            for invalid in examples {
+                transfer.codeText = invalid
+                transfer.submitReference()
+                transfer.choose()
+                #expect(transfer.step == .referenceEntry && transfer.failure == .unavailable)
+                #expect(!transfer.showsPicker)
+            }
+            transfer.codeText = " a1b2c3d4 "
+            transfer.submitReference()
+            #expect(transfer.reference == "A1B2C3D4" && transfer.codeText.isEmpty && transfer.failure == nil)
+            transfer.choose()
+            transfer.cancelPicker()
+            #expect(transfer.step == .referenceKey)
+            panel.endTransfer()
+            transfer.selected(.success([FileManager.default.temporaryDirectory]))
+            #expect(transfer.step == .denied && transfer.requestID == nil && transfer.reference == nil)
+        }
+    }
+
+    @Test
+    func referenceChecksEachFolderBeforeReadingAndRejectsRenamedFiles() async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let records = try await enableRecords(auto, beside: copies)
+            let code = try #require(auto.receipt?.reference)
+            let original = try #require(files(keys).first)
+            let proof = try #require(files(records).first)
+            try addUnit(in: session)
+            await auto.check()
+            auto.stop()
+            let other = try #require(files(keys).first { $0 != original })
+            let otherProof = try #require(files(records).first { $0 != proof })
+            let transfer = try startReference(panel, code: code)
+            let keyBytes = try Data(contentsOf: original)
+            try Data(contentsOf: other).write(to: original)
+            await select(keys, in: transfer)
+            #expect(transfer.failure == .proofMismatch && transfer.step == .referenceKey)
+            try keyBytes.write(to: original)
+            await select(keys, in: transfer)
+            await select(keys, in: transfer)
+            #expect(transfer.failure == .sameFolder && transfer.step == .referenceRecord)
+            let recordBytes = try Data(contentsOf: proof)
+            try FileManager.default.removeItem(at: proof)
+            await select(records, in: transfer)
+            #expect(transfer.failure == .unavailable && transfer.step == .referenceRecord)
+            try Data(contentsOf: otherProof).write(to: proof)
+            await select(records, in: transfer)
+            #expect(transfer.failure == .proofMismatch && transfer.step == .referenceRecord)
+            try recordBytes.write(to: proof)
+            await select(records, in: transfer)
+            for folder in [keys, records, records.deletingLastPathComponent()] {
+                await select(folder, in: transfer)
+                #expect(transfer.failure == .sameFolder && transfer.step == .copyFolder)
+            }
+            await session.signOut()
+            await select(copies, in: transfer)
+            #expect(transfer.step == .denied && transfer.review == nil && !transfer.usesReference)
+        }
+    }
+
+    @Test
+    func conflictingRecordDoesNotFallBackToAnotherVersionOrAllowAnUnverifiedReview() async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let records = try await enableRecords(auto, beside: copies)
+            let code = try #require(auto.receipt?.reference)
+            auto.stop()
+            let marker = copies.deletingLastPathComponent().appending(component: "conflict")
+            let service = try practiceService(session) { url in
+                guard url.lastPathComponent.contains("-Check-"), FileManager.default.fileExists(atPath: marker.path())
+                else { return CounterDownloadSignals() }
+                return CounterDownloadSignals(ubiquitous: true, status: .current, conflict: true)
+            }
+            let model = CounterBackupViewModel(create: service.capture, checkedLookup: service.checkedLookup)
+            let transfer = try startReference(model, code: code)
+            await select(keys, in: transfer)
+            try Data([1]).write(to: marker)
+            await select(records, in: transfer)
+            #expect(transfer.failure == .conflict && transfer.step == .referenceRecord)
+            try FileManager.default.removeItem(at: marker)
+            await select(records, in: transfer)
+            try Data([1]).write(to: marker)
+            await select(copies, in: transfer)
+            #expect(transfer.failure == .conflict && transfer.step == .openProof && transfer.review == nil)
+            #expect(transfer.canUseReference && transfer.reference == nil)
+        }
+    }
+
     private func practiceService(
         _ session: DemoTestSession,
         inspect: @escaping CounterDownloadSignals.Inspect

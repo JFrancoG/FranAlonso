@@ -12,6 +12,7 @@ struct CounterBackupScreen: View {
     @AccessibilityFocusState private var updateFocused: Bool
     @AccessibilityFocusState private var transferFocused: CounterTransferViewModel.Step?
     @AccessibilityFocusState private var failureFocused: Bool
+    @FocusState private var editingReference: Bool
     @AccessibilityFocusState private var exportFocused: Bool
     @AccessibilityFocusState private var recordResultFocused: Bool
     @AccessibilityFocusState private var recordsFocused: Bool
@@ -799,6 +800,22 @@ struct CounterBackupScreen: View {
         if failure == .staleProof {
             return .proofStale
         }
+        if step == .referenceEntry { return .folderCodeInvalid }
+        if model.transfer?.usesReference == true, failure == .sameFolder { return .folderCodeSeparate }
+        if step == .referenceKey {
+            switch failure {
+            case .download: return .proofKeyDownload
+            case .conflict: return .proofKeyConflict
+            default: return .folderCodeMissingKey
+            }
+        }
+        if step == .referenceRecord {
+            switch failure {
+            case .download: return .lookupDownload
+            case .conflict: return .transferConflict
+            default: return .folderCodeMissingRecord
+            }
+        }
         if step == .keyFolder {
             switch failure {
             case .download: return .proofKeyDownload
@@ -845,7 +862,7 @@ struct CounterBackupScreen: View {
         }
         guard failure != .sameFolder else { return .transferSameFolder }
         switch step {
-        case .copyFolder: return .lookupMissing
+        case .copyFolder: return model.transfer?.usesReference == true ? .folderCodeMissingCopy : .lookupMissing
         case .copyFile: return .lookupFileFailure
         case .trustedKey: return .lookupInvalid
         case .saveCopy, .saveKey: return .transferWriteFailure
@@ -858,12 +875,16 @@ struct CounterBackupScreen: View {
         return switch step {
         case .saveProof: .proofExport
         case .proofSaved: .proofSaved
+        case .referenceEntry: .folderCodeTitle
+        case .referenceKey: .folderCodeKey
+        case .referenceRecord: .folderCodeRecord
         case .openProof: .proofOpen
         case .saveCopy: .transferSaveCopy
         case .saveKey: .transferSaveKey
         case .saved: .transferSaved
         case .keyFolder: .proofKeyFolder
         case .trustedKey: checked ? .proofKey : .lookupKey
+        case .copyFolder where model.transfer?.usesReference == true: .folderCodeCopy
         case .copyFolder: checked ? .proofLocate : .lookupFolder
         case .copyFile: checked ? .proofFile : .lookupFile
         case .openCopy: .transferOpenCopy
@@ -873,10 +894,61 @@ struct CounterBackupScreen: View {
         }
     }
 
+    private func referenceForm(_ transfer: CounterTransferViewModel) -> some View {
+        @Bindable var transfer = transfer
+        return VStack(alignment: .leading, spacing: 12) {
+            Text(.folderCodeLabel)
+                .accessibilityHidden(true)
+            TextField(text: $transfer.codeText) { EmptyView() }
+                .textFieldStyle(.plain)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 4)
+                .keyboardType(.asciiCapable)
+                .textInputAutocapitalization(.characters)
+                .autocorrectionDisabled()
+                .focused($editingReference)
+                .accessibilityLabel(.folderCodeLabel)
+                .accessibilityHint(.folderCodeFormat)
+                .speechSpellsOutCharacters(true)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .overlay {
+                    RoundedRectangle(cornerRadius: 10)
+                        .strokeBorder(.textPrimary)
+                        .allowsHitTesting(false)
+                }
+                .contentShape(Rectangle())
+                .onTapGesture { editingReference = true }
+                .onSubmit {
+                    editingReference = false
+                    transfer.submitReference()
+                }
+            if transfer.failure == nil {
+                Text(.folderCodeFormat)
+            }
+            Text(.folderCodeAdvice)
+            action(.folderCodeStart) {
+                editingReference = false
+                transfer.submitReference()
+            }
+        }
+    }
+
     @ViewBuilder
     private func transferControls(_ transfer: CounterTransferViewModel) -> some View {
         switch transfer.step {
+        case .referenceEntry:
+            referenceForm(transfer)
+        case .referenceKey, .referenceRecord:
+            if let code = transfer.reference {
+                reference(.lookupReference, code)
+            }
+            let key = transfer.step == .referenceKey
+            action(key ? .folderCodePickKey : .folderCodePickRecord, perform: transfer.choose)
+            Text(.folderCodeFolders)
         case .openProof:
+            if transfer.canUseReference {
+                action(.folderCodeOption, perform: transfer.enterReference)
+            }
             fileChoice(transfer, advice: .proofAdvice, title: .proofPick)
             if model.automatic?.phase == .off {
                 Text(.resumeHint)
@@ -930,11 +1002,13 @@ struct CounterBackupScreen: View {
             if transfer.failure == nil {
                 action(.lookupFind, perform: transfer.choose)
             }
-            action(.lookupFileMode, perform: transfer.switchLookupMode)
+            if !transfer.usesReference {
+                action(.lookupFileMode, perform: transfer.switchLookupMode)
+            }
             if let code = transfer.reference {
                 reference(.lookupReference, code)
             }
-            Text(.lookupFolderAdvice)
+            Text(transfer.usesReference ? LocalizedStringResource.folderCodeFolders : .lookupFolderAdvice)
         case .copyFile:
             action(.transferCopyFile, perform: transfer.choose)
             action(.lookupFolderMode, perform: transfer.switchLookupMode)
@@ -972,11 +1046,11 @@ struct CounterBackupScreen: View {
                     }
                 }
                 if model.canResumeCopies {
-                    Text(.resumeAdvice)
+                    Text(review.resumesRecords ? LocalizedStringResource.folderCodeResume : .resumeAdvice)
                     action(.resumeBegin, perform: model.resumeCopies)
                 }
                 if model.canOpenInventory {
-                    Text(.practiceAdvice)
+                    Text(review.resumesRecords ? LocalizedStringResource.folderCodePractice : .practiceAdvice)
                     action(.practiceBegin, perform: model.openInventory)
                 }
                 CounterBackupBillingSummary(title: .recoveryExternalBilling, billing: review.report.billing)

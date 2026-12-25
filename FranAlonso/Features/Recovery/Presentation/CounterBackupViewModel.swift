@@ -340,6 +340,7 @@ extension CounterBackupViewModel {
 
     static func previewInventory(
         _ state: CounterInventoryPracticeViewModel.State?,
+        resumesRecords: Bool = false,
         rescueStep: CounterBackupRescueViewModel.Step? = nil,
         failure: CounterBackupRescueViewModel.Failure? = nil,
         recordState: CounterAutomaticBackupViewModel.RecordState = .off
@@ -366,6 +367,7 @@ extension CounterBackupViewModel {
             report: point.summary,
             reference: "A1B2C3D4",
             matchedProof: true,
+            resumesRecords: resumesRecords,
             resumption: .different,
             practice: practice
         )

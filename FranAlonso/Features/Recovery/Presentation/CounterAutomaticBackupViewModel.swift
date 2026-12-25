@@ -151,6 +151,8 @@ final class CounterAutomaticBackupViewModel {
     ) {
         guard phase == .off else { return }
         operation = makeCheck()
+        records = operation?.resumedRecords
+        recordState = records == nil ? .off : .pending
         resumingDate = date
         phase = .checking
         requestID = UUID()

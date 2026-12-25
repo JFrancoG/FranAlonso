@@ -68,6 +68,7 @@ struct CounterBackupService {
         return CounterBackupCheck(
             cancel: schedule.cancel,
             rescue: isIsolatedPractice ? schedule.rescue : nil,
+            resumedRecords: schedule.resumedRecords,
             makeRecords: schedule.records,
             saveProof: schedule.saveProof,
             perform: schedule.check
@@ -104,12 +105,42 @@ struct CounterBackupService {
     }
 
     var checkedLookup: CounterTransferAction {
-        .openProof { url in
+        .openProof(byReference: referenceLookup) { url in
             try requireAccess()
             let expected = try await CounterTransferFiles.selectProof(url, inspectDownload: inspectDownload)
             try requireAccess()
             return .proofKey(reference: expected.proof.reference) { key in
                 try await lookup(key, expected: expected)
+            }
+        }
+    }
+
+    private func referenceLookup(_ reference: CounterBackupReference) -> CounterTransferAction {
+        .referenceKey(reference) { keys in
+            try requireAccess()
+            let key = try await CounterTransferFiles.selectKey(
+                .folder(keys),
+                expected: nil,
+                reference: reference,
+                principal: principal,
+                inspectDownload: inspectDownload
+            )
+            try requireAccess()
+            return .referenceRecord(reference) { folder in
+                _ = try await recheck {
+                    try await CounterTransferFiles.recheckKey(
+                        key,
+                        principal: principal,
+                        inspectDownload: inspectDownload
+                    )
+                }
+                let record = try await CounterTransferFiles.locateProof(
+                    in: folder,
+                    key: key,
+                    inspectDownload: inspectDownload
+                )
+                try requireAccess()
+                return try lookup(key, expected: record)
             }
         }
     }
@@ -126,6 +157,13 @@ struct CounterBackupService {
             inspectDownload: inspectDownload
         )
         try requireAccess()
+        return try lookup(selected, expected: expected)
+    }
+
+    private func lookup(
+        _ selected: CounterTransferFiles.SelectedKey,
+        expected: CounterTransferFiles.SelectedProof?
+    ) throws -> CounterTransferAction {
         if let expected, selected.checkpoint != expected.proof.checkpoint {
             throw CounterBackupFailure.proofMismatch
         }
@@ -136,9 +174,15 @@ struct CounterBackupService {
             var resume: (@MainActor (CounterBackupService) -> CounterBackupCheck)?
             switch selection {
             case let .folder(folder):
+                var excluded: [CounterTransferFiles.Location] = []
+                if let record = expected?.folder {
+                    guard let keys = selected.folder else { throw CounterBackupFailure.invalid }
+                    excluded = [keys.location, record.location]
+                }
                 let located = try await CounterTransferFiles.locateCopy(
                     in: folder,
                     checkpoint: selected.checkpoint,
+                    excluding: excluded,
                     inspectDownload: inspectDownload
                 )
                 archive = located.archive
@@ -151,6 +195,7 @@ struct CounterBackupService {
                     resume = { $0.automaticCheck(copies: folder, keys: keys.url, reopening: point) }
                 }
             case let .file(file):
+                guard expected?.folder == nil else { throw CounterBackupFailure.invalid }
                 archive = try await CounterTransferFiles.readCopy(file, inspectDownload: inspectDownload)
             }
             let protection = try await recheck {
@@ -161,16 +206,16 @@ struct CounterBackupService {
                 )
             }
             if let expected {
-                let current = try await recheck {
-                    try await CounterTransferFiles.selectProof(expected.url, inspectDownload: inspectDownload)
+                try await recheck {
+                    try await CounterTransferFiles.recheckProof(expected, inspectDownload: inspectDownload)
                 }
-                guard current.fingerprint == expected.fingerprint else { throw CounterSelectionFailure.changed }
                 let matches = try await expected.proof.matches(archive)
                 try requireAccess()
                 guard matches else { throw CounterBackupFailure.proofMismatch }
             }
             var review = try await reconstruct(archive, using: protection, resume: resume)
             review.matchedProof = expected != nil
+            review.resumesRecords = expected?.folder != nil
             return .review(review)
         }
     }
