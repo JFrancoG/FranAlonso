@@ -104,7 +104,7 @@ struct CounterBackupSnapshot: Codable, Equatable {
         return CounterBackupReport(
             stock: stock.sorted { $0.name < $1.name },
             services: services.count,
-            groups: groups.count,
+            groups: groups.count { !$0.isTombstone },
             movements: movements.count,
             sales: sales.count,
             billing: billing

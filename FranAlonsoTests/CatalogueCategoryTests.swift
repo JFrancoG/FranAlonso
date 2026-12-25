@@ -197,7 +197,8 @@ struct CatalogueCategoryTests {
         )
         let store = CatalogueCategoryStore(
             read: { _, _ in snapshot },
-            write: { _, _, _ in throw CategoryError.unavailable }
+            write: { _, _, _ in throw CategoryError.unavailable },
+            remove: { _, _, _ in throw CategoryError.unavailable }
         )
         let model = CategoryManagerViewModel(scope: .products, store: store)
         model.load(in: container.mainContext)
@@ -258,5 +259,344 @@ struct CatalogueCategoryTests {
         first.load(in: context)
         #expect(first.issue == .unavailable)
         #expect(store.productNames.isEmpty)
+    }
+}
+
+extension CatalogueCategoryTests {
+    @Test
+    func renamingRefreshesTheSearchIndexAndKeepsIdentityAndMembership() throws {
+        let container = try ModelContainer.inMemory(for: .franAlonso)
+        let context = container.mainContext
+        let item = ServicePreviewFixtures.standard.professionalService
+        context.insert(try ServiceModel(item))
+        try context.save()
+        let store = CatalogueCategoryStore.localForSession()
+        let editor = CategoryManagerViewModel(scope: .services, store: store)
+        editor.load(in: context)
+        editor.beginCreating()
+        editor.name = "Color"
+        editor.toggle(item.id.rawValue)
+        editor.save(in: context)
+        let original = try #require(editor.groups.first)
+        editor.beginCreating()
+        editor.name = "Baños"
+        editor.save(in: context)
+        editor.edit(original.id)
+        editor.name = " banos "
+        editor.save(in: context)
+        #expect(editor.issue == .duplicate)
+        #expect(editor.hasChanges)
+        #expect(store.serviceNames[item.id] == "Color")
+        editor.name = "  Color   natural "
+        editor.save(in: context)
+        #expect(!editor.editing)
+        #expect(store.serviceNames[item.id] == "Color natural")
+        let current = try store.load(.services, in: context)
+        let renamed = try #require(current.groups.first { $0.id == original.id })
+        #expect(renamed.name == "Color natural")
+        #expect(renamed.members == original.members)
+        #expect(renamed.operationID != original.operationID)
+    }
+
+    @Test
+    func aRemovedIdentityCannotReturnThroughOrdinarySave() throws {
+        let container = try ModelContainer.inMemory(for: .franAlonso)
+        let context = container.mainContext
+        let source = CatalogueCategoryDataSource()
+        let former = try CatalogueCategory(
+            id: UUID(),
+            scope: .products,
+            name: "Color",
+            members: [],
+            operationID: UUID()
+        )
+        let row = try CatalogueCategoryModel(former)
+        row.isTombstone = true
+        context.insert(row)
+        try context.save()
+        let snapshot = try source.read(.products, in: context)
+        #expect(snapshot.groups.isEmpty)
+        #expect(throws: CategoryError.stale) {
+            _ = try source.save(former, baseline: snapshot, in: context)
+        }
+    }
+}
+
+extension CatalogueCategoryTests {
+    @Test
+    func confirmedRemovalMovesAllProductsOnceAndSurvivesReopening() throws {
+        let container = try ModelContainer.inMemory(for: .franAlonso)
+        let context = container.mainContext
+        let products = ProductPreviewFixtures.standard.products
+        let existing = ProductPreviewFixtures.list250[4]
+        for item in products + [existing] {
+            context.insert(ProductModel(item))
+        }
+        try context.save()
+        let store = CatalogueCategoryStore.localForSession()
+        let editor = CategoryManagerViewModel(scope: .products, store: store)
+        editor.load(in: context)
+        editor.beginCreating()
+        editor.name = "Color"
+        for item in products {
+            editor.toggle(item.id.rawValue)
+        }
+        editor.save(in: context)
+        let origin = try #require(editor.groups.first)
+        editor.edit(origin.id)
+        #expect(editor.removal == .needsDestination)
+        editor.beginRemoval()
+        #expect(!editor.removing)
+        editor.discard()
+        editor.beginCreating()
+        editor.name = "Cuidado"
+        editor.toggle(existing.id.rawValue)
+        editor.save(in: context)
+        let destination = try #require(editor.groups.first { $0.id != origin.id })
+        editor.edit(origin.id)
+        editor.name = "Sin guardar"
+        editor.beginRemoval()
+        #expect(!editor.removing)
+        editor.name = origin.name
+        editor.beginRemoval()
+        editor.confirmRemoval(in: context)
+        #expect(editor.groups.count == 2)
+        editor.chooseDestination(origin.id)
+        #expect(editor.destination == nil)
+        editor.chooseDestination(destination.id)
+        editor.cancelRemoval()
+        editor.confirmRemoval(in: context)
+        #expect(editor.groups.count == 2)
+        editor.beginRemoval()
+        #expect(editor.destination == nil)
+        editor.chooseDestination(destination.id)
+        editor.confirmRemoval(in: context)
+        editor.confirmRemoval(in: context)
+        #expect(editor.removedName == origin.name)
+        #expect(!editor.editing)
+        let check = ModelContext(container)
+        let reopened = try CatalogueCategoryDataSource().read(.products, in: check)
+        #expect(reopened.groups.count == 1)
+        let final = try #require(reopened.groups.first)
+        #expect(final.id == destination.id)
+        #expect(final.members == origin.members.union(destination.members))
+        #expect(final.operationID != destination.operationID)
+        #expect(store.productNames.count == 3)
+        #expect(store.productNames.values.allSatisfy { $0 == destination.name })
+        let rows = try check.fetch(FetchDescriptor<CatalogueCategoryModel>())
+        let removed = try #require(rows.first { $0.id == origin.id })
+        #expect(removed.isTombstone && removed.isPending)
+        #expect(removed.operationID != origin.operationID)
+        #expect(removed.operationID != final.operationID)
+        #expect(try removed.toDomain().members.isEmpty)
+        #expect(try check.fetchCount(FetchDescriptor<StockMovementModel>()) == 0)
+        #if FRANALONSO_AUTH_FIXTURE
+        let image = try CounterBackupSnapshot.read(from: container, principal: "qa")
+        let bytes = try JSONEncoder().encode(image)
+        let decoded = try JSONDecoder().decode(CounterBackupSnapshot.self, from: bytes)
+        let target = try ModelContainer.inMemory(for: .franAlonso)
+        let report = try decoded.restore(into: target, principal: "qa")
+        #expect(report.groups == 1)
+        let recovered = try CatalogueCategoryDataSource().read(.products, in: target.mainContext)
+        #expect(recovered == reopened)
+        #endif
+    }
+
+    @Test
+    func occupiedServicesStayProtectedAndEmptyCategoriesCanBeRemoved() throws {
+        let container = try ModelContainer.inMemory(for: .franAlonso)
+        let context = container.mainContext
+        let service = ServicePreviewFixtures.standard.professionalService
+        context.insert(try ServiceModel(service))
+        try context.save()
+        let store = CatalogueCategoryStore.localForSession()
+        let editor = CategoryManagerViewModel(scope: .services, store: store)
+        editor.load(in: context)
+        editor.beginCreating()
+        editor.name = "Color"
+        editor.toggle(service.id.rawValue)
+        editor.save(in: context)
+        let occupied = try #require(editor.groups.first)
+        editor.edit(occupied.id)
+        #expect(editor.removal == .servicesInUse)
+        editor.beginRemoval()
+        #expect(!editor.removing)
+        editor.discard()
+        editor.beginCreating()
+        editor.name = "Vacía"
+        editor.save(in: context)
+        let empty = try #require(editor.groups.first { $0.id != occupied.id })
+        editor.edit(empty.id)
+        editor.beginRemoval()
+        #expect(editor.removing)
+        editor.confirmRemoval(in: context)
+        #expect(editor.groups == [occupied])
+        #expect(store.serviceNames[service.id] == occupied.name)
+        editor.beginCreating()
+        editor.name = empty.name
+        editor.save(in: context)
+        #expect(editor.groups.count == 2)
+        #expect(!editor.groups.contains { $0.id == empty.id })
+    }
+
+    @Test
+    func staleRemovalKeepsBothGroupsAndDoesNotSaveCallerChanges() throws {
+        let container = try ModelContainer.inMemory(for: .franAlonso)
+        let context = container.mainContext
+        let store = CatalogueCategoryStore.localForSession()
+        let editor = CategoryManagerViewModel(scope: .products, store: store)
+        let product = ProductPreviewFixtures.standard.primaryProduct
+        context.insert(ProductModel(product))
+        try context.save()
+        editor.load(in: context)
+        editor.beginCreating()
+        editor.name = "A"
+        editor.toggle(product.id.rawValue)
+        editor.save(in: context)
+        editor.beginCreating()
+        editor.name = "B"
+        editor.save(in: context)
+        let origin = try #require(editor.groups.first)
+        let other = try #require(editor.groups.last)
+        editor.edit(origin.id)
+        editor.beginRemoval()
+        editor.chooseDestination(other.id)
+        let second = CategoryManagerViewModel(scope: .products, store: store)
+        second.load(in: context)
+        second.edit(other.id)
+        second.name = "C"
+        second.save(in: context)
+        context.insert(ProductModel(ProductPreviewFixtures.standard.secondaryProduct))
+        editor.confirmRemoval(in: context)
+        #expect(editor.issue == .stale)
+        #expect(editor.destination == other)
+        #expect(context.hasChanges)
+        let result = try store.load(.products, in: context)
+        #expect(result.items.count == 1)
+        #expect(result.groups.contains(origin))
+        #expect(result.groups.contains { $0.name == "C" && $0.members.isEmpty })
+        #expect(store.productNames[product.id] == origin.name)
+    }
+}
+
+extension CatalogueCategoryTests {
+    @Test
+    func removalRejectsOtherScopesMissingProductsAndMissingDestinations() throws {
+        let product = ProductPreviewFixtures.standard.primaryProduct
+        let item = CategoryItem(id: product.id.rawValue, name: product.name, inactive: false)
+        let origin = try CatalogueCategory(
+            id: UUID(),
+            scope: .products,
+            name: "Color",
+            members: [item.id],
+            operationID: UUID()
+        )
+        let other = try CatalogueCategory(
+            id: UUID(),
+            scope: .services,
+            name: "Servicios",
+            members: [item.id],
+            operationID: UUID()
+        )
+        let target = try CatalogueCategory(
+            id: UUID(),
+            scope: .products,
+            name: "Nuevo",
+            members: [],
+            operationID: UUID()
+        )
+        let snapshot = CategorySnapshot(groups: [origin, other, target], items: [item])
+        for request in [
+            CategoryRemoval(source: origin, destination: nil),
+            CategoryRemoval(source: origin, destination: origin),
+            CategoryRemoval(source: origin, destination: other),
+            CategoryRemoval(source: other, destination: nil),
+            CategoryRemoval(source: other, destination: target),
+            CategoryRemoval(source: target, destination: origin)
+        ] {
+            #expect(throws: CategoryError.stale) {
+                _ = try request.changes(in: snapshot)
+            }
+        }
+        let request = CategoryRemoval(source: origin, destination: target)
+        #expect(throws: CategoryError.stale) {
+            _ = try request.changes(in: CategorySnapshot(groups: snapshot.groups, items: []))
+        }
+    }
+
+    @Test
+    func earlierArchivesDecodeAndAmbiguousRemovalsFailClosed() throws {
+        let id = UUID()
+        let previous = """
+        {"id":"\(id)","scope":"products","canonicalName":"Color","members":[],"operationID":"\(UUID())"}
+        """
+        let decoder = JSONDecoder()
+        let group = try decoder.decode(CatalogueCategory.self, from: Data(previous.utf8))
+        #expect(group.id == id)
+        #expect(!group.isTombstone)
+        let removed = previous.replacingOccurrences(of: "canonicalName", with: "removedName")
+        let ambiguous = previous.replacingOccurrences(of: "{", with: #"{"removedName":"Color","#)
+        let occupied = removed.replacingOccurrences(of: "[]", with: "[\"\(id)\"]")
+        for value in [ambiguous, occupied] {
+            #expect(throws: CategoryError.unavailable) {
+                _ = try decoder.decode(CatalogueCategory.self, from: Data(value.utf8))
+            }
+        }
+    }
+
+    #if FRANALONSO_AUTH_FIXTURE
+    @Test
+    func removingTheLastGroupKeepsTheStoreOccupiedAcrossBackup() throws {
+        let container = try ModelContainer.inMemory(for: .franAlonso)
+        let context = container.mainContext
+        let store = CatalogueCategoryStore.localForSession()
+        let editor = CategoryManagerViewModel(scope: .products, store: store)
+        editor.load(in: context)
+        editor.beginCreating()
+        editor.name = "Color"
+        editor.save(in: context)
+        let group = try #require(editor.groups.first)
+        editor.edit(group.id)
+        editor.beginRemoval()
+        editor.confirmRemoval(in: context)
+        #expect(editor.groups.isEmpty)
+        let image = try CounterBackupSnapshot.read(from: container, principal: "qa")
+        let tombstone = try #require(image.groups.first)
+        #expect(tombstone.isTombstone)
+        #expect(try image.report().groups == 0)
+        let snapshot = try store.load(.products, in: context)
+        #expect(throws: CategoryError.stale) {
+            _ = try store.save(tombstone, baseline: snapshot, in: context)
+        }
+        let target = try ModelContainer.inMemory(for: .franAlonso)
+        _ = try image.restore(into: target, principal: "qa")
+        #expect(throws: CounterBackupFailure.invalid) {
+            _ = try image.restore(into: target, principal: "qa")
+        }
+    }
+    #endif
+
+    @Test
+    func cancelledRemovalLeavesTheOriginalVisible() async throws {
+        let container = try ModelContainer.inMemory(for: .franAlonso)
+        let context = container.mainContext
+        let store = CatalogueCategoryStore.localForSession()
+        let editor = CategoryManagerViewModel(scope: .products, store: store)
+        editor.load(in: context)
+        editor.beginCreating()
+        editor.name = "Color"
+        editor.save(in: context)
+        let group = try #require(editor.groups.first)
+        editor.edit(group.id)
+        editor.beginRemoval()
+        let operation = Task { @MainActor in
+            editor.confirmRemoval(in: context)
+        }
+        operation.cancel()
+        await operation.value
+        #expect(editor.issue == .unavailable)
+        #expect(editor.removing)
+        let snapshot = try store.load(.products, in: context)
+        #expect(snapshot.groups == [group])
     }
 }

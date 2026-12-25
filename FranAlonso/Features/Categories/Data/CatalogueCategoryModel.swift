@@ -21,19 +21,20 @@ final class CatalogueCategoryModel {
         operationID = category.operationID
         isPending = true
         remoteRevision = 0
-        isTombstone = false
+        isTombstone = category.isTombstone
     }
 
     /// Rejects inconsistent or unsupported states without silently dropping assignments.
     func toDomain() throws -> CatalogueCategory {
-        guard let kind = CatalogueScope(rawValue: scope), isPending, remoteRevision == 0, !isTombstone,
+        guard let kind = CatalogueScope(rawValue: scope), isPending, remoteRevision == 0,
               let ids = try? JSONDecoder().decode([UUID].self, from: members), Set(ids).count == ids.count,
               let category = try? CatalogueCategory(
                 id: id,
                 scope: kind,
                 name: name,
                 members: Set(ids),
-                operationID: operationID
+                operationID: operationID,
+                isTombstone: isTombstone
               ), category.name == name else { throw CategoryError.unavailable }
         return category
     }

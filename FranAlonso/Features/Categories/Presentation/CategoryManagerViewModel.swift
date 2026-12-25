@@ -4,6 +4,13 @@ import SwiftData
 
 @Observable @MainActor
 final class CategoryManagerViewModel {
+    enum Removal: Equatable {
+        case unavailable, unsaved, servicesInUse, needsDestination, empty, transfer
+    }
+
+    private(set) var removing = false
+    private(set) var destination: CatalogueCategory?
+    private(set) var removedName: String?
     let scope: CatalogueScope
     private let store: CatalogueCategoryStore
     private let makeID: @MainActor () -> UUID
@@ -26,6 +33,62 @@ final class CategoryManagerViewModel {
         self.scope = scope
         self.store = store
         self.makeID = makeID
+    }
+
+    var destinations: [CatalogueCategory] {
+        groups.filter { $0.id != original?.id }
+    }
+
+    var removal: Removal {
+        guard let original else { return .unavailable }
+        guard !hasChanges else { return .unsaved }
+        guard !original.members.isEmpty else { return .empty }
+        guard scope == .products else { return .servicesInUse }
+        return destinations.isEmpty ? .needsDestination : .transfer
+    }
+
+    var savedGroup: CatalogueCategory? {
+        groups.first { $0.id == savedID }
+    }
+
+    /// Starts a separate review without committing the editor or preselecting a destination.
+    func beginRemoval() {
+        guard !removing, removal == .empty || removal == .transfer else { return }
+        issue = nil
+        removing = true
+    }
+
+    func chooseDestination(_ id: UUID) {
+        guard removing, removal == .transfer, let target = destinations.first(where: { $0.id == id }) else { return }
+        destination = target
+        issue = nil
+    }
+
+    func cancelRemoval() {
+        removing = false
+        resetDestination()
+    }
+
+    func resetDestination() {
+        destination = nil
+        issue = nil
+    }
+
+    /// Keeps the reviewed values visible after a failed write and prevents repeated confirmation.
+    func confirmRemoval(in context: ModelContext) {
+        guard removing, let original, let snapshot, !hasChanges,
+              removal == .empty || (removal == .transfer && destination != nil) else { return }
+        do {
+            let request = CategoryRemoval(source: original, destination: destination)
+            try request.check(in: snapshot)
+            self.snapshot = try store.remove(request, baseline: snapshot, in: context)
+            discard()
+            removedName = original.name
+        } catch let error as CategoryError {
+            report(error)
+        } catch {
+            report(.unavailable)
+        }
     }
 
     var loaded: Bool { snapshot != nil }
@@ -79,7 +142,7 @@ final class CategoryManagerViewModel {
     }
 
     func toggle(_ id: UUID) {
-        guard editing, snapshot?.items.contains(where: { $0.id == id }) == true,
+        guard editing, !removing, snapshot?.items.contains(where: { $0.id == id }) == true,
               otherGroup(for: id) == nil else { return }
         if !selected.insert(id).inserted {
             selected.remove(id)
@@ -95,6 +158,7 @@ final class CategoryManagerViewModel {
     }
 
     func discard() {
+        cancelRemoval()
         editing = false
         original = nil
         name = ""
@@ -106,7 +170,7 @@ final class CategoryManagerViewModel {
 
     /// Validates and saves the entire membership as one unit. Failed submissions retain the user's selection.
     func save(in context: ModelContext) {
-        guard editing, let snapshot else { return }
+        guard editing, !removing, let snapshot else { return }
         do {
             let category = try CatalogueCategory(
                 id: original?.id ?? makeID(),
@@ -127,6 +191,7 @@ final class CategoryManagerViewModel {
     }
 
     private func begin(_ group: CatalogueCategory?) {
+        removedName = nil
         savedID = nil
         issue = nil
         original = group

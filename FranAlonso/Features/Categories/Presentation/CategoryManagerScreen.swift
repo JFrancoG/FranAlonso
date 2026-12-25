@@ -301,7 +301,8 @@ private extension CategoryManagerViewModel {
         }
         let store = CatalogueCategoryStore(
             read: { _, _ in CategorySnapshot(groups: [], items: items) },
-            write: { category, _, _ in CategorySnapshot(groups: [category], items: items) }
+            write: { category, _, _ in CategorySnapshot(groups: [category], items: items) },
+            remove: { _, _, _ in throw CategoryError.unavailable }
         )
         let editor = CategoryManagerViewModel(scope: .services, store: store)
         editor.load(in: context)

@@ -21,6 +21,21 @@ struct CatalogueCategory: Identifiable, Equatable, Codable {
     var name: String { canonicalName }
     let members: Set<UUID>
     let operationID: UUID
+    let isTombstone: Bool
+
+    private enum CodingKeys: String, CodingKey {
+        case id, scope, canonicalName, removedName, members, operationID
+    }
+
+    /// Older readers require canonicalName, so they cannot silently revive a removed category.
+    func encode(to encoder: any Encoder) throws {
+        var values = encoder.container(keyedBy: CodingKeys.self)
+        try values.encode(id, forKey: .id)
+        try values.encode(scope, forKey: .scope)
+        try values.encode(name, forKey: isTombstone ? .removedName : .canonicalName)
+        try values.encode(members, forKey: .members)
+        try values.encode(operationID, forKey: .operationID)
+    }
 
     var comparisonKey: String {
         name.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "es"))
@@ -30,12 +45,15 @@ struct CatalogueCategory: Identifiable, Equatable, Codable {
 extension CatalogueCategory {
     init(from decoder: any Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
+        let removed = values.contains(.removedName)
+        guard removed != values.contains(.canonicalName) else { throw CategoryError.unavailable }
         try self.init(
             id: values.decode(UUID.self, forKey: .id),
             scope: values.decode(CatalogueScope.self, forKey: .scope),
-            name: values.decode(String.self, forKey: .canonicalName),
+            name: values.decode(String.self, forKey: removed ? .removedName : .canonicalName),
             members: values.decode(Set<UUID>.self, forKey: .members),
-            operationID: values.decode(UUID.self, forKey: .operationID)
+            operationID: values.decode(UUID.self, forKey: .operationID),
+            isTombstone: removed
         )
     }
 
@@ -45,8 +63,11 @@ extension CatalogueCategory {
         scope: CatalogueScope,
         name: String,
         members: Set<UUID>,
-        operationID: UUID
+        operationID: UUID,
+        isTombstone: Bool = false
     ) throws {
+        guard !isTombstone || members.isEmpty else { throw CategoryError.unavailable }
+        self.isTombstone = isTombstone
         let cleaned = name.split(whereSeparator: \.isWhitespace).joined(separator: " ")
         guard !cleaned.isEmpty, !cleaned.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains) else {
             throw CategoryError.invalidName

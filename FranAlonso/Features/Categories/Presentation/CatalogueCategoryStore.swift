@@ -8,7 +8,9 @@ final class CatalogueCategoryStore {
     typealias Retry = @MainActor (ModelContext) -> Bool
     typealias Read = @MainActor (CatalogueScope?, ModelContext) throws -> CategorySnapshot
     typealias Save = @MainActor (CatalogueCategory, CategorySnapshot, ModelContext) throws -> CategorySnapshot
+    typealias Remove = @MainActor (CategoryRemoval, CategorySnapshot, ModelContext) throws -> CategorySnapshot
 
+    private let removeGroup: Remove
     private let read: Read
     private let write: Save
     private(set) var productNames: [ProductID: String] = [:]
@@ -17,10 +19,12 @@ final class CatalogueCategoryStore {
 
     init(
         read: @escaping Read,
-        write: @escaping Save
+        write: @escaping Save,
+        remove: @escaping Remove
     ) {
         self.read = read
         self.write = write
+        removeGroup = remove
     }
 
     /// A failed read drops stale search matches but leaves ordinary name searches available.
@@ -49,6 +53,15 @@ final class CatalogueCategoryStore {
         in context: ModelContext
     ) throws -> CategorySnapshot {
         try publish(write(category, baseline, context))
+    }
+
+    /// Publishes both sides of a transfer only after the save succeeds.
+    func remove(
+        _ removal: CategoryRemoval,
+        baseline: CategorySnapshot,
+        in context: ModelContext
+    ) throws -> CategorySnapshot {
+        try publish(removeGroup(removal, baseline, context))
     }
 
     private func publish(_ snapshot: CategorySnapshot) -> CategorySnapshot {

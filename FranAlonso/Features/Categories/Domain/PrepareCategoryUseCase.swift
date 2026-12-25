@@ -15,18 +15,19 @@ struct CategorySnapshot: Codable, Equatable {
 }
 
 struct PrepareCategoryUseCase {
-    /// Until the owner selects a multiple-membership policy, require explicit removal from a previous group.
+    /// Renaming preserves identity and scope. Each item may belong to at most one group per catalogue.
     func callAsFunction(
         _ proposal: CatalogueCategory,
         replacing original: CatalogueCategory?,
         in snapshot: CategorySnapshot
     ) throws -> CatalogueCategory {
         let existing = snapshot.groups.first { $0.id == proposal.id }
-        guard existing == original, proposal.members.isSubset(of: Set(snapshot.items.map(\.id))) else {
+        guard !proposal.isTombstone, existing == original,
+              proposal.members.isSubset(of: Set(snapshot.items.map(\.id))) else {
             throw CategoryError.stale
         }
         if let original {
-            guard original.name == proposal.name, original.scope == proposal.scope else { throw CategoryError.stale }
+            guard !original.isTombstone, original.scope == proposal.scope else { throw CategoryError.stale }
         }
         for group in snapshot.groups where group.scope == proposal.scope && group.id != proposal.id {
             guard group.comparisonKey != proposal.comparisonKey else { throw CategoryError.duplicate }
