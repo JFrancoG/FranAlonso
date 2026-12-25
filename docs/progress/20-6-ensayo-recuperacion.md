@@ -5,6 +5,41 @@ de las dos ventas con ambos PDF locales y el acuse de subida de la factura todav
 en el mismo simulador y, para el fallo anterior a la subida, en otro iPad simulado. La demo permite ensayar entradas y salidas de stock en un almacén aislado.
 Falta recuperar una instalación de uso real. No usar este ensayo para trasladar datos del salón.
 
+## Continuar en destinos nuevos sin depender del origen
+
+25 de diciembre de 2026. [Propuesta](20-7-nuevos-destinos-propuesta.md)
+y [guía para Fran](20-7-guia-fran.md). Cuatro procesos Swift Testing por Xcode MCP
+en dos simuladores iPadOS 27.2. Cada proceso arranca un mostrador nuevo en
+memoria. Se pasan al modelo de presentación las carpetas temporales del Mac y
+la referencia anotada aparte. Solo material sintético de Debug-Develop.
+
+| Proceso | Permisos sobre el origen | Resultado |
+|---|---|---|
+| Pro M5 · 94019FE9 | Lectura y escritura | Una copia, una llave y un comprobante. Saldos 9 y 2. |
+| mini A20 Pro · 768C0C30 | Directorios en modo 0500 | Abre la referencia y crea otra en tres directorios nuevos sin modificar el inventario ni añadir archivos al origen. |
+| Pro M5 · A7D2D6BA | Directorios en modo 0000 | Abre la referencia nueva, confirma dos veces una entrada de tres y suma una sola vez. Saldos 12 y 2. |
+| mini A20 Pro · 2FC3BD33 | Directorios en modo 0000 | Reabre la segunda versión de destino con 12 y 2. Dos archivos por carpeta nueva. |
+
+Se comprobó por separado la falta de permiso de escritura en el primer
+directorio de origen y posteriormente la falta de lectura en los tres.
+Se verificó el comprobante tras cada ciclo y se comparó el mostrador local
+antes y después en cada reapertura. La prueba temporal y sus archivos se
+retiraron. Se restituyó la huella del fichero de pruebas.
+
+- Si se interrumpe la escritura tras crear la copia y antes de la llave,
+  puede quedar una copia cifrada sin pareja. No se anuncia como recuperada.
+  Al reintentar queda una sola versión completa y se conserva el archivo
+  huérfano. Si la pareja ya estaba escrita, se relee antes de crear otra.
+  Si el fallo se limita al comprobante se puede reparar sin duplicar la pareja.
+  Tras el traslado, la reparación, la reactivación y la exportación manual
+  rechazan las carpetas retiradas y las que se solapan con ellas dentro del
+  ciclo. La demo no guarda ese historial al cerrar la práctica.
+- El ensayo no mide retención, subida, permisos de Archivos ni pérdida física
+  del dispositivo. Pendiente repetir con otro equipo y proveedor acordado,
+  cerrando el origen y verificando fuera del iPad la versión elegida. Comprobar
+  además una interrupción de red, la falta de espacio y el tiempo hasta recuperar
+  la actividad. No se ha habilitado un almacén real ni la emisión de documentos.
+
 ## Reabrir las tres carpetas por referencia
 
 25 de diciembre de 2026. [Propuesta](20-7-referencia-propuesta.md) y

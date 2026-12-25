@@ -16,6 +16,15 @@ proveedor acordado, permisos del sistema, otra instalación física y un procedi
 de identificación, custodia y verificación de la última versión. La referencia
 no acredita ninguno de estos requisitos. PLU-112 y PLU-25 siguen abiertos.
 
+### Preparar destinos nuevos antes de un ajuste
+
+En el inventario separado abierto por referencia, comprobar antes del primer
+movimiento que se puede guardar una versión independiente en otros destinos,
+conservar los archivos anteriores y volver a abrir desde el segundo equipo sin
+acceso al origen. Una interrupción entre copia y llave puede dejar un archivo
+incompleto. Solo se acepta como versión operativa del ensayo la que se pueda
+reabrir y cotejar. [Propuesta](20-7-nuevos-destinos-propuesta.md).
+
 ## Inventario de rutas y deuda
 
 Fuente de alcance del mostrador en [AppDependencies.live](../../FranAlonso/App/Composition/Dependencies/AppDependencies.swift),

@@ -5,9 +5,9 @@
 **[20.7 · Calidad del mostrador](progress/20-7-calidad-candidato.md) en la [PR 63 en borrador](https://github.com/JFrancoG/FranAlonso/pull/63). Avance parcial.**
 [Apertura](accessibility/evidence/20-2-counter-entry.md), [búsqueda](accessibility/evidence/20-3-categorias.md),
 [cantidad y selección](accessibility/evidence/20-7-cantidad.md) y [formularios](accessibility/evidence/20-7-formularios.md)
-con rótulos persistentes, avisos y controles revisados. Probada la cancelación en SwiftData.
+con rótulos y avisos revisados. Probada la cancelación en SwiftData.
 [20.3](progress/phase-20.md) con esquema 6, alta y asignación por ámbito.
-[Práctica para Fran](progress/20-7-guia-fran.md). Pasan 3458/3458 pruebas Develop y 1077 textos.
+[Práctica para Fran](progress/20-7-guia-fran.md). Pasan 3469/3469 pruebas Develop y 1093 textos.
 Ambos esquemas compilan para pruebas con dos avisos de AppIntents por registro.
 [Pruebas y revisiones](progress/phase-20.md).
 Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas de Fran, emisión y recuperación reales.
@@ -18,7 +18,8 @@ Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas 
 [Inventario separado](progress/20-7-inventario-recuperado-propuesta.md) con
 [rescate de un ajuste](progress/20-7-rescate-propuesta.md) en tres carpetas nuevas.
 [Entradas](progress/20-7-entrada-recuperada-propuesta.md) con revisión del saldo. Caja en consulta.
-[Recuperación por referencia](progress/20-7-referencia-propuesta.md) con tres carpetas en dos simuladores.
+[Por referencia](progress/20-7-referencia-propuesta.md) y [destinos nuevos](progress/20-7-nuevos-destinos-propuesta.md)
+desde carpetas de solo lectura en simulador.
 Fran elige a Jesús para acceder a la copia y custodiar la clave. Pendientes procedimiento de custodia,
 verificación del titular, proveedor y recuperación operativa real en otro iPad.
 

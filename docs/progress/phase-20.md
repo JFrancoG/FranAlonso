@@ -1,5 +1,56 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-25 · 20.7 local · Preparar otra copia antes del primer ajuste
+
+[Propuesta](20-7-nuevos-destinos-propuesta.md) sobre ce22010. PLU-112 y PLU-25
+en curso. PRE favorable para demo parcial, sin cambios por el revisor.
+Huella idéntica antes y después en 1301 rutas
+(`e8ad5f0f8bf3d2ac4a3119ebc6e3cddc68ad3a78065298e9bc7ec6e7dd3082d3`).
+
+- Debug-Develop. Tras abrir el inventario separado por referencia, se pueden
+  elegir destinos nuevos sin arriesgar un ajuste en memoria. Al confirmar
+  se vuelve a verificar el origen y se crea una versión con llave nueva.
+  La verificación de la pareja incluye reconstruir el almacén. El ciclo
+  posterior usa los destinos nuevos. Si falla solo el comprobante se avisa
+  por separado. Tras una interrupción puede quedar una copia sin llave.
+  Conservación y subida reales pendientes. Sin sustituir el mostrador ni
+  modificar caja o facturación.
+- [Ensayo](20-6-ensayo-recuperacion.md) en cuatro procesos en iPadOS 27.2
+  con directorios temporales del Mac. Pro M5 y mini A20 Pro. Traslado con
+  directorios de solo lectura y dos reaperturas sin acceso al origen. De 9
+  a 12 unidades sin repetir la entrada. Se retiró la sonda y se restituyó la
+  huella del archivo de pruebas. [Guía](20-7-guia-fran.md) y
+  [control](20-7-calidad-candidato.md) actualizados.
+- Swift Testing con Xcode MCP. RED `22CE1B7C` por falta de la acción de
+  traslado. GREEN `A0DEC65D` 124/124 y `7BF1FE46` 133/133, incluidos
+  cambio de carpeta, revocación, interrupciones y comprobante en conflicto.
+  Selección de once suites `51D05E89` 290/290. Tras adelantar las acciones de
+  recuperación, regresión Develop `2F48F8AB`, 3468/3468 sin omisiones.
+  Nueve archivos Swift sin diagnósticos. Compilaciones para pruebas de
+  Production `135337` y Develop `135421` correctas. Dos avisos del extractor
+  de AppIntents por registro. Localización ES/EN, 1093 entradas.
+- POST iniciales independientes sin ediciones. Huella idéntica en 1301 rutas
+  (`dbfa52e99a91ab0f13ac0ca68e9297984c12d9d106a3b309b916400d8f4d41b6`).
+  P2 técnico. Reparar un comprobante podía escribir en una carpeta retirada.
+  RED `B8565C59` con dos fallos de 134 al probar el conflicto, la reactivación
+  y el guardado manual. Se comprueba la exclusión al elegir y al escribir,
+  incluidos directorios anidados. GREEN `2C4E8A29` 291/291 en once suites.
+  P3 accesible. Un comprobante en conflicto o desactivado se anunciaba como
+  ausente. El título indica los archivos verificados y se aclara la exclusión
+  de las carpetas anteriores en las dos vías.
+- Repetidas las dos revisiones sobre las correcciones. P2 y P3 resueltos,
+  sin nuevos hallazgos para demo parcial. Huella idéntica en 1301 rutas
+  (`9827b92b90cf60117c9915580ce25cb9646646464ea82d29c2aaad640f5243f0`).
+  Diez archivos Swift sin diagnósticos. Compilaciones finales para pruebas
+  Production `140057` y Develop `140138` correctas, dos avisos AppIntents
+  por registro. Regresión final Develop `C15B1E62` en mini A20 Pro,
+  3469/3469 sin omisiones. Gobernanza, textos ES/EN y diff correctos.
+- [Matriz de copias](../accessibility/evidence/20-7-copias.md) E23 y P23,
+  seis estados en Large, XXX Large y AX 5. Verificación física con ayudas
+  en PLU-25. Sin datos reales, proveedor activado, almacén persistente,
+  custodia efectiva, entrega ni cierre. Se mantienen los tres cambios locales
+  de configuración anteriores.
+
 ## 2026-12-25 · 20.7 local · Reanudar las tres carpetas por referencia
 
 [Propuesta](20-7-referencia-propuesta.md) sobre 64f1d6e. PLU-112 y PLU-25

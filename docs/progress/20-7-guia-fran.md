@@ -312,6 +312,35 @@ llave se guarda sin cifrar. Pide a Jesús que confirme la versión antes de segu
    el archivo del comprobante y las dos carpetas. Comprueba que queda una
    unidad menos. No vuelvas a descontarla.
 
+### Si Jesús te ha dado acceso de solo lectura
+
+Antes de mover existencias puedes preparar otra copia de la demo. Hazlo
+con Jesús y datos inventados. Mantén disponibles las tres carpetas originales
+hasta verificar la nueva versión. El mostrador y la caja no se sustituyen.
+
+1. Abre por referencia el inventario separado. Cuando termine la comprobación,
+   pulsa **Preparar copias en otras carpetas** antes del primer ajuste. Si
+   empezaste a introducir unidades, cancela la edición para ver la opción.
+2. Elige tres carpetas nuevas. Primero las **copias** fuera del iPad, después
+   las **llaves** en un lugar protegido y por último los **comprobantes**.
+   Ninguna puede estar dentro de otra ni contener una de las anteriores.
+   La llave de prueba queda sin cifrar.
+3. Comprueba con Jesús la referencia de origen. Si dudas, pulsa **Volver sin
+   cambiar carpetas**. Si coincide, pulsa **Guardar copia y usar estas carpetas**.
+   Esto guarda una versión nueva con el mismo saldo. No repitas movimientos.
+4. Si falla, conserva los originales. Revisa permisos y conexión, reintenta
+   o elige otros tres destinos. Puede haber un archivo sin su llave. No uses
+   el número de archivos para decidir cuál es la última versión.
+5. Cuando veas **Copia independiente verificada en este iPad**, anota la nueva
+   referencia fuera del iPad y comprueba la subida de los tres archivos.
+   Si hay un aviso del comprobante, revisa su carpeta. Si hay conflicto,
+   conserva las versiones y pide ayuda. Cuando elijas otra carpeta, evita
+   las de origen y las descartadas en esta práctica, también si guardas
+   un comprobante a mano. Antes de depender de la copia, ábrela en otro
+   equipo con la referencia nueva
+   y las tres carpetas nuevas. Compara fecha, saldos y último movimiento.
+   Al cerrar la demo hay que volver a elegir las carpetas.
+
 ### Si recibes mercancía después de recuperar una copia
 
 Antes de empezar, confirma con Jesús el último cierre y qué movimientos ya
