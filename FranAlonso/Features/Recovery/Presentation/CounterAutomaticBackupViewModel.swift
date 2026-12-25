@@ -25,6 +25,9 @@ final class CounterAutomaticBackupViewModel {
     var panelState: PanelState { PanelState(phase: phase, records: recordState) }
 
     enum PauseReason { case download, conflict, keyChanged, reconstruction, resume }
+    enum Relocation { case original, preparing, copied }
+
+    private(set) var relocation = Relocation.original
 
     private let make: @MainActor (URL, URL) -> CounterBackupCheck
     private var operation: CounterBackupCheck?
@@ -136,7 +139,8 @@ final class CounterAutomaticBackupViewModel {
     }
 
     func stopRecords() {
-        guard !inFlight, phase == .active else { return }
+        guard !inFlight, phase == .active, rescue == nil else { return }
+        operation?.relocate = nil
         cancelPicker()
         records = nil
         recordState = .off
@@ -152,6 +156,7 @@ final class CounterAutomaticBackupViewModel {
         guard phase == .off else { return }
         operation = makeCheck()
         records = operation?.resumedRecords
+        operation?.resumedRecords = nil
         recordState = records == nil ? .off : .pending
         resumingDate = date
         phase = .checking
@@ -232,6 +237,7 @@ final class CounterAutomaticBackupViewModel {
         cancelPicker()
         requestID = nil
         operation?.cancel()
+        relocation = .original
         records = nil
         recordState = .off
         operation = nil
@@ -249,7 +255,7 @@ final class CounterAutomaticBackupViewModel {
         return operation?.saveProof?(receipt)
     }
 
-    var canCheckNow: Bool { phase == .active && !inFlight && !awaitingSelection }
+    var canCheckNow: Bool { phase == .active && !inFlight && !awaitingSelection && rescue == nil }
 
     /// Wake the existing scene monitor without cancelling an in-progress write or replacing its schedule.
     func checkNow() {
@@ -259,7 +265,23 @@ final class CounterAutomaticBackupViewModel {
     }
 
     var canRescue: Bool {
-        phase == .failed && receipt != nil && operation?.rescue != nil && rescue == nil && !inFlight
+        phase == .failed && receipt != nil && operation?.rescue != nil && rescue == nil
+            && !inFlight && relocation != .preparing
+    }
+
+    var canRelocate: Bool { offersRelocation && !inFlight && !awaitingSelection }
+
+    var offersRelocation: Bool {
+        guard operation?.relocate != nil, receipt != nil, rescue == nil else {
+            return false
+        }
+        if relocation == .preparing { return phase == .failed }
+        return relocation == .original && phase == .active && recordState == .verified
+    }
+
+    func beginRelocation() {
+        guard canRelocate, let start = operation?.relocate else { return }
+        rescue = CounterBackupRescueViewModel(start(), relocating: true)
     }
 
     func beginRescue() {
@@ -285,13 +307,19 @@ final class CounterAutomaticBackupViewModel {
 
     /// Retain the last receipt until the new pair is verified, including when its first write fails.
     func confirmRescue() {
-        guard let rescue, !inFlight, phase == .failed, !Task.isCancelled else { return }
+        guard let rescue, !inFlight, !Task.isCancelled else { return }
+        guard phase == .failed || (rescue.relocating && phase == .active) else { return }
         do {
             guard let next = try rescue.confirm() else { return }
+            if rescue.relocating { relocation = .preparing }
             cancelRescue()
             records = next
             recordState = .pending
-            retry()
+            if phase == .active {
+                checkNow()
+            } else {
+                retry()
+            }
         } catch CounterBackupFailure.denied {
             stop()
             phase = .denied
@@ -355,7 +383,7 @@ final class CounterAutomaticBackupViewModel {
     func check(
         now: () -> Date = Date.init
     ) async {
-        guard let id = requestID, let operation, !inFlight, !Task.isCancelled else { return }
+        guard let id = requestID, let operation, !inFlight, rescue == nil, !Task.isCancelled else { return }
         inFlight = true
         defer { inFlight = false }
         do {
@@ -365,6 +393,7 @@ final class CounterAutomaticBackupViewModel {
                 let (state, upload) = try await checkRecord(result, using: records)
                 guard requestID == id, !Task.isCancelled else { return }
                 if state.failed {
+                    self.operation?.relocate = nil
                     self.records = nil
                 }
                 recordState = state
@@ -372,6 +401,10 @@ final class CounterAutomaticBackupViewModel {
             }
             downloadWaits = 0
             resumingDate = nil
+            if relocation == .preparing {
+                self.operation?.relocate = nil
+                relocation = .copied
+            }
             receipt = result
             checkedAt = now()
             copies = nil

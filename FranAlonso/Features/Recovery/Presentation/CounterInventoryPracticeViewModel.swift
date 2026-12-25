@@ -102,6 +102,18 @@ final class CounterInventoryPracticeViewModel {
 
     var canRescue: Bool { state == .paused && changePending && automatic.canRescue }
 
+    var offersRelocation: Bool {
+        previous == nil && selected == nil && !rejected && practice != nil && automatic.offersRelocation
+    }
+
+    var canRelocate: Bool { offersRelocation && automatic.canRelocate }
+
+    /// Start a separate backup before accepting the first stock movement.
+    func beginRelocation() {
+        guard canRelocate else { return }
+        automatic.beginRelocation()
+    }
+
     func beginRescue() {
         guard canRescue else { return }
         automatic.beginRescue()

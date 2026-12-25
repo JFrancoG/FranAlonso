@@ -135,6 +135,7 @@ struct CounterTransferFiles {
         copies: URL,
         keys: URL,
         expected: Folders,
+        excluding retired: [Location] = [],
         automatic: RecordDestination? = nil,
         inspectDownload: CounterDownloadSignals.Inspect,
         inspectUpload: @Sendable (URL) -> CounterBackupUpload = { _ in .unknown }
@@ -144,7 +145,8 @@ struct CounterTransferFiles {
             if let automatic, automatic.location != location {
                 throw CounterBackupFailure.invalid
             }
-            guard !location.overlaps(expected.copies), !location.overlaps(expected.keys) else {
+            guard !location.overlaps(expected.copies), !location.overlaps(expected.keys),
+                  !retired.contains(where: location.overlaps) else {
                 throw CounterBackupFailure.sameFolder
             }
             try access(copies) {

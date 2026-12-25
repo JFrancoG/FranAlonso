@@ -192,6 +192,7 @@ enum CounterBackupRescue {
 struct CounterBackupCheck {
     var cancel: @MainActor () -> Void = {}
     var rescue: (@MainActor () -> CounterBackupRescue)?
+    var relocate: (@MainActor () -> CounterBackupRescue)?
     var resumedRecords: CounterRecordCheck?
     var makeRecords: (@MainActor (URL) -> CounterRecordCheck)?
     var saveProof: (@MainActor (CounterBackupReceipt) -> CounterTransferAction?)?

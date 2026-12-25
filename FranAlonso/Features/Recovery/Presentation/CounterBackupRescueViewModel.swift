@@ -2,7 +2,7 @@
 import Foundation
 import Observation
 
-/// Owns the three temporary picker grants. Each completion belongs to one attempt in one paused cycle.
+/// Owns three temporary picker grants for a pending adjustment or an independent backup.
 @Observable @MainActor
 final class CounterBackupRescueViewModel {
     enum Step: Hashable { case copies, keys, records, ready }
@@ -16,7 +16,10 @@ final class CounterBackupRescueViewModel {
     private(set) var failureID: UUID?
     var showsPicker = false
 
-    init(_ action: CounterBackupRescue) {
+    let relocating: Bool
+
+    init(_ action: CounterBackupRescue, relocating: Bool = false) {
+        self.relocating = relocating
         self.action = action
     }
 

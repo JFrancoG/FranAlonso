@@ -31,6 +31,7 @@ final class CounterBackupSchedule {
     private var pending: WrittenPair?
     private var stopped = false
     private var reopening: Reopening?
+    private var relocation: (source: Reopening, copies: URL, keys: URL)?
 
     init(
         service: CounterBackupService,
@@ -49,6 +50,7 @@ final class CounterBackupSchedule {
     func cancel() {
         stopped = true
         reopening = nil
+        relocation = nil
         pending = nil
         last = nil
     }
@@ -63,8 +65,17 @@ final class CounterBackupSchedule {
         let location: CounterTransferFiles.Location
     }
 
-    /// Keep the paused route intact throughout selection. A stale confirmation cannot redirect a later cycle.
     func rescue() -> CounterBackupRescue {
+        destinations(from: nil)
+    }
+
+    /// The original checkpoint is required until a separate pair has been rebuilt and verified.
+    func relocate(from source: Reopening) -> CounterBackupRescue {
+        destinations(from: source)
+    }
+
+    /// Selection never changes the active cycle. A stale confirmation cannot redirect a later one.
+    private func destinations(from source: Reopening?) -> CounterBackupRescue {
         let expected = folders
         var excluded = retired
         if let expected {
@@ -84,6 +95,18 @@ final class CounterBackupSchedule {
                         try requireAccess()
                         guard let expected, folders == expected, reopening == nil,
                               last != nil || !retired.isEmpty else { throw CounterBackupFailure.invalid }
+                        if let source {
+                            if relocation == nil {
+                                guard source.folders == expected,
+                                      source.record.folder?.location == recordLocation,
+                                      source.record.proof.checkpoint == last?.files.id else {
+                                    throw CounterBackupFailure.invalid
+                                }
+                                relocation = (source, copies, keys)
+                            }
+                        } else if relocation != nil {
+                            throw CounterBackupFailure.invalid
+                        }
                         retired = protected
                         copies = copy.url
                         keys = key.url
@@ -129,7 +152,8 @@ final class CounterBackupSchedule {
             let upload: CounterBackupUpload
             do {
                 if destination == nil {
-                    destination = try await CounterTransferFiles.recordDestination(folder)
+                    let selected = try await grant(folder, excluding: retired)
+                    destination = .init(location: selected.location)
                 }
                 try requireAccess()
                 recordLocation = destination?.location
@@ -139,6 +163,7 @@ final class CounterBackupSchedule {
                     copies: copies,
                     keys: keys,
                     expected: folders,
+                    excluding: retired,
                     automatic: destination,
                     inspectDownload: service.inspectDownload,
                     inspectUpload: inspectUpload
@@ -166,6 +191,7 @@ final class CounterBackupSchedule {
                 copies: copies,
                 keys: keys,
                 expected: folders,
+                excluding: retired,
                 inspectDownload: service.inspectDownload
             )
             try requireAccess()
@@ -183,6 +209,10 @@ final class CounterBackupSchedule {
             let location = try await CounterTransferFiles.recordDestination(initialRecord.url).location
             try requireAccess()
             guard initialRecord.location == location else { throw CounterBackupFailure.invalid }
+        }
+        if let relocation {
+            _ = try await authenticate(relocation.source, copies: relocation.copies, keys: relocation.keys)
+            try requireAccess()
         }
         if let reopening {
             guard reopening.folders == current else { throw CounterBackupFailure.invalid }
@@ -241,6 +271,19 @@ final class CounterBackupSchedule {
 
     /// Only a complete, authenticated match can enable future writes. Never fall through to a fresh export.
     private func resume(_ point: Reopening) async throws -> CounterBackupReceipt {
+        let (payload, pair) = try await authenticate(point, copies: copies, keys: keys)
+        let verified = try confirm(pair, payload: payload, receipt: pair.receipt)
+        folders = point.folders
+        reopening = nil
+        return verified
+    }
+
+    /// Reacquire all three grants and compare the entire isolated ledger before allowing a new destination.
+    private func authenticate(
+        _ point: Reopening,
+        copies: URL,
+        keys: URL
+    ) async throws -> (CounterBackupPayload, WrittenPair) {
         let files = CounterTransferFiles(id: point.record.proof.checkpoint)
         let (archive, protection, upload, keyUpload) = try await files.readBack(
             copies: copies,
@@ -267,11 +310,7 @@ final class CounterBackupSchedule {
             upload: upload,
             keyUpload: keyUpload
         )
-        let pair = WrittenPair(files: files, digest: digest, receipt: receipt)
-        let verified = try confirm(pair, payload: payload, receipt: receipt)
-        folders = point.folders
-        reopening = nil
-        return verified
+        return (payload, WrittenPair(files: files, digest: digest, receipt: receipt))
     }
 
     /// Rehearse only when promoting a pair. Subsequent checks still authenticate both files.
@@ -299,6 +338,7 @@ final class CounterBackupSchedule {
         verified.checkpoint = written.files.id
         pending = nil
         initialRecord = nil
+        relocation = nil
         last = WrittenPair(files: written.files, digest: written.digest, receipt: verified)
         return verified
     }

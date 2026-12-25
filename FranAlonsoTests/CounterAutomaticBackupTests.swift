@@ -3329,6 +3329,287 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    private func openReferenceInventory(
+        _ panel: CounterBackupViewModel,
+        copies: URL,
+        keys: URL
+    ) async throws -> (CounterAutomaticBackupViewModel, CounterInventoryPracticeViewModel, URL) {
+        let auto = try #require(panel.automatic)
+        configure(auto, copies, keys)
+        await auto.check()
+        let records = try await enableRecords(auto, beside: copies)
+        let code = try #require(auto.receipt?.reference)
+        auto.stop()
+        let transfer = try startReference(panel, code: code)
+        for folder in [keys, records, copies] {
+            await select(folder, in: transfer)
+        }
+        panel.openInventory()
+        let work = try #require(panel.inventory)
+        #expect(!work.canRelocate)
+        await auto.check()
+        try #require(work.state == .ready && work.canRelocate)
+        return (auto, work, records)
+    }
+
+    @Test
+    func relocatingBeforeAnAdjustmentCreatesAnIndependentRecoverableVersion() async throws {
+        try await withFolders { session, panel, copies, keys in
+            try addUnit(in: session)
+            let (auto, work, records) = try await openReferenceInventory(panel, copies: copies, keys: keys)
+            let original = try #require(auto.receipt)
+            let report = work.report
+            let fresh = try newFolders(beside: copies, prefix: "fresh")
+            work.beginRelocation()
+            try await selectRescue(fresh, in: auto)
+            try #require(auto.rescue?.step == .ready && !work.canSelect && !auto.canCheckNow)
+            await auto.check()
+            for folder in fresh {
+                #expect(try files(folder).isEmpty)
+            }
+            auto.confirmRescue()
+            auto.confirmRescue()
+            #expect(work.state == .opening && auto.relocation == .preparing)
+            await auto.check()
+            try #require(work.state == .ready && auto.recordState == .verified && auto.relocation == .copied)
+            let moved = try #require(auto.receipt)
+            #expect(moved.checkpoint != original.checkpoint && work.report == report)
+            #expect(!work.canRelocate && work.lastChange == nil)
+            for folder in [copies, keys, records] {
+                #expect(try files(folder).count == 1)
+                try FileManager.default.removeItem(at: folder)
+            }
+            await auto.check()
+            #expect(auto.receipt == moved && auto.recordState == .verified)
+            for folder in fresh {
+                #expect(try files(folder).count == 1)
+            }
+            work.select(DevelopDemoProductScenario.primaryProductID)
+            work.confirm()
+            await auto.check()
+            try #require(work.state == .saved && auto.recordState == .verified)
+            let nextCode = try #require(auto.receipt?.reference)
+            for folder in fresh {
+                #expect(try files(folder).count == 2)
+            }
+            panel.discardInventory()
+            for code in [moved.reference, nextCode] {
+                let clean = try await DemoTestSession.make(configuration: .counter)
+                defer { clean.observation.cancel() }
+                let destination = try #require(clean.composition.dependencies.makeCounterBackup?())
+                let transfer = try startReference(destination, code: code)
+                for folder in [fresh[1], fresh[2], fresh[0]] {
+                    await select(folder, in: transfer)
+                }
+                destination.openInventory()
+                await destination.automatic?.check()
+                #expect(destination.inventory?.state == .ready)
+                #expect(destination.inventory?.report == (code == nextCode ? work.report : report))
+                destination.discardInventory()
+            }
+        }
+    }
+
+    @Test(arguments: ["copies", "keys", "records", "destination", "revoked"])
+    func relocationRechecksTheSourceAndDestinationsBeforeWriting(_ fault: String) async throws {
+        try await withFolders { session, panel, copies, keys in
+            let (auto, work, records) = try await openReferenceInventory(panel, copies: copies, keys: keys)
+            let original = try #require(auto.receipt)
+            let fresh = try newFolders(beside: copies, prefix: "move")
+            work.beginRelocation()
+            for old in [copies, keys, records, records.deletingLastPathComponent()] {
+                try await selectRescue([old], in: auto)
+                #expect(auto.rescue?.failure == .overlap)
+            }
+            try await selectRescue(fresh, in: auto)
+            auto.confirmRescue()
+            let folder: URL = switch fault {
+            case "copies": copies
+            case "keys": keys
+            case "records": records
+            default: fresh[2]
+            }
+            let moved = folder.deletingLastPathComponent().appending(component: "removed")
+            if fault == "revoked" {
+                await session.signOut()
+            } else {
+                try FileManager.default.moveItem(at: folder, to: moved)
+                try FileManager.default.copyItem(at: moved, to: folder)
+            }
+            await auto.check()
+            for url in fresh {
+                #expect(try files(url).isEmpty)
+            }
+            #expect(!work.canSelect && work.lastChange == nil)
+            if fault == "revoked" {
+                #expect(auto.phase == .denied && auto.receipt == nil && !work.canRelocate)
+                return
+            }
+            try #require(auto.phase == .failed && auto.receipt == original && work.canRelocate)
+            try FileManager.default.removeItem(at: folder)
+            try FileManager.default.moveItem(at: moved, to: folder)
+            if fault == "destination" {
+                work.beginRelocation()
+                for old in [copies, keys, records] + fresh {
+                    try await selectRescue([old], in: auto)
+                    #expect(auto.rescue?.failure == .overlap)
+                }
+                let other = try newFolders(beside: copies, prefix: "alternate")
+                try await selectRescue(other, in: auto)
+                auto.confirmRescue()
+            } else {
+                auto.retry()
+            }
+            await auto.check()
+            try #require(work.state == .ready && auto.relocation == .copied && auto.recordState == .verified)
+            #expect(auto.receipt?.checkpoint != original.checkpoint)
+            panel.discardInventory()
+        }
+    }
+
+    @Test
+    func cancellingRelocationPreservesMonitoringAndAnAdjustmentEndsEligibility() async throws {
+        try await withFolders { _, panel, copies, keys in
+            let (auto, work, records) = try await openReferenceInventory(panel, copies: copies, keys: keys)
+            let id = DevelopDemoProductScenario.primaryProductID
+            let monitor = try #require(auto.requestID)
+            let fresh = try newFolders(beside: copies, prefix: "cancel")
+            work.beginEntry(id)
+            work.beginRelocation()
+            #expect(auto.rescue == nil)
+            work.cancelSelection()
+            work.beginRelocation()
+            let picker = try #require(auto.rescue)
+            picker.choose()
+            work.select(id)
+            work.confirm()
+            auto.checkNow()
+            auto.stopRecords()
+            #expect(work.selected == nil && auto.recordState == .verified && auto.requestID == monitor)
+            auto.cancelRescue()
+            picker.selected(.success([fresh[0]]))
+            try await picker.perform()
+            auto.confirmRescue()
+            #expect(auto.rescue == nil && work.canRelocate && auto.requestID == monitor)
+            work.select(id)
+            work.confirm()
+            await auto.check()
+            work.beginRelocation()
+            #expect(work.state == .saved && auto.rescue == nil && !work.canRelocate)
+            #expect(try files(records).count == 2)
+            #expect(try files(fresh[0]).isEmpty)
+            panel.discardInventory()
+        }
+    }
+
+    @Test(arguments: ["beforeKey", "readBack", "record"])
+    func relocationDistinguishesPartialFilesFromFailedVerification(_ fault: String) async throws {
+        try await withFolders { session, _, copies, keys in
+            let fresh = try newFolders(beside: copies, prefix: "move")
+            let suspended = keys.deletingLastPathComponent().appending(component: "suspended")
+            let marker = keys.deletingLastPathComponent().appending(component: "failure")
+            let snapshot = try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa")
+            let service = CounterBackupService(
+                principal: "qa",
+                authorized: {
+                    if fault == "beforeKey", FileManager.default.fileExists(atPath: marker.path()),
+                       let written = try? self.files(fresh[0]), !written.isEmpty,
+                       !FileManager.default.fileExists(atPath: suspended.path()) {
+                        try? FileManager.default.moveItem(at: fresh[1], to: suspended)
+                    }
+                    return true
+                },
+                read: { snapshot },
+                makeDestination: { try .inMemory(for: .franAlonso) },
+                inspectDownload: { url in
+                    let folder = url.deletingLastPathComponent().lastPathComponent
+                    if fault != "beforeKey", folder == fresh[fault == "record" ? 2 : 0].lastPathComponent,
+                       FileManager.default.fileExists(atPath: marker.path()) {
+                        return CounterDownloadSignals(ubiquitous: true, status: .current, conflict: true)
+                    }
+                    return CounterDownloadSignals()
+                }
+            )
+            let panel = CounterBackupViewModel(
+                create: service.capture,
+                checkedLookup: service.checkedLookup,
+                automatic: CounterAutomaticBackupViewModel(make: service.automaticCheck)
+            )
+            let (auto, work, _) = try await openReferenceInventory(panel, copies: copies, keys: keys)
+            let original = try #require(auto.receipt)
+            work.beginRelocation()
+            try await selectRescue(fresh, in: auto)
+            auto.confirmRescue()
+            try Data([1]).write(to: marker)
+            await auto.check()
+            try FileManager.default.removeItem(at: marker)
+            #expect(try files(fresh[0]).count == 1)
+            if fault == "record" {
+                try #require(auto.phase == .active && auto.recordState == .conflict && auto.recordAttention)
+                #expect(auto.receipt?.checkpoint != original.checkpoint && auto.relocation == .copied)
+                auto.chooseRecords()
+                auto.selected(.success([keys]))
+                await auto.check()
+                #expect(auto.recordState == .overlap)
+                #expect(try files(keys).count == 1)
+                auto.chooseRecords()
+                auto.selected(.success([fresh[2]]))
+            } else {
+                try #require(work.state == .paused && auto.receipt == original && auto.relocation == .preparing)
+                #expect(try files(fresh[2]).isEmpty)
+                if fault == "beforeKey" {
+                    try FileManager.default.moveItem(at: suspended, to: fresh[1])
+                    #expect(try files(fresh[1]).isEmpty)
+                }
+                auto.retry()
+            }
+            await auto.check()
+            await auto.check()
+            #expect(auto.recordState == .verified && work.state == .ready && auto.relocation == .copied)
+            #expect(try files(fresh[0]).count == (fault == "beforeKey" ? 2 : 1))
+            #expect(try files(fresh[1]).count == 1)
+            #expect(try files(fresh[2]).count == 1)
+            panel.discardInventory()
+        }
+    }
+
+    @Test
+    func retiredFoldersStayExcludedFromAutomaticAndManualRecords() async throws {
+        try await withFolders { _, panel, copies, keys in
+            let (auto, work, records) = try await openReferenceInventory(panel, copies: copies, keys: keys)
+            let fresh = try newFolders(beside: copies, prefix: "move")
+            work.beginRelocation()
+            try await selectRescue(fresh, in: auto)
+            auto.confirmRescue()
+            await auto.check()
+            try #require(auto.recordState == .verified)
+            auto.stopRecords()
+            let nested = records.appending(component: "inside", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: nested, withIntermediateDirectories: false)
+            for retired in [keys, copies, records, nested] {
+                let before = Set(try files(retired))
+                auto.chooseRecords()
+                auto.selected(.success([retired]))
+                await auto.check()
+                #expect(auto.recordState == .overlap)
+                #expect(Set(try files(retired)) == before)
+                auto.stopRecords()
+                panel.startProofExport()
+                let transfer = try #require(panel.transfer)
+                await select(retired, in: transfer)
+                #expect(transfer.failure == .sameFolder)
+                #expect(Set(try files(retired)) == before)
+                panel.endTransfer()
+            }
+            auto.chooseRecords()
+            auto.selected(.success([fresh[2]]))
+            await auto.check()
+            #expect(auto.recordState == .verified)
+            #expect(try files(fresh[2]).count == 1)
+            panel.discardInventory()
+        }
+    }
+
     private func practiceService(
         _ session: DemoTestSession,
         inspect: @escaping CounterDownloadSignals.Inspect

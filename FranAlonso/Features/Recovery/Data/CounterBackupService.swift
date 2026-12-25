@@ -65,7 +65,7 @@ struct CounterBackupService {
         reopening: CounterBackupSchedule.Reopening?
     ) -> CounterBackupCheck {
         let schedule = CounterBackupSchedule(service: self, copies: copies, keys: keys, reopening: reopening)
-        return CounterBackupCheck(
+        var check = CounterBackupCheck(
             cancel: schedule.cancel,
             rescue: isIsolatedPractice ? schedule.rescue : nil,
             resumedRecords: schedule.resumedRecords,
@@ -73,6 +73,10 @@ struct CounterBackupService {
             saveProof: schedule.saveProof,
             perform: schedule.check
         )
+        if isIsolatedPractice, let reopening, reopening.record.folder != nil {
+            check.relocate = { schedule.relocate(from: reopening) }
+        }
+        return check
     }
 
     /// Requires a separately selected practice credential. Neither input can authorize a session.
