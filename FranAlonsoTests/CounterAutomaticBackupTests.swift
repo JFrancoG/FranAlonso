@@ -3240,6 +3240,9 @@ struct CounterAutomaticBackupTests {
                 transfer.choose()
                 #expect(transfer.step == .referenceEntry && transfer.failure == .unavailable)
                 #expect(!transfer.showsPicker)
+                let firstError = try #require(transfer.failureID)
+                transfer.submitReference()
+                #expect(transfer.failureID != nil && transfer.failureID != firstError)
             }
             transfer.codeText = " a1b2c3d4 "
             transfer.submitReference()

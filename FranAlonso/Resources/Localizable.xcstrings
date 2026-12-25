@@ -11882,19 +11882,19 @@
       }
     },
     "proof.advice" : {
-      "comment" : "Comprobación de copias de ensayo. Usa el archivo Check-DEMO que guardaste por separado para la versión que esperas. Si dudas de su origen, cancela. También puede coincidir una versión antigua.",
+      "comment" : "Comprobación de copias de ensayo. Por archivo, empieza con el comprobante Check-DEMO que guardaste aparte. Si dudas de su origen, cancela. También puede coincidir una versión antigua.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usa el archivo Check-DEMO que guardaste por separado para la versión que esperas. Si dudas de su origen, cancela. También puede coincidir una versión antigua."
+            "value" : "Por archivo, empieza con el comprobante Check-DEMO que guardaste aparte. Si dudas de su origen, cancela. También puede coincidir una versión antigua."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use the Check-DEMO file you kept separately for the expected version. Cancel if you are unsure of its source. An older version can also match."
+            "value" : "To search by file, start with the Check-DEMO record you kept separately. Cancel if you are unsure of its source. An older version can also match."
           }
         }
       }
@@ -11918,37 +11918,37 @@
       }
     },
     "proof.changed" : {
-      "comment" : "Comprobación de copias de ensayo. El comprobante o la llave cambió o dejó de estar disponible. Vuelve a empezar por el comprobante.",
+      "comment" : "Comprobación de copias de ensayo. El comprobante o la llave cambió o dejó de estar disponible. Vuelve a elegir cómo buscar la copia.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El comprobante o la llave cambió o dejó de estar disponible. Vuelve a empezar por el comprobante."
+            "value" : "El comprobante o la llave cambió o dejó de estar disponible. Vuelve a elegir cómo buscar la copia."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The record or key changed or is no longer available. Start again with the backup record."
+            "value" : "The record or key changed or is no longer available. Choose how to find the backup again."
           }
         }
       }
     },
     "proof.download" : {
-      "comment" : "Comprobación de copias de ensayo. Espera a que termine la descarga del comprobante y la llave. Vuelve a empezar por el comprobante.",
+      "comment" : "Comprobación de copias de ensayo. Espera a que termine la descarga del comprobante y la llave. Vuelve a elegir cómo buscar la copia.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Espera a que termine la descarga del comprobante y la llave. Vuelve a empezar por el comprobante."
+            "value" : "Espera a que termine la descarga del comprobante y la llave. Vuelve a elegir cómo buscar la copia."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wait for the record and key to finish downloading. Start again with the backup record."
+            "value" : "Wait for the record and key to finish downloading. Choose how to find the backup again."
           }
         }
       }
@@ -12224,37 +12224,37 @@
       }
     },
     "proof.open" : {
-      "comment" : "Comprobación de copias de ensayo. 1 de 3. Elige el comprobante",
+      "comment" : "Comprobación de copias de ensayo. Elige cómo buscar la copia",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 de 3. Elige el comprobante"
+            "value" : "Elige cómo buscar la copia"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 of 3. Choose the backup record"
+            "value" : "Choose how to find the backup"
           }
         }
       }
     },
     "proof.pick" : {
-      "comment" : "Comprobación de copias de ensayo. Elegir comprobante",
+      "comment" : "Comprobación de copias de ensayo. Elegir archivo del comprobante",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elegir comprobante"
+            "value" : "Elegir archivo del comprobante"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose backup record"
+            "value" : "Choose record file"
           }
         }
       }
@@ -16255,19 +16255,19 @@
       }
     },
     "resume.hint" : {
-      "comment" : "Reanudación de copias de ensayo. ¿Has vuelto a abrir la demo? Elige el comprobante y después las carpetas de llaves y copias. Solo podrás reanudar si coinciden los datos.",
+      "comment" : "Reanudación de copias de ensayo. Con la referencia, elige las carpetas de llaves, comprobantes y copias, en ese orden. Por archivo, elige el comprobante y después las carpetas de llaves y copias. Solo podrás reanudar si coinciden los datos.",
       "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Has vuelto a abrir la demo? Elige el comprobante y después las carpetas de llaves y copias. Solo podrás reanudar si coinciden los datos."
+            "value" : "Con la referencia, elige las carpetas de llaves, comprobantes y copias, en ese orden. Por archivo, elige el comprobante y después las carpetas de llaves y copias. Solo podrás reanudar si coinciden los datos."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reopened the demo? Choose the record, then the key and backup folders. You can only resume if the data matches."
+            "value" : "With a reference, choose the key, record and backup folders in that order. By file, choose the record, then the key and backup folders. You can only resume if the data matches."
           }
         }
       }

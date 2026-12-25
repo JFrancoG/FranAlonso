@@ -11,7 +11,7 @@ struct CounterBackupScreen: View {
     @AccessibilityFocusState private var confirmationFocused: Bool
     @AccessibilityFocusState private var updateFocused: Bool
     @AccessibilityFocusState private var transferFocused: CounterTransferViewModel.Step?
-    @AccessibilityFocusState private var failureFocused: Bool
+    @AccessibilityFocusState private var failureFocused: UUID?
     @FocusState private var editingReference: Bool
     @AccessibilityFocusState private var exportFocused: Bool
     @AccessibilityFocusState private var recordResultFocused: Bool
@@ -67,10 +67,10 @@ struct CounterBackupScreen: View {
                             }
                         }
                     }
-                    .onChange(of: model.transfer?.failure) {
-                        if model.transfer?.failure != nil {
-                            reader.scrollTo("transferFailure", anchor: .top)
-                            failureFocused = true
+                    .onChange(of: model.transfer?.failureID) {
+                        if let id = model.transfer?.failureID {
+                            reader.scrollTo(id, anchor: .top)
+                            failureFocused = id
                         }
                     }
                     .onChange(of: model.confirmsReplacement) {
@@ -766,11 +766,11 @@ struct CounterBackupScreen: View {
                 Text(.transferWorking)
                 ProgressView().accessibilityHidden(true)
             } else {
-                if let failure = model.failure {
+                if let failure = model.failure, let id = model.failureID {
                     Text(transferFailure(failure, step: model.step))
                         .font(.headline)
-                        .accessibilityFocused($failureFocused)
-                        .id("transferFailure")
+                        .accessibilityFocused($failureFocused, equals: id)
+                        .id(id)
                 }
                 transferControls(model)
             }
@@ -1551,5 +1551,29 @@ struct CounterBackupScreen: View {
 
 #Preview("Rejected stock entry", traits: .modifier(CounterPreviewModifier())) {
     CounterBackupScreen(model: .previewRejectedEntry())
+}
+
+#Preview("Automatic reference", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(nil, step: .referenceEntry))
+}
+
+#Preview("Invalid reference", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.unavailable, step: .referenceEntry))
+}
+
+#Preview("Automatic record folder", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(.proofMismatch, step: .referenceRecord))
+}
+
+#Preview("Resume three folders", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewInventory(nil, resumesRecords: true))
+}
+
+#Preview("Reference or file", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(nil, step: .openProof))
+}
+
+#Preview("Reference key folder", traits: .modifier(CounterPreviewModifier())) {
+    CounterBackupScreen(model: .previewFileFailure(nil, step: .referenceKey))
 }
 #endif

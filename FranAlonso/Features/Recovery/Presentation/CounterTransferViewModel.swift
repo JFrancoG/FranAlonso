@@ -26,7 +26,10 @@ final class CounterTransferViewModel {
     private var usesFile = false
     private var usesKeyFolder = false
     private(set) var requestID: UUID?
-    private(set) var failure: Failure?
+    private(set) var failureID: UUID?
+    private(set) var failure: Failure? {
+        didSet { failureID = failure == nil ? nil : UUID() }
+    }
     var showsPicker = false
 
     private let reviewed: (@MainActor (Date) -> Void)?
@@ -123,6 +126,7 @@ final class CounterTransferViewModel {
         usesReference = true
     }
 
+    /// Invalid input retains the draft and emits a fresh focus target on each attempt.
     func submitReference() {
         guard usesReference, case let .openProof(start?, _) = action else { return }
         guard let code = CounterBackupReference(codeText) else {
