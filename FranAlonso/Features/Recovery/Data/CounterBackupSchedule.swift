@@ -20,8 +20,11 @@ final class CounterBackupSchedule {
     }
 
     private let service: CounterBackupService
-    private let copies: URL
-    private let keys: URL
+    private var copies: URL
+    private var keys: URL
+    private var retired: [CounterTransferFiles.Location] = []
+    private var initialRecord: Grant?
+    private var recordLocation: CounterTransferFiles.Location?
     private let inspectUpload: @Sendable (URL) -> CounterBackupUpload
     private var folders: CounterTransferFiles.Folders?
     private var last: WrittenPair?
@@ -55,9 +58,62 @@ final class CounterBackupSchedule {
         try service.requireAccess()
     }
 
+    private struct Grant {
+        let url: URL
+        let location: CounterTransferFiles.Location
+    }
+
+    /// Keep the paused route intact throughout selection. A stale confirmation cannot redirect a later cycle.
+    func rescue() -> CounterBackupRescue {
+        let expected = folders
+        var excluded = retired
+        if let expected {
+            excluded += [expected.copies, expected.keys]
+        }
+        if let recordLocation {
+            excluded.append(recordLocation)
+        }
+        let protected = excluded
+        return .copies { [self] url in
+            let copy = try await grant(url, excluding: protected)
+            return .keys { [self] url in
+                let key = try await grant(url, excluding: protected + [copy.location])
+                return .records { [self] url in
+                    let record = try await grant(url, excluding: protected + [copy.location, key.location])
+                    return .ready { [self] in
+                        try requireAccess()
+                        guard let expected, folders == expected, reopening == nil,
+                              last != nil || !retired.isEmpty else { throw CounterBackupFailure.invalid }
+                        retired = protected
+                        copies = copy.url
+                        keys = key.url
+                        folders = .init(copies: copy.location, keys: key.location)
+                        last = nil
+                        pending = nil
+                        initialRecord = record
+                        recordLocation = record.location
+                        return records(in: record.url, pinned: .init(location: record.location))
+                    }
+                }
+            }
+        }
+    }
+
+    private func grant(_ url: URL, excluding protected: [CounterTransferFiles.Location]) async throws -> Grant {
+        try requireAccess()
+        let location = try await CounterTransferFiles.recordDestination(url).location
+        try requireAccess()
+        guard !protected.contains(where: location.overlaps) else { throw CounterBackupFailure.sameFolder }
+        return Grant(url: url, location: location)
+    }
+
     /// Reuse a single name per checkpoint. Losing the record must not stop new backup pairs.
     func records(in folder: URL) -> CounterRecordCheck {
-        var destination: CounterTransferFiles.RecordDestination?
+        records(in: folder, pinned: nil)
+    }
+
+    private func records(in folder: URL, pinned: CounterTransferFiles.RecordDestination?) -> CounterRecordCheck {
+        var destination = pinned
         return CounterRecordCheck { [self] receipt in
             try requireAccess()
             guard let last, receipt.checkpoint == last.files.id, let folders else {
@@ -70,6 +126,7 @@ final class CounterBackupSchedule {
                     destination = try await CounterTransferFiles.recordDestination(folder)
                 }
                 try requireAccess()
+                recordLocation = destination?.location
                 upload = try await CounterTransferFiles.writeProof(
                     proof,
                     to: folder,
@@ -116,6 +173,11 @@ final class CounterBackupSchedule {
         let current = try await CounterTransferFiles.folders(copies, keys)
         try requireAccess()
         guard folders == nil || folders == current else { throw CounterBackupFailure.invalid }
+        if let initialRecord {
+            let location = try await CounterTransferFiles.recordDestination(initialRecord.url).location
+            try requireAccess()
+            guard initialRecord.location == location else { throw CounterBackupFailure.invalid }
+        }
         if let reopening {
             guard reopening.folders == current else { throw CounterBackupFailure.invalid }
             return try await resume(reopening)
@@ -233,6 +295,7 @@ final class CounterBackupSchedule {
         verified.billing = billing
         verified.checkpoint = written.files.id
         pending = nil
+        initialRecord = nil
         last = WrittenPair(files: written.files, digest: written.digest, receipt: verified)
         return verified
     }

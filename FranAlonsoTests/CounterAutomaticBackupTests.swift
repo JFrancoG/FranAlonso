@@ -2662,6 +2662,247 @@ struct CounterAutomaticBackupTests {
         }
     }
 
+    @Test
+    func movePendingInventoryToNewFoldersAndRecoverWithoutRepeatingConsumption() async throws {
+        try await withInterruptedPractice { session, panel, copies, keys, fresh in
+            let auto = try #require(panel.automatic)
+            let work = try #require(panel.inventory)
+            let before = try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa")
+            let adjusted = work.report
+            try #require(work.canRescue && work.changePending)
+            let old = try #require(auto.receipt?.checkpoint)
+            work.beginRescue()
+            try await selectRescue(fresh, in: auto)
+            #expect(auto.rescue?.step == .ready)
+            for url in fresh {
+                #expect(try files(url).isEmpty)
+            }
+            auto.confirmRescue()
+            auto.confirmRescue()
+            try #require(auto.phase == .checking && work.changePending && auto.recordState == .pending)
+            await auto.check()
+            try #require(work.state == .saved && auto.recordState == .verified && !work.changePending)
+            #expect(auto.receipt?.checkpoint != old && !work.canRescue)
+            await auto.check()
+            for url in fresh {
+                #expect(try files(url).count == 1)
+            }
+            let proof = try #require(files(fresh[2]).first)
+            work.select(DevelopDemoProductScenario.primaryProductID)
+            work.confirm()
+            await auto.check()
+            try #require(auto.recordState == .verified && work.state == .saved)
+            for url in fresh {
+                #expect(try files(url).count == 2)
+            }
+            let latest = try #require(files(fresh[2]).first { $0 != proof })
+            let final = work.report
+            #expect(final.movements == adjusted.movements + 1)
+            panel.discardInventory()
+            #expect(try files(copies).count == 1)
+            #expect(try files(keys).isEmpty)
+            #expect(try CounterBackupSnapshot.read(from: session.composition.modelContainer, principal: "qa") == before)
+            let clean = try await DemoTestSession.make(configuration: .counter)
+            defer { clean.observation.cancel() }
+            let next = try #require(clean.composition.dependencies.makeCounterBackup?())
+            try await reviewFolders(next, proof: proof, keys: fresh[1], copies: fresh[0])
+            #expect(next.transfer?.review?.report == adjusted)
+            next.endTransfer()
+            try await reviewFolders(next, proof: latest, keys: fresh[1], copies: fresh[0])
+            #expect(next.transfer?.review?.report == final)
+            next.openInventory()
+            await next.automatic?.check()
+            #expect(next.inventory?.state == .ready)
+            next.discardInventory()
+        }
+    }
+
+    @Test(arguments: [0, 1, 2])
+    func rescueRejectsReplacedFolderAndRemainsAvailable(index: Int) async throws {
+        try await withInterruptedPractice { _, panel, copies, _, fresh in
+            let auto = try #require(panel.automatic)
+            let work = try #require(panel.inventory)
+            let adjusted = work.report
+            work.beginRescue()
+            try await selectRescue(fresh, in: auto)
+            let moved = fresh[index].deletingLastPathComponent().appending(component: "replaced")
+            try FileManager.default.moveItem(at: fresh[index], to: moved)
+            try FileManager.default.createDirectory(at: fresh[index], withIntermediateDirectories: false)
+            auto.confirmRescue()
+            await auto.check()
+            #expect(work.state == .paused && work.canRescue && work.changePending)
+            for url in fresh + [moved] {
+                #expect(try files(url).isEmpty)
+            }
+            work.beginRescue()
+            try await selectRescue([copies], in: auto)
+            #expect(auto.rescue?.failure == .overlap)
+            let final = try newFolders(beside: copies, prefix: "last")
+            try await selectRescue(final, in: auto)
+            auto.confirmRescue()
+            await auto.check()
+            #expect(work.state == .saved && work.report == adjusted && auto.recordState == .verified)
+            panel.discardInventory()
+        }
+    }
+
+    @Test(arguments: ["cancel", "denied", "discard"])
+    func rescueRequiresDistinctDestinationsAndLiveConsent(change: String) async throws {
+        try await withInterruptedPractice { session, panel, copies, keys, fresh in
+            let auto = try #require(panel.automatic)
+            let work = try #require(panel.inventory)
+            let receipt = auto.receipt
+            work.beginRescue()
+            try await selectRescue([keys, fresh[0], copies], in: auto)
+            #expect(auto.rescue?.step == .keys && auto.rescue?.failure == .overlap)
+            try await selectRescue([fresh[0], fresh[1], fresh[0]], in: auto)
+            #expect(auto.rescue?.step == .records && auto.rescue?.failure == .overlap)
+            try await selectRescue([fresh[2]], in: auto)
+            try #require(auto.rescue?.step == .ready)
+            auto.retry()
+            #expect(auto.phase == .failed)
+            switch change {
+            case "denied": await session.signOut()
+            case "discard": panel.discardInventory()
+            default: auto.cancelRescue()
+            }
+            auto.confirmRescue()
+            await auto.check()
+            if change == "cancel" {
+                #expect(work.canRescue && work.changePending && auto.receipt == receipt && auto.phase == .failed)
+            } else {
+                #expect(work.state == .denied)
+            }
+            for url in fresh {
+                #expect(try files(url).isEmpty)
+            }
+            panel.discardInventory()
+        }
+    }
+
+    private func selectRescue(_ folders: [URL], in auto: CounterAutomaticBackupViewModel) async throws {
+        for folder in folders {
+            let rescue = try #require(auto.rescue)
+            rescue.choose()
+            rescue.selected(.success([folder]))
+            await auto.performRescueSelection()
+        }
+    }
+
+    private func newFolders(beside copies: URL, prefix: String) throws -> [URL] {
+        try (0...2).map { index in
+            let folder = copies.deletingLastPathComponent()
+                .appending(component: "\(prefix)-\(index)", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+            return folder
+        }
+    }
+
+    private func withInterruptedPractice(
+        _ run: @MainActor (DemoTestSession, CounterBackupViewModel, URL, URL, [URL]) async throws -> Void
+    ) async throws {
+        try await withFolders { session, panel, copies, keys in
+            let auto = try #require(panel.automatic)
+            configure(auto, copies, keys)
+            await auto.check()
+            let record = try await exportProof(panel, beside: copies)
+            auto.stop()
+            try await reviewFolders(panel, proof: record, keys: keys, copies: copies)
+            panel.openInventory()
+            let work = try #require(panel.inventory)
+            #expect(!work.canRescue)
+            await auto.check()
+            let key = try #require(files(keys).first)
+            try FileManager.default.removeItem(at: key)
+            work.select(DevelopDemoProductScenario.primaryProductID)
+            work.confirm()
+            await auto.check()
+            try #require(work.state == .paused)
+            try await run(session, panel, copies, keys, newFolders(beside: copies, prefix: "rescue"))
+        }
+    }
+
+    @Test
+    func losingTheNewRecordFolderPreservesTheVerifiedPairAndCanBeRepairedAlone() async throws {
+        try await withInterruptedPractice { _, panel, copies, _, fresh in
+            let auto = try #require(panel.automatic)
+            let work = try #require(panel.inventory)
+            work.beginRescue()
+            try await selectRescue(fresh, in: auto)
+            auto.confirmRescue()
+            await auto.check()
+            try #require(work.state == .saved && auto.recordState == .verified)
+            let checkpoint = auto.receipt?.checkpoint
+            let moved = copies.deletingLastPathComponent().appending(component: "previous-records")
+            try FileManager.default.moveItem(at: fresh[2], to: moved)
+            try FileManager.default.createDirectory(at: fresh[2], withIntermediateDirectories: false)
+            await auto.check()
+            try #require(auto.recordAttention && work.state == .saved && !work.canRescue)
+            #expect(try files(fresh[2]).isEmpty)
+            auto.chooseRecords()
+            auto.selected(.success([fresh[2]]))
+            await auto.check()
+            #expect(auto.recordState == .verified && auto.receipt?.checkpoint == checkpoint)
+            for url in fresh {
+                #expect(try files(url).count == 1)
+            }
+            panel.discardInventory()
+        }
+    }
+
+    @Test
+    func cancelRescueIgnoresLatePickerAndAllowsTheOriginalRouteToRetry() async throws {
+        try await withInterruptedPractice { _, panel, _, _, fresh in
+            let auto = try #require(panel.automatic)
+            let work = try #require(panel.inventory)
+            work.beginRescue()
+            let rescue = try #require(auto.rescue)
+            rescue.choose()
+            rescue.cancelPicker()
+            rescue.selected(.success([fresh[0]]))
+            #expect(rescue.requestID == nil && rescue.step == .copies)
+            rescue.choose()
+            rescue.selected(.success([]))
+            let first = try #require(rescue.failureID)
+            rescue.choose()
+            rescue.selected(.success([]))
+            #expect(rescue.failure == .unavailable && rescue.failureID != nil && rescue.failureID != first)
+            rescue.choose()
+            rescue.selected(.success([fresh[0]]))
+            try #require(rescue.requestID != nil)
+            auto.cancelRescue()
+            try await rescue.perform()
+            auto.retry()
+            #expect(auto.phase == .checking && auto.rescue == nil)
+            await auto.check()
+            #expect(work.changePending && work.canRescue)
+            panel.discardInventory()
+        }
+    }
+
+    @Test
+    func rescueRejectsDescendantsOfRenamedBackupFolders() async throws {
+        try await withInterruptedPractice { _, panel, copies, _, fresh in
+            let auto = try #require(panel.automatic)
+            let work = try #require(panel.inventory)
+            let archive = copies.deletingLastPathComponent().appending(component: "renamed")
+            try FileManager.default.moveItem(at: copies, to: archive)
+            let nested = archive.appending(path: "nested/keys", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: nested, withIntermediateDirectories: true)
+            work.beginRescue()
+            try await selectRescue([fresh[0], nested], in: auto)
+            #expect(auto.rescue?.failure == .overlap)
+            #expect(auto.rescue?.step == .keys && work.changePending)
+            #expect(try files(nested).isEmpty)
+            try await selectRescue([fresh[1], fresh[2]], in: auto)
+            auto.confirmRescue()
+            await auto.check()
+            #expect(work.state == .saved && auto.recordState == .verified)
+            #expect(try files(nested).isEmpty)
+            panel.discardInventory()
+        }
+    }
+
     private func practiceService(
         _ session: DemoTestSession,
         inspect: @escaping CounterDownloadSignals.Inspect

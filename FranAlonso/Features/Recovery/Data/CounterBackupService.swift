@@ -11,6 +11,7 @@ struct CounterBackupService {
     let read: @MainActor () throws -> CounterBackupSnapshot
     let makeDestination: @MainActor () throws -> ModelContainer
 
+    var isIsolatedPractice = false
     var inspectDownload: CounterDownloadSignals.Inspect = CounterDownloadSignals.read
 
     func capture() async throws -> CounterBackupPoint {
@@ -66,6 +67,7 @@ struct CounterBackupService {
         let schedule = CounterBackupSchedule(service: self, copies: copies, keys: keys, reopening: reopening)
         return CounterBackupCheck(
             cancel: schedule.cancel,
+            rescue: isIsolatedPractice ? schedule.rescue : nil,
             makeRecords: schedule.records,
             saveProof: schedule.saveProof,
             perform: schedule.check
@@ -215,6 +217,7 @@ struct CounterBackupService {
                 authorized: authorized,
                 read: { try CounterBackupSnapshot.read(from: destination, principal: principal) },
                 makeDestination: makeDestination,
+                isIsolatedPractice: true,
                 inspectDownload: inspectDownload
             )
             review.practice = CounterInventoryPractice(

@@ -29,6 +29,7 @@ final class CounterAutomaticBackupViewModel {
     private let make: @MainActor (URL, URL) -> CounterBackupCheck
     private var operation: CounterBackupCheck?
     private var records: CounterRecordCheck?
+    private(set) var rescue: CounterBackupRescueViewModel?
     private var selectingRecords = false
     private var recordIssueID: UUID?
     private(set) var recordUpload: CounterBackupUpload?
@@ -108,6 +109,16 @@ final class CounterAutomaticBackupViewModel {
             )
         }
         return model
+    }
+
+    func previewRescue(_ step: CounterBackupRescueViewModel.Step?, failure: CounterBackupRescueViewModel.Failure?) {
+        operation = CounterBackupCheck(
+            rescue: { .copies { _ in throw CounterBackupFailure.invalid } },
+            perform: { throw CounterBackupFailure.invalid }
+        )
+        if let step {
+            rescue = .preview(step, failure: failure)
+        }
     }
 
     var configuring: Bool { phase == .copy || phase == .key || phase == .sameFolder }
@@ -205,6 +216,7 @@ final class CounterAutomaticBackupViewModel {
 
     /// The panel is transient. Only unfinished enrollment should disappear with it.
     func cancelSetup() {
+        cancelRescue()
         if selectingRecords {
             cancelPicker()
         }
@@ -214,6 +226,7 @@ final class CounterAutomaticBackupViewModel {
     }
 
     func stop() {
+        cancelRescue()
         cancelPicker()
         requestID = nil
         operation?.cancel()
@@ -243,8 +256,50 @@ final class CounterAutomaticBackupViewModel {
         requestID = UUID()
     }
 
+    var canRescue: Bool {
+        phase == .failed && receipt != nil && operation?.rescue != nil && rescue == nil && !inFlight
+    }
+
+    func beginRescue() {
+        guard canRescue, let start = operation?.rescue else { return }
+        rescue = CounterBackupRescueViewModel(start())
+    }
+
+    func cancelRescue() {
+        rescue?.invalidate()
+        rescue = nil
+    }
+
+    func performRescueSelection() async {
+        guard let rescue else { return }
+        do {
+            try await rescue.perform()
+        } catch {
+            guard self.rescue === rescue else { return }
+            stop()
+            phase = .denied
+        }
+    }
+
+    /// Retain the last receipt until the new pair is verified, including when its first write fails.
+    func confirmRescue() {
+        guard let rescue, !inFlight, phase == .failed, !Task.isCancelled else { return }
+        do {
+            guard let next = try rescue.confirm() else { return }
+            cancelRescue()
+            records = next
+            recordState = .pending
+            retry()
+        } catch CounterBackupFailure.denied {
+            stop()
+            phase = .denied
+        } catch {
+            cancelRescue()
+        }
+    }
+
     func retry() {
-        guard phase == .failed else { return }
+        guard phase == .failed, rescue == nil else { return }
         downloadWaits = 0
         pauseReason = nil
         guard operation != nil else {

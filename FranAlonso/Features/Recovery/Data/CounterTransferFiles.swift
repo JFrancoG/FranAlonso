@@ -14,11 +14,11 @@ struct CounterTransferFiles {
     /// Compare directory identity as well as path. Renaming a folder does not separate the key.
     struct Location: Equatable {
         fileprivate let path: String
-        fileprivate let volume: UInt64
-        fileprivate let file: UInt64
+        fileprivate let identity: DirectoryID
+        fileprivate let parents: Set<DirectoryID>
 
         func overlaps(_ other: Location) -> Bool {
-            if volume == other.volume, file == other.file {
+            if identity == other.identity || parents.contains(other.identity) || other.parents.contains(identity) {
                 return true
             }
             let left = path.lowercased().split(separator: "/")
@@ -381,13 +381,35 @@ struct CounterTransferFiles {
         guard try url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true else {
             throw CounterBackupFailure.invalid
         }
-        let path = url.resolvingSymlinksInPath().standardizedFileURL.path(percentEncoded: false)
+        let resolved = url.resolvingSymlinksInPath().standardizedFileURL
+        let path = resolved.path(percentEncoded: false)
+        let identity = try directoryID(at: path)
+        // Keep only file identities. A provider may expose a grant without granting access to its parents.
+        var parents: Set<DirectoryID> = []
+        var parent = resolved.deletingLastPathComponent()
+        while parent.pathComponents.count > 1 {
+            try Task.checkCancellation()
+            if let id = try? directoryID(at: parent.path(percentEncoded: false)) {
+                parents.insert(id)
+            }
+            parent.deleteLastPathComponent()
+        }
+        return Location(path: path, identity: identity, parents: parents)
+    }
+
+    /// Retain the volume as well as the file number when detecting renamed ancestors across grants.
+    fileprivate struct DirectoryID: Hashable {
+        let volume: UInt64
+        let file: UInt64
+    }
+
+    private static func directoryID(at path: String) throws -> DirectoryID {
         let attributes = try FileManager.default.attributesOfItem(atPath: path)
         guard let volume = attributes[.systemNumber] as? NSNumber,
               let file = attributes[.systemFileNumber] as? NSNumber else {
             throw CounterBackupFailure.invalid
         }
-        return Location(path: path, volume: volume.uint64Value, file: file.uint64Value)
+        return DirectoryID(volume: volume.uint64Value, file: file.uint64Value)
     }
 
     private static func write(_ data: Data, at url: URL) throws {

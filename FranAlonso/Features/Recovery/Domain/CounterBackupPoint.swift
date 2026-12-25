@@ -148,9 +148,20 @@ struct CounterRecordCheck {
     let perform: @MainActor (CounterBackupReceipt) async throws -> CounterBackupUpload
 }
 
+/// Each grant pins a directory. Only explicit confirmation may replace a paused practice route.
+enum CounterBackupRescue {
+    typealias Select = @MainActor (URL) async throws -> CounterBackupRescue
+
+    case copies(Select)
+    case keys(Select)
+    case records(Select)
+    case ready(@MainActor () throws -> CounterRecordCheck)
+}
+
 /// Stopping revokes subsequent steps even before SwiftUI delivers cancellation to the scene task.
 struct CounterBackupCheck {
     var cancel: @MainActor () -> Void = {}
+    var rescue: (@MainActor () -> CounterBackupRescue)?
     var makeRecords: (@MainActor (URL) -> CounterRecordCheck)?
     var saveProof: (@MainActor (CounterBackupReceipt) -> CounterTransferAction?)?
     let perform: @MainActor () async throws -> CounterBackupReceipt

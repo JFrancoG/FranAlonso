@@ -56,6 +56,13 @@ final class CounterInventoryPracticeViewModel {
         return automatic.receipt?.checkpoint == previous
     }
 
+    var canRescue: Bool { state == .paused && changePending && automatic.canRescue }
+
+    func beginRescue() {
+        guard canRescue else { return }
+        automatic.beginRescue()
+    }
+
     var canConfirm: Bool { state == .confirming && automatic.canCheckNow }
 
     var canSelect: Bool {

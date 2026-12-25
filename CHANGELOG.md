@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-25 | ✨ feat(backup): rescue a paused stock adjustment
+
 - 2026-12-24 | ✨ feat(a11y): guide recovered stock adjustments
 
 - 2026-12-24 | ✨ feat(restore): resume isolated stock updates
