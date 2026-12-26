@@ -54,6 +54,9 @@ La revisión POST identificó un marco de 74 × 36 pt para «Cerrar» en la hoja
 (02_51_52_411). El marco de la jerarquía no determina por sí solo el área operable.
 Para 2.5.8 queda medir en Inspector y por toque si alcanza los 44 × 44 pt del proyecto
 y corregir si procede. Comprobar también el retorno del foco al acceso al documento.
+En [la comprobación posterior de Documento](13-5-billing-selection-form.md) se añadió el mínimo
+al contenido. El marco de la barra sigue midiendo 36 pt en la jerarquía. El centro responde.
+La comprobación completa de 2.5.8 continúa pendiente.
 
 Deuda de [jornada](11-5-workday-screens.md) PLU-77, [selector](11-6-sale-service-selector.md) PLU-79,
 [descuentos](11-7-sale-line-discounts.md) PLU-81,

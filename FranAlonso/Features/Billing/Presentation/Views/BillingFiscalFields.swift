@@ -18,6 +18,7 @@ struct BillingFiscalFields<Repository: BillingDocumentReservationRepository>: Vi
             }
         } header: {
             Text("billing.fiscal.title")
+                .foregroundStyle(.textPrimary)
                 .textCase(nil)
                 .accessibilityAddTraits(.isHeader)
         }

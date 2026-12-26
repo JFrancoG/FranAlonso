@@ -10,6 +10,35 @@ recuperar tras feedback y estabilización de cada recorrido, antes del primer ca
 [PLU-108](https://linear.app/plusprojects/issue/PLU-108) conserva Mail nativo; esta subfase no las resuelve ni transfiere.
 Entrega Git funcional completada; cierre integral pendiente. Sin activación live, correo real o conformidad legal.
 
+## 20.7 · Contraste del número de documento · 26 de diciembre de 2026
+
+**E.** Al revisar [Documento](13-5-billing-selection-form.md), el número del flujo integrado
+mostró contraste insuficiente. P3 en el valor de LabeledContent en BillingDocumentProgressView.
+Se aplica textPrimary solo al valor, manteniendo formato, peso, agrupación y etiqueta. Sin
+cambio de estilo global, numeración ni acciones. Fran Práctica no alcanza este estado.
+
+**P.** Xcode MCP RenderPreview, iPad mini A20 Pro 27.2 simulado, Develop, PDF disponible.
+En BillingScreen, Large claro vertical ES estándar, el rectángulo x 823..<938, y 1325..<1370
+del PNG original de 979 × 1500 pasó de 3,88 a 19,78 a 1 (072606 y 073350). Píxeles de texto
+con mayor contraste #818185 y #0A0A0C sobre blanco dominante, luminancia relativa sRGB, sin
+reescalar. XXX Large oscuro horizontal EN con contraste aumentado (073354) y AX 5 claro vertical
+ES con contraste aumentado (073359) muestran la parte superior de la hoja. En ambos queda
+por comprobar el desplazamiento al valor con ayudas en dispositivo.
+
+El componente en su propia preview de PDF disponible muestra el número completo en los tres tamaños.
+En AX 5 el valor se coloca bajo la etiqueta y la acción de cierre ocupa dos líneas. Mismo método de
+muestreo. Coordenadas de píxel del PNG original, origen arriba a la izquierda, extremo final excluido.
+
+| Tamaño y aspecto | PNG | x | y | Texto y fondo | Contraste |
+|---|---|---|---|---|---:|
+| Large claro ES | 073600 | 837–938 | 204–238 | #0A0A0C sobre #FFFFFF | 19,78 a 1 |
+| XXX Large oscuro EN | 073605 | 1330–1454 | 235–278 | #FFFFFF sobre #242426 | 15,49 a 1 |
+| AX 5 claro ES | 073610 | 49–342 | 703–781 | #000000 sobre #FFFFFF | 21 a 1 |
+
+**D.** Evidencia parcial para 1.4.3. El contraste integral de estados y acciones sigue pendiente
+en PLU-110, a cargo de Jesús y el equipo iOS tras el feedback y estabilización del recorrido,
+antes del primer candidato de uso real. Sin cambio en el resultado histórico de la matriz.
+
 ## Flujo y métodos
 
 Jornada → venta pagada pendiente de documento → Documento → Ticket/Factura → preparación durable →

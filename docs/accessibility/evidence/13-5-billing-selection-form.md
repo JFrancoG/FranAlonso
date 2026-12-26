@@ -8,6 +8,63 @@ Recuperación tras feedback de Fran y estabilización de **cada recorrido**, sie
 Esta evidencia no acredita entrega Git, cierre integral, tecnologías de asistencia, dispositivo físico, conformidad legal
 ni activación live. La deuda previa [PLU-91](https://linear.app/plusprojects/issue/PLU-91) conserva su alcance.
 
+## 20.7 · Documento en Fran Práctica · 26 de diciembre de 2026
+
+Suplemento de 13.5 y [formularios de mostrador](20-7-formularios.md). PLU-101 en Backlog,
+PLU-91 para la vuelta al pago. [Producto independiente](../../progress/20-7-demo-ipad.md).
+La matriz de origen conserva su alcance y los pendientes de comprobación integral.
+
+**E.** BillingScreen mantiene el botón de cancelación nativo de la barra y el cambio de nombre según
+la solicitud. Su contenido pide un mínimo de 44 × 44 pt con superficie rectangular. Mismos roles,
+acción, dismiss y fallo recuperable. En BillingSelectionContent, BillingFiscalFields, BillingPreparedContent
+y BillingDocumentProgressView se aplica textPrimary a los títulos. Se conservan el rasgo de cabecera,
+los campos y las etiquetas. Sin cambios en la petición, el destinatario o la emisión.
+
+**P.** Xcode MCP RenderPreview del 26 de diciembre. FranAlonso-Develop con iPad mini A20 Pro simulado
+27.2 y las mismas fuentes de Documento. Large claro estándar vertical ES, XXX Large oscuro horizontal
+EN y AX 5 claro vertical ES. Las dos últimas con contraste aumentado. Horas de los archivos PNG.
+
+| Estado de BillingScreen | Large | XXX Large | AX 5 |
+|---|---|---|---|
+| Mostrador con solicitud guardada | 071849 | 071854 | 071859 |
+| Factura en edición | 071900 | 071906 | 071911 |
+| Ticket | 071912 | 072007 | 072552 |
+| Error al guardar | 072553 | 072558 | 072605 |
+| Cierre con PDF disponible, solo en el flujo integrado | 072606 | 072611 | 072616 |
+
+La última fila es anterior al ajuste posterior del [contraste del número de documento](13-12-sale-closure-workday.md).
+Las tres capturas de reemplazo son 073350, 073354 y 073359. Los otros cuatro estados no muestran número.
+
+1.4.3, limitado. En 070921 y 070922 los títulos grises sobre #F2F2F7 no alcanzaban 4,5 a 1.
+En los mismos rectángulos de 071849 y 071900, conversión sin pérdida a BMP y luminancia sRGB del píxel
+de texto de mayor contraste sobre el fondo dominante, sin escalar las capturas.
+
+| Rótulo | Antes | Después |
+|---|---:|---:|
+| Datos del documento preparados | 3,82 | 18,15 |
+| Destinatario guardado | 3,77 | 17,93 |
+| Documento y cierre | 3,72 | 17,63 |
+| Tipo de documento | 3,82 | 18,14 |
+| Destinatario en edición | 3,77 | 17,84 |
+
+1.3.1, 1.4.4, 1.4.10 y 2.4.6, limitado. El rótulo preparado se parte en dos líneas en AX 5.
+El formulario muestra solo una parte del contenido. Revisar desplazamiento hasta los campos y
+acciones inferiores con el teclado y el dictado disponibles, incluidos datos largos y errores.
+
+**R.** 2.5.3, 2.5.8, 3.3.4 y 4.1.2, limitado. En «Practica Icono iPad», la jerarquía de
+Documento indica Cancelar de 93,5 × 36 pt (07_23_43_578) y Cerrar de 74 × 36 pt (07_23_54_720).
+Ambos respondieron en el centro y devolvieron al detalle pagado (07_23_48_192 y 07_24_02_063).
+Tras cancelar, se pudo volver y guardar. Tras cerrar, la venta siguió pendiente de documento.
+El mínimo declarado en el contenido no amplió el marco de barra comunicado por el sistema.
+No se midieron los extremos táctiles. El total se alcanzó al desplazar en el tamaño ordinario,
+pendiente repetir en AX 5. [Resultados del ensayo](../../progress/20-7-demo-ipad.md).
+
+**D.** Pendientes las áreas completas, los anuncios al guardar y ante errores, el retorno del foco
+al acceso al documento, Inspector, VoiceOver, Control por voz y por botón, teclado completo, ventanas
+estrechas, orientación, RTL, preferencias de movimiento y transparencia y contraste integral.
+Jesús y el equipo iOS retomarán PLU-101 y PLU-91 tras el feedback y la estabilización, antes del
+primer candidato real. Sin certificación, validación física ni cierre integral.
+
 ## Alcance y configuración
 
 Un flujo completo afectado: Jornada → detalle de venta pagada y pendiente de documento → sheet Documento → elección

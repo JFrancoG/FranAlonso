@@ -15,6 +15,7 @@ struct BillingDocumentProgressView<Repository: BillingDocumentReservationReposit
             if let document = viewModel.document {
                 LabeledContent("billing.document.number") {
                     Text(document.number.value, format: .number.grouping(.never))
+                        .foregroundStyle(.textPrimary)
                         .fontWeight(.semibold)
                 }
                 .accessibilityElement(children: .combine)
@@ -58,6 +59,7 @@ struct BillingDocumentProgressView<Repository: BillingDocumentReservationReposit
             }
         } header: {
             Text("billing.document.progress.title")
+                .foregroundStyle(.textPrimary)
                 .textCase(nil)
                 .accessibilityAddTraits(.isHeader)
         }

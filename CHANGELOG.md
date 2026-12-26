@@ -307,6 +307,8 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- 2026-12-26 | 🐛 fix(billing): improve document accessibility
+
 - 2026-12-26 | 🐛 fix(sales): clarify lines and improve contrast
 
 - 2026-12-26 | 🐛 fix(inventory): avoid duplicate product names

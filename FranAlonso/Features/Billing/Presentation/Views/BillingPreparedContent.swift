@@ -12,6 +12,7 @@ struct BillingPreparedContent: View {
                 .fixedSize(horizontal: false, vertical: true)
         } header: {
             Text("billing.prepared.title")
+                .foregroundStyle(.textPrimary)
                 .textCase(nil)
                 .accessibilityAddTraits(.isHeader)
         }
@@ -28,6 +29,7 @@ struct BillingPreparedContent: View {
                 }
             } header: {
                 Text("billing.fiscal.title")
+                    .foregroundStyle(.textPrimary)
                     .textCase(nil)
                     .accessibilityAddTraits(.isHeader)
             }

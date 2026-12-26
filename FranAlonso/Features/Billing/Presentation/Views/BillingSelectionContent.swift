@@ -56,6 +56,7 @@ struct BillingSelectionContent<Repository: BillingDocumentReservationRepository>
                     .disabled(!viewModel.canSelectKind)
                 } header: {
                     Text("billing.selection.kind")
+                        .foregroundStyle(.textPrimary)
                         .textCase(nil)
                         .accessibilityAddTraits(.isHeader)
                 }

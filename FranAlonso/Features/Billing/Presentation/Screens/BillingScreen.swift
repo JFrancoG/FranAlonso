@@ -27,10 +27,14 @@ struct BillingScreen<Repository: BillingDocumentReservationRepository>: View {
             .navigationTitle(Text("billing.selection.title"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(viewModel.request == nil ? LocalizedStringResource("billing.selection.cancel") :
-                        LocalizedStringResource("billing.selection.close")) {
+                    Button {
                         viewModel.close()
                         dismiss()
+                    } label: {
+                        Text(viewModel.request == nil ? LocalizedStringResource("billing.selection.cancel") :
+                            LocalizedStringResource("billing.selection.close"))
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                 }
             }
