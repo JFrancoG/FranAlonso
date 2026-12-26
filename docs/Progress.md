@@ -3,11 +3,12 @@
 Última actualización: 2026-12-26
 
 **[20.7](progress/20-7-calidad-candidato.md) parcial.** [PR 63 en borrador](https://github.com/JFrancoG/FranAlonso/pull/63).
-[Práctica local](progress/20-7-guia-fran.md) en simulador. Dos pagos por 70,70 €, dos solicitudes sin emitir
-y dos envases. [Venta y contraste](accessibility/evidence/20-7-pago.md).
+[Fran Práctica](progress/20-7-demo-ipad.md) firmada para iPad. Pendiente comprobar dispositivo e instalar.
+[Guía](progress/20-7-guia-fran.md) y [venta](accessibility/evidence/20-7-pago.md) en simulador.
+Dos pagos por 70,70 €, dos solicitudes sin emitir y dos envases.
 [Apertura](accessibility/evidence/20-2-counter-entry.md), [búsqueda](accessibility/evidence/20-3-categorias.md),
 [cantidad](accessibility/evidence/20-7-cantidad.md) y [formularios](accessibility/evidence/20-7-formularios.md).
-Pasan 3500/3500 pruebas Develop y 1140 textos. Dos avisos AppIntents por esquema.
+Pasan 3516/3516 pruebas Develop y 1140 textos. Avisos de AppIntents en los builds.
 Pendientes Release, iPad, accesibilidad, respuestas, emisión y recuperación reales.
 
 [20.3](progress/20-3-traslado-servicios.md). Eliminar grupos con miembros exige reasignarlos.

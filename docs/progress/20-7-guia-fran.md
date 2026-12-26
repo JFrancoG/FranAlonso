@@ -4,6 +4,13 @@
 No muevas dinero, no uses el terminal ni escribas datos de clientes. Comprueba que arriba dice
 **Práctica · Sin cobros reales**. Si falta ese aviso, pide a Jesús que abra la práctica correcta.
 
+## Abre la práctica con Jesús
+
+Si Jesús ha instalado la demo de iPad, toca **Fran Práctica** en la pantalla de inicio. El icono
+se parece al de desarrollo. Comprueba el nombre completo y el aviso de práctica antes de entrar.
+Usa solo el acceso ficticio que te da Jesús. No uses tu cuenta personal ni contraseñas del salón.
+Si el aviso falta o no puedes entrar, detente y avisa a Jesús.
+
 Puedes salir de una venta y volver a ella desde **Cobrar**. Si reinicias la app, la práctica
 empieza de cero. Completa las dos ventas sin reiniciarla. En este ejercicio solo guardarás las
 solicitudes. No se asignarán números ni se crearán o enviarán documentos.

@@ -6,6 +6,12 @@ La [guía de práctica](20-7-guia-fran.md) usa exclusivamente datos ficticios. E
 debe empezar en Inventario y terminar conciliando las dos ventas. El ejercicio de documentos requiere
 un entorno autorizado aparte. [Resultados y artefactos](phase-20.md) · [Plan de entrega](20-plan-entrega-fran.md).
 
+## Práctica independiente · 26 de diciembre de 2026
+
+[Fran Práctica para iPad](20-7-demo-ipad.md) se inicia sin argumentos en un producto de desarrollo
+separado. La prueba de arranque, la firma y la comprobación física se registran por separado.
+Para repetir la prueba en la app ordinaria de Develop se mantiene el procedimiento siguiente.
+
 ## Ensayo manual de mostrador · 26 de diciembre de 2026
 
 En un iPad mini A20 Pro simulado con iPadOS 27.2 en vertical, Xcode MCP y esquema Develop, abrir

@@ -1,5 +1,64 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-26 · 20.7 · Fran Práctica para iPad
+
+[Propuesta, ejecución y paquete](20-7-demo-ipad.md) sobre 9ce7d14 y
+[ADR 0037](../ADRs/0037-standalone-counter-practice.md) aceptado por el propietario.
+PLU-112 y PLU-25 en curso. Sin cambio de estado ni distribución. Preparación de demo local parcial.
+
+- Producto exclusivo de iPad, esquema FranPractica en Practice y configuración Debug-Develop.
+  No hereda los argumentos del proyecto normal. Al abrir sin argumentos con la identidad correcta
+  selecciona el mostrador en memoria. Una identidad errónea, configuración de Firebase o intento
+  competidor impiden la práctica. La prueba comprueba cero llamadas al proveedor. La práctica
+  conserva el acceso sintético y no habilita copias, numeración, Mail, emisión ni servicios live.
+- PRE técnico y PRE del ajuste de firma favorables en solo lectura con huellas estables de 1309 y
+  1316 rutas (`46287c3e5f7b4d71b29ffa962463fdba2693398f3291eb57bea701b5a49a4bbe` y
+  `bba5c3eafc0203d68937a69b447716027d5bf2779b437c7a201b4b761f1fee1e`).
+- Xcode MCP. RED `133724A6` 50/51, la identidad de práctica sin argumentos resolvía live.
+  GREEN `4B4A404A` 87/87. RED `F541766A` 13/14 al faltar el proyecto y GREEN `9CC15DC4`
+  188/188. Cinco revisiones ausentes de la caché nueva recuperadas de los checkouts locales del
+  proyecto normal. Mismas 13 revisiones fijadas. Se activó la generación de símbolos de color.
+- La firma manual no admitió el perfil gestionado por Xcode. Con autorización del propietario se usó
+  firma automática solo en el producto de práctica y con destino genérico. Se separó InfoPlist.xcstrings
+  tras detectar la actualización automática del nombre en el catálogo compartido. Se recuperó su
+  contenido original y se verificó la huella conjunta de los tres cambios locales ajenos.
+  RED `87CF4FA4` 14/15 para la nueva firma y la excepción de pertenencia de recursos.
+- BuildProject 072038 arm64 y 072106 simulador correctos. Firma y perfil de desarrollo verificados
+  en la copia local. Un aviso de metadatos AppIntents por build. Equipo y perfil privados fuera de Git.
+  El iPad de Fran no aparece conectado. Falta comprobar su inclusión en el perfil, autorizar la
+  instalación, probar el icono sin Mac y repetir el recorrido y las ayudas en ese iPad.
+- Dos sesiones de simulador cerradas. Arranque sin argumentos, registro en efectivo de 15,50 €,
+  cancelación y reapertura de Documento, guardado de solicitud y saldo de un envase.
+  Al activar la demo instalada en otro proceso, dos envases y ninguna venta pendiente.
+  [Evidencia de Documento](../accessibility/evidence/13-5-billing-selection-form.md).
+  Cinco títulos corregidos. El contenido de Cancelar y Cerrar declara un mínimo de 44 puntos.
+  El marco de barra sigue en 36. Los centros responden, los extremos y el foco real no se han medido.
+  PLU-101 y PLU-91, Jesús y equipo iOS tras el feedback y la estabilización, antes del candidato real.
+- GREEN de firma `AF1418D3` 189/189 en 13 suites y `286566BE` 3516/3516 en Develop, sin omisiones.
+  Build para pruebas Develop 072710 y Production 072752 con dos avisos de metadatos AppIntents
+  por esquema. El argumento y el identificador de práctica están ausentes del binario Debug-Production.
+  Diagnósticos limpios en los nueve Swift tras repetir una consulta cancelada. Quince previews
+  revisadas y cinco mediciones de contraste. 1140 textos ES/EN y paridad de permisos entre productos.
+  Comprobados gobernanza, enlaces afectados, estilo Swift, bloqueo de paquetes y diferencias de Git.
+- POST técnico y accesible favorables para demo parcial. Huella estable sobre 1316 rutas
+  (`510bfe9088f54c8f64bee77801bcabaa19bde63b6045db4cb715e9b95d4312e4`).
+  P3 de contraste en el [número del flujo integrado](../accessibility/evidence/13-12-sale-closure-workday.md).
+  PRE incremental favorable con la misma huella. Se ajustó solo el color del valor en la vista compartida.
+  Medición en Large de 3,88 a 19,78 a 1. La práctica no permite llegar a la numeración.
+- Tras ese ajuste, diagnóstico limpio y cinco suites `88094B6B` con 53/53 pruebas. Builds de
+  práctica arm64 073231 y simulador 073244 con un aviso AppIntents cada uno. Firma y perfil
+  verificados de nuevo en el paquete final. La sesión anterior sigue siendo la evidencia de
+  ejecución para el recorrido sin número, que no cambió. Tras cerrar el proyecto de práctica
+  se pudo repetir la preview inicialmente bloqueada por el esquema.
+- Segunda regresión Develop `B72F59F3` 3516/3516 sin omisiones. Builds para pruebas Develop
+  073442 y Production 073516 correctos con dos avisos AppIntents por esquema. Tres previews
+  de la hoja y tres del componente, con el número completo en las tres del componente.
+  Matriz restante de PLU-110 pendiente para Jesús tras estabilizar el flujo y antes del candidato real.
+- POST incremental de accesibilidad favorable para la demo. P3 corregido, sin hallazgos nuevos.
+  Huella idéntica en las 1316 rutas antes y después de la revisión de solo lectura
+  (`c664156bd8441e51e9278c46e630f707667ef81a1dcd21be4e6e7402efb10d01`).
+  Último registro exclusivamente documental, Xcode N/A. Sin cierre de 20.7 ni de fase 20.
+
 ## 2026-12-26 · 20.7 · Práctica de mostrador
 
 [Propuesta](20-7-practica-mostrador.md) sobre dbb9c06 y [guía](20-7-guia-fran.md).
