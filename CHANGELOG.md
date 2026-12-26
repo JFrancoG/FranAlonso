@@ -321,6 +321,8 @@ All notable changes to this project are documented in this file.
 
 ### Documentation
 
+- 2026-12-26 | 📝 docs(qa): record discount and payment checks
+
 - 2026-12-26 | 📝 docs(counter): record Fran's latest decisions
 
 - 2026-12-26 | 📝 docs(qa): record category transfer checks

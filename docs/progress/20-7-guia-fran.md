@@ -46,10 +46,27 @@ Si eliminas una categoría vacía, basta con revisar su nombre y pulsar **Elimin
 Cada producto o servicio puede estar en un solo grupo. Por ahora, una categoría que contiene servicios
 se puede renombrar y editar, pero no se puede eliminar mientras esté ocupada.
 
+## Prueba los descuentos antes de cobrar
+
+Haz esta prueba opcional en el borrador de la primera venta, con el corte y un champú,
+antes de iniciar la venta. Usa solo los precios del ejemplo. El orden de los descuentos es provisional.
+
+1. Abre el descuento del champú. Escribe **10** y pulsa **Revisar descuento**. El total cambia
+   de **39,70 €** a **38,15 €** en la propuesta. Pulsa **Volver a editar**. El 10 sigue escrito
+   y aún puedes corregirlo. Vuelve a revisar y pulsa **Confirmar descuento**.
+2. En el descuento global escribe **20** y revisa. El champú ya cuesta **13,95 €** tras descontar
+   **1,55 €**. El 20 % global resta **4,84 €** del corte y **2,79 €** del champú.
+   Comprueba que se descuentan otros **7,63 €** y el total queda en **30,52 €**. Confirma el descuento.
+3. Para continuar la práctica con los precios originales, abre de nuevo el descuento global.
+   Pulsa **Revisar retirada**, comprueba **38,15 €** y pulsa **Confirmar retirada**.
+   Repite en la línea del champú. El total vuelve a **39,70 €**. Escribir un cero conserva
+   un descuento del 0 %. Usa la retirada para quitarlo.
+
 ## Practica dos ventas sin ficha
 
 1. En **Cobrar**, pulsa **Nueva venta** y **Crear borrador**. En **Añadir servicio o producto**,
-   elige el corte y un champú. Comprueba los precios. Inicia la venta e inicia y termina cada línea.
+   elige el corte y un champú. Comprueba los precios. Si quieres practicar los descuentos, hazlo ahora
+   y retíralos como se explica arriba. Inicia la venta e inicia y termina cada línea.
 2. Elige **Efectivo** y pulsa **Revisar pago**. Debes ver **39,70 €**. Cancela la revisión y comprueba
    que siguen quedando 5 envases. Abre la misma venta, vuelve a elegir **Efectivo**, revisa el pago
    y confirma una sola vez. Si necesitas quitar la elección antes de confirmar, pulsa **Sin método de pago**.

@@ -10,6 +10,14 @@ Crear el producto ficticio Champú Brisa 250 ml y dejar cinco envases en Inventa
 Corte a 24,20 € como servicio profesional y Champú Brisa 250 ml a 15,50 € como producto vinculado a ese
 envase. Para este ejemplo usar 21 % y sin descuentos. Los importes y tipos son datos de prueba.
 
+## Variante opcional con descuentos
+
+En un ensayo separado, repetir la primera venta siguiendo la [práctica de descuentos](20-7-guia-fran.md#prueba-los-descuentos-antes-de-cobrar).
+Para revisar el pago rebajado, conservar ambos porcentajes al iniciar la venta. Comprobar corte a 19,36 €
+y champú a 11,16 €. El descuento total es 9,18 € y quedan 30,52 € con IVA. Cancelar la revisión,
+comprobar cinco envases y revisar otra vez. Tras registrar el pago ficticio deben quedar cuatro.
+Volver a preparar el almacén de ensayo para la secuencia siguiente. Los totales de ambas prácticas son independientes.
+
 ## Dos ventas
 
 1. En **Cobrar**, pulsar **Nueva venta** y **Crear borrador**. Añadir Corte y un champú desde el catálogo.

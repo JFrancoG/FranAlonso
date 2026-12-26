@@ -1,5 +1,56 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-26 · 20.4 · Descuentos revisables y desglose de pago
+
+[Propuesta](20-4-descuentos-propuesta.md) sobre 452c1b2 y [respuestas de Fran](20-1-counter-workflow.md).
+PLU-112 y PLU-25 en curso. PRE independiente favorable con 1304 rutas sin cambios
+(`b98ba1d9599dcccc83c11faac8b26b6cf28ef950c6a61cc01ce1c8098f7176d8`).
+
+- El editor común de línea y global calcula la propuesta con las reglas del borrador y SaleCalculator.
+  Revisar no escribe. Volver conserva el texto y confirmar exige la misma venta, destino e identidad
+  de revisión. Cero sigue siendo explícito. Retirar un descuento conserva el del otro ámbito.
+  Un fallo de cálculo impide confirmar. Si falla la aceptación, el reintento conserva la orden revisada.
+- La revisión de pago del mostrador muestra los porcentajes, importes por línea y suma descontada
+  desde la venta y el cálculo aceptados. Sin cambios en precios, esquema, movimientos ni emisión.
+  [Práctica para Fran](20-7-guia-fran.md). El ADR 0032 sigue siendo provisional. Falta que Fran
+  confirme la acumulación y el tratamiento de promociones.
+- Xcode MCP en iPad mini A20 Pro simulado 27.2, SDK 27.3. RED `4149FFAB`, dos de tres pruebas
+  correctas y una que detecta escritura al pedir revisión. Compilación intermedia cancelada y
+  `2FDB0393` descartado por no cargar el paquete de pruebas. Otro intento no produjo un resultado completo.
+  GREEN `0B5E74B4` 223/223, Develop `E89B1FC9` 3486/3486. Tras ampliar el caso mixto,
+  `B2213FA9` 224/224 en 16 suites. Con y sin descuento, corte y champú, cancelación, registro,
+  repetición del pago, ticket y siguiente factura sin ficha. En la variante con descuentos,
+  39,70 € → 38,15 € → 30,52 €, con IVA de 5,30 € y una sola salida del champú.
+- Regresión Develop `8D3287DC` 3487/3487 sin omisiones. Compilaciones para pruebas de Production
+  `004816` y Develop `004929` correctas. Dos avisos del extractor de AppIntents por registro,
+  sin avisos Swift. Catorce archivos Swift sin diagnósticos. Localización ES/EN 1128 entradas,
+  gobernanza y comprobación de diferencias correctas.
+- [Editor](../accessibility/evidence/11-7-sale-line-discounts.md) y
+  [pago](../accessibility/evidence/20-7-pago.md). Seis estados en Large, XXX Large y AX 5.
+  PLU-81 y PLU-91 en Backlog. Equipo iOS tras el feedback y antes del primer candidato real.
+  Faltan pruebas manuales en el iPad, ayudas técnicas, teclado, contraste y recorrido completo.
+- POST independiente técnico y accesible en solo lectura operativa, 1305 rutas idénticas antes y después
+  (`6076876df4c53a38e02c06defd52708859ee32fa5d3733946ccd907c45093853`).
+  Tres P3 corregidos. Inicializador de PaymentReview en extensión, indicador de descuentos calculado
+  una sola vez por revisión y progreso neutro para aplicar o retirar, con preview de retirada.
+  Tras las correcciones, `1270A1C7` 224/224 y `FC2C4ECB` 3487/3487 sin omisiones.
+  Diagnósticos limpios en los 14 Swift. Compilaciones para pruebas de Production `005644`
+  y Develop `005554` correctas. Persisten dos avisos AppIntents por registro.
+- Segunda revisión independiente, solo lectura, mismas 1305 rutas y huella
+  (`68773951fa89a2244207e47e2d2348b3cb47bb667716720f2bb494fdeaf12593`).
+  Ambos dictámenes favorables para demo. Los tres P3 quedan resueltos.
+  Tras detectar riesgo de contraste en el progreso, se ajustó el rótulo y se repitió la terna
+  de la retirada en espera. Siete estados cubiertos en tres tamaños. Ver mediciones y límites en la matriz.
+- POST final de contraste favorable sin hallazgos, solo lectura y 1305 rutas idénticas
+  (`ac2fc5373bba807a4538c2d4a234230d237c25fda289d2740aa8d4501a133535`).
+  Develop `4C947D7C` 3487/3487 sin omisiones. Archivo ajustado sin diagnósticos.
+  Builds de pruebas Develop `010018` y Production `010152` correctas con dos avisos AppIntents
+  por registro. Sin prueba física. La fase sigue abierta.
+- [PR 63 en borrador](https://github.com/JFrancoG/FranAlonso/pull/63). Respuestas de Fran
+  en `b95d214`, editor en `513e222` y desglose de pago en `47c54d7`. Las pruebas de Xcode
+  se hicieron en el entorno local con tres ajustes previos de configuración y nombre de la app
+  que quedan fuera de estos commits. Sin distribución ni activación de servicios.
+
 ## 2026-12-26 · 20.1 · Categorías de servicios, descuentos y espera ante una avería
 
 [Respuestas 1, 2 y 6](20-1-counter-workflow.md). Fran exige reasignar también los servicios antes de borrar

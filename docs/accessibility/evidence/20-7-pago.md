@@ -1,5 +1,27 @@
 # 20.7 · Método de pago y títulos de venta
 
+## 26 de diciembre de 2026 · 20.4 · Desglose antes de confirmar el pago
+
+Actualización por impacto del [editor de descuentos](11-7-sale-line-discounts.md).
+Xcode MCP Develop en iPad mini A20 Pro simulado 27.2. SaleStockConfirmationView, preview 3,
+Discounted payment. RenderPreview 003624 Large claro ES vertical, 003631 XXX Large oscuro EN apaisado
+y 003637 AX 5 claro ES vertical del 26 de diciembre. Contraste aumentado en las dos últimas.
+Tras el POST técnico se repitieron los tres tamaños, 005507 / 005513 / 005519. El indicador
+que habilita el desglose se obtiene una vez al preparar la revisión. Mismos importes visibles.
+
+| Criterios afectados | Resultado parcial | Evidencia y siguiente comprobación |
+|---|---|---|
+| 1.3.1, 1.3.2, 4.1.2 | Limitado | Cantidad, nombre, PVP, descuentos, importe final y efecto en existencias agrupados por concepto. Verificar con VoiceOver orden, pausas, cifras y nombres repetidos. |
+| 1.4.4, 1.4.10, 2.4.11 | Limitado | Nombre largo en varias líneas y resumen vertical en ScrollView. XXX Large y AX 5 muestran solo parte del contenido. Verificar desplazamiento y foco hasta método y acciones. |
+| 3.3.4 | Limitado | Large muestra 24,20 € de partida, 2,42 € de línea y 4,36 € globales. Descuento total de 6,78 €, pago de 17,42 € con tarjeta, aviso del terminal, continuar y cancelar. Revisar varios productos y aviso de stock en equipo físico. |
+
+[PLU-91](https://linear.app/plusprojects/issue/PLU-91) · Equipo iOS, tras estabilizar el flujo con Fran
+y antes del primer candidato de uso real. Pendientes las pruebas D de la matriz inferior, incluidos
+Inspector, teclado, Control por voz, Control por botón, medidas de contraste y objetivos en ambas apariencias.
+Este suplemento conserva los resultados anteriores y no acredita cierre integral.
+
+## Método y títulos
+
 Revisión de desarrollo del 17 de diciembre de 2026. Afecta a SaleDraftScreen y SaleWorkflowSection.
 [PLU-91](https://linear.app/plusprojects/issue/PLU-91) sigue pendiente de validación integral.
 Complementa [12.4](12-4-sale-stock-confirmation.md) y [20.4](20-4-checkout.md). Se mantienen los
