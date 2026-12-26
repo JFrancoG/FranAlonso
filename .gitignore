@@ -46,3 +46,6 @@ ui-debug.log*
 *.mobileprovision
 *.pem
 *.key
+
+# Local development signing for the standalone practice app
+/Practice/LocalSigning.xcconfig

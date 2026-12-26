@@ -4,6 +4,59 @@ import UIKit
 
 @Suite("Build environment configuration")
 struct BuildEnvironmentConfigurationTests {
+    @Test
+    func standalonePracticeHasOnlyAnIsolatedDevelopmentBuild() throws {
+        let path = "Practice/FranPractica.xcodeproj"
+        let project = try repositoryFile(at: "\(path)/project.pbxproj")
+        let settings = try repositoryFile(at: "Practice/Practice.xcconfig")
+        let guardSource = try repositoryFile(at: "Practice/PracticeBuildGuard.swift")
+        let scheme = try repositoryFile(at: "\(path)/xcshareddata/xcschemes/FranPractica.xcscheme")
+        let regular = try repositoryFile(at: "FranAlonso.xcodeproj/project.pbxproj")
+        let lock = "project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+
+        #expect(occurrenceCount(of: "isa = PBXNativeTarget;", in: project) == 1)
+        #expect(occurrenceCount(of: "isa = XCBuildConfiguration;", in: project) == 2)
+        #expect(occurrenceCount(of: "name = \"Debug-Develop\";", in: project) == 2)
+        #expect(!project.contains("PBXShellScriptBuildPhase"))
+        #expect(!project.contains("GoogleService-Info"))
+        #expect(project.contains("PracticeBuildGuard.swift in Sources"))
+        #expect(guardSource.contains("#error"))
+        #expect(settings.contains("PRODUCT_BUNDLE_IDENTIFIER = com.plusprojects.FranAlonso.develop.practice"))
+        #expect(settings.contains("TARGETED_DEVICE_FAMILY = 2"))
+        #expect(settings.contains("DEBUG FRANALONSO_AUTH_FIXTURE FRANALONSO_COUNTER_PRACTICE"))
+        #expect(settings.contains("CODE_SIGN_STYLE = Automatic"))
+        #expect(!settings.contains("DEVELOPMENT_TEAM"))
+        #expect(!settings.contains("PROVISIONING_PROFILE"))
+        #expect(!project.contains("DEVELOPMENT_TEAM"))
+        #expect(project.contains("membershipExceptions = (Resources/InfoPlist.xcstrings,);"))
+        #expect(settings.contains("INFOPLIST_KEY_CFBundleDisplayName = Fran Práctica"))
+        #expect(!regular.contains("FRANALONSO_COUNTER_PRACTICE"))
+        #expect(!scheme.contains("CommandLineArgument"))
+        #expect(!scheme.contains("ArchiveAction"))
+        #expect(scheme.contains("buildForArchiving = \"NO\""))
+        let mainLock = try repositoryData(at: "FranAlonso.xcodeproj/\(lock)")
+        #expect(try repositoryData(at: "\(path)/\(lock)") == mainLock)
+    }
+
+    @Test
+    func practiceSharesPermissionPromptsWithoutSharingTheAppName() throws {
+        let decoder = JSONDecoder()
+        let mainData = try repositoryData(at: "FranAlonso/Resources/InfoPlist.xcstrings")
+        let practiceData = try repositoryData(at: "Practice/Resources/InfoPlist.xcstrings")
+        let main = try decoder.decode(BundleStrings.self, from: mainData)
+        let practice = try decoder.decode(BundleStrings.self, from: practiceData)
+
+        for key in ["NSMicrophoneUsageDescription", "NSSpeechRecognitionUsageDescription", "NSFaceIDUsageDescription"] {
+            for language in ["es", "en"] {
+                let text = try #require(main.strings[key]?.localizations[language]?.stringUnit.value)
+                #expect(practice.strings[key]?.localizations[language]?.stringUnit.value == text)
+            }
+        }
+        let name = try #require(practice.strings["CFBundleDisplayName"])
+        #expect(name.shouldTranslate == false)
+        #expect(name.localizations["es"]?.stringUnit.value == "Fran Práctica")
+    }
+
     @Test("The hosted application identifies an approved environment and bundle")
     func hostedApplicationIdentifiesAnApprovedEnvironmentAndBundle() throws {
         let environment = try #require(Bundle.main.object(forInfoDictionaryKey: "AppEnvironment") as? String)
@@ -427,4 +480,21 @@ private func sourceContainsFixtureGuarded(_ value: String, in source: String) ->
     } ?? true
 
     return guardStartsAfterEnd && guardStartsAfterElse
+}
+
+private struct BundleStrings: Decodable {
+    let strings: [String: Entry]
+
+    struct Entry: Decodable {
+        let shouldTranslate: Bool?
+        let localizations: [String: Translation]
+    }
+
+    struct Translation: Decodable {
+        let stringUnit: Unit
+    }
+
+    struct Unit: Decodable {
+        let value: String
+    }
 }

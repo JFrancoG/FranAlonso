@@ -46,6 +46,7 @@ Los ADR se escriben antes de implementar una decisión no trivial y no se reescr
 | [0034](0034-sale-stock-compensation.md) | Anulación local y compensación Stock versionada | Aceptado para implementación12.8 |
 | [0035](0035-stock-and-manual-billing-first.md) | Inventario y facturación manual sin fichas como primera entrega en iPad | Aceptado; entrada y orden del dictado precisados por 0036 |
 | [0036](0036-reviewed-dictation-for-manual-entry.md) | Categorías, solo PVP y dictado opcional para rellenar formularios de V1 | Aceptado para planificación |
+| [0037](0037-standalone-counter-practice.md) | Práctica de mostrador independiente desde el icono del iPad | Aceptado, excepción a 0025 y 0030 solo en esa demo |
 
 El 4 de noviembre de 2026 el propietario confirmó el alcance de la primera versión: inventario y facturación manual
 en la app. En la aclaración posterior, [0036](0036-reviewed-dictation-for-manual-entry.md) adelanta el dictado de formularios a V1; la voz general permanece para después. [0035](0035-stock-and-manual-billing-first.md) conserva la demo aislada de 0030 y el trabajo ya entregado;

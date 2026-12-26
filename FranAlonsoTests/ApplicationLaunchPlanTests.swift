@@ -328,6 +328,62 @@ struct ApplicationLaunchPlanTests {
         }
     }
 
+    @Test
+    func practiceBundleCannotStartTheOrdinaryApplication() {
+        let plan = ApplicationLaunchPlan.resolve(
+            appEnvironment: "develop",
+            bundleIdentifier: "com.plusprojects.FranAlonso.develop.practice",
+            arguments: []
+        )
+
+        #expect(plan == .invalidFixtureConfiguration)
+    }
+
+    private static let practiceID = "com.plusprojects.FranAlonso.develop.practice"
+
+    @MainActor
+    @Test(
+        arguments: [
+            ("develop", Self.practiceID, [], false, true),
+            ("develop", Self.practiceID, ["/app", "-AppleLanguages", "(es)"], false, true),
+            ("develop", Self.practiceID, ["--franalonso-demo-counter"], false, false),
+            ("develop", Self.practiceID, ["--franalonso-demo-counter-practice"], false, false),
+            ("develop", Self.practiceID, ["--franalonso-auth-fixture-x"], false, false),
+            ("develop", Self.practiceID, ["--franalonso-clients-fixture-x"], false, false),
+            ("develop", Self.practiceID, ["--franalonso-new"], false, false),
+            ("develop", Self.practiceID, [], true, false),
+            ("develop", "com.plusprojects.FranAlonso.develop", [], false, false),
+            ("develop", "com.plusprojects.FranAlonso", [], false, false),
+            ("production", Self.practiceID, [], false, false),
+            ("develop", nil, [], false, false),
+            (nil, Self.practiceID, [], false, false)
+        ] as [(String?, String?, [String], Bool, Bool)]
+    )
+    func independentPracticeNeverConfiguresFirebase(
+        environment: String?,
+        identifier: String?,
+        arguments: [String],
+        includesFirebaseConfiguration: Bool,
+        opensPractice: Bool
+    ) {
+        let plan = ApplicationLaunchPlan.resolvePractice(
+            appEnvironment: environment,
+            bundleIdentifier: identifier,
+            arguments: arguments,
+            includesFirebaseConfiguration: includesFirebaseConfiguration
+        )
+        let delegate = AppDelegate()
+        var configurationCalls = 0
+        delegate.completeApplicationBootstrap(for: plan) {
+            configurationCalls += 1
+            return true
+        }
+
+        #expect(plan == (opensPractice ? .demo(.counterPractice) : .invalidFixtureConfiguration))
+        #expect(delegate.firebaseBootstrapState == (opensPractice ? .fixtureReady : .fixtureConfigurationFailed))
+        #expect(configurationCalls == 0)
+    }
+
     @Test("No fixture intent preserves the live route")
     func noFixtureIntentPreservesLiveRoute() {
         let plan = ApplicationLaunchPlan.resolve(

@@ -55,6 +55,8 @@ una receta vinculable a una persona, se revisarán los datos y su finalidad ante
 [evidencia de fase 08](../progress/phase-08.md) recoge la entrega y su deuda accesible. Conserva el patrón aislado
 de ADR0023/0025 mediante un perfil separado: Debug-Develop, entorno/bundle correcto y argumento explícito único;
 intención inválida/conflictiva falla cerrada antes de construir Firebase. Las fixtures originales permanecen vacías.
+La única excepción al argumento es el producto independiente de [ADR 0037](../ADRs/0037-standalone-counter-practice.md),
+que solo admite la práctica de mostrador, sin clientes.
 
 - Contenedor SwiftData en memoria, principal sintético autorizado, telemetría nula y proveedores remotos simulados.
   No construir el almacén durable, binding Keychain, motores/factories remotos o SDK Firebase del camino normal.

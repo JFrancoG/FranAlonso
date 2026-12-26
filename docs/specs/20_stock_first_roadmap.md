@@ -11,7 +11,8 @@ las cruza y sus pruebas de salida; no duplican sus contratos ni convierten entre
 [20.4a](../progress/20-4a-checkout-dictation-proposal.md) en desarrollo local. [20.5](../progress/20-5-documentos-propuesta.md) avanza parcialmente en consulta y correo.
 Emisión real pendiente de 20.1. [20.6](../progress/20-6-ensayo-recuperacion.md) prueba la reapertura local
 con datos sintéticos. Falta la restauración en otro dispositivo. [20.7](../progress/20-7-calidad-candidato.md)
-avanza en QA local sin aceptar un candidato. Desde 20.8 se mantiene el plan. El estado se consulta en [Progress](../Progress.md).
+avanza en QA local sin aceptar un candidato. La [práctica de iPad](../progress/20-7-demo-ipad.md)
+usa la excepción de arranque de [ADR 0037](../ADRs/0037-standalone-counter-practice.md). Desde 20.8 se mantiene el plan. El estado se consulta en [Progress](../Progress.md).
 
 ## V1 — Inventario y facturación manual en el iPad de Fran
 
