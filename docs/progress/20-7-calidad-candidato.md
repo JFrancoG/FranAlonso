@@ -8,9 +8,12 @@ un entorno autorizado aparte. [Resultados y artefactos](phase-20.md) · [Plan de
 
 ## Categorías propias
 
-[Práctica de edición y traslado](20-7-guia-fran.md) y [matriz G](../accessibility/evidence/20-3-categorias.md).
+[Práctica de edición y traslado](20-7-guia-fran.md) y [matriz de categorías](../accessibility/evidence/20-3-categorias.md).
 Comprobar el saldo antes y después del traslado, eliminar una categoría vacía y buscar el nuevo grupo.
-Probar nombre largo y cancelación con teclado y ayudas. Pendiente el recorrido físico.
+En Servicios, trasladar una categoría con un profesional, un artículo vinculado y un inactivo a otra
+que ya tenga miembros. Verificar los precios y vínculos, las búsquedas en Servicios y Cobrar y la
+exclusión del inactivo al cobrar. Probar sin destino, con nombre largo, cancelando y recargando
+tras un cambio de catálogo. Pendiente el recorrido físico con teclado y ayudas.
 
 ## Recuperación con la referencia acordada
 

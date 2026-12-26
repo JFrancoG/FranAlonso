@@ -5,14 +5,14 @@
 [20.4](progress/20-4-descuentos-propuesta.md). Revisión previa de descuentos y desglose al pagar.
 Acumulación y promociones pendientes de Fran.
 
-[20.3](progress/20-3-gestion-propuesta.md). Renombrar, borrar grupos vacíos y exigir destino al
-eliminar categorías con productos. Fran confirma la misma regla para servicios. Falta implementarla.
+[20.3](progress/20-3-traslado-servicios.md). Renombrar, borrar grupos vacíos y exigir destino al
+eliminar categorías con servicios o productos. Probado en local. Pendiente el recorrido físico.
 
 **[20.7](progress/20-7-calidad-candidato.md) en la [PR 63 en borrador](https://github.com/JFrancoG/FranAlonso/pull/63). Parcial.**
 [Apertura](accessibility/evidence/20-2-counter-entry.md), [búsqueda](accessibility/evidence/20-3-categorias.md),
 [cantidad y selección](accessibility/evidence/20-7-cantidad.md) y [formularios](accessibility/evidence/20-7-formularios.md)
 revisados. Cancelación probada en SwiftData.
-[Práctica para Fran](progress/20-7-guia-fran.md). Con 20.4 pasan 3487/3487 pruebas Develop y 1128 textos.
+[Práctica para Fran](progress/20-7-guia-fran.md). Pasan 3490/3490 pruebas Develop y 1138 textos.
 Builds de pruebas con dos avisos AppIntents por esquema.
 Pendientes Release, iPad, accesibilidad, respuestas, emisión y recuperación reales.
 

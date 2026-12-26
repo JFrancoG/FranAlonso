@@ -39,7 +39,7 @@ Las casillas son resultados por demostrar. No abren subfases ni autorizan cambio
 - [x] **Categorías en local.** Una por producto o servicio como máximo. Edición y eliminación de grupos
   vacíos. [Traslado de productos](20-3-gestion-propuesta.md) con destino obligatorio antes de eliminar.
 - [ ] **Práctica de categorías.** Probar cambio de nombre, cancelación, traslado y búsqueda con Fran.
-- [ ] **Categorías de servicios.** Implementar y probar el traslado obligatorio a otra categoría antes del borrado.
+- [x] **[Categorías de servicios](20-3-traslado-servicios.md).** Traslado obligatorio implementado y probado en local.
 - [ ] **Jesús y Fran.** Ensayar el recuento por nombre y tamaño. Escribir nombres en inglés y probar
   el dictado en español con otros campos. Fran confirma Mail. Probar el envío desde la app con datos ficticios.
 - [ ] **Fran y la asesoría.** Solo Fran emite desde un iPad y dejará la aplicación anterior al cambiar.

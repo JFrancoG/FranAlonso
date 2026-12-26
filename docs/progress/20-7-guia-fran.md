@@ -43,8 +43,28 @@ de ejemplo, *Mechas* y *Baño de brillo*.
    Cierra la ventana y busca *Cuidado*. Debes encontrar el champú con los mismos cinco envases.
 
 Si eliminas una categoría vacía, basta con revisar su nombre y pulsar **Eliminar categoría**.
-Cada producto o servicio puede estar en un solo grupo. Por ahora, una categoría que contiene servicios
-se puede renombrar y editar, pero no se puede eliminar mientras esté ocupada.
+Cada producto o servicio puede estar en un solo grupo.
+
+## Traslada los servicios de una categoría
+
+1. En **Servicios**, entra en **Categorías**. Pulsa **Crear categoría**, escribe *Técnicas* y
+   guarda el grupo vacío. Si solo tienes una categoría de servicios, necesitas crear otra antes
+   de eliminar la que tiene servicios. Una categoría de Inventario no sirve como destino.
+2. Abre *Color* y pulsa **Revisar eliminación…**. Comprueba que se moverán los dos servicios.
+   Aunque hayas buscado solo *Mechas*, se trasladará todo el grupo, incluidos los inactivos si los hay.
+3. Elige *Técnicas* y pulsa **Conservar categoría**. Vuelves al editor de *Color*. Si habías
+   filtrado la lista, borra la búsqueda y comprueba que ambos servicios siguen marcados.
+   Pulsa **Revisar eliminación…** y elige de nuevo *Técnicas*. Puedes pulsar **Cambiar destino**
+   si te equivocas.
+4. Si el origen y el destino son correctos, pulsa **Mover servicios y eliminar categoría**.
+   Comprueba en el resultado que se han trasladado dos servicios a *Técnicas*. Los servicios que ya
+   estuvieran en el destino se conservan.
+5. Cierra la ventana y busca *Técnicas*. Deben aparecer *Mechas* y *Baño de brillo* con sus precios
+   originales. Cuando prepares la siguiente venta, comprueba la misma búsqueda en **Cobrar** sin añadirlos.
+   Solo se pueden elegir servicios activos al cobrar.
+
+Si el catálogo ha cambiado durante la revisión, pulsa **Recargar categorías**, abre el grupo
+si sigue disponible y comprueba de nuevo los datos antes de elegir un destino.
 
 ## Prueba los descuentos antes de cobrar
 

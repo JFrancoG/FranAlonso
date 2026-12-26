@@ -110,7 +110,8 @@ y *Diseño de cejas* en **Cejas**. Al escribir «color» deben aparecer juntos l
 esa palabra en el nombre; *Diseño de cejas* no coincide. Buscar un servicio por su nombre debe seguir funcionando.
 Buscar o seleccionar un grupo no cambia precios, existencias ni la venta.
 
-La [edición local](20-3-gestion-propuesta.md) permite renombrar, borrar grupos vacíos y trasladar productos. Falta implementar el traslado de servicios antes del borrado.
+La [edición local](20-3-gestion-propuesta.md) permite renombrar, borrar grupos vacíos y trasladar productos.
+También se exige [destino para los servicios](20-3-traslado-servicios.md) antes de borrar una categoría ocupada.
 La [gestión local](20-3-categorias-propuesta.md) permite crear y asignar grupos. Fran pide como máximo un grupo por elemento.
 
 **Prueba pendiente para 20.3.** Partir de un catálogo sin el grupo ficticio «Color». Fran crea la

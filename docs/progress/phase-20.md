@@ -1,5 +1,50 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-26 · 20.3 · Reasignación obligatoria de servicios
+
+[Propuesta](20-3-traslado-servicios.md) sobre e28d089. PRE independiente favorable, 1306 rutas estables
+(`0ff10881a9426f0fcff256e8ed2ef566743ecd741fad2e8d64089f985063ff46`).
+PLU-112 y PLU-25 en curso. Alcance local de demo, sin cierre ni cambios de estado.
+
+- Una categoría con miembros requiere otra activa del mismo catálogo. El gestor revisa el grupo entero
+  aunque haya un filtro y permite cambiar de destino o conservar la categoría. Tras confirmar, une los
+  miembros con los del destino y da de baja el origen en el mismo guardado. Un fallo de escritura conserva
+  la revisión. Un cambio de catálogo bloquea la confirmación y ofrece recargar. Sin migración, cambios
+  de precios ni movimientos de inventario. [Práctica para Fran](20-7-guia-fran.md).
+- Xcode MCP en iPad mini A20 Pro simulado 27.2, SDK 27.3. RED `646A5115` 14/15 por bloqueo de
+  categorías de servicios ocupadas. GREEN `E39377BF` 18/18. RED `5FBC7769` 17/18 por confirmación
+  repetida con destino obsoleto. GREEN `69DDD5C2` 18/18. Pruebas focales `00527159` 75/75 en siete
+  suites. Servicio profesional, vínculo con artículo, inactivo, destino ocupado, búsqueda en Servicios
+  y Cobrar, cancelación, fallos, nuevo contexto SwiftData y recuperación desde copia de demo en memoria.
+  Regresión Develop `090CDD4A` 3490/3490 sin omisiones.
+- [Matriz de categorías, H](../accessibility/evidence/20-3-categorias.md). Siete estados en Large,
+  XXX Large y AX 5. La hoja de demo mostró que el regreso desplazaba la etiqueta del nombre.
+  PRE de ajuste favorable en 1306 rutas estables
+  (`966945d3cea79aaccb95b1dd2424295d9cfa71e16c68cefb1afc69ed433c517d`).
+  Se quitó el anclaje superior al volver y se mantuvo el foco solicitado en la acción de revisión.
+  El contador de miembros del destino pasó de 4,35 a 18,71 a 1 en la muestra clara Large.
+  PLU-65 y PLU-54 en Backlog, PLU-79 en caja. El equipo iOS retomará las ayudas, foco, anuncios
+  y mediciones tras el feedback y estabilización, antes del primer candidato de uso real.
+- Segundo recorrido de demo con datos ficticios. Ambas cancelaciones conservan la selección y
+  dejan visibles el rótulo y el botón de revisión. Al confirmar, el recuento del destino pasa de 0 a 2.
+  Sesiones cerradas. Sin validación en el iPad físico ni con VoiceOver.
+- Tras el ajuste, Develop `F6B53723` 75/75 y `9AE304C7` 3490/3490 sin omisiones.
+  Compilaciones para pruebas de Develop `013119` y Production `013201` correctas. Dos avisos del
+  extractor de AppIntents por registro, sin avisos Swift. Cuatro archivos Swift sin diagnósticos.
+  Localización ES/EN 1138 entradas. Validadores de gobernanza y diferencias correctos.
+  Se mantienen aparte los tres ajustes locales de proyecto, esquema y nombre de la app.
+- POST técnico y de accesibilidad favorables para demo parcial. Revisión independiente de solo
+  lectura con 1306 rutas estables
+  (`bbb0eaf82a74dc2c2701e8a4a6b58163d0d635e0fd242749a56a7859f69363db`).
+  Corregida la referencia del inicio vacío y la creación del destino en H. Ajuste exclusivamente
+  documental, Xcode no aplica. POST incremental confirma el P3 corregido frente a las cuatro
+  jerarquías con 1306 rutas estables
+  (`3aff000123e1ed6e79246867729d48a8adcc9af6fcd725763570f34de72a4587`).
+  Pendientes ensayo con Fran y validación integral de la fase.
+- [PR 63 en borrador](https://github.com/JFrancoG/FranAlonso/pull/63). Reasignación y pruebas
+  en `8962813`, contraste del contador y retorno en `1e4db1d`. Las pruebas de Xcode se hicieron
+  con los tres ajustes locales indicados, excluidos de la entrega. Sin distribución ni activación live.
+
 ## 2026-12-26 · 20.4 · Descuentos revisables y desglose de pago
 
 [Propuesta](20-4-descuentos-propuesta.md) sobre 452c1b2 y [respuestas de Fran](20-1-counter-workflow.md).

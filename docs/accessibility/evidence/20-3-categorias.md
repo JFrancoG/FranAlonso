@@ -17,6 +17,89 @@ obligatoria tras la revisión de Fran y antes del primer candidato de uso real. 
   color, movimiento y transparencia reducidos, RTL, ventanas y rotación. Registrar hallazgos por criterio.
   Las pruebas automáticas y las capturas no verifican el uso de ayudas.
 
+## H · Reasignación de servicios · 26 de diciembre de 2026
+
+[Alcance](../../progress/20-3-traslado-servicios.md). Seguimiento en PLU-65 y PLU-54, con PLU-79
+para la búsqueda al cobrar. Equipo iOS tras el feedback y estabilización, antes del primer candidato
+para uso real. H complementa G y la matriz de E sin dar por superadas las comprobaciones físicas.
+
+- C y T · 3.2.2, 3.3.1–4 y 3.3.7. Sin destino se explica cómo crear otra categoría de servicios.
+  Elegir no guarda. El resumen distingue productos de servicios, incluye el total y los inactivos
+  si los hay y permite conservar o cambiar el destino. Un fallo de escritura conserva la elección.
+  Si el catálogo ha cambiado, la revisión queda sin confirmación y se ofrece recargar.
+  [Pruebas](../../../FranAlonsoTests/CatalogueCategoryTests.swift) con filtro y destino ocupado.
+- C · 1.3.1, 2.4.3, 2.4.6, 2.5.3 y 4.1.2–3. Encabezado agrupado y foco diferenciado en elección y
+  confirmación. Ayuda en los destinos. Al cancelar se solicita foco en la acción de revisión. Al
+  terminar se solicita foco en el resultado agrupado con origen, cantidad trasladada y destino.
+  No hay anuncio adicional del borrado. Error con texto y anuncio si el foco ya estaba allí.
+- P · 1.4.4 y 1.4.10. RenderPreview en Develop, iPad mini A20 Pro simulado 27.2. Horas de los PNG
+  del 26 de diciembre. Large ES claro vertical estándar, XXX Large EN oscuro apaisado y AX 5 ES
+  claro vertical. Las dos últimas variantes con contraste aumentado.
+
+| Estado | Large | XXX Large | AX 5 |
+|---|---|---|---|
+| Servicios sin otro grupo | 012352 | 012358 | 012403 |
+| Elegir destino de servicios | 012413 | 012418 | 012423 |
+| Confirmar servicios | 012434 | 012439 | 012444 |
+| Resultado de servicios | 012809 | 012814 | 012819 |
+| Catálogo cambiado | 012517 | 012523 | 012528 |
+| Elegir destino de productos | 012558 | 012603 | 012607 |
+| Confirmar productos | 012538 | 012543 | 012548 |
+
+En AX 5 el destino largo y la acción de mover servicios ocupan dos líneas. Los tres servicios,
+el inactivo incluido, la acción de conservar y el aviso de recarga se leen en sus respectivos
+estados. Sin solapamientos ni elipsis en esas muestras. La lista de miembros continúa por debajo
+del área visible. P no mide la hoja en uso. El resultado se repitió tras la corrección del contador.
+Las demás vistas no muestran el directorio y el ajuste de desplazamiento solo sucede al volver.
+RenderPreview necesitó reintentos por un fallo de compilación de esquema y por
+`__designTimeSelection` en la instrumentación. Se inspeccionaron los PNG obtenidos al reintentar.
+
+**P2 · 1.4.3.** En Large claro, el contador nativo de miembros del destino dio 4,35 a 1
+en 012454 (#797979 sobre blanco). Se sustituyó por un número en TextPrimary. El botón tiene
+como etiqueta el nombre literal y como valor la cantidad localizada, incluido el cero.
+Muestras antes y después en sRGB, sin redimensionar. Conversión a BMP con sips para la lectura.
+Máximo contraste del trazo del 3 respecto al fondo dominante del recorte, luminancia relativa sRGB.
+
+| PNG | Recorte en píxeles | Texto y fondo | Contraste |
+|---|---|---|---|
+| 012809 | 882,645 a 948,700 | #121214 y #FFFFFF | 18,71 a 1 |
+| 012814 | 1410,700 a 1460,765 | #FFFFFF y #242426 | 15,49 a 1 |
+| 012819 | 877,1340 a 930,1420 | #000000 y #FFFFFF | 21,00 a 1 |
+
+### H · Recorrido en la hoja del simulador
+
+DeviceInteractionSynthesize en el mismo simulador vertical, Develop en español. Demo de mostrador
+aislada con datos ficticios. Capturas y jerarquías de «Revisar Categorías De Servicios Demo».
+La primera sesión caducó antes de instalar. El ensayo se hizo en otra sesión, ya cerrada.
+
+- 01_23_45_386. Inicio sin categorías. En 01_23_56_324 ya aparece el destino creado.
+  En 01_24_13_050 figuran el destino y el origen con dos servicios. La segunda sesión muestra
+  explícitamente los valores 0 y 2.
+- 01_24_19_904 y 01_24_22_976. La confirmación aparece al elegir destino. Resumen agrupado con
+  origen, cantidad y destino. Cambiar, conservar y confirmar exponen botones de 508 × 74 pt. El botón
+  de barra Cancelar tiene marco de 93,5 × 36 pt. Pendiente comprobar sus límites táctiles efectivos.
+- 01_24_29_675. Conservar vuelve con ambos seleccionados y el botón de revisión visible. La etiqueta
+  del nombre quedó bajo la barra hasta desplazar arriba en 01_24_33_882. Muestras anteriores al ajuste
+  de desplazamiento de retorno y al cambio de contador en el directorio.
+- 01_24_44_970, 01_24_48_852 y 01_24_51_901. Cambiar destino vuelve a la elección. Al elegir de
+  nuevo y confirmar, resultado agrupado con dos servicios trasladados. 01_24_55_029 y 01_24_59_457.
+  Al abrir el destino se conservan ambos servicios y precios y se explica cómo crear otro grupo.
+
+**P3 · 2.4.3 y 2.4.11.** Tras retirar el anclaje superior al cancelar se repitió el recorrido
+«Servicio retorno y contador» en el mismo simulador en vertical. Sesión cerrada.
+En 01_29_37_548 las filas de destino y origen muestran valores accesibles 0 y 2. En 01_29_50_882
+al conservar y en 01_30_01_674 al cancelar desde la barra se ven el rótulo y el botón de revisión
+en las posiciones iniciales de 01_29_40_759. Se mantienen los dos servicios seleccionados.
+En 01_30_08_590 y 01_30_12_412 se confirma el traslado y el destino queda con valor 2.
+
+D sigue pendiente. Probar con VoiceOver la transición entre los dos resúmenes, el recuento en
+destino, ambos retornos y la recuperación tras error. Incluir teclado, rotor, Control por voz y por
+botón, puntero, objetivos táctiles, desplazamiento, otras ventanas, RTL, contraste y preferencias
+en el iPad objetivo y teléfono. Sin Inspector ni validación integral.
+
+POST independiente de accesibilidad favorable para la demo parcial. Se revisaron los 21 PNG de H
+y las jerarquías del simulador. Se precisó la secuencia de creación de los grupos de prueba.
+
 ## G · Edición y eliminación · 25 de diciembre de 2026
 
 [Alcance](../../progress/20-3-gestion-propuesta.md). Mismos responsables, vínculos y plazo de E.
@@ -256,7 +339,7 @@ del primer encuadre. Pendientes desplazamiento, ventana mínima y teclado con la
 | 1.3.5 | N/A | No se recaban datos personales en los campos de nombre de grupo o búsqueda. | — | Inspección C | E | Sin función asociada | Equipo iOS |
 | 1.4.1 | Aplicable | Marca de selección y texto de grupo ocupado adicionales al color. | Limitado | C | E | Completar D | Equipo iOS |
 | 1.4.2 | N/A | Sin reproducción automática de audio. | — | Inspección C | E | Sin función asociada | Equipo iOS |
-| 1.4.3 | Aplicable | Falla histórica de la pista. Rótulos persistentes medidos en los tres buscadores. Comprobar el resto de estados. | Limitado | P y P2 | E | Completar D | Equipo iOS |
+| 1.4.3 | Aplicable | Falla histórica de la pista. Rótulos persistentes medidos en los tres buscadores. Contador corregido en H. Comprobar el resto de estados. | Limitado | P, P2 y H | E | Completar D | Equipo iOS |
 | 1.4.4 | Aplicable | Texto escalable en detalles. Verificar títulos y campos dentro de la hoja real. | Limitado | C y P | E | Completar D | Equipo iOS |
 | 1.4.5 | N/A | Sin imágenes que sustituyan texto. | — | Inspección C | E | Sin función asociada | Equipo iOS |
 | 1.4.10 | Aplicable | Lista desplazable y nombres multilínea. Probar teclado y ventana estrecha. | Limitado | C y P | E | Completar D | Equipo iOS |
@@ -293,7 +376,7 @@ del primer encuadre. Pendientes desplazamiento, ventana mínima y teclado con la
 | 3.3.1 | Aplicable | Nombre vacío y duplicado, conflicto y fallo de persistencia con texto. | Limitado | C y T | E | Completar D | Equipo iOS |
 | 3.3.2 | Aplicable | Falla inicial corregida en los rótulos persistentes. Revisar ayuda de reasignación. | Limitado | P y R2 | E | Completar D | Equipo iOS |
 | 3.3.3 | Aplicable | Probar corrección de nombre y recuperación de catálogo cambiado. | Pendiente | C | E | Completar D | Equipo iOS |
-| 3.3.4 | Aplicable | Descarte con confirmación y reasignación explícita. G exige revisar el destino y confirmar el borrado. | Limitado | C y T | E | Completar D | Equipo iOS |
+| 3.3.4 | Aplicable | Descarte con confirmación y reasignación explícita. G y H exigen revisar el destino y confirmar el borrado. | Limitado | C y T | E | Completar D | Equipo iOS |
 | 3.3.7 | Aplicable | Conservar selecciones al filtrar y tras fallo de escritura. | Limitado | C y T | E | Completar D | Equipo iOS |
 | 3.3.8 | N/A | El recorrido comienza con sesión autorizada. Sin reto nuevo de autenticación en estas pantallas. | — | Inspección C | E | Sin función asociada | Equipo iOS |
 | 4.1.2 | Aplicable | Revisar estado seleccionado, importe, tipo, inactivo, grupo ajeno y recuento en VoiceOver. | Pendiente | C | E | Completar D | Equipo iOS |
