@@ -25,6 +25,11 @@ struct SaleLineDiscountCompositionTests {
         )
         editor.discountText = "12,5"
         editor.requestApply()
+        let review = try #require(editor.review)
+        #expect(review.line?.id == line.id)
+        #expect(try review.line?.total.amount == viewModelDecimal("10.59"))
+        #expect(draft.sale == original)
+        editor.confirmReview(review.id)
         await editor.submit()
         #expect(editor.hasAcceptedChange)
         #expect(draft.calculation?.total.amount == (try viewModelDecimal("10.59")))

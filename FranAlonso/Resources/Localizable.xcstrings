@@ -16146,6 +16146,348 @@
         }
       }
     },
+    "sales.discount.review.apply": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar descuento"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review discount"
+          }
+        }
+      }
+    },
+    "sales.discount.review.remove": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar retirada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review removal"
+          }
+        }
+      }
+    },
+    "sales.discount.review.cancel": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a editar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to editing"
+          }
+        }
+      }
+    },
+    "sales.discount.review.save": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmar descuento"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm discount"
+          }
+        }
+      }
+    },
+    "sales.discount.review.delete": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmar retirada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm removal"
+          }
+        }
+      }
+    },
+    "sales.discount.review.line": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo descuento de línea"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New line discount"
+          }
+        }
+      }
+    },
+    "sales.discount.review.global": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo descuento global"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New global discount"
+          }
+        }
+      }
+    },
+    "sales.discount.review.removeLine": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se quitará el descuento de esta línea."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The discount on this line will be removed."
+          }
+        }
+      }
+    },
+    "sales.discount.review.removeGlobal": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se quitará el descuento global. Se conservan los descuentos de cada línea."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The global discount will be removed. Line discounts will stay in place."
+          }
+        }
+      }
+    },
+    "sales.discount.review.lineTotal": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe final de la línea"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Final line amount"
+          }
+        }
+      }
+    },
+    "sales.discount.review.previous": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total actual de la venta"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current sale total"
+          }
+        }
+      }
+    },
+    "sales.discount.review.next": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo total de la venta"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New sale total"
+          }
+        }
+      }
+    },
+    "sales.discount.review.lines": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descuentos de línea en la venta"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Line discounts across the sale"
+          }
+        }
+      }
+    },
+    "sales.discount.review.order": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primero se aplica el descuento de línea. El global se calcula después sobre lo que queda en cada línea y se redondea a céntimos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The line discount applies first. The global discount is then calculated on each remaining line amount and rounded to the nearest cent."
+          }
+        }
+      }
+    },
+    "sales.discount.review.rounding": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El descuento global se calcula y redondea a céntimos en cada línea."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The global discount is calculated and rounded to the nearest cent on each line."
+          }
+        }
+      }
+    },
+    "sales.discount.review.error": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido calcular el descuento. Revisa el porcentaje y los importes de la venta. No se ha guardado ningún cambio."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t calculate the discount. Check the percentage and sale amounts. No changes were saved."
+          }
+        }
+      }
+    },
+    "sales.discount.review.retryRemoval": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar la retirada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry removal"
+          }
+        }
+      }
+    },
+    "sales.discount.review.retryApply": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar el descuento"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry discount"
+          }
+        }
+      }
+    },
+    "sales.discount.review.sale": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importes de la venta"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sale amounts"
+          }
+        }
+      }
+    },
     "sales.discount.apply": {
       "extractionState": "manual",
       "comment": "Manual sale line-discount editing; percentages remain exact and removal is explicit.",
@@ -16243,13 +16585,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplicando descuento…"
+            "value": "Actualizando descuento…"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Applying discount…"
+            "value": "Updating discount…"
           }
         }
       }

@@ -35,6 +35,8 @@ extension AppDependencies {
         destination: SaleDiscountDestination,
         locale: Locale
     ) -> SaleDiscountViewModel {
+        let openingSale = draft.sale
+        let currency = draft.calculation?.total.currency
         let target: SaleDiscountViewModel.Target
         let discount: Discount?
         switch destination.target {
@@ -50,8 +52,17 @@ extension AppDependencies {
             target: target,
             discount: discount,
             locale: locale,
+            makeReview: { discount in
+                guard let openingSale, let currency else { throw SaleDraftStoreError.noDraft }
+                return try SaleDiscountReview(
+                    sale: openingSale,
+                    currency: currency,
+                    target: destination.target,
+                    discount: discount
+                )
+            },
             canEdit: {
-                guard draft.discountDestination?.id == destination.id else { return false }
+                guard draft.discountDestination == destination, draft.sale == openingSale else { return false }
                 switch destination.target {
                 case let .line(id): return draft.canEditDiscount(for: id)
                 case .global: return draft.canEditGlobalDiscount
