@@ -111,20 +111,23 @@ struct ProductRow: View {
             }
             ForEach(offers) { service in
                 let style = Decimal.FormatStyle.Currency(code: service.price.currency.rawValue, locale: locale)
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) {
-                        Text(.productsListPrice(service.price.amount.formatted(style)))
-                            .bold()
-                        Text(service.name)
+                let price = Text(.productsListPrice(service.price.amount.formatted(style))).bold()
+                if offers.count == 1, service.name == product.name {
+                    price.font(.subheadline)
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 8) {
+                            price
+                            Text(service.name)
+                        }
+                        .fixedSize()
+                        VStack(alignment: .leading, spacing: 4) {
+                            price
+                            Text(service.name)
+                        }
                     }
-                    .fixedSize()
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(.productsListPrice(service.price.amount.formatted(style)))
-                            .bold()
-                        Text(service.name)
-                    }
+                    .font(.subheadline)
                 }
-                .font(.subheadline)
             }
         }
         .foregroundStyle(.textPrimary)
@@ -157,5 +160,56 @@ struct ProductRow: View {
             onSelect: {},
             onAdjust: {}
         )
+    }
+}
+
+#Preview("Matching service name", traits: .modifier(AppPreviewModifier())) {
+    @Previewable @Environment(\.appDependencies) var dependencies
+    let service = ServicePreviewFixtures.standard.productService
+    let product = ProductPreviewFixtures.standard.primaryProduct
+    List {
+        ProductRow(
+            product: Product(id: product.id, name: service.name, status: product.status),
+            offers: [service],
+            observeQuantity: dependencies.observeProductQuantity,
+            returnFocus: nil,
+            onSelect: {},
+            onAdjust: {}
+        )
+    }
+}
+
+#Preview("Multiple prices", traits: .modifier(AppPreviewModifier())) {
+    @Previewable @Environment(\.appDependencies) var dependencies
+    let service = ServicePreviewFixtures.standard.productService
+    let product = ProductPreviewFixtures.standard.primaryProduct
+    List {
+        ProductRow(
+            product: Product(id: product.id, name: service.name, status: product.status),
+            offers: [service, ServicePreviewFixtures.standard.sampleOffer],
+            observeQuantity: dependencies.observeProductQuantity,
+            returnFocus: nil,
+            onSelect: {},
+            onAdjust: {}
+        )
+    }
+}
+
+private extension ServicePreviewFixtures {
+    var sampleOffer: Service {
+        do {
+            return try Service(
+                id: Self.list250[0].id,
+                name: "Muestra de cortesía",
+                type: .product,
+                linkedProductID: productService.linkedProductID,
+                price: Money(amount: 0, currency: .eur),
+                taxRate: productService.taxRate,
+                discount: nil,
+                status: .active
+            )
+        } catch {
+            preconditionFailure("The sample offer must be a valid linked service")
+        }
     }
 }
