@@ -9,7 +9,8 @@ struct ApplicationLaunchPlanTests {
             ("--franalonso-demo-clients", DevelopDemoComposition.Configuration.clients),
             ("--franalonso-demo-clients-response-lost", .clientsResponseLost),
             ("--franalonso-demo-workday", .workday),
-            ("--franalonso-demo-counter", .counter)
+            ("--franalonso-demo-counter", .counter),
+            ("--franalonso-demo-counter-practice", .counterPractice)
         ]
     )
     func `an exact Develop gate selects the requested demo`(
@@ -25,7 +26,15 @@ struct ApplicationLaunchPlanTests {
         #expect(plan == .demo(configuration))
     }
 
-    @Test(arguments: [DevelopDemoComposition.Configuration.clients, .clientsResponseLost, .workday, .counter])
+    @Test(
+        arguments: [
+            DevelopDemoComposition.Configuration.clients,
+            .clientsResponseLost,
+            .workday,
+            .counter,
+            .counterPractice
+        ]
+    )
     @MainActor
     func `a demo route invokes only its own composition factory`(
         configuration: DevelopDemoComposition.Configuration
@@ -270,6 +279,10 @@ struct ApplicationLaunchPlanTests {
     @Test(
         arguments: [
             ["--franalonso-demo-unknown"],
+            ["--franalonso-demo-counter-practice", "--franalonso-demo-counter"],
+            ["--franalonso-demo-counter-practice", "--franalonso-demo-workday"],
+            ["--franalonso-demo-counter-practice", "--franalonso-demo-counter-practice"],
+            ["--franalonso-demo-counter-practice", "--franalonso-auth-fixture-signed-out"],
             ["--franalonso-demo-counter", "--franalonso-demo-counter"],
             ["--franalonso-demo-counter", "--franalonso-demo-workday"],
             ["--franalonso-demo-clients", "--franalonso-demo-clients"],
@@ -305,13 +318,14 @@ struct ApplicationLaunchPlanTests {
         ] as [(String?, String?)]
     )
     func `demo intent fails closed outside exact Develop identity`(environment: String?, bundleIdentifier: String?) {
-        let plan = ApplicationLaunchPlan.resolve(
-            appEnvironment: environment,
-            bundleIdentifier: bundleIdentifier,
-            arguments: ["/demo/app", "--franalonso-demo-clients"]
-        )
-
-        #expect(plan == .invalidFixtureConfiguration)
+        for argument in ["--franalonso-demo-clients", "--franalonso-demo-counter-practice"] {
+            let plan = ApplicationLaunchPlan.resolve(
+                appEnvironment: environment,
+                bundleIdentifier: bundleIdentifier,
+                arguments: ["/demo/app", argument]
+            )
+            #expect(plan == .invalidFixtureConfiguration)
+        }
     }
 
     @Test("No fixture intent preserves the live route")

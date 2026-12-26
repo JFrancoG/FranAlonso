@@ -6,6 +6,37 @@ import Testing
 @MainActor
 @Suite("Counter checkout", .timeLimit(.minutes(1)))
 struct CounterCheckoutTests {
+#if FRANALONSO_AUTH_FIXTURE
+    @Test
+    func practiceStartsAtTheFirstStepOfTheGuide() throws {
+        let plan = ApplicationLaunchPlan.resolve(
+            appEnvironment: "develop",
+            bundleIdentifier: "com.plusprojects.FranAlonso.develop",
+            arguments: ["--franalonso-demo-counter-practice"]
+        )
+        guard case let .demo(configuration) = plan else {
+            Issue.record("The practice must open in the isolated demonstration")
+            return
+        }
+        let app = try DevelopDemoComposition.make(configuration: configuration).applicationComposition
+        let shell = AppShellViewModel(profile: app.dependencies.shellProfile)
+        #expect(shell.sections == [.inventory, .checkout, .history, .services])
+        #expect(app.runtime == nil)
+        #expect(app.dependencies.makeCounterBackup == nil)
+        let point = try CounterBackupSnapshot.read(from: app.modelContainer, principal: "practice")
+        let product = try #require(point.products.first)
+        #expect(point.products.count == 1)
+        #expect(product.name == "Champú Brisa 250 ml")
+        #expect(try point.report().stock.map(\.units) == [2])
+        #expect(point.groups.isEmpty && point.sales.isEmpty && point.deliveries.isEmpty)
+        #expect(point.services.count == 4)
+        #expect(Set(point.services.map(\.name)) == ["Corte", "Champú Brisa 250 ml", "Mechas", "Baño de brillo"])
+        let shampoo = try #require(point.services.first { $0.linkedProductID == product.id })
+        #expect(shampoo.price.amount == 15.50)
+        #expect(try point.services.first { $0.name == "Corte" }?.price.amount == viewModelDecimal("24.20"))
+    }
+#endif
+
     @Test
     func emptyCounterPublishesItsFirstDraft() async throws {
         let container = try ModelContainer.inMemory(for: .franAlonso)
@@ -171,7 +202,7 @@ struct CounterCheckoutTests {
                 dependencies,
                 services: [cut(), shampoo],
                 in: container,
-                withDiscounts: withDiscounts
+                discounts: withDiscounts ? .keep : .none
             )
             #expect(try mixed.calculation?.total.amount == viewModelDecimal(withDiscounts ? "30.52" : "39.70"))
             #expect(try mixed.calculation?.taxAmount.amount == viewModelDecimal(withDiscounts ? "5.30" : "6.89"))
@@ -353,23 +384,173 @@ struct CounterCheckoutTests {
         #expect(review.total.amount == price)
     }
 
+#if FRANALONSO_AUTH_FIXTURE
+    @Test
+    func practiceReconcilesBothPaymentsAndPendingRequests() async throws {
+        let session = try await DemoTestSession.make(configuration: .counterPractice)
+        defer { session.observation.cancel() }
+        let app = session.composition
+        let dependencies = app.dependencies
+        let container = app.modelContainer
+        let identity = try #require(session.root.protectedAccessIdentity)
+        let principal = identity.principalID
+        let authority = AppBillingDocumentReservationRepository.practice
+        #expect(authority.isDemonstration && authority.preparationOnly)
+        let opening = try CounterBackupSnapshot.read(from: container, principal: principal)
+        let product = try #require(opening.products.first)
+        let shampoo = try #require(opening.services.first { $0.linkedProductID == product.id })
+        let cut = try #require(opening.services.first { $0.name == "Corte" })
+        let colour = opening.services.filter { ["Mechas", "Baño de brillo"].contains($0.name) }
+        try transferPracticeServices(colour, in: container.mainContext)
+        let destination = StockAdjustmentDestination(id: UUID(), productID: product.id)
+        let entry = dependencies.makeStockAdjustment(destination)
+        await entry.load()
+        #expect(entry.quantity == 2)
+        entry.unitsText = "4"
+        entry.reason = "Recepción de prueba"
+        await entry.save(in: container.mainContext)
+        await entry.save(in: container.mainContext)
+        #expect(entry.quantity == 6)
+        let usage = dependencies.makeStockAdjustment(.init(id: UUID(), productID: product.id))
+        await usage.load()
+        #expect(usage.quantity == 6)
+        usage.direction = .withdrawal
+        usage.unitsText = "1"
+        usage.reason = "Uso en el salón"
+        await usage.save(in: container.mainContext)
+        #expect(usage.quantity == 5)
+
+        let draft = try await start(dependencies, services: [cut, shampoo], discounts: .remove)
+        #expect(try draft.calculation?.total.amount == viewModelDecimal("39.70"))
+        draft.selectPaymentMethod(.cash)
+        #expect(try await !draft.preparePayment())
+        let confirmation = try #require(draft.stockConfirmation)
+        draft.cancelPaymentConfirmation(confirmation.id)
+        #expect(!draft.confirmPayment(confirmation.id))
+        let original = try #require(draft.sale)
+        let before = try CounterBackupSnapshot.read(from: container, principal: principal).report()
+        #expect(before.stock.first?.units == 5)
+        #expect(before.billing.isEmpty)
+        let resumed = dependencies.makeSaleDraft(.init(id: UUID(), saleID: original.id, mode: .operate))
+        _ = try await resumed.load()
+        #expect(resumed.sale == original)
+        let paid = try await pay(resumed, method: .cash)
+        guard case let .awaitingDocument(paymentID, method, paidAt) = paid.status else {
+            Issue.record("The first payment must be saved before preparing its ticket")
+            return
+        }
+        let replay = try await dependencies.registerSalePayment(
+            original,
+            id: paymentID,
+            method: method,
+            paidAt: paidAt
+        )
+        #expect(replay == paid)
+        let recovered = dependencies.makeSaleDraft(.init(id: UUID(), saleID: original.id, mode: .operate))
+        _ = try await recovered.load()
+        #expect(recovered.sale == paid)
+        try await prepare(
+            .ticket,
+            for: recovered,
+            using: dependencies,
+            in: container,
+            demonstration: true
+        )
+        let first = try CounterBackupSnapshot.read(from: container, principal: principal).report()
+        #expect(first.stock.first?.units == 4)
+        #expect(first.billing.withRequest == 1)
+
+        let second = try await start(dependencies, services: [shampoo], doubleFirst: true)
+        #expect(second.calculation?.total.amount == 31)
+        _ = try await pay(second, method: .card)
+        try await prepare(
+            .invoice,
+            for: second,
+            using: dependencies,
+            in: container,
+            demonstration: true
+        )
+        let closing = try CounterBackupSnapshot.read(from: container, principal: principal)
+        #expect(closing.deliveries.count == 2)
+        let request = try #require(closing.deliveries.first?.request)
+        await #expect(throws: BillingDocumentReservationError.unavailable) {
+            _ = try await authority.reserve(request)
+        }
+        #expect(closing.deliveries.contains { $0.request.kind == .ticket && $0.request.saleID == original.id })
+        #expect(closing.deliveries.contains { $0.request.kind == .invoice && $0.request.saleID == second.sale?.id })
+        let restored = try ModelContainer.inMemory(for: .franAlonso)
+        let report = try closing.restore(into: restored, principal: principal)
+        #expect(report.stock.first?.units == 2)
+        #expect(report.movements == 5)
+        #expect(report.sales == 2)
+        #expect(report.billing.payments == 2)
+        #expect(report.billing.withRequest == 2)
+        #expect(report.billing.documents == 0)
+        #expect(report.billing.numbering == 2)
+        #expect(report.groups == 1)
+        #expect(try session.clients().isEmpty)
+        let saved = try CounterBackupSnapshot.read(from: restored, principal: principal)
+        #expect(saved == closing)
+        let amounts = try saved.sales.map { try SaleCalculator().calculate(sale: $0, currency: .eur).total.amount }
+        #expect(try amounts.reduce(0, +) == viewModelDecimal("70.70"))
+        let restart = try DevelopDemoComposition.make(configuration: .counterPractice).applicationComposition
+        let fresh = try CounterBackupSnapshot.read(from: restart.modelContainer, principal: principal)
+        #expect(fresh.sales.isEmpty && fresh.groups.isEmpty && fresh.deliveries.isEmpty)
+        #expect(try fresh.report().stock.first?.units == 2)
+        #expect(fresh.movements.count == 1)
+    }
+
+    private func transferPracticeServices(_ services: [Service], in context: ModelContext) throws {
+        try #require(services.count == 2)
+        let store = CatalogueCategoryStore.localForSession()
+        let editor = CategoryManagerViewModel(scope: .services, store: store)
+        editor.load(in: context)
+        editor.beginCreating()
+        editor.name = "Color"
+        for service in services {
+            editor.toggle(service.id.rawValue)
+        }
+        editor.save(in: context)
+        let source = try #require(editor.groups.first)
+        editor.beginCreating()
+        editor.name = "Técnicas"
+        editor.save(in: context)
+        let destination = try #require(editor.groups.first { $0.id != source.id })
+        editor.edit(source.id)
+        editor.beginRemoval()
+        editor.chooseDestination(destination.id)
+        editor.cancelRemoval()
+        #expect(services.allSatisfy { store.serviceNames[$0.id] == "Color" })
+        editor.beginRemoval()
+        editor.chooseDestination(destination.id)
+        editor.confirmRemoval(in: context)
+        #expect(services.allSatisfy { store.serviceNames[$0.id] == "Técnicas" })
+    }
+#endif
+
     private func cut() throws -> Service {
         try makeService(name: "Corte", priceAmount: viewModelDecimal("24.20"), discountPercentage: nil)
+    }
+
+    private enum DiscountExercise {
+        case none, keep, remove
     }
 
     private func start(
         _ dependencies: AppDependencies,
         services: [Service],
-        in container: ModelContainer,
+        in container: ModelContainer? = nil,
         doubleFirst: Bool = false,
-        withDiscounts: Bool = false
+        discounts: DiscountExercise = .none
     ) async throws -> SaleDraftViewModel {
         let workday = dependencies.makeWorkday()
         workday.beginCreatingSale()
         let draft = dependencies.makeSaleDraft(try #require(workday.destination))
         _ = try await draft.create()
         for service in services {
-            try ServiceLocalDataSource().upsert(service, in: ModelContext(container))
+            if let container {
+                try ServiceLocalDataSource().upsert(service, in: ModelContext(container))
+            }
             draft.presentServicePicker()
             let destination = try #require(draft.servicePickerDestination)
             let picker = dependencies.makeSaleServicePicker(for: draft)
@@ -391,14 +572,22 @@ struct CounterCheckoutTests {
             let line = try #require(draft.sale?.lines.first)
             _ = try await draft.increaseQuantity(for: line.id)
         }
-        if withDiscounts {
+        if discounts != .none {
             let product = try #require(draft.sale?.lines.first { $0.linkedProductID != nil })
             draft.presentLineDiscount(for: product.id)
-            try await reviewAndApply("10", to: draft, using: dependencies)
+            try await reviewDiscount("10", for: draft, using: dependencies)
             #expect(try draft.calculation?.total.amount == viewModelDecimal("38.15"))
             draft.presentGlobalDiscount()
-            try await reviewAndApply("20", to: draft, using: dependencies)
+            try await reviewDiscount("20", for: draft, using: dependencies)
             #expect(try draft.calculation?.globalDiscountAmount.amount == viewModelDecimal("7.63"))
+            if discounts == .remove {
+                #expect(try draft.calculation?.total.amount == viewModelDecimal("30.52"))
+                draft.presentGlobalDiscount()
+                try await reviewDiscount(nil, for: draft, using: dependencies)
+                #expect(try draft.calculation?.total.amount == viewModelDecimal("38.15"))
+                draft.presentLineDiscount(for: product.id)
+                try await reviewDiscount(nil, for: draft, using: dependencies)
+            }
         }
         #expect(!draft.canRegisterPayment)
         let started = try await draft.advance(.start)
@@ -410,16 +599,23 @@ struct CounterCheckoutTests {
         return draft
     }
 
-    private func reviewAndApply(
-        _ percentage: String,
-        to draft: SaleDraftViewModel,
+    private func reviewDiscount(
+        _ percentage: String?,
+        for draft: SaleDraftViewModel,
         using dependencies: AppDependencies
     ) async throws {
         let destination = try #require(draft.discountDestination)
         let editor = dependencies.makeSaleDiscount(for: draft, destination: destination, locale: .current)
         let original = draft.sale
-        editor.discountText = percentage
-        editor.requestApply()
+        if let percentage {
+            editor.discountText = percentage
+            editor.requestApply()
+            editor.cancelReview()
+            #expect(editor.discountText == percentage)
+            editor.requestApply()
+        } else {
+            editor.requestRemoval()
+        }
         let review = try #require(editor.review)
         #expect(draft.sale == original)
         editor.confirmReview(review.id)
@@ -452,11 +648,13 @@ struct CounterCheckoutTests {
         _ kind: BillingDocumentKind,
         for draft: SaleDraftViewModel,
         using dependencies: AppDependencies,
-        in container: ModelContainer
+        in container: ModelContainer,
+        demonstration: Bool = false
     ) async throws {
         draft.presentBilling()
         let destination = try #require(draft.billingDestination)
         let form = dependencies.makeBilling(draft, destination)
+        #expect(form.isDemonstration == demonstration)
         await form.performRequestedOperation(in: container.mainContext)
         form.selectKind(kind)
         if kind == .invoice {

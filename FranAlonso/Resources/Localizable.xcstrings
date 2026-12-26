@@ -9649,6 +9649,42 @@
         }
       }
     },
+    "demo.practice.title": {
+      "comment": "Identifica el mostrador de práctica con datos ficticios.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Práctica · Sin cobros reales"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice · No real charges"
+          }
+        }
+      }
+    },
+    "demo.practice.reset": {
+      "comment": "Aviso de pérdida de la sesión de práctica al relanzar el proceso.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al reiniciar la app se borra la práctica."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restarting the app clears this practice session."
+          }
+        }
+      }
+    },
     "demo.reset.message": {
       "comment": "Explica el reinicio de los datos de demostración al iniciar otro proceso.",
       "extractionState": "manual",

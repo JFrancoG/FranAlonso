@@ -50,6 +50,8 @@ enum ApplicationLaunchPlan: Equatable {
                 .demo(.clientsResponseLost)
             case "--franalonso-demo-counter":
                 .demo(.counter)
+            case "--franalonso-demo-counter-practice":
+                .demo(.counterPractice)
             case "--franalonso-demo-workday":
                 .demo(.workday)
             default:

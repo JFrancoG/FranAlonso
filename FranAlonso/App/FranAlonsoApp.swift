@@ -49,7 +49,8 @@ private extension FranAlonsoApp {
             VStack(spacing: 0) {
                 DevelopDemoBanner(
                     simulatesResponseLoss: demoConfiguration == .clientsResponseLost,
-                    includesHistoricalSamples: demoConfiguration == .workday
+                    includesHistoricalSamples: demoConfiguration == .workday,
+                    isCounterPractice: demoConfiguration == .counterPractice
                 )
                 applicationRoot(composition)
             }

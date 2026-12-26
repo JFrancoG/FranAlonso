@@ -29,6 +29,8 @@ struct CounterCandidateTests {
         "--franalonso-demo-clients",
         "--franalonso-demo-clients-response-lost",
         "--franalonso-demo-workday",
+        "--franalonso-demo-counter",
+        "--franalonso-demo-counter-practice",
         "--franalonso-auth-fixture-signed-out",
         "--franalonso-auth-fixture-restored-session",
         "--franalonso-auth-fixture-local-access-denied",

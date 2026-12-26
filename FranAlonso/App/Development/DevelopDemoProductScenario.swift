@@ -10,10 +10,14 @@ struct DevelopDemoProductScenario {
 
     /// The unpublished container must be discarded if any seed write fails.
     @MainActor
-    static func seed(in container: ModelContainer) throws {
+    static func seed(in container: ModelContainer, practice: Bool = false) throws {
         let context = ModelContext(container)
         let source = ProductLocalDataSource()
-        for (index, name) in ["Champú DEMO hidratante", "Mascarilla DEMO nutritiva"].enumerated() {
+        let products = practice
+            ? [("Champú Brisa 250 ml", 2)]
+            : [("Champú DEMO hidratante", 8), ("Mascarilla DEMO nutritiva", 2)]
+        for (index, productSeed) in products.enumerated() {
+            let (name, units) = productSeed
             let suffix = UInt8(index + 1)
             let productID = index == 0 ? primaryProductID : ProductID(
                 rawValue: UUID(uuid: (9, 4, 0, 0, 0, 0, 64, 0, 128, 0, 0, 0, 0, 0, 0, suffix))
@@ -30,7 +34,7 @@ struct DevelopDemoProductScenario {
             let movement = try PrepareStockAdjustmentUseCase()(
                 id: movementID,
                 productID: product.id,
-                quantityDelta: index == 0 ? 8 : 2,
+                quantityDelta: units,
                 reason: "Existencias iniciales DEMO",
                 occurredAt: Date(timeIntervalSince1970: 1_790_640_000)
             )

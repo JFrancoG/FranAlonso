@@ -384,6 +384,8 @@
     "clients.signature.status.ready",
     "clients.signature.title",
     "clients.signature.undo",
+    "demo.practice.reset",
+    "demo.practice.title",
     "demo.reset.message",
     "demo.response.lost.message",
     "demo.title",
