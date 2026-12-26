@@ -606,11 +606,7 @@ extension SaleDraftViewModel {
             invalidatePayment()
             throw SaleDraftViewModelError.invalidMode
         }
-        let review = SaleStockConfirmation.PaymentReview(
-            lines: expected.lines,
-            method: method,
-            total: calculation.total
-        )
+        let review = SaleStockConfirmation.PaymentReview(sale: expected, method: method, calculation: calculation)
         stockConfirmation = SaleStockConfirmation(
             id: command.id.rawValue,
             warnings: warnings,

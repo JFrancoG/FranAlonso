@@ -74,7 +74,7 @@ struct CheckoutPreviewModifier: PreviewModifier {
             id: id(10),
             warnings: [],
             stockUnavailable: false,
-            review: .init(lines: sale.lines, method: .card, total: calculation.total)
+            review: .init(sale: sale, method: .card, calculation: calculation)
         )
         return Context(
             base: base,

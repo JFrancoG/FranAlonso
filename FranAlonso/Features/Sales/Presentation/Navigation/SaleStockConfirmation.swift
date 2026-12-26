@@ -14,9 +14,20 @@ struct SaleStockConfirmation: Identifiable, Equatable {
 
     /// Frozen at the same time as the payment command. Amounts come from the accepted draft calculation.
     struct PaymentReview: Equatable {
-        let lines: [SaleLine]
+        let sale: Sale
         let method: PaymentMethod
-        let total: Money
+        let calculation: SaleCalculation
+        let hasDiscounts: Bool
+        private let amountsByID: [SaleLineID: SaleLineCalculation]
+
+        var lines: [SaleLine] { sale.lines }
+        var total: Money { calculation.total }
+        var globalDiscount: Discount? { sale.globalDiscount?.discount }
+
+        /// Matches the captured price by identity even when two services have the same title.
+        func amounts(for id: SaleLineID) -> SaleLineCalculation? {
+            amountsByID[id]
+        }
 
         var methodTitle: LocalizedStringResource {
             switch method {
@@ -35,5 +46,15 @@ struct SaleStockConfirmation: Identifiable, Equatable {
             return "sales.stock.confirm.unknown"
         }
         return warnings.isEmpty ? nil : "sales.stock.confirm.message"
+    }
+}
+
+extension SaleStockConfirmation.PaymentReview {
+    init(sale: Sale, method: PaymentMethod, calculation: SaleCalculation) {
+        self.sale = sale
+        self.method = method
+        self.calculation = calculation
+        hasDiscounts = sale.globalDiscount != nil || sale.lines.contains { $0.discount != nil }
+        amountsByID = Dictionary(uniqueKeysWithValues: calculation.lineCalculations.map { ($0.id, $0) })
     }
 }

@@ -16470,6 +16470,42 @@
         }
       }
     },
+    "sales.discount.review.lineSaving": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descuento de esta línea"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discount on this line"
+          }
+        }
+      }
+    },
+    "sales.discount.review.globalSaving": {
+      "comment": "Review the discount before saving or collecting payment.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descuento global en esta línea"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Global discount on this line"
+          }
+        }
+      }
+    },
     "sales.discount.review.sale": {
       "comment": "Review the discount before saving or collecting payment.",
       "extractionState": "manual",

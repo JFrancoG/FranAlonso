@@ -69,6 +69,7 @@ struct CounterCheckoutTests {
         draft.selectPaymentMethod(method)
         #expect(try await !draft.preparePayment())
         let review = try #require(draft.stockConfirmation)
+        #expect(review.review?.hasDiscounts == false)
         draft.cancelPaymentConfirmation(review.id)
         #expect(!draft.confirmPayment(review.id))
         #expect(draft.sale?.status == .awaitingPayment)
@@ -136,8 +137,8 @@ struct CounterCheckoutTests {
         #expect(try SaleLocalDataSource().sale(id: original.id, in: ModelContext(container)) == original)
     }
 
-    @Test
-    func mixedTicketThenProductInvoice() async throws {
+    @Test(arguments: [false, true])
+    func mixedTicketThenProductInvoice(withDiscounts: Bool) async throws {
         try await withAuthorizedDocumentRoot { root in
             let container = try ModelContainer.inMemory(for: .franAlonso)
             let runtime = AppRuntime(
@@ -166,9 +167,27 @@ struct CounterCheckoutTests {
                 priceAmount: 15.50,
                 discountPercentage: nil
             )
-            let mixed = try await start(dependencies, services: [cut(), shampoo], in: container)
-            #expect(try mixed.calculation?.total.amount == viewModelDecimal("39.70"))
-            #expect(try mixed.calculation?.taxAmount.amount == viewModelDecimal("6.89"))
+            let mixed = try await start(
+                dependencies,
+                services: [cut(), shampoo],
+                in: container,
+                withDiscounts: withDiscounts
+            )
+            #expect(try mixed.calculation?.total.amount == viewModelDecimal(withDiscounts ? "30.52" : "39.70"))
+            #expect(try mixed.calculation?.taxAmount.amount == viewModelDecimal(withDiscounts ? "5.30" : "6.89"))
+            if withDiscounts {
+                mixed.selectPaymentMethod(.cash)
+                #expect(try await !mixed.preparePayment())
+                let confirmation = try #require(mixed.stockConfirmation)
+                let review = try #require(confirmation.review)
+                let product = try #require(review.lines.first { $0.linkedProductID != nil })
+                let service = try #require(review.lines.first { $0.linkedProductID == nil })
+                #expect(try review.amounts(for: service.id)?.total.amount == viewModelDecimal("19.36"))
+                #expect(try review.amounts(for: product.id)?.total.amount == viewModelDecimal("11.16"))
+                #expect(try review.calculation.discountAmount.amount == viewModelDecimal("9.18"))
+                mixed.cancelPaymentConfirmation(confirmation.id)
+                #expect(!mixed.confirmPayment(confirmation.id))
+            }
             #expect(try await stock.quantity(for: saleStockProductID(1)) == 5)
             let original = try #require(mixed.sale)
             let first = try await pay(mixed, method: .cash)
@@ -286,6 +305,54 @@ struct CounterCheckoutTests {
         #expect(await authority.requests.isEmpty)
     }
 
+    @Test
+    func reviewExplainsBothDiscountsWithoutChangingTheCapturedPrice() async throws {
+        let container = try ModelContainer.inMemory(for: .franAlonso)
+        let dependencies = AppDependencies.live(modelContainer: container)
+        var original = try globalEditorDraft()
+        original = try SaleDraftEditingPolicy().settingGlobalDiscount(Discount(percentage: 20), in: original)
+        try SaleLocalDataSource().upsert(original, in: ModelContext(container))
+        let draft = dependencies.makeSaleDraft(SaleDraftDestination(id: UUID(), saleID: original.id, mode: .editDraft))
+        _ = try await draft.load()
+        let line = try #require(original.lines.first)
+        _ = try await draft.advance(.start)
+        _ = try await draft.advance(.startLine(line.id))
+        _ = try await draft.advance(.completeLine(line.id))
+        draft.selectPaymentMethod(.card)
+        #expect(try await !draft.preparePayment())
+        let confirmation = try #require(draft.stockConfirmation)
+        let review = try #require(confirmation.review)
+        #expect(review.lines.first?.unitPrice.amount == 100)
+        #expect(review.hasDiscounts)
+        #expect(review.globalDiscount?.percentage == 20)
+        #expect(review.calculation.lineDiscountAmount.amount == 10)
+        #expect(review.calculation.globalDiscountAmount.amount == 18)
+        #expect(review.amounts(for: line.id)?.total.amount == 72)
+        #expect(review.total.amount == 72)
+        draft.cancelPaymentConfirmation(confirmation.id)
+        #expect(draft.sale?.status == .awaitingPayment)
+        let paid = try await pay(draft, method: .card)
+        #expect(paid.lines == review.lines)
+        #expect(paid.globalDiscount == original.globalDiscount)
+        #expect(draft.calculation == review.calculation)
+    }
+
+    @Test(arguments: [0, 1])
+    func explicitAndRoundedZeroRemainVisibleInPayment(_ percent: Int) async throws {
+        let container = try ModelContainer.inMemory(for: .franAlonso)
+        let dependencies = AppDependencies.live(modelContainer: container)
+        let price = try viewModelDecimal("0.05")
+        let service = try makeService(name: "Muestra", priceAmount: price, discountPercentage: Decimal(percent))
+        let draft = try await start(dependencies, services: [service], in: container)
+        draft.selectPaymentMethod(.cash)
+        #expect(try await !draft.preparePayment())
+        let review = try #require(draft.stockConfirmation?.review)
+        #expect(review.hasDiscounts)
+        #expect(review.lines.first?.discount?.percentage == Decimal(percent))
+        #expect(review.calculation.discountAmount.amount == 0)
+        #expect(review.total.amount == price)
+    }
+
     private func cut() throws -> Service {
         try makeService(name: "Corte", priceAmount: viewModelDecimal("24.20"), discountPercentage: nil)
     }
@@ -294,7 +361,8 @@ struct CounterCheckoutTests {
         _ dependencies: AppDependencies,
         services: [Service],
         in container: ModelContainer,
-        doubleFirst: Bool = false
+        doubleFirst: Bool = false,
+        withDiscounts: Bool = false
     ) async throws -> SaleDraftViewModel {
         let workday = dependencies.makeWorkday()
         workday.beginCreatingSale()
@@ -323,6 +391,15 @@ struct CounterCheckoutTests {
             let line = try #require(draft.sale?.lines.first)
             _ = try await draft.increaseQuantity(for: line.id)
         }
+        if withDiscounts {
+            let product = try #require(draft.sale?.lines.first { $0.linkedProductID != nil })
+            draft.presentLineDiscount(for: product.id)
+            try await reviewAndApply("10", to: draft, using: dependencies)
+            #expect(try draft.calculation?.total.amount == viewModelDecimal("38.15"))
+            draft.presentGlobalDiscount()
+            try await reviewAndApply("20", to: draft, using: dependencies)
+            #expect(try draft.calculation?.globalDiscountAmount.amount == viewModelDecimal("7.63"))
+        }
         #expect(!draft.canRegisterPayment)
         let started = try await draft.advance(.start)
         for line in started.lines {
@@ -331,6 +408,25 @@ struct CounterCheckoutTests {
         }
         #expect(draft.sale?.status == .awaitingPayment)
         return draft
+    }
+
+    private func reviewAndApply(
+        _ percentage: String,
+        to draft: SaleDraftViewModel,
+        using dependencies: AppDependencies
+    ) async throws {
+        let destination = try #require(draft.discountDestination)
+        let editor = dependencies.makeSaleDiscount(for: draft, destination: destination, locale: .current)
+        let original = draft.sale
+        editor.discountText = percentage
+        editor.requestApply()
+        let review = try #require(editor.review)
+        #expect(draft.sale == original)
+        editor.confirmReview(review.id)
+        await editor.submit()
+        try #require(editor.hasAcceptedChange)
+        #expect(draft.calculation == review.proposed)
+        draft.finishDiscount(destination.id)
     }
 
     private func pay(_ draft: SaleDraftViewModel, method: PaymentMethod) async throws -> Sale {
