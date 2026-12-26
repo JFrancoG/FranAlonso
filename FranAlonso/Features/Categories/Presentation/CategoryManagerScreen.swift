@@ -32,7 +32,7 @@ struct CategoryManagerScreen: View {
                         guard viewModel.editing else { return }
                         input = nil
                         let target: Focus = viewModel.removing ? .review : .remove
-                        reader.scrollTo(target, anchor: .top)
+                        reader.scrollTo(target, anchor: viewModel.removing ? .top : nil)
                         focus = target
                     }
                     .onChange(of: viewModel.destination) {
@@ -132,11 +132,18 @@ struct CategoryManagerScreen: View {
                 viewModel.edit(group.id)
                 focus = .name
             } label: {
-                Text(verbatim: group.name)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                HStack {
+                    Text(verbatim: group.name)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Text(group.members.count, format: .number)
+                        .foregroundStyle(.textPrimary)
+                        .monospacedDigit()
+                }
+                .frame(minHeight: 44)
             }
-            .badge(group.members.count)
+            .accessibilityLabel(Text(verbatim: group.name))
+            .accessibilityValue(Text(group.members.count, format: .number))
             .accessibilityHint(.categoriesEditHint)
             .accessibilityFocused($focus, equals: .group(group.id))
         }
