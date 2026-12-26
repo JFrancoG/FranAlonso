@@ -5,6 +5,8 @@ struct CatalogScreen: View {
     @State private var viewModel = CatalogViewModel()
     let requestSignOut: @MainActor () -> Void
 
+    var categories: CatalogueCategoryStore? = nil
+
     var body: some View {
         @Bindable var viewModel = viewModel
 
@@ -22,12 +24,16 @@ struct CatalogScreen: View {
                 switch destination {
                 case .services:
                     ServiceListScreen(
+                        categories: categories,
                         observeServices: dependencies.observeServices,
                         makeServiceForm: dependencies.makeServiceForm
                     )
                 case .products:
                     ProductListScreen(
+                        categories: categories,
                         observeProducts: dependencies.observeProducts,
+                        observeServices: dependencies.observeServices,
+                        observeQuantity: dependencies.observeProductQuantity,
                         makeProductForm: dependencies.makeProductForm,
                         makeStockAdjustment: dependencies.makeStockAdjustment
                     )

@@ -93,13 +93,19 @@ no acredita disponibilidad física ni inferencia. No se creó sesión ni se gene
 
 ## Evidencia local — 2026-09-30
 
+**Disponibilidad revisada el 17 de diciembre.** Los dos resúmenes temporales RED y GREEN ya no están
+disponibles en las rutas locales originales. Se conservan sus identificadores y los resultados de la época.
+Para comprobar hoy parte de ese flujo, ejecutar [ServiceDraftExtractionTests](../../FranAlonsoTests/ServiceDraftExtractionTests.swift)
+y [ServiceDraftAssistantTests](../../FranAlonsoTests/ServiceDraftAssistantTests.swift) con Xcode MCP.
+Una ejecución actual no reproduce los stubs iniciales ni sustituye los informes históricos.
+
 - TDD RED: build for testing Develop PASS (19,966 s); 60 resultados, 48 PASS y 12 fallos esperados en los stubs.
-  [Resumen RED](/var/folders/wt/r327qtw12_s5tbbcnx9dzqv80000gn/T/ActionArtifacts/default/RunSomeTests/A42E9707-E274-4CB2-9F5D-6404CFDD3BEA.txt).
+  Resumen RED original de RunSomeTests, `A42E9707-E274-4CB2-9F5D-6404CFDD3BEA.txt`.
 - GREEN: build for testing Develop PASS (23,431 s); **160/160 resultados PASS**, 82 declaraciones ejecutadas,
   incluidos parámetros; sin fallos, omisiones ni runtime warnings en el `.xcresult` nativo cerrado.
   Incluye corpus de extracción, estados/invalidación/cancelación, persistencia contextual únicamente tras guardar,
   formulario, draft, selección de producto, composición y demo.
-  [Resumen GREEN](/var/folders/wt/r327qtw12_s5tbbcnx9dzqv80000gn/T/ActionArtifacts/default/RunSomeTests/303115FB-99A2-4AB7-A9B7-48811CC8034A.txt).
+  Resumen GREEN original de RunSomeTests, `303115FB-99A2-4AB7-A9B7-48811CC8034A.txt`.
   Bundle nativo: `~/Library/Developer/Xcode/DerivedData/FranAlonso-eehpkvodmpnqlchgeqriatcucsjf/Logs/Test/Test-FranAlonso-Develop-2026.09.30_18-07-29-+0200.xcresult`.
 - Logs completos de build revisados: sin warnings Swift/Clang; persiste el aviso conocido de extracción AppIntents
   por ausencia de dependencia. La consola de tests contiene un aviso StoreKit de cuenta sandbox, ajeno al asistente.

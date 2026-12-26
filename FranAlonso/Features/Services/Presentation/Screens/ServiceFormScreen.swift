@@ -36,12 +36,17 @@ struct ServiceFormScreen: View {
             Group {
                 if let viewModel {
                     formContent(viewModel)
+                        .safeAreaInset(edge: .bottom) {
+                            if request == nil {
+                                FormDictationButton(target: viewModel)
+                            }
+                        }
                 } else {
                     LoadingStateView(label: .servicesFormLoading)
                 }
             }
             .navigationTitle(Text(formTitle))
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(dynamicTypeSize.isAccessibilitySize ? .inline : .large)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(action: requestCancellation) {
@@ -190,10 +195,7 @@ struct ServiceFormScreen: View {
     }
 
     private var formTitle: LocalizedStringResource {
-        if dynamicTypeSize.isAccessibilitySize {
-            return destination.mode == .create ? .servicesFormCreateTitleCompact : .servicesFormEditTitleCompact
-        }
-        return destination.mode == .create ? .servicesFormCreateTitle : .servicesFormEditTitle
+        destination.mode == .create ? .servicesFormCreateTitle : .servicesFormEditTitle
     }
 
     private func formContent(_ viewModel: ServiceFormViewModel) -> some View {
@@ -250,7 +252,7 @@ struct ServiceFormScreen: View {
     }
 }
 
-#Preview("Create", traits: .modifier(AppPreviewModifier())) {
+#Preview("Create", traits: .modifier(FormDictationPreview())) {
     @Previewable @Environment(\.appDependencies) var dependencies
 
     ServiceFormScreen(

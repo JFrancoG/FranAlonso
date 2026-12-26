@@ -28,6 +28,11 @@ struct StockAdjustmentScreen: View {
             Group {
                 if let viewModel {
                     formContent(viewModel)
+                        .safeAreaInset(edge: .bottom) {
+                            if request == nil {
+                                FormDictationButton(target: viewModel)
+                            }
+                        }
                 } else {
                     LoadingStateView(label: .stockAdjustmentLoading)
                 }
@@ -202,7 +207,7 @@ struct StockAdjustmentScreen: View {
     }
 }
 
-#Preview("Adjustment", traits: .modifier(AppPreviewModifier())) {
+#Preview("Adjustment", traits: .modifier(FormDictationPreview())) {
     @Previewable @Environment(\.appDependencies) var dependencies
 
     StockAdjustmentScreen(

@@ -51,7 +51,9 @@ skills y la evidencia en Progress, Git y Linear.
 - Motores, índices, reglas y writers live requieren una puerta operativa separada.
 - Telemetría usa allowlists y nunca recibe PII, payloads de negocio ni secretos.
 - Audio, transcripciones, prompts, respuestas y estado conversacional son efímeros y no se persisten ni registran.
-- El asistente MVP usa APIs Apple estables on-device, sin fallback cloud ni escucha en segundo plano.
+- El dictado opcional de formularios y el asistente de la aplicación integrada usan APIs Apple estables y
+  procesamiento local. El micrófono requiere una acción explícita. El teclado y los controles visuales permiten
+  completar el recorrido cuando falten permiso, recursos o compatibilidad. [ADR 0036](../ADRs/0036-reviewed-dictation-for-manual-entry.md).
 - Una capacidad probabilística solo lee, navega o rellena borradores reversibles; nunca recibe persistencia/bindings
   directos ni ejecuta UseCases mutadores. La persona revisa y guarda por el flujo visual normal.
 - Solo se permiten frameworks Apple y los módulos Firebase ya aprobados: Core, Auth, Firestore, Storage, AnalyticsCore y

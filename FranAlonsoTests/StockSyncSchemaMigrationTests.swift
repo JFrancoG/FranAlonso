@@ -37,12 +37,12 @@ struct StockSyncSchemaMigrationTests {
             )
         )
         let legacyReference = try ClientConsentReference(rawValue: "legacy/consents/retained.pdf")
-        try withPhaseFiveMigrationStore { storeURL in
+        try await withRecoveryStore { storeURL in
             let fixture: PhaseFiveMigrationFixture
             let payloads: [String: ClientDocumentsMigrationPayload]
             let documents: StockSyncMigrationDocumentPayload?
             var ledger: [UUID: Data] = [:]
-            weak var releasedContainer: ModelContainer?
+            let lifetime = DiskStoreLifetime()
             let eligible = Product(id: ProductID(rawValue: UUID()), name: "Inventory", status: .inactive)
             let id = StockMovementID(rawValue: UUID())
             let movement = try StockMovement(
@@ -61,7 +61,7 @@ struct StockSyncSchemaMigrationTests {
                         ? Schema(ClientDocumentsSchema.models, version: Schema.Version(2, 0, 0))
                         : Schema(StockMovementsSchema.models, version: Schema.Version(3, 0, 0))
                 let container = try stockSyncMigrationContainer(schema: schema, at: storeURL, migrate: false)
-                releasedContainer = container
+                lifetime.container = container
                 let context = ModelContext(container)
                 fixture = try insertPhaseFiveMigrationRows(
                     in: context,
@@ -109,10 +109,10 @@ struct StockSyncSchemaMigrationTests {
                 payloads = try preservedPayloads(in: context)
                 documents = version >= 2 ? try stockSyncMigrationDocuments(in: context) : nil
             }
-            #expect(releasedContainer == nil)
+            try await lifetime.requireRelease()
             do {
                 let container = try stockSyncMigrationContainer(at: storeURL)
-                releasedContainer = container
+                lifetime.container = container
                 let context = ModelContext(container)
                 try verifyStockSyncMigrationBaseline(in: context, fixture: fixture, eligible: eligible)
                 #expect(try preservedPayloads(in: context) == payloads)
@@ -130,7 +130,7 @@ struct StockSyncSchemaMigrationTests {
                 #expect(try source.append(movement, in: context) == movement)
                 #expect(try source.quantity(for: eligible.id, in: context) == (version == 3 ? -6 : -4))
             }
-            #expect(releasedContainer == nil)
+            try await lifetime.requireRelease()
             let reopened = try stockSyncMigrationContainer(at: storeURL)
             let context = ModelContext(reopened)
             try verifyStockSyncMigrationBaseline(in: context, fixture: fixture, eligible: eligible)

@@ -25,13 +25,13 @@ struct StockDurabilityTests {
             movements: [first, second],
             lifetime: lifetime
         )
-        #expect(lifetime.container == nil)
+        try await lifetime.store.requireRelease()
         #expect(lifetime.writer == nil)
         try await retryReopenedStock(at: url, original: first, payloads: payloads, lifetime: lifetime)
-        #expect(lifetime.container == nil)
+        try await lifetime.store.requireRelease()
         #expect(lifetime.writer == nil)
         try verifyReopenedStock(at: url, product: product, payloads: payloads, lifetime: lifetime)
-        #expect(lifetime.container == nil)
+        try await lifetime.store.requireRelease()
     }
 
     @Test(arguments: StockStorageCorruption.allCases)
@@ -107,7 +107,7 @@ enum StockStorageCorruption: CaseIterable {
 
 @MainActor
 private final class StockTestLifetime {
-    weak var container: ModelContainer?
+    let store = DiskStoreLifetime()
     weak var writer: StockPersistenceActor?
 }
 
@@ -138,7 +138,7 @@ private func acceptStockOnDisk(
     try seedStockTestProduct(product, in: container)
     let writer = StockPersistenceActor(modelContainer: container)
     let repository = DefaultStockRepository(persistenceActor: writer, observationSignal: ProductObservationSignal())
-    lifetime.container = container
+    lifetime.store.container = container
     lifetime.writer = writer
     for movement in movements {
         _ = try await repository.append(movement)
@@ -156,7 +156,7 @@ private func retryReopenedStock(
     let container = try stockDiskContainer(at: url)
     let writer = StockPersistenceActor(modelContainer: container)
     let repository = DefaultStockRepository(persistenceActor: writer, observationSignal: ProductObservationSignal())
-    lifetime.container = container
+    lifetime.store.container = container
     lifetime.writer = writer
 
     #expect(try await repository.movement(id: original.id) == original)
@@ -173,7 +173,7 @@ private func verifyReopenedStock(
     lifetime: StockTestLifetime
 ) throws {
     let container = try stockDiskContainer(at: url)
-    lifetime.container = container
+    lifetime.store.container = container
     let context = ModelContext(container)
     #expect(try stockPayloads(in: context) == payloads)
     #expect(try StockLocalDataSource().quantity(for: product.id, in: context) == -3)

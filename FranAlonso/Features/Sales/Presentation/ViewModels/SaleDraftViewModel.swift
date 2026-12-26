@@ -42,6 +42,7 @@ final class SaleDraftViewModel {
     private(set) var isPreparingPayment = false
     private let store: SaleDraftStore
     private let getSale: GetSaleUseCase
+    let isCounter: Bool
     private let getClient: GetClientUseCase?
     private let createdAt: Date
     private let policy = WorkdaySalesPolicy()
@@ -57,7 +58,7 @@ final class SaleDraftViewModel {
     }
     @ObservationIgnored private var hasCreatedSale = false
     @ObservationIgnored private var pendingPayment: PaymentCommand?
-    @ObservationIgnored private var paymentIsConfirmed = false
+    private var paymentIsConfirmed = false
     @ObservationIgnored private var paymentGeneration: UUID?
     private var inspectionError: (any Error)?
     private var resolvedClient: (id: ClientID, name: String)?
@@ -295,6 +296,12 @@ final class SaleDraftViewModel {
         return try await store.addLine(line)
     }
 
+    /// Submits manually resolved catalogue choices as one draft edit.
+    func addLines(_ lines: [SaleLine]) async throws -> Sale {
+        try requireEditable()
+        return try await store.addLines(lines)
+    }
+
     /// Delegates removal by stable line identity.
     /// - Throws: A mode/session rejection or the Store's preacceptance failure.
     func removeLine(id: SaleLineID) async throws -> Sale {
@@ -416,6 +423,7 @@ final class SaleDraftViewModel {
         getStock: GetSaleStockQuantitiesUseCase? = nil,
         advance: AdvanceSaleUseCase? = nil,
         registerPayment: RegisterSalePaymentUseCase? = nil,
+        isCounter: Bool = false,
         makePaymentID: @escaping @MainActor () -> UUID = { UUID() },
         paymentDate: @escaping @MainActor () -> Date = { Date() }
     ) {
@@ -425,6 +433,7 @@ final class SaleDraftViewModel {
         self.destination = destination
         self.createdAt = createdAt
         self.getSale = getSale
+        self.isCounter = isCounter
         self.getClient = getClient
         store = SaleDraftStore(
             currency: currency,
@@ -490,9 +499,51 @@ extension SaleDraftViewModel {
         }
     }
 
+    var prioritizesCheckout: Bool { isCounter && (showsPayment || awaitsDocument) }
+
+    var checkoutMethod: LocalizedStringResource? {
+        guard case let .awaitingDocument(_, method, _) = sale?.status else { return nil }
+        return method == .cash ? "sales.history.cash" : "sales.history.card"
+    }
+
+    var workflowTitle: LocalizedStringResource {
+        guard prioritizesCheckout else { return "sales.workflow.title" }
+        return showsPayment ? "checkout.payment" : "checkout.paid"
+    }
+
+    var saleTitle: LocalizedStringResource {
+        if isCounter {
+            return "checkout.sale"
+        }
+        return isReadOnly ? "sales.detail.title" : "sales.draft.title"
+    }
+
+    var linesTitle: LocalizedStringResource {
+        isCounter ? "checkout.lines" : "sales.lines.title"
+    }
+
+    var addConceptTitle: LocalizedStringResource {
+        isCounter ? "checkout.add" : "sales.services.add"
+    }
+
+    /// Only a previously confirmed command can be replayed without a new counter review.
+    var retriesConfirmedPayment: Bool {
+        isCounter && showsPayment && paymentIsConfirmed && !requiresReloadAfterActionError
+    }
+
+    var paymentActionTitle: LocalizedStringResource {
+        guard isCounter else { return "sales.payment.register" }
+        return retriesConfirmedPayment ? "checkout.retry" : "checkout.review.title"
+    }
+
+    var paymentAnnouncement: LocalizedStringResource {
+        isCounter ? "sales.payment.documentPending" : "sales.payment.accepted"
+    }
+
     var showsPayment: Bool { hasWorkflow && destination.mode != .inspect && sale?.status == .awaitingPayment }
     var canRegisterPayment: Bool {
         showsPayment && !isBusy && stockConfirmation == nil && selectedPaymentMethod != nil
+            && (!isCounter || !requiresReloadAfterActionError)
     }
 
     /// Advances only eligible work, revoking any prior payment review before accepting a transition.
@@ -512,7 +563,7 @@ extension SaleDraftViewModel {
     }
 
     /// Refreshes advisory inventory in the caller's task; presentation itself never mutates business data.
-    /// Returns true for sufficient stock or a previously confirmed retry; unknown stock requires explicit consent.
+    /// Counter payments require a review even with sufficient stock. An accepted review survives a retry.
     func preparePayment() async throws -> Bool {
         guard canRegisterPayment, let expected = sale, let method = selectedPaymentMethod else {
             throw SaleDraftViewModelError.invalidMode
@@ -547,14 +598,20 @@ extension SaleDraftViewModel {
         } else {
             unavailable = true
         }
-        if warnings.isEmpty && !unavailable {
+        if !isCounter && warnings.isEmpty && !unavailable {
             paymentIsConfirmed = true
             return true
         }
+        guard let calculation else {
+            invalidatePayment()
+            throw SaleDraftViewModelError.invalidMode
+        }
+        let review = SaleStockConfirmation.PaymentReview(sale: expected, method: method, calculation: calculation)
         stockConfirmation = SaleStockConfirmation(
             id: command.id.rawValue,
             warnings: warnings,
-            stockUnavailable: unavailable
+            stockUnavailable: unavailable,
+            review: isCounter ? review : nil
         )
         return false
     }

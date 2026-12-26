@@ -12,9 +12,15 @@ struct AppDependencies {
     typealias SaleDetailFactory = @MainActor @Sendable (SaleDetailDestination) -> SaleDetailViewModel
     typealias SaleDraftFactory = @MainActor @Sendable (SaleDraftDestination) -> SaleDraftViewModel
 
+#if FRANALONSO_AUTH_FIXTURE
+    var makeCounterBackup: (@MainActor @Sendable () -> CounterBackupViewModel?)?
+#endif
+    let shellProfile: AppShellProfile
+    let formDictation: FormDictationCapabilities?
     let observeClients: ObserveClientsUseCase
     let makeClientForm: ClientFormFactory
     let observeProducts: ObserveProductsUseCase
+    let observeProductQuantity: ObserveProductQuantityUseCase?
     let makeProductForm: ProductFormFactory
     let makeStockAdjustment: StockAdjustmentFactory
     let observeLinkableProducts: ObserveLinkableProductsUseCase
@@ -69,6 +75,7 @@ struct AppDependencies {
     @MainActor
     static func local(
         modelContainer: ModelContainer,
+        profile: AppShellProfile = .integrated,
         analyticsDataSource: any AnalyticsDataSource,
         crashDataSource: any CrashDataSource,
         clientRepository: (any ClientRepository)? = nil,
@@ -104,6 +111,7 @@ struct AppDependencies {
             makeClientConsentServices = nil
         }
         return .fixtureComposed(
+            profile: profile,
             persistenceActor: ClientPersistenceActor(modelContainer: modelContainer),
             observationSignal: observationSignal,
             productPersistenceActor: ProductPersistenceActor(modelContainer: modelContainer),
@@ -161,6 +169,8 @@ struct AppDependencies {
             serviceObservationSignal: serviceObservationSignal,
             salePersistenceActor: salePersistenceActor,
             saleObservationSignal: saleObservationSignal,
+            shellProfile: .counter,
+            formDictation: .device,
             analyticsDataSource: FirebaseAnalyticsDataSource(),
             crashDataSource: FirebaseCrashDataSource(),
             makeClientConsentServices: makeClientConsentServices,
@@ -178,6 +188,8 @@ struct AppDependencies {
         serviceObservationSignal: ServiceObservationSignal,
         salePersistenceActor: SalePersistenceActor,
         saleObservationSignal: SaleObservationSignal,
+        shellProfile: AppShellProfile,
+        formDictation: FormDictationCapabilities? = nil,
         analyticsDataSource: any AnalyticsDataSource,
         crashDataSource: any CrashDataSource,
         makeClientConsentServices: ClientConsentServicesFactory? = nil,
@@ -228,12 +240,15 @@ struct AppDependencies {
             analyticsDataSource: analyticsDataSource,
             crashDataSource: crashDataSource,
             stockRepository: stockRepository,
-            billingComposition: billingComposition
+            billingComposition: billingComposition,
+            shellProfile: shellProfile,
+            formDictation: formDictation
         )
     }
 
 #if FRANALONSO_AUTH_FIXTURE
     private static func fixtureComposed(
+        profile: AppShellProfile,
         persistenceActor: ClientPersistenceActor,
         observationSignal: ClientObservationSignal,
         productPersistenceActor: ProductPersistenceActor,
@@ -297,7 +312,8 @@ struct AppDependencies {
             analyticsDataSource: analyticsDataSource,
             crashDataSource: crashDataSource,
             stockRepository: stockRepository,
-            billingComposition: billingComposition
+            billingComposition: billingComposition,
+            shellProfile: profile
         )
     }
 #endif
@@ -306,7 +322,11 @@ struct AppDependencies {
     /// Client, Product and Service reads, observation and mutations share their existing actor and signal.
     /// Stock reads share one actor while UI acceptance uses the same contextual primitive as the ledger.
     /// Telemetry is inert; no remote data source or synchronization engine is composed.
-    static func preview(modelContainer: ModelContainer) -> AppDependencies {
+    static func preview(
+        modelContainer: ModelContainer,
+        profile: AppShellProfile = .integrated,
+        formDictation: FormDictationCapabilities? = nil
+    ) -> AppDependencies {
         let productObservationSignal = ProductObservationSignal()
         return .composed(
             persistenceActor: ClientPersistenceActor(modelContainer: modelContainer),
@@ -321,6 +341,8 @@ struct AppDependencies {
             serviceObservationSignal: ServiceObservationSignal(),
             salePersistenceActor: SalePersistenceActor(modelContainer: modelContainer),
             saleObservationSignal: SaleObservationSignal(),
+            shellProfile: profile,
+            formDictation: formDictation,
             analyticsDataSource: PreviewAnalyticsDataSource(),
             crashDataSource: PreviewCrashDataSource()
         )
@@ -368,12 +390,18 @@ extension AppDependencies {
         analyticsDataSource: any AnalyticsDataSource,
         crashDataSource: any CrashDataSource,
         stockRepository: (any StockRepository)? = nil,
-        billingComposition: BillingDocumentComposition? = nil
+        billingComposition: BillingDocumentComposition? = nil,
+        shellProfile: AppShellProfile = .integrated,
+        formDictation: FormDictationCapabilities? = nil
     ) {
+        let lookup = shellProfile == .integrated ? GetClientUseCase(repository: clientRepository) : nil
         self.init(
+            shellProfile: shellProfile,
+            formDictation: formDictation,
             observeClients: ObserveClientsUseCase(repository: clientRepository),
             makeClientForm: makeClientForm,
             observeProducts: ObserveProductsUseCase(repository: productRepository),
+            observeProductQuantity: stockRepository.map { ObserveProductQuantityUseCase(repository: $0) },
             makeProductForm: makeProductForm,
             makeStockAdjustment: makeStockAdjustment,
             observeLinkableProducts: ObserveLinkableProductsUseCase(repository: productRepository),
@@ -388,18 +416,24 @@ extension AppDependencies {
             registerSalePayment: RegisterSalePaymentUseCase(repository: saleRepository),
             voidSale: VoidSaleUseCase(repository: saleRepository),
             discardSaleDraft: DiscardSaleDraftUseCase(repository: saleRepository),
-            makeWorkday: Self.workdayFactory(saleRepository: saleRepository, clientRepository: clientRepository),
-            makeSalesHistory: Self.salesHistoryFactory(
+            makeWorkday: Self.workdayFactory(
                 saleRepository: saleRepository,
-                clientRepository: clientRepository
+                getClient: lookup,
+                isCounter: shellProfile == .counter
             ),
-            makeSaleDetail: Self.saleDetailFactory(saleRepository: saleRepository, clientRepository: clientRepository),
+            makeSalesHistory: Self.salesHistoryFactory(saleRepository: saleRepository, getClient: lookup),
+            makeSaleDetail: Self.saleDetailFactory(
+                saleRepository: saleRepository,
+                getClient: lookup,
+                billing: billingComposition
+            ),
             makeSaleDraft: Self.saleDraftFactory(
                 saleRepository: saleRepository,
-                clientRepository: clientRepository,
-                stockRepository: stockRepository
+                getClient: lookup,
+                stockRepository: stockRepository,
+                isCounter: shellProfile == .counter
             ),
-            makeBilling: Self.billingFormFactory(clientRepository: clientRepository, composition: billingComposition),
+            makeBilling: Self.billingFormFactory(getClient: lookup, composition: billingComposition),
             telemetryReporter: TelemetryReporter(
                 analyticsDataSource: analyticsDataSource,
                 crashDataSource: crashDataSource
@@ -418,4 +452,9 @@ private struct PreviewCrashDataSource: CrashDataSource {
     func setCollectionEnabled(_ isEnabled: Bool) {}
 
     func record(_ diagnostic: CrashDiagnostic) {}
+}
+
+private extension FormDictationCapabilities {
+    /// Only the normal composition can request a microphone. All windows share one lease.
+    static let device = Self(input: AppleFormVoiceInput(), interpreter: FoundationFormInterpreter())
 }

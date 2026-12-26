@@ -120,6 +120,35 @@ struct StockAdjustmentContent: View {
         }
     }
 
+    fileprivate var directionSection: some View {
+        Section {
+            Picker(selection: $direction) {
+                Text(.stockAdjustmentEntry)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(minHeight: 44)
+                    .tag(StockAdjustmentDirection.entry)
+                Text(.stockAdjustmentWithdrawal)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(minHeight: 44)
+                    .tag(StockAdjustmentDirection.withdrawal)
+            } label: {
+                Text(.stockAdjustmentDirection)
+            }
+            .pickerStyle(.inline)
+            .labelsHidden()
+            .disabled(!canEdit || isRequestPending)
+            if direction == .withdrawal {
+                Text(.stockAdjustmentSharedUse)
+                    .font(.callout)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        } header: {
+            Text(.stockAdjustmentDirection)
+                .textCase(nil)
+                .accessibilityAddTraits(.isHeader)
+        }
+    }
+
     @ViewBuilder
     private var editableFields: some View {
         if let error = state.stockError {
@@ -142,17 +171,7 @@ struct StockAdjustmentContent: View {
                 }
             }
         }
-        Section {
-            Picker(selection: $direction) {
-                Text(.stockAdjustmentEntry).tag(StockAdjustmentDirection.entry)
-                Text(.stockAdjustmentWithdrawal).tag(StockAdjustmentDirection.withdrawal)
-            } label: {
-                Text(.stockAdjustmentDirection)
-            }
-            .pickerStyle(.menu)
-            .frame(minHeight: 44)
-            .disabled(!canEdit || isRequestPending)
-        }
+        directionSection
         FormFieldSection(.stockAdjustmentUnits, systemImage: "number") {
             TextField(.stockAdjustmentUnits, text: $unitsText, prompt: Text(.stockAdjustmentUnits))
                 .keyboardType(.numberPad)
@@ -298,4 +317,24 @@ struct StockAdjustmentContent: View {
         onRetryLoad: {},
         onRefresh: {}
     )
+}
+
+#Preview("Choices", traits: .modifier(AppPreviewModifier())) {
+    let content = StockAdjustmentContent(
+        direction: .constant(.withdrawal),
+        unitsText: .constant("1"),
+        reason: .constant("Uso en el salón"),
+        state: .editing,
+        balanceState: .idle,
+        productName: ProductPreviewFixtures.standard.primaryProduct.name,
+        quantity: 8,
+        canEdit: true,
+        isRequestPending: false,
+        validationAttemptID: nil,
+        onRetryLoad: {},
+        onRefresh: {}
+    )
+    Form {
+        content.directionSection
+    }
 }

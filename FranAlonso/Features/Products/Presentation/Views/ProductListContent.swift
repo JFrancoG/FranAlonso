@@ -2,10 +2,17 @@ import Foundation
 import SwiftUI
 
 struct ProductListContent: View {
+    var retryCategorySearch: CatalogueCategoryStore.Retry? = nil
     let state: ProductListViewModel.State
     let visibleProducts: [Product]
     let hasNoSearchResults: Bool
+    let offers: [ProductID: [Service]]
+    let pricesFailed: Bool
+    let observeQuantity: ObserveProductQuantityUseCase?
+    let returnFocus: StockAdjustmentDestination?
     let onSelect: @MainActor (ProductID) -> Void
+    let onAdjust: @MainActor (ProductID) -> Void
+    let onRetryPrices: @MainActor () -> Void
     let onRetry: @MainActor () -> Void
 
     var body: some View {
@@ -26,9 +33,32 @@ struct ProductListContent: View {
                     message: .productsListSearchEmptyMessage
                 )
             } else {
-                List(visibleProducts) { product in
-                    ProductRow(product: product) {
-                        onSelect(product.id)
+                List {
+                    if let retryCategorySearch {
+                        CategorySearchNotice(retry: retryCategorySearch)
+                    }
+                    if pricesFailed {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(.productsListPricesError)
+                                .foregroundStyle(.errorInk)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Button(action: onRetryPrices) {
+                                Text(.productsListPricesRetry)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .frame(minWidth: 44, minHeight: 44)
+                            }
+                            .buttonStyle(.bordered)
+                        }
+                    }
+                    ForEach(visibleProducts) { product in
+                        ProductRow(
+                            product: product,
+                            offers: offers[product.id] ?? [],
+                            observeQuantity: observeQuantity,
+                            returnFocus: returnFocus,
+                            onSelect: { onSelect(product.id) },
+                            onAdjust: { onAdjust(product.id) }
+                        )
                     }
                 }
             }
@@ -48,62 +78,60 @@ struct ProductListContent: View {
     }
 }
 
+private extension ProductListContent {
+    @MainActor
+    static func sample(
+        _ state: ProductListViewModel.State,
+        products: [Product] = [],
+        noResults: Bool = false,
+        observe: ObserveProductQuantityUseCase? = nil,
+        pricesFailed: Bool = false
+    ) -> Self {
+        Self(
+            state: state,
+            visibleProducts: products,
+            hasNoSearchResults: noResults,
+            offers: [:],
+            pricesFailed: pricesFailed,
+            observeQuantity: observe,
+            returnFocus: nil,
+            onSelect: { _ in },
+            onAdjust: { _ in },
+            onRetryPrices: {},
+            onRetry: {}
+        )
+    }
+}
+
 #Preview("Loading", traits: .modifier(AppPreviewModifier())) {
-    ProductListContent(
-        state: .loading,
-        visibleProducts: [],
-        hasNoSearchResults: false,
-        onSelect: { _ in },
-        onRetry: {}
-    )
+    ProductListContent.sample(.loading)
 }
 
 #Preview("0 products", traits: .modifier(AppPreviewModifier())) {
-    ProductListContent(
-        state: .empty,
-        visibleProducts: [],
-        hasNoSearchResults: false,
-        onSelect: { _ in },
-        onRetry: {}
-    )
+    ProductListContent.sample(.empty)
 }
 
 #Preview("1 product", traits: .modifier(AppPreviewModifier())) {
-    ProductListContent(
-        state: .content([ProductPreviewFixtures.standard.primaryProduct]),
-        visibleProducts: [ProductPreviewFixtures.standard.primaryProduct],
-        hasNoSearchResults: false,
-        onSelect: { _ in },
-        onRetry: {}
-    )
+    @Previewable @Environment(\.appDependencies) var dependencies
+    let products = [ProductPreviewFixtures.standard.primaryProduct]
+    ProductListContent.sample(.content(products), products: products, observe: dependencies.observeProductQuantity)
 }
 
-#Preview("250 products", traits: .modifier(AppPreviewModifier())) {
-    ProductListContent(
-        state: .content(ProductPreviewFixtures.list250),
-        visibleProducts: ProductPreviewFixtures.list250,
-        hasNoSearchResults: false,
-        onSelect: { _ in },
-        onRetry: {}
-    )
+#Preview("250 products", traits: .modifier(InventoryPreviewModifier())) {
+    @Previewable @Environment(\.appDependencies) var dependencies
+    let products = ProductPreviewFixtures.list250
+    ProductListContent.sample(.content(products), products: products, observe: dependencies.observeProductQuantity)
 }
 
 #Preview("No matches", traits: .modifier(AppPreviewModifier())) {
-    ProductListContent(
-        state: .content(ProductPreviewFixtures.standard.products),
-        visibleProducts: [],
-        hasNoSearchResults: true,
-        onSelect: { _ in },
-        onRetry: {}
-    )
+    ProductListContent.sample(.content(ProductPreviewFixtures.standard.products), noResults: true)
 }
 
 #Preview("Error", traits: .modifier(AppPreviewModifier())) {
-    ProductListContent(
-        state: .failed,
-        visibleProducts: [],
-        hasNoSearchResults: false,
-        onSelect: { _ in },
-        onRetry: {}
-    )
+    ProductListContent.sample(.failed)
+}
+
+#Preview("Stock and price errors", traits: .modifier(AppPreviewModifier())) {
+    let products = [ProductPreviewFixtures.standard.primaryProduct]
+    ProductListContent.sample(.content(products), products: products, pricesFailed: true)
 }

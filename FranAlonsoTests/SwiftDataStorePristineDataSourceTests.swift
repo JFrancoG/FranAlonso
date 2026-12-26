@@ -31,7 +31,7 @@ struct SwiftDataStorePristineDataSourceTests {
             isStorePristine: { try await dataSource.isPristine() }
         )
         let useCase = AuthorizeLocalPrincipalUseCase(authorizer: LocalPrincipalAuthorizer { session in
-            try await binding.authorize(principalID: session.id)
+            try await binding.authorize(principalID: session.id) { true }
         })
 
         #expect(try await !dataSource.isPristine())
@@ -63,7 +63,7 @@ struct SwiftDataStorePristineDataSourceTests {
             isStorePristine: { try await inspector.isPristine() }
         )
         let useCase = AuthorizeLocalPrincipalUseCase(authorizer: LocalPrincipalAuthorizer { session in
-            try await binding.authorize(principalID: session.id)
+            try await binding.authorize(principalID: session.id) { true }
         })
 
         #expect(try await !inspector.isPristine())
@@ -95,9 +95,10 @@ struct SwiftDataStorePristineDataSourceTests {
     }
 
     @Test(
-        "A sole billing or stock metadata row denies claim before secure storage is written",
+        "A sole category, billing or stock metadata row denies claim before secure storage is written",
         arguments: [
             LocalPublishedRow.billing,
+            .category,
             .stockRemote,
             .stockConflict,
             .stockCursor,
@@ -105,10 +106,13 @@ struct SwiftDataStorePristineDataSourceTests {
         ]
     )
     fileprivate func solePublishedRowDeniesClaimBeforeSecureWrite(_ row: LocalPublishedRow) async throws {
-        let container = try ModelContainer.inMemory(for: Schema(versionedSchema: BillingDocumentsSchema.self))
+        let container = try ModelContainer.inMemory(for: Schema(versionedSchema: CatalogueCategoriesSchema.self))
         let context = container.mainContext
         let id = try #require(UUID(uuidString: "13100000-0000-0000-0000-000000000001"))
         switch row {
+        case .category:
+            let group = try CatalogueCategory(id: id, scope: .services, name: "Color", members: [], operationID: UUID())
+            context.insert(try CatalogueCategoryModel(group))
         case .billing:
             let delivery = try BillingDocumentDelivery(
                 request: billingTransactionRequest(index: 1310),
@@ -150,7 +154,7 @@ struct SwiftDataStorePristineDataSourceTests {
             }
         )
         let useCase = AuthorizeLocalPrincipalUseCase(authorizer: LocalPrincipalAuthorizer { session in
-            try await binding.authorize(principalID: session.id)
+            try await binding.authorize(principalID: session.id) { true }
         })
 
         #expect(try await !inspector.isPristine())
@@ -162,7 +166,7 @@ struct SwiftDataStorePristineDataSourceTests {
 }
 
 private enum LocalPublishedRow {
-    case billing, stockRemote, stockConflict, stockCursor, stockRetry
+    case category, billing, stockRemote, stockConflict, stockCursor, stockRetry
 }
 
 private enum LocalStoreFeature: CaseIterable, CustomTestStringConvertible {

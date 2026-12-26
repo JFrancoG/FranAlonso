@@ -36,7 +36,7 @@ struct ServiceCRUDDurabilityTests {
             lifetime: lifetime
         )
 
-        #expect(lifetime.container == nil)
+        try await lifetime.store.requireRelease()
         #expect(lifetime.persistenceActor == nil)
         #expect(lifetime.engine == nil)
         #expect(await remote.failedOperationIDs == Array(repeating: fixture.creationID, count: 3))
@@ -53,7 +53,7 @@ struct ServiceCRUDDurabilityTests {
             lifetime: lifetime
         )
 
-        #expect(lifetime.container == nil)
+        try await lifetime.store.requireRelease()
         #expect(lifetime.persistenceActor == nil)
         #expect(lifetime.engine == nil)
         #expect(await timing.recordedSleeps == [.seconds(1), .seconds(2), .seconds(4)])
@@ -69,7 +69,7 @@ struct ServiceCRUDDurabilityTests {
 
         try verifyRecoveredServiceStore(at: storeURL, fixture: fixture, lifetime: lifetime)
 
-        #expect(lifetime.container == nil)
+        try await lifetime.store.requireRelease()
     }
 }
 
@@ -114,7 +114,7 @@ private struct ServiceDurabilityPayload: Equatable {
 
 @MainActor
 private final class ServiceDurabilityLifetime {
-    weak var container: ModelContainer?
+    let store = DiskStoreLifetime()
     weak var persistenceActor: ServicePersistenceActor?
     weak var engine: ServiceSyncEngine?
 }
@@ -183,7 +183,7 @@ private func acceptOfflineServiceChain(
         observationSignal: signal,
         timing: timing.dependency
     )
-    lifetime.container = container
+    lifetime.store.container = container
     lifetime.persistenceActor = persistenceActor
     lifetime.engine = engine
 
@@ -240,7 +240,7 @@ private func recoverReopenedServiceChain(
         observationSignal: signal,
         timing: timing.dependency
     )
-    lifetime.container = container
+    lifetime.store.container = container
     lifetime.persistenceActor = persistenceActor
     lifetime.engine = engine
 
@@ -261,7 +261,7 @@ private func verifyRecoveredServiceStore(
     lifetime: ServiceDurabilityLifetime
 ) throws {
     let container = try serviceDurabilityContainer(at: storeURL)
-    lifetime.container = container
+    lifetime.store.container = container
     let context = ModelContext(container)
     let source = ServiceLocalDataSource()
 

@@ -11,54 +11,59 @@ import SwiftUI
 @main
 struct FranAlonsoApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    private let modelContainer: ModelContainer
-    private let dependencies: AppDependencies
-    private let runtime: AppRuntime?
-#if FRANALONSO_AUTH_FIXTURE
-    private let authenticationRootViewModel: AuthenticationRootViewModel?
-    private let demoConfiguration: DevelopDemoComposition.Configuration?
-#endif
+    @State private var startup = ApplicationStartupViewModel()
 
     var body: some Scene {
         WindowGroup {
-            framedApplicationRoot
-                .environment(\.appDependencies, dependencies)
-                .task(id: appDelegate.firebaseBootstrapState) {
-                    let firebaseIsConfigured = appDelegate.firebaseBootstrapState == .configured
-                    runtime?.activateAuthentication(firebaseIsConfigured: firebaseIsConfigured)
-                    runtime?.activateClientSync(firebaseIsConfigured: firebaseIsConfigured)
-                    runtime?.activateProductSync(firebaseIsConfigured: firebaseIsConfigured)
-                    runtime?.activateServiceSync(firebaseIsConfigured: firebaseIsConfigured)
-                    runtime?.activateSaleSync(firebaseIsConfigured: firebaseIsConfigured)
-                    runtime?.activateStockSync(firebaseIsConfigured: firebaseIsConfigured)
-                }
+            if let composition = startup.composition {
+                framedApplicationRoot(composition)
+                    .modelContainer(composition.modelContainer)
+                    .environment(\.appDependencies, composition.dependencies)
+                    .task(id: appDelegate.firebaseBootstrapState) {
+                        let runtime = composition.runtime
+                        let firebaseIsConfigured = appDelegate.firebaseBootstrapState == .configured
+                        runtime?.activateAuthentication(firebaseIsConfigured: firebaseIsConfigured)
+                        runtime?.activateClientSync(firebaseIsConfigured: firebaseIsConfigured)
+                        runtime?.activateProductSync(firebaseIsConfigured: firebaseIsConfigured)
+                        runtime?.activateServiceSync(firebaseIsConfigured: firebaseIsConfigured)
+                        runtime?.activateSaleSync(firebaseIsConfigured: firebaseIsConfigured)
+                        runtime?.activateStockSync(firebaseIsConfigured: firebaseIsConfigured)
+                    }
+            } else if startup.hasFailed {
+                ApplicationOpeningFailureView(viewModel: startup)
+            } else {
+                LoadingStateView(label: .authenticationBootstrapPreparing)
+                    .task {
+                        startup.start()
+                    }
+            }
         }
-        .modelContainer(modelContainer)
     }
 }
 
 private extension FranAlonsoApp {
     @ViewBuilder
-    var framedApplicationRoot: some View {
+    func framedApplicationRoot(_ composition: ApplicationComposition) -> some View {
 #if FRANALONSO_AUTH_FIXTURE
-        if let demoConfiguration {
+        if let demoConfiguration = composition.demoConfiguration {
             VStack(spacing: 0) {
                 DevelopDemoBanner(
                     simulatesResponseLoss: demoConfiguration == .clientsResponseLost,
-                    includesHistoricalSamples: demoConfiguration == .workday
+                    includesHistoricalSamples: demoConfiguration == .workday,
+                    isCounterPractice: demoConfiguration == .counterPractice
                 )
-                applicationRoot
+                applicationRoot(composition)
             }
         } else {
-            applicationRoot
+            applicationRoot(composition)
         }
 #else
-        applicationRoot
+        applicationRoot(composition)
 #endif
     }
 
     @ViewBuilder
-    var applicationRoot: some View {
+    func applicationRoot(_ composition: ApplicationComposition) -> some View {
         switch appDelegate.firebaseBootstrapState {
         case .pending:
             LoadingStateView(label: .authenticationBootstrapPreparing)
@@ -69,14 +74,14 @@ private extension FranAlonsoApp {
             bootstrapFailure
 #endif
         case .configured:
-            if let authenticationRootViewModel = runtime?.authenticationRootViewModel {
+            if let authenticationRootViewModel = composition.runtime?.authenticationRootViewModel {
                 AuthenticationRootScreen(viewModel: authenticationRootViewModel)
             } else {
                 LoadingStateView(label: .authenticationBootstrapPreparing)
             }
 #if FRANALONSO_AUTH_FIXTURE
         case .fixtureReady:
-            if let authenticationRootViewModel {
+            if let authenticationRootViewModel = composition.authenticationRootViewModel {
                 AuthenticationRootScreen(viewModel: authenticationRootViewModel)
             } else {
                 LoadingStateView(label: .authenticationBootstrapPreparing)
@@ -91,32 +96,5 @@ private extension FranAlonsoApp {
             systemImage: "exclamationmark.icloud.fill",
             message: .authenticationBootstrapFailedMessage
         )
-    }
-}
-
-extension FranAlonsoApp {
-    init() {
-        do {
-            let composition = try ApplicationComposition.make(plan: ApplicationLaunchPlan.current)
-            modelContainer = composition.modelContainer
-            dependencies = composition.dependencies
-            runtime = composition.runtime
-#if FRANALONSO_AUTH_FIXTURE
-            authenticationRootViewModel = composition.authenticationRootViewModel
-            demoConfiguration = composition.demoConfiguration
-#endif
-        } catch {
-            fatalError("Unable to compose the application: \(error)")
-        }
-    }
-
-    init(composing modelContainer: ModelContainer, dependencies: AppDependencies) {
-        self.modelContainer = modelContainer
-        self.dependencies = dependencies
-        runtime = nil
-#if FRANALONSO_AUTH_FIXTURE
-        authenticationRootViewModel = nil
-        demoConfiguration = nil
-#endif
     }
 }

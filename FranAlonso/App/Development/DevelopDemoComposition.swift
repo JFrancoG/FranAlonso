@@ -7,6 +7,10 @@ struct DevelopDemoComposition {
         case clients
         case clientsResponseLost
         case workday
+        case counter
+        case counterPractice
+
+        var usesCounter: Bool { self == .counter || self == .counterPractice }
     }
 
     let applicationComposition: ApplicationComposition
@@ -19,9 +23,12 @@ struct DevelopDemoComposition {
     @MainActor
     static func make(configuration: Configuration) throws -> DevelopDemoComposition {
         let container = try ModelContainer.inMemory(for: Schema.franAlonso)
-        try DevelopDemoScenario.clients.seed(in: container)
-        try DevelopDemoProductScenario.seed(in: container)
-        try DevelopDemoServiceScenario.seed(in: container)
+        if !configuration.usesCounter {
+            try DevelopDemoScenario.clients.seed(in: container)
+        }
+        let practice = configuration == .counterPractice
+        try DevelopDemoProductScenario.seed(in: container, practice: practice)
+        try DevelopDemoServiceScenario.seed(in: container, practice: practice)
         if configuration == .workday {
             try SalesPreviewFixtures.workday.seed(in: container.mainContext)
             try SalesPreviewFixtures.history.seed(in: container.mainContext)
@@ -43,17 +50,37 @@ struct DevelopDemoComposition {
                 authorizer: DevelopAuthenticationFixture.localPrincipalAuthorizer()
             )
         )
-        let dependencies = AppDependencies.local(
+        var dependencies = AppDependencies.local(
             modelContainer: container,
+            profile: configuration.usesCounter ? .counter : .integrated,
             analyticsDataSource: DemoAnalyticsDataSource(),
             crashDataSource: DemoCrashDataSource(),
             authenticationRoot: root,
             clientDocumentStorage: storage,
             serviceDraftInterpreter: FoundationModelsServiceDraftInterpreter(),
-            billingReservation: .demonstration(DevelopDemoBillingReservationRepository()),
+            billingReservation: practice ? .practice : .demonstration(DevelopDemoBillingReservationRepository()),
             billingStorage: InMemoryBillingDocumentPDFStorageRepository(),
             billingComposer: DevelopDemoBillingPDFComposer()
         )
+        if configuration == .counter {
+            dependencies.makeCounterBackup = { [weak root] in
+                guard let root, let identity = root.protectedAccessIdentity else { return nil }
+                let backup = CounterBackupService(
+                    principal: identity.principalID,
+                    authorized: { [weak root] in root?.protectedAccessIdentity == identity },
+                    read: { try CounterBackupSnapshot.read(from: container, principal: identity.principalID) },
+                    makeDestination: { try .inMemory(for: .franAlonso) }
+                )
+                let automatic = CounterAutomaticBackupViewModel(make: backup.automaticCheck)
+                return CounterBackupViewModel(
+                    create: backup.capture,
+                    importCopy: backup.importCopy,
+                    lookupCopy: backup.lookupCopy,
+                    checkedLookup: backup.checkedLookup,
+                    automatic: automatic
+                )
+            }
+        }
         return DevelopDemoComposition(
             applicationComposition: ApplicationComposition(
                 modelContainer: container,

@@ -7,6 +7,25 @@ import Testing
 @MainActor
 struct StockAdjustmentViewModelTests {
     @Test
+    func `one empty shared container records one withdrawal only on confirmation`() async throws {
+        let fixture = try StockAdjustmentFixture()
+        await fixture.model.load()
+        fixture.model.unitsText = "1"
+        fixture.model.reason = "Salon use"
+        fixture.model.direction = .withdrawal
+        fixture.model.direction = .entry
+        fixture.model.direction = .withdrawal
+        #expect(fixture.model.quantity == 8)
+        #expect(fixture.writes.movements.isEmpty)
+        await fixture.quantity.set(7)
+        await fixture.model.save(in: fixture.context)
+        await fixture.model.save(in: fixture.context)
+        #expect(fixture.writes.movements.count == 1)
+        #expect(fixture.model.acceptedMovement?.quantityDelta == -1)
+        #expect(fixture.model.balanceState == .loaded(7))
+    }
+
+    @Test
     func `loading a known inactive product enables an adjustment with its current balance`() async throws {
         let fixture = try StockAdjustmentFixture(status: .inactive)
         await fixture.model.load()

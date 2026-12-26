@@ -20,18 +20,24 @@ final class ServicePickerViewModel {
     private let filterServices = FilterSelectableServicesUseCase()
     @ObservationIgnored private var observationGeneration = UUID()
 
-    init(observeServices: ObserveServicesUseCase) {
+    private let categories: CatalogueCategoryStore?
+
+    init(observeServices: ObserveServicesUseCase, categories: CatalogueCategoryStore? = nil) {
+        self.categories = categories
         self.observeServices = observeServices
     }
 
     /// Applies editable search and type filters to the only currently selectable catalogue snapshot.
     var visibleServices: [Service] {
         guard case .content(let services) = state else { return [] }
-        return filterServices(services, query: query, filter: filter)
+        return filterServices(services, query: query, filter: filter, categories: categories?.serviceNames ?? [:])
     }
+
+    var retryCategorySearch: CatalogueCategoryStore.Retry? { categories?.retry }
 
     /// Distinguishes a search/filter mismatch from an empty catalogue of active services.
     var hasNoSearchResults: Bool {
+        guard retryCategorySearch == nil else { return false }
         guard case .content = state else { return false }
         return visibleServices.isEmpty
     }

@@ -12,6 +12,8 @@ final class SaleDiscountViewModel {
 
     enum State: Equatable {
         case editing
+        case reviewing(SaleDiscountReview)
+        case calculationFailed
         case requested(UUID, Discount?)
         case applying(UUID, Discount?)
         case invalidInput
@@ -40,9 +42,47 @@ final class SaleDiscountViewModel {
             state = .editing
         }
     }
-    private(set) var state: State = .editing
+    private(set) var feedbackID: UUID?
+    private(set) var state: State = .editing {
+        didSet {
+            if issue != nil {
+                feedbackID = UUID()
+            }
+        }
+    }
+
+    var issue: LocalizedStringResource? {
+        switch state {
+        case .invalidInput: .salesDiscountErrorInput
+        case .calculationFailed: .salesDiscountReviewError
+        case .failed: .salesDiscountErrorTitle
+        default: nil
+        }
+    }
+
+    var fieldHint: LocalizedStringResource { issue ?? instructions }
+
+    var retryTitle: LocalizedStringResource {
+        if case .failed(nil) = state {
+            return .salesDiscountReviewRetryRemoval
+        }
+        return .salesDiscountReviewRetryApply
+    }
+
+    var reviewTitle: LocalizedStringResource {
+        if review?.discount == nil {
+            return target == .global ? .salesDiscountReviewRemoveGlobal : .salesDiscountReviewRemoveLine
+        }
+        return target == .global ? .salesDiscountReviewGlobal : .salesDiscountReviewLine
+    }
+
+    var confirmationTitle: LocalizedStringResource {
+        review?.discount == nil ? .salesDiscountReviewDelete : .salesDiscountReviewSave
+    }
+
     private let initialDiscount: Discount?
     private let input: LocalizedDecimalInput
+    private let makeReview: @MainActor (Discount?) throws -> SaleDiscountReview
     private let canApply: @MainActor @Sendable () -> Bool
     private let apply: @MainActor @Sendable (Discount?) async throws -> Void
 
@@ -55,7 +95,16 @@ final class SaleDiscountViewModel {
     }
 
     var isBusy: Bool { requestID != nil }
-    var canEdit: Bool { state != .closed && !hasAcceptedChange && !isBusy && canApply() }
+    var review: SaleDiscountReview? {
+        guard case let .reviewing(value) = state else { return nil }
+        return value
+    }
+
+    var canEdit: Bool {
+        state != .closed && !hasAcceptedChange && !isBusy && review == nil && !isUnavailable
+    }
+
+    var hasCalculationError: Bool { state == .calculationFailed }
     var hasAcceptedChange: Bool { state == .accepted }
     var hasInputError: Bool { state == .invalidInput }
     var hasAcceptanceError: Bool {
@@ -64,7 +113,9 @@ final class SaleDiscountViewModel {
         }
         return false
     }
-    var isUnavailable: Bool { state == .unavailable }
+    var isUnavailable: Bool {
+        state == .unavailable || (!isBusy && state != .closed && !hasAcceptedChange && !canApply())
+    }
     var canRemove: Bool { initialDiscount != nil && canEdit }
 
     /// Captures complete localized input as percentage points in `0...100` without rounding.
@@ -79,7 +130,7 @@ final class SaleDiscountViewModel {
             state = .invalidInput
             return
         }
-        state = .requested(UUID(), discount)
+        prepare(discount)
     }
 
     /// Captures explicit absence only when the session began with a discount, including an explicit zero.
@@ -89,7 +140,32 @@ final class SaleDiscountViewModel {
             state = .unavailable
             return
         }
-        state = .requested(UUID(), nil)
+        prepare(nil)
+    }
+
+    private func prepare(_ discount: Discount?) {
+        guard review == nil else { return }
+        do {
+            state = .reviewing(try makeReview(discount))
+        } catch {
+            state = .calculationFailed
+        }
+    }
+
+    /// Only the visible review may authorize the write. A second tap or a stale callback is harmless.
+    func confirmReview(_ id: UUID) {
+        guard let review, review.id == id else { return }
+        guard canApply() else {
+            state = .unavailable
+            return
+        }
+        state = .requested(UUID(), review.discount)
+    }
+
+    /// Discards only the projection, preserving the entered text for correction.
+    func cancelReview() {
+        guard review != nil else { return }
+        state = .editing
     }
 
     /// Starts a new caller-owned task for the same failed command without reparsing input.
@@ -132,6 +208,7 @@ final class SaleDiscountViewModel {
         target: Target,
         discount: Discount?,
         locale: Locale,
+        makeReview: @escaping @MainActor (Discount?) throws -> SaleDiscountReview,
         canEdit: @escaping @MainActor @Sendable () -> Bool,
         apply: @escaping @MainActor @Sendable (Discount?) async throws -> Void
     ) {
@@ -140,6 +217,7 @@ final class SaleDiscountViewModel {
         let parser = LocalizedDecimalInput(locale: locale)
         input = parser
         discountText = discount.map { parser.format($0.percentage) } ?? ""
+        self.makeReview = makeReview
         canApply = canEdit
         self.apply = apply
     }

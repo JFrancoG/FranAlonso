@@ -41,6 +41,7 @@ final class ServiceFormViewModel {
     var draft = ServiceFormDraft() {
         didSet {
             if draft != oldValue {
+                dictationRevision = UUID()
                 clearAssistant(clearInput: true)
             }
             guard draft != oldValue, case .failed(.save, let error) = state,
@@ -57,6 +58,7 @@ final class ServiceFormViewModel {
     private let update: SaveOperation
     private let deactivateService: DeactivateOperation
     private let locale: Locale
+    private var dictationRevision = UUID()
     @ObservationIgnored private var operationGeneration = UUID()
     @ObservationIgnored private var productObservationGeneration = UUID()
     private var baseline = ServiceFormDraft()
@@ -385,5 +387,28 @@ final class ServiceFormViewModel {
             return error
         }
         return .service((error as? ServiceError) ?? .persistenceUnavailable)
+    }
+}
+
+extension ServiceFormViewModel: FormDictationTarget {
+    var dictationContext: DictationContext? {
+        guard canEdit, assistantRequestID == nil else { return nil }
+        return DictationContext(scope: .service, session: destination.id, revision: dictationRevision)
+    }
+
+    /// Copies reviewed fields only while this exact draft is editable. Does not submit the form.
+    func applyDictation(_ proposal: DictationProposal, to context: DictationContext) -> Bool {
+        guard dictationContext == context else { return false }
+        guard proposal.movement == nil, proposal.name != nil || proposal.price != nil else { return false }
+        var updated = draft
+        if let name = proposal.name {
+            updated.name = name
+        }
+        if let price = proposal.price {
+            updated.priceText = ServiceDecimalInput(locale: locale).format(price.amount)
+            updated.currency = price.currency
+        }
+        draft = updated
+        return true
     }
 }

@@ -6,6 +6,100 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-26 | ✨ feat(demo): launch iPad practice from Home
+
+- 2026-12-26 | ✨ feat(demo): rehearse counter sales
+
+- 2026-12-26 | ✨ feat(categories): require service transfers
+
+- 2026-12-26 | ✨ feat(checkout): itemize discounts at payment
+
+- 2026-12-26 | ✨ feat(sales): review discounts before saving
+
+- 2026-12-26 | ✨ feat(a11y): guide category transfers and deletion
+
+- 2026-12-26 | ✨ feat(categories): rename and retire groups safely
+
+- 2026-12-25 | ✨ feat(a11y): guide independent backup setup
+
+- 2026-12-25 | ✨ feat(backup): relocate recovered inventory backups
+
+- 2026-12-25 | ✨ feat(a11y): clarify backup choices and refocus errors
+
+- 2026-12-25 | ✨ feat(restore): resume backups by reference
+
+- 2026-12-25 | ✨ feat(a11y): guide recovered stock deliveries
+
+- 2026-12-25 | ✨ feat(restore): receive stock after recovery
+
+- 2026-12-25 | ✨ feat(a11y): guide backup folder changes
+
+- 2026-12-25 | ✨ feat(backup): rescue a paused stock adjustment
+
+- 2026-12-24 | ✨ feat(a11y): guide recovered stock adjustments
+
+- 2026-12-24 | ✨ feat(restore): resume isolated stock updates
+
+- 2026-12-24 | ✨ feat(a11y): guide backup resumption
+
+- 2026-12-24 | ✨ feat(backup): resume from a verified pair
+
+- 2026-12-24 | ✨ feat(restore): find the key by folder
+
+- 2026-12-24 | ✨ feat(backup): show record upload status
+
+- 2026-12-24 | ✨ feat(a11y): distinguish paused backup records
+
+- 2026-12-24 | ✨ feat(backup): automate backup records
+
+- 2026-12-24 | ✨ feat(restore): check the expected backup
+
+- 2026-12-24 | ✨ feat(backup): save a separate backup record
+
+- 2026-12-24 | ✨ feat(restore): open a renamed backup by key
+
+- 2026-12-24 | ✨ feat(backup): show key upload status
+
+- 2026-12-24 | ✨ feat(recovery): verify automatic payment counts
+
+- 2026-12-24 | ✨ feat(a11y): show payment status in backups
+
+- 2026-12-24 | ✨ feat(recovery): handle downloads and conflicts
+
+- 2026-12-24 | ✨ feat(a11y): flag older backups during review
+
+- 2026-12-24 | ✨ feat(recovery): verify backups by rebuilding them
+
+- 2026-12-24 | ✨ feat(a11y): retry backup from the same folder
+
+- 2026-12-23 | ✨ feat(a11y): show backup checks and retry guidance
+
+- 2026-12-23 | ✨ feat(recovery): check automatic backups on demand
+
+- 2026-12-23 | ✨ feat(a11y): announce backup upload status
+
+- 2026-12-23 | ✨ feat(recovery): find a backup by key
+
+- 2026-12-23 | ✨ feat(recovery): check backup upload status
+
+- 2026-12-23 | ✨ feat(counter): add accessible backup controls
+
+- 2026-12-23 | ✨ feat(recovery): verify automatic demo backups
+
+- 2026-12-23 | ✨ feat(counter): compose inventory and manual checkout
+
+- 2026-12-23 | ✨ feat(inventory): track balances and edit catalogue items
+
+- 2026-12-23 | ✨ feat(recovery): protect and restore demo snapshots
+
+- 2026-12-23 | ✨ feat(billing): read retained receipts and invoices
+
+- 2026-12-23 | ✨ feat(i18n): localize counter and recovery flows
+
+- 2026-12-23 | ✨ feat(dictation): interpret reviewed form input on device
+
+- 2026-12-23 | ✨ feat(catalog): persist categories and search by group
+
 - 2026-10-04 | 📝 docs(billing): record series adjustment delivery
   Records merged PR62, verified functional PLU-111 completion and safe branch cleanup.
   Preserves exact validated sources, known tooling limits, accessibility debt and separate live gates.
@@ -213,6 +307,26 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- 2026-12-26 | 🐛 fix(billing): improve document accessibility
+
+- 2026-12-26 | 🐛 fix(sales): clarify lines and improve contrast
+
+- 2026-12-26 | 🐛 fix(inventory): avoid duplicate product names
+
+- 2026-12-26 | 🐛 fix(a11y): improve counts and review return
+
+- 2026-12-24 | 🐛 fix(restore): recheck the first selected file
+
+- 2026-12-24 | 🐛 fix(backup): detect key changes during checks
+
+- 2026-12-24 | 🐛 fix(recovery): keep backup key folders separate
+
+- 2026-12-24 | 🐛 fix(recovery): retry pending backup checks
+
+- 2026-12-23 | 🐛 fix(recovery): reject outdated iCloud files
+
+- 2026-12-23 | 🐛 fix(startup): guard store opening and ownership claims
+
 - 2026-09-30 | 🐛 fix(localization): complete English coverage
   Completes English translations and checks all 409 translatable entries in English and Spanish.
   Adds compiled-resource regression tests, preserves app identity per environment and aligns targets to iOS 27.
@@ -220,6 +334,60 @@ All notable changes to this project are documented in this file.
 - 2026-09-10 | 🐛 fix(clients): improve confirmation and retry controls
 
 ### Documentation
+
+- 2026-12-26 | 📝 docs(qa): record iPad demo validation
+
+- 2026-12-26 | 📝 docs(qa): record the counter rehearsal
+
+- 2026-12-26 | 📝 docs(qa): record service transfer checks
+
+- 2026-12-26 | 📝 docs(qa): record discount and payment checks
+
+- 2026-12-26 | 📝 docs(counter): record Fran's latest decisions
+
+- 2026-12-26 | 📝 docs(qa): record category transfer checks
+
+- 2026-12-25 | 📝 docs(qa): record read-only recovery trials
+
+- 2026-12-25 | 📝 docs(qa): record three-folder recovery trials
+
+- 2026-12-25 | 📝 docs(qa): record stock delivery recovery trials
+
+- 2026-12-25 | 📝 docs(counter): record Fran’s workflow decisions
+
+- 2026-12-25 | 📝 docs(qa): record backup rescue trials
+
+- 2026-12-24 | 📝 docs(qa): record inventory recovery trials
+
+- 2026-12-24 | 📝 docs(qa): record backup restart trials
+
+- 2026-12-24 | 📝 docs(qa): record key folder recovery trials
+
+- 2026-12-24 | 📝 docs(qa): document automatic record recovery
+
+- 2026-12-24 | 📝 docs(qa): record backup verification trials
+
+- 2026-12-24 | 📝 docs(qa): record key and file recovery trials
+
+- 2026-12-24 | 📝 docs(qa): record backup revalidation trials
+
+- 2026-12-24 | 📝 docs(qa): record payment recovery trials
+
+- 2026-12-24 | 📝 docs(qa): record backup conflict trials
+
+- 2026-12-24 | 📝 docs(qa): record backup reconstruction trials
+
+- 2026-12-24 | 📝 docs(qa): record backup retry checks
+
+- 2026-12-23 | 📝 docs(qa): record backup checks and recovery trials
+
+- 2026-12-23 | 📝 docs(qa): record automatic recovery checks
+
+- 2026-12-23 | 📝 docs(qa): record cross-device backup checks
+
+- 2026-12-23 | 📝 docs(qa): record counter checks and outstanding work
+
+- 2026-12-23 | 📝 docs(roadmap): prioritize inventory and manual billing
 
 - 2026-11-04 | 📝 docs(skills): streamline subphase reviews
 
@@ -384,6 +552,12 @@ All notable changes to this project are documented in this file.
 - 2026-08-24 | 📝 docs(delivery): record PLU-29 review handoff
 
 ### Tests
+
+- 2026-12-23 | ✅ test(swiftdata): control store release ordering
+
+- 2026-12-23 | ✅ test(counter): exercise checkout and recovery across sessions
+
+- 2026-12-23 | ✅ test(swiftdata): verify store release before reopening
 
 - 2026-09-29 | ✅ test(services): verify CRUD sync and recovery
   Covers exact commercial snapshots, causal ACK, conflicts, tombstones and durable offline recovery.

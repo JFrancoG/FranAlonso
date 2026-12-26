@@ -8,7 +8,9 @@ struct ApplicationLaunchPlanTests {
         arguments: [
             ("--franalonso-demo-clients", DevelopDemoComposition.Configuration.clients),
             ("--franalonso-demo-clients-response-lost", .clientsResponseLost),
-            ("--franalonso-demo-workday", .workday)
+            ("--franalonso-demo-workday", .workday),
+            ("--franalonso-demo-counter", .counter),
+            ("--franalonso-demo-counter-practice", .counterPractice)
         ]
     )
     func `an exact Develop gate selects the requested demo`(
@@ -24,7 +26,15 @@ struct ApplicationLaunchPlanTests {
         #expect(plan == .demo(configuration))
     }
 
-    @Test(arguments: [DevelopDemoComposition.Configuration.clients, .clientsResponseLost, .workday])
+    @Test(
+        arguments: [
+            DevelopDemoComposition.Configuration.clients,
+            .clientsResponseLost,
+            .workday,
+            .counter,
+            .counterPractice
+        ]
+    )
     @MainActor
     func `a demo route invokes only its own composition factory`(
         configuration: DevelopDemoComposition.Configuration
@@ -269,6 +279,12 @@ struct ApplicationLaunchPlanTests {
     @Test(
         arguments: [
             ["--franalonso-demo-unknown"],
+            ["--franalonso-demo-counter-practice", "--franalonso-demo-counter"],
+            ["--franalonso-demo-counter-practice", "--franalonso-demo-workday"],
+            ["--franalonso-demo-counter-practice", "--franalonso-demo-counter-practice"],
+            ["--franalonso-demo-counter-practice", "--franalonso-auth-fixture-signed-out"],
+            ["--franalonso-demo-counter", "--franalonso-demo-counter"],
+            ["--franalonso-demo-counter", "--franalonso-demo-workday"],
             ["--franalonso-demo-clients", "--franalonso-demo-clients"],
             ["--franalonso-demo-clients-response-lost", "--franalonso-demo-clients-response-lost"],
             ["--franalonso-demo-clients", "--franalonso-demo-clients-response-lost"],
@@ -302,13 +318,70 @@ struct ApplicationLaunchPlanTests {
         ] as [(String?, String?)]
     )
     func `demo intent fails closed outside exact Develop identity`(environment: String?, bundleIdentifier: String?) {
+        for argument in ["--franalonso-demo-clients", "--franalonso-demo-counter-practice"] {
+            let plan = ApplicationLaunchPlan.resolve(
+                appEnvironment: environment,
+                bundleIdentifier: bundleIdentifier,
+                arguments: ["/demo/app", argument]
+            )
+            #expect(plan == .invalidFixtureConfiguration)
+        }
+    }
+
+    @Test
+    func practiceBundleCannotStartTheOrdinaryApplication() {
         let plan = ApplicationLaunchPlan.resolve(
-            appEnvironment: environment,
-            bundleIdentifier: bundleIdentifier,
-            arguments: ["/demo/app", "--franalonso-demo-clients"]
+            appEnvironment: "develop",
+            bundleIdentifier: "com.plusprojects.FranAlonso.develop.practice",
+            arguments: []
         )
 
         #expect(plan == .invalidFixtureConfiguration)
+    }
+
+    private static let practiceID = "com.plusprojects.FranAlonso.develop.practice"
+
+    @MainActor
+    @Test(
+        arguments: [
+            ("develop", Self.practiceID, [], false, true),
+            ("develop", Self.practiceID, ["/app", "-AppleLanguages", "(es)"], false, true),
+            ("develop", Self.practiceID, ["--franalonso-demo-counter"], false, false),
+            ("develop", Self.practiceID, ["--franalonso-demo-counter-practice"], false, false),
+            ("develop", Self.practiceID, ["--franalonso-auth-fixture-x"], false, false),
+            ("develop", Self.practiceID, ["--franalonso-clients-fixture-x"], false, false),
+            ("develop", Self.practiceID, ["--franalonso-new"], false, false),
+            ("develop", Self.practiceID, [], true, false),
+            ("develop", "com.plusprojects.FranAlonso.develop", [], false, false),
+            ("develop", "com.plusprojects.FranAlonso", [], false, false),
+            ("production", Self.practiceID, [], false, false),
+            ("develop", nil, [], false, false),
+            (nil, Self.practiceID, [], false, false)
+        ] as [(String?, String?, [String], Bool, Bool)]
+    )
+    func independentPracticeNeverConfiguresFirebase(
+        environment: String?,
+        identifier: String?,
+        arguments: [String],
+        includesFirebaseConfiguration: Bool,
+        opensPractice: Bool
+    ) {
+        let plan = ApplicationLaunchPlan.resolvePractice(
+            appEnvironment: environment,
+            bundleIdentifier: identifier,
+            arguments: arguments,
+            includesFirebaseConfiguration: includesFirebaseConfiguration
+        )
+        let delegate = AppDelegate()
+        var configurationCalls = 0
+        delegate.completeApplicationBootstrap(for: plan) {
+            configurationCalls += 1
+            return true
+        }
+
+        #expect(plan == (opensPractice ? .demo(.counterPractice) : .invalidFixtureConfiguration))
+        #expect(delegate.firebaseBootstrapState == (opensPractice ? .fixtureReady : .fixtureConfigurationFailed))
+        #expect(configurationCalls == 0)
     }
 
     @Test("No fixture intent preserves the live route")

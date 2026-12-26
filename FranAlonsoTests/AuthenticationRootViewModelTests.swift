@@ -5,6 +5,60 @@ import Testing
 @Suite("Authentication root view model")
 @MainActor
 struct AuthenticationRootViewModelTests {
+    @Test(arguments: [
+        [String?](), ["A"], [nil], ["B"], ["B", "A"], [nil, "A"]
+    ])
+    func onlyCurrentEvidenceCanClaimAnEmptyStore(_ replacements: [String?]) async {
+        let repository = AuthenticationRootRepositoryFake()
+        let inspection = AuthorizationGate()
+        let binding = BindingRecorder()
+        let source = KeychainLocalPrincipalDataSource(
+            readBinding: { .missing },
+            addBinding: { await binding.add($0) },
+            isStorePristine: {
+                await inspection.wait()
+                return true
+            }
+        )
+        let authorizer = LocalPrincipalAuthorizer(localDataSource: source)
+        let root = AuthenticationRootViewModel(
+            signIn: SignInUseCase(repository: repository),
+            observeSession: ObserveSessionUseCase(repository: repository),
+            signOut: SignOutUseCase(repository: repository),
+            biometricAuthenticator: BiometricAuthenticator(
+                canAuthenticate: { false },
+                authenticate: { _ in }
+            ),
+            authorizeLocalPrincipal: AuthorizeLocalPrincipalUseCase(authorizer: authorizer)
+        )
+        let observation = startRootObservation(root)
+        await repository.waitUntilObserved()
+        let original = AuthenticationSession(id: "A")
+        root.registerRecentSignIn(original)
+        await repository.emit(original)
+        await waitUntil { root.sessionViewModel.sessionEventRevision == 1 }
+        root.sessionEventDidChange()
+        let authorization = Task { @MainActor in
+            await root.authorizeLocalAccessIfNeeded()
+        }
+        await inspection.waitUntilBlocked()
+        for id in replacements {
+            await repository.emit(id.map(AuthenticationSession.init(id:)))
+        }
+        await waitUntil { root.sessionViewModel.sessionEventRevision == 1 + replacements.count }
+        await inspection.release()
+        await authorization.value
+
+        if replacements.isEmpty || replacements == ["A"] {
+            #expect(await binding.values == [Data("A".utf8)])
+            #expect(root.state == .authenticated(original))
+        } else {
+            #expect(await binding.values.isEmpty)
+            #expect(root.protectedAccessIdentity == nil)
+        }
+        await cancelRootObservation(observation)
+    }
+
     @Test("A sign-in result never grants access before the stream confirms it")
     func signInResultNeverGrantsAccessBeforeStreamConfirmation() async {
         let repository = AuthenticationRootRepositoryFake()
@@ -411,6 +465,15 @@ private actor BiometricProbe {
 
     func authenticate() {
         invocationCount += 1
+    }
+}
+
+private actor BindingRecorder {
+    private(set) var values: [Data] = []
+
+    func add(_ value: Data) -> KeychainLocalPrincipalDataSource.AddResult {
+        values.append(value)
+        return .stored
     }
 }
 

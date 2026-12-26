@@ -26,16 +26,40 @@ final class BillingDocumentComposition {
         self.composer = composer
     }
 
+    /// Captures the current shell lease on demand. Demo history never receives a native Mail capability.
+    func archive(sale: Sale, locale: Locale) -> BillingArchiveViewModel? {
+        guard let access = try? authenticationRoot?.makeBillingAssetAccess() else { return nil }
+        let local = DefaultBillingDocumentLocalRepository(persistence: persistence, access: access)
+        let read = ReadSaleDocumentUseCase(local: local, access: access)
+        if reservation.isDemonstration {
+            return BillingArchiveViewModel(sale: sale, read: read, isDemonstration: true)
+        }
+        let prepare = AppDependencies.prepareBillingEmailDraftUseCase(
+            persistence: persistence,
+            access: access,
+            bundle: .main,
+            locale: locale
+        )
+        return BillingArchiveViewModel(sale: sale, read: read, prepare: prepare) { presenter in
+            AppDependencies.billingEmailComposer(access: access, presenter: presenter)
+        }
+    }
+
     /// Recovers and generates only through the supplied capability; a missing shell remains recoverably unavailable.
     func model(
         draft: SaleDraftViewModel,
         destination: BillingDocumentDestination,
-        clients: any ClientRepository
+        getClient: GetClientUseCase?
     ) -> BillingViewModel<AppBillingDocumentReservationRepository> {
         let sale = draft.sale
         let reserve = ReserveBillingDocumentUseCase(repository: reservation)
         guard let access = try? authenticationRoot?.makeBillingAssetAccess() else {
-            return BillingViewModel(sale: sale, reserve: reserve, canPrepare: { false })
+            return BillingViewModel(
+                sale: sale,
+                reserve: reserve,
+                preparationOnly: reservation.preparationOnly,
+                canPrepare: { false }
+            )
         }
         let render = RenderBillingDocumentUseCase(
             templates: BundleBillingDocumentTemplateRepository(bundle: .main),
@@ -53,7 +77,7 @@ final class BillingDocumentComposition {
         return BillingViewModel(
             sale: sale,
             reserve: reserve,
-            getClient: GetClientUseCase(repository: clients),
+            getClient: getClient,
             materialize: engine,
             closeSale: { [adapter] request, context in
                 try await access.validate()
@@ -62,6 +86,7 @@ final class BillingDocumentComposition {
                 return accepted
             },
             isDemonstration: reservation.isDemonstration,
+            preparationOnly: reservation.preparationOnly,
             startsWithRecovery: true,
             canPrepare: {
                 draft.billingDestination?.id == destination.id && draft.sale?.id == destination.saleID &&

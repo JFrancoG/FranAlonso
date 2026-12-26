@@ -30,6 +30,10 @@ Definir entidades, value objects, políticas, contratos y casos de uso puros, si
 - `Service` contiene precio, impuesto y descuento comercial. El tipo `product`
   exige `linkedProductID`, mientras que `professional` lo prohíbe; la misma
   invariante se revalida al decodificar.
+- En V1, el catálogo debe permitir clasificar por categorías y consultar o editar el precio de venta al público
+  (PVP) del concepto cobrable. Para un artículo vendido, el PVP pertenece al `Service` vinculado. V1 solo registra
+  PVP. Ni la ficha física ni la entrada de stock recogen coste de adquisición. Acordar con Fran la clasificación y la
+  representación de la marca, definir el contrato y validar cualquier migración antes de extender el esquema.
 - Las cantidades validan sus rangos en la construcción cuando se introduzcan.
 - `SaleLine` conserva snapshots de descripción, precio, descuento, impuesto y vínculo de producto para que cambios posteriores del catálogo no alteren ventas históricas.
 - `SaleLineStatus` representa `upcoming`, `inProgress` y `completed`; `SaleStatus` expresa `draft`, `inProgress`, `awaitingPayment`, `awaitingDocument`, `closed` y `voided`.

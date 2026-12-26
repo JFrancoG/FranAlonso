@@ -55,17 +55,14 @@ struct BillingEmailDraftPreparationTests {
         let url = directory.appendingPathComponent("billing-email.store")
         let document = try billingRenderingDocument(kind: .invoice)
         let bytes = try billingPDFTemplate()
-        let probe = BillingEmailDraftDiskOwnerProbe()
+        let probe = DiskStoreLifetime()
         let retained = try await BillingEmailDraftFixtures.writeAndRelease(
             at: url,
             document: document,
             pdf: bytes,
             probe: probe
         )
-        for _ in 0..<100 where probe.container != nil {
-            await Task.yield()
-        }
-        try #require(probe.container == nil)
+        try await probe.requireRelease()
         let reopened = try BillingMaterializationPersistenceFixtures.container(at: url)
         let prepare = BillingEmailDraftFixtures.preparer(
             local: BillingMaterializationPersistenceFixtures.repository(reopened)

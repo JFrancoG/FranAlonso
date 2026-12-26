@@ -8,8 +8,8 @@ import Testing
 @MainActor
 struct StockSyncDurabilityTests {
     @Test
-    func `reopen retains pending conflicts accepted identities cursor and independent retry scopes`() throws {
-        try withPhaseFiveMigrationStore { url in
+    func `reopen retains pending conflicts accepted identities cursor and independent retry scopes`() async throws {
+        try await withRecoveryStore { url in
             let product = try stockTestProduct()
             let local = try stockTestMovement(productID: product.id, delta: -1, ordinal: 1)
             let pending = try stockTestMovement(productID: product.id, delta: 2, ordinal: 2)
@@ -31,10 +31,10 @@ struct StockSyncDurabilityTests {
                 lastRecoverableCategory: .aborted
             )
             var bytes: [UUID: Data] = [:]
-            weak var lifetime: ModelContainer?
+            let lifetime = DiskStoreLifetime()
             do {
                 let container = try stockSyncDiskContainer(at: url)
-                lifetime = container
+                lifetime.container = container
                 try seedStockTestProduct(product, in: container)
                 let context = ModelContext(container)
                 context.insert(try StockMovementModel(local))
@@ -52,11 +52,11 @@ struct StockSyncDurabilityTests {
                 try source.persistRetry(push, in: context)
                 bytes = try stockPayloads(in: context)
             }
-            #expect(lifetime == nil)
+            try await lifetime.requireRelease()
             for _ in 0..<2 {
                 do {
                     let container = try stockSyncDiskContainer(at: url)
-                    lifetime = container
+                    lifetime.container = container
                     let context = ModelContext(container)
                     let source = StockSyncLocalDataSource()
                     #expect(try stockPayloads(in: context) == bytes)
@@ -74,14 +74,14 @@ struct StockSyncDurabilityTests {
                         ).isPendingSync == false
                     )
                 }
-                #expect(lifetime == nil)
+                try await lifetime.requireRelease()
             }
         }
     }
 
     @Test
-    func `failed acknowledgement retains pending payload and operation retry on disk`() throws {
-        try withPhaseFiveMigrationStore { url in
+    func `failed acknowledgement retains pending payload and operation retry on disk`() async throws {
+        try await withRecoveryStore { url in
             let product = try stockTestProduct()
             let movement = try stockTestMovement(productID: product.id, delta: -3, ordinal: 1)
             let state = try SyncRetryState(
@@ -91,19 +91,18 @@ struct StockSyncDurabilityTests {
                 lastRecoverableCategory: .deadlineExceeded
             )
             var bytes: [UUID: Data] = [:]
-            weak var lifetime: ModelContainer?
-            let release = StockSyncDiskLifetime()
+            let lifetime = DiskStoreLifetime()
             bytes = try failStockSyncAcknowledgement(
                 at: url,
                 product: product,
                 movement: movement,
                 state: state,
-                lifetime: release
+                lifetime: lifetime
             )
-            #expect(release.container == nil)
+            try await lifetime.requireRelease()
             do {
                 let container = try stockSyncDiskContainer(at: url)
-                lifetime = container
+                lifetime.container = container
                 let context = ModelContext(container)
                 #expect(try stockPayloads(in: context) == bytes)
                 #expect(try StockSyncLocalDataSource().pending(in: context) == [movement])
@@ -115,7 +114,7 @@ struct StockSyncDurabilityTests {
                     in: context
                 )
             }
-            #expect(lifetime == nil)
+            try await lifetime.requireRelease()
             let reopened = try stockSyncDiskContainer(at: url)
             let context = ModelContext(reopened)
             #expect(try stockPayloads(in: context) == bytes)
@@ -143,17 +142,12 @@ func stockSyncDiskContainer(at url: URL) throws -> ModelContainer {
 }
 
 @MainActor
-private final class StockSyncDiskLifetime {
-    weak var container: ModelContainer?
-}
-
-@MainActor
 private func failStockSyncAcknowledgement(
     at url: URL,
     product: Product,
     movement: StockMovement,
     state: SyncRetryState,
-    lifetime: StockSyncDiskLifetime
+    lifetime: DiskStoreLifetime
 ) throws -> [UUID: Data] {
     let container = try stockSyncDiskContainer(at: url)
     lifetime.container = container

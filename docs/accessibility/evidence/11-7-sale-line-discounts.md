@@ -6,6 +6,51 @@
 El global provisional amplía este registro por impacto; su regla comercial sigue pendiente de Fran.
 PLU-77/79 mantienen su deuda separada.
 
+## 26 de diciembre de 2026 · 20.4 · Revisión de descuentos
+
+Actualización parcial para la demo. Se mantienen los resultados históricos y los límites de la matriz.
+La nueva confirmación sustituye el envío inmediato de Aplicar y Retirar. Las pruebas antiguas de interacción
+no cubren este paso. [Propuesta](../../progress/20-4-descuentos-propuesta.md) y
+[validación](../../progress/phase-20.md).
+
+Xcode MCP, Develop, iPad mini A20 Pro simulado con iPadOS 27.2. En cada terna, Large claro ES vertical
+estándar, XXX Large oscuro EN apaisado y AX 5 claro ES vertical. Las dos últimas con contraste aumentado.
+Identificadores de las capturas locales de RenderPreview por hora del 26 de diciembre.
+
+- SaleDiscountScreen 0, editor de línea, 003701 / 004504 / 004510. El nombre largo se ajusta.
+  El primer intento XXX Large agotó el tiempo de arranque y se repitió correctamente.
+- SaleDiscountScreen 1, editor global, 004605 / 004628 / 004634. Porcentaje, instrucciones y
+  las acciones de revisar el descuento o la retirada están visibles en las tres variantes.
+- SaleDiscountContent 2, error global al introducir 101, 004533 / 004539 / 004546.
+  Aviso textual, campo e instrucciones visibles juntos sin depender del color.
+- SaleDiscountContent 3, retirada confirmada en espera, 005446 / 005535 / 005541 tras el POST.
+  El mensaje neutro «Actualizando descuento…» también cubre reintentos. En XXX Large se ve
+  «Updating discount…». Se repitió esa variante tras un error transitorio de instrumentación
+  de la preview (`__designTimeSelection`). El rótulo nativo en Large motivó la revisión de contraste siguiente.
+- 1.4.3, Limitado. En 005446 se estimó 4,04∶1 para el texto de progreso sobre blanco. Se ajustó solo el
+  rótulo a TextPrimary con altura flexible. En las nuevas capturas 005933, 005939 y 005945,
+  la muestra de tinta y fondo del rótulo da 19,42∶1, 15,49∶1 y 21∶1 respectivamente.
+  Estimación sRGB del píxel más oscuro en claro o más claro en oscuro frente al fondo más frecuente
+  en las filas 160, 168 y 248, columnas 55 a 899. No certifica el control, el indicador animado ni
+  todas las apariencias. Pendientes Inspector, contraste efectivo y anuncio en el dispositivo.
+- SaleDiscountScreen 2, propuesta de línea del 25 %, 003506 / 003512 / 003518.
+  Nombre largo y explicación en varias líneas. En Large se ven el paso de 17,42 € a 14,52 € y ambas acciones.
+- SaleDiscountScreen 3, retirar el global, 003532 / 003538 / 003544. Se conservan 2,42 € de línea,
+  el global queda en 0,00 € y el nuevo total es 21,78 €. Las acciones inferiores requieren desplazamiento
+  en los tamaños mayores. Las imágenes solo acreditan la zona visible.
+
+| Criterios afectados | Resultado parcial | Evidencia y siguiente comprobación |
+|---|---|---|
+| 1.3.1, 1.3.2, 1.4.4, 1.4.10 | Limitado | Encabezado de la propuesta, importes agrupados, Form y ajuste de texto. Verificar recorrido completo con teclado visible y ventana estrecha. |
+| 2.1.1, 2.4.3, 2.4.7, 2.4.11, 2.5.8 | Limitado | Borde de edición, filas de acción y campo de al menos 44 pt de alto. Se solicita foco al revisar, corregir y fallar. Pendientes foco efectivo, hit testing, Cerrar y desplazamiento hasta las acciones. |
+| 3.3.1 a 3.3.4 | Limitado | Error localizado e instrucciones, revisión antes de aceptar, retirada explícita y corrección sin escritura. Probar teclado y dictado del porcentaje. |
+| 4.1.2, 4.1.3 | Pendiente | Confirmar nombre, rol, valor, error repetido, progreso, reintento, aceptación, indisponibilidad y retorno con VoiceOver. |
+
+[PLU-81](https://linear.app/plusprojects/issue/PLU-81) · Jesús y equipo iOS. Tras el feedback de Fran y
+la estabilización del flujo, antes del primer candidato real, completar en iPad físico VoiceOver, Control
+por voz, Control por botón, acceso total con teclado, contraste medido, preferencias, ventanas y RTL.
+El [desglose al pagar](20-7-pago.md) mantiene su seguimiento propio.
+
 ## Alcance y evidencia
 
 Fila editable/readonly con porcentaje o ausencia; editor manual, input localizado exacto0…100, Aplicar,

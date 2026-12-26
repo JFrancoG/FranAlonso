@@ -4,6 +4,26 @@
 
 Generar tickets y facturas con numeración remota única, PDF basado en plantillas y correo preparado para envío manual, con recuperación ante interrupciones.
 
+En 20.1 se acuerda entregar tanto el ticket como la factura en PDF por correo solo a petición. [20.5](../progress/20-5-documentos-propuesta.md)
+conecta en local Historial con el PDF original del cierre y 13.11. La consulta admite subida pendiente.
+El correo requiere el recibo final y una venta cerrada sin anulación. En el iPad con Mail configurado queda
+comprobar la dirección introducida, el adjunto, la cancelación y el envío manual.
+Sin petición no se exige email. Imprimir no es un requisito de esta entrega. La primera versión incluye emisión manual en la app. Tras un pago sin ficha de cliente, Fran puede elegir ticket
+sin rellenar datos fiscales de destinatario, o factura introduciendo los datos requeridos mediante teclado o dictado
+local. El dictado solo prellena campos editables del borrador. Fran corrige y confirma los datos y pide la emisión
+desde sus controles habituales. Si un nombre, dirección o identificador resulta ambiguo, el formulario permite
+escribirlo y validarlo. Un dictado que parece un número de factura nunca fija la serie ni el número definitivo.
+
+La factura conserva los datos fiscales confirmados conforme a las reglas documentales sin crear una ficha de cliente.
+Audio, transcripción, prompt y respuesta se descartan al terminar o cancelar y no forman parte del documento, copia
+de seguridad, logs, sincronización ni telemetría. [Dictado de formularios](16_on_device_voice_assistant.md).
+
+Antes de trabajar con documentos del negocio, comprobar serie de inicio y continuidad por tipo documental con Fran,
+autoridad y permisos del entorno, reserva atómica real, reintento tras respuesta perdida, materialización del PDF y
+consulta posterior. Si falta red, mantener la solicitud pendiente y visible y recuperar el mismo documento al
+restablecerse. El uso real requiere validar la emisión y conservación con la asesoría responsable. La emisión simulada
+y los PDF marcados DEMO quedan reservados al recorrido de demostración. [Orden de entrega](20_stock_first_roadmap.md).
+
 ## Corrección de diseño de numeración
 
 No se usa un flujo separado `getNext` / `confirmNumber`: una caída entre ambos puede consumir o duplicar números sin un documento recuperable.

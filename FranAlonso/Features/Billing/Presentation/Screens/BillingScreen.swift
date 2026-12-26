@@ -21,13 +21,20 @@ struct BillingScreen<Repository: BillingDocumentReservationRepository>: View {
                 accessibleField: $accessibleField,
                 closureIsFocused: $closureIsFocused
             )
+            .safeAreaInset(edge: .bottom) {
+                FormDictationButton(target: viewModel)
+            }
             .navigationTitle(Text("billing.selection.title"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(viewModel.request == nil ? LocalizedStringResource("billing.selection.cancel") :
-                        LocalizedStringResource("billing.selection.close")) {
+                    Button {
                         viewModel.close()
                         dismiss()
+                    } label: {
+                        Text(viewModel.request == nil ? LocalizedStringResource("billing.selection.cancel") :
+                            LocalizedStringResource("billing.selection.close"))
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                 }
             }
@@ -49,7 +56,7 @@ struct BillingScreen<Repository: BillingDocumentReservationRepository>: View {
                 accessibleField = field
                 announce(field.requiredMessage)
             case .unavailable:
-                announce("billing.selection.unavailable.message")
+                announce(viewModel.unavailableMessage)
             case nil:
                 break
             }
@@ -58,7 +65,7 @@ struct BillingScreen<Repository: BillingDocumentReservationRepository>: View {
             if id != nil {
                 focusedField = nil
                 accessibleField = nil
-                announce("billing.prepared.message")
+                announce(viewModel.preparedMessage)
             }
         }
         .onChange(of: viewModel.operationAnnouncementID) {
@@ -152,6 +159,27 @@ extension BillingScreen {
 }
 
 #Preview("Saved document family choice", traits: .modifier(BillingProgressPreviewModifier(stage: .choosingFamily))) {
+    @Previewable @Environment(\.billingProgressPreviewModel) var model
+    if let model {
+        BillingScreen(previewModel: model)
+    }
+}
+
+#Preview("Counter invoice", traits: .modifier(BillingProgressPreviewModifier(stage: .counterInvoice))) {
+    @Previewable @Environment(\.billingProgressPreviewModel) var model
+    if let model {
+        BillingScreen(previewModel: model)
+    }
+}
+
+#Preview("Counter saved", traits: .modifier(BillingProgressPreviewModifier(stage: .counterSaved))) {
+    @Previewable @Environment(\.billingProgressPreviewModel) var model
+    if let model {
+        BillingScreen(previewModel: model)
+    }
+}
+
+#Preview("Counter save failure", traits: .modifier(BillingProgressPreviewModifier(stage: .counterFailure))) {
     @Previewable @Environment(\.billingProgressPreviewModel) var model
     if let model {
         BillingScreen(previewModel: model)

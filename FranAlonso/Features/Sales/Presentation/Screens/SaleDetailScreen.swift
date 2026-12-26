@@ -4,6 +4,8 @@ import SwiftUI
 struct SaleDetailScreen: View {
     let onClose: @MainActor (UUID) -> Void
     @State private var viewModel: SaleDetailViewModel
+    @AccessibilityFocusState private var documentFocused: Bool
+    @Environment(\.scenePhase) private var scenePhase
     @State private var observationRequestID = UUID()
     @Environment(\.locale) private var locale
 
@@ -13,6 +15,42 @@ struct SaleDetailScreen: View {
                 observationRequestID = UUID()
             }
             .navigationTitle(Text("sales.history.detail"))
+            .safeAreaInset(edge: .bottom) {
+                if viewModel.canOpenDocument {
+                    VStack(spacing: 8) {
+                        if viewModel.documentAccessFailed {
+                            Text(.archiveDenied)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        Button {
+                            viewModel.openDocument(locale: locale)
+                        } label: {
+                            Text(.archiveOpen)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                        }
+                        .buttonStyle(.bordered)
+                        .accessibilityFocused($documentFocused)
+                    }
+                    .padding(.horizontal)
+                    .padding(.vertical, 6)
+                    .background(.bar)
+                }
+            }
+            .sheet(item: archive, onDismiss: { documentFocused = true }) { model in
+                BillingArchiveScreen(viewModel: model)
+                    .id(model.id)
+            }
+            .onChange(of: viewModel.documentAccessFailed) { _, failed in
+                if failed {
+                    var message = LocalizedStringResource.archiveDenied
+                    message.locale = locale
+                    AccessibilityNotification.Announcement(String(localized: message)).post()
+                }
+            }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .background { viewModel.closeDocument() }
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
@@ -43,6 +81,16 @@ struct SaleDetailScreen: View {
             }
         }
     }
+
+    private var archive: Binding<BillingArchiveViewModel?> {
+        let presentedID = viewModel.archive?.id
+        return Binding {
+            viewModel.archive
+        } set: { value in
+            guard value == nil, viewModel.archive?.id == presentedID else { return }
+            viewModel.closeDocument()
+        }
+    }
 }
 
 extension SaleDetailScreen {
@@ -66,4 +114,11 @@ extension SaleDetailScreen {
         makeViewModel: dependencies.makeSaleDetail,
         onClose: { _ in }
     )
+}
+
+#Preview("Document in history", traits: .modifier(BillingArchivePreview())) {
+    @Previewable @Environment(\.archiveSample) var sample
+    if let sample {
+        SaleDetailScreen(destination: sample.destination, makeViewModel: sample.detail) { _ in }
+    }
 }

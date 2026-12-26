@@ -15,6 +15,8 @@ final class BillingViewModel<Repository: BillingDocumentReservationRepository> {
     private let acceptSaleClosure: CloseSale?
     private let now: @MainActor @Sendable () -> Date
     private var closureRequest: SaleClosureRequest?
+    private let dictationSession = UUID()
+    private var dictationRevision = UUID()
     private var fiscalInput = BillingFiscalRecipientInput()
     private var selection: BillingDocumentKind = .ticket
     @ObservationIgnored private var prefillGeneration: UUID?
@@ -25,6 +27,7 @@ final class BillingViewModel<Repository: BillingDocumentReservationRepository> {
     private(set) var validationID: UUID?
     private(set) var isLoadingRecipient = false
     let isDemonstration: Bool
+    let preparationOnly: Bool
     private(set) var closureFailure: SaleClosureError?
     private(set) var operationRequest: BillingOperationRequest?
     private(set) var operationFailed = false
@@ -42,8 +45,16 @@ final class BillingViewModel<Repository: BillingDocumentReservationRepository> {
         return true
     }
     var isWorking: Bool { isBusy || operationRequest != nil }
+    var showsPreparationFailure: Bool {
+        operationFailed && request == nil && !recoveryFailed && !requiresDocumentSelection && !isWorking
+    }
+
+    var showsDeliveryActions: Bool {
+        delivery != nil && closedSale == nil && (!preparationOnly || canCloseSale)
+    }
+
     var canGenerate: Bool {
-        guard requiresPersistence, preparationIsAvailable(), !isWorking, closedSale == nil,
+        guard !preparationOnly, requiresPersistence, preparationIsAvailable(), !isWorking, closedSale == nil,
               let delivery, !delivery.isFinal else { return false }
         guard case .materialization(_, .ready) = state else { return false }
         return true
@@ -123,6 +134,7 @@ final class BillingViewModel<Repository: BillingDocumentReservationRepository> {
     }
 
     func requestGeneration() {
+        guard canGenerate else { return }
         requestOperation(.generate)
     }
 
@@ -191,6 +203,7 @@ final class BillingViewModel<Repository: BillingDocumentReservationRepository> {
 
     private func requestOperation(_ operation: BillingOperationRequest.Operation) {
         guard operationRequest == nil, !isBusy else { return }
+        dictationRevision = UUID()
         operationRequest = BillingOperationRequest(id: UUID(), operation: operation)
     }
 
@@ -262,6 +275,7 @@ final class BillingViewModel<Repository: BillingDocumentReservationRepository> {
     func loadRecipient() async {
         guard isEditing, selection == .invoice, !hasEditedInput, !hasAttemptedPrefill,
               !Task.isCancelled, let id = sale?.clientID, let getClient else { return }
+        dictationRevision = UUID()
         hasAttemptedPrefill = true
         let generation = UUID()
         prefillGeneration = generation
@@ -301,6 +315,7 @@ final class BillingViewModel<Repository: BillingDocumentReservationRepository> {
     }
 
     private func invalidatePrefill() {
+        dictationRevision = UUID()
         prefillGeneration = nil
         isLoadingRecipient = false
     }
@@ -311,7 +326,7 @@ final class BillingViewModel<Repository: BillingDocumentReservationRepository> {
     var document: BillingDocument? { store.document }
     var delivery: BillingDocumentDelivery? { store.delivery }
     var isBusy: Bool { store.isBusy }
-    var canReserve: Bool { store.canReserve }
+    var canReserve: Bool { !preparationOnly && store.canReserve }
     var failure: BillingDocumentFailure? { store.failure }
 
     func prepare(_ request: BillingDocumentRequest) throws {
@@ -323,12 +338,14 @@ final class BillingViewModel<Repository: BillingDocumentReservationRepository> {
     }
 
     func reserve() async throws -> BillingDocument {
-        try await store.reserve()
+        guard !preparationOnly else { throw BillingDocumentReservationError.unavailable }
+        return try await store.reserve()
     }
 
     /// Explicitly retries the same sealed request; generates no new allocation identity.
     func retry() async throws -> BillingDocument {
-        try await store.reserve()
+        guard !preparationOnly else { throw BillingDocumentReservationError.unavailable }
+        return try await store.reserve()
     }
 
     func prepareDurable(_ request: BillingDocumentRequest) async throws -> BillingDocumentDelivery {
@@ -383,7 +400,8 @@ final class BillingViewModel<Repository: BillingDocumentReservationRepository> {
     }
 
     func materialize() async throws -> BillingDocumentDelivery {
-        try await store.materialize()
+        guard !preparationOnly else { throw BillingDocumentReservationError.unavailable }
+        return try await store.materialize()
     }
 
     func cancelReservation() {
@@ -412,6 +430,7 @@ final class BillingViewModel<Repository: BillingDocumentReservationRepository> {
         acceptSaleClosure = nil
         now = { .now }
         isDemonstration = false
+        preparationOnly = false
     }
 
     /// Creates the facade; initial recovery is an inert intention executed later by the screen's captured task.
@@ -424,6 +443,7 @@ final class BillingViewModel<Repository: BillingDocumentReservationRepository> {
         closeSale: CloseSale? = nil,
         now: @escaping @MainActor @Sendable () -> Date = { .now },
         isDemonstration: Bool = false,
+        preparationOnly: Bool = false,
         startsWithRecovery: Bool = false,
         canPrepare: @escaping @MainActor @Sendable () -> Bool = { true }
     ) {
@@ -435,6 +455,26 @@ final class BillingViewModel<Repository: BillingDocumentReservationRepository> {
         acceptSaleClosure = closeSale
         self.now = now
         self.isDemonstration = isDemonstration
+        self.preparationOnly = preparationOnly
         operationRequest = startsWithRecovery ? BillingOperationRequest(id: UUID(), operation: .load) : nil
+    }
+}
+
+extension BillingViewModel: FormDictationTarget {
+    var dictationContext: DictationContext? {
+        guard selection == .invoice, isEditing, !isLoadingRecipient, !isDemonstration else { return nil }
+        return DictationContext(scope: .invoice, session: dictationSession, revision: dictationRevision)
+    }
+
+    /// Consumes the captured revision once. Omitted fields and the manual preparation boundary stay intact.
+    func applyDictation(_ proposal: DictationProposal, to context: DictationContext) -> Bool {
+        guard context == dictationContext, !proposal.recipient.isEmpty,
+              proposal.recipient.values.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
+        else { return false }
+        dictationRevision = UUID()
+        for (field, value) in proposal.recipient {
+            updateField(field, value: value)
+        }
+        return true
     }
 }

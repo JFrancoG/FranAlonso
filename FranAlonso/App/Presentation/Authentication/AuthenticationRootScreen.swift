@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Presents exactly one public or protected application root from authoritative authentication state.
 struct AuthenticationRootScreen: View {
+    @Environment(\.appDependencies) private var dependencies
     let viewModel: AuthenticationRootViewModel
     @State private var signOutRequestID: Int?
 
@@ -10,7 +11,7 @@ struct AuthenticationRootScreen: View {
 
         Group {
             if case .authenticated = state {
-                AppShellScreen(requestSignOut: requestSignOut)
+                AppShellScreen(profile: dependencies.shellProfile, requestSignOut: requestSignOut)
                     .id(viewModel.protectedAccessIdentity)
             } else {
                 NavigationStack {
@@ -123,5 +124,9 @@ extension AuthenticationRootViewModel.Failure {
 }
 
 #Preview("Authenticated", traits: .modifier(AppPreviewModifier())) {
+    AuthenticationRootScreen(viewModel: AuthenticationPreviewFixtures.standard.makeAuthenticatedRootViewModel())
+}
+
+#Preview("Authenticated counter", traits: .modifier(CounterPreviewModifier())) {
     AuthenticationRootScreen(viewModel: AuthenticationPreviewFixtures.standard.makeAuthenticatedRootViewModel())
 }

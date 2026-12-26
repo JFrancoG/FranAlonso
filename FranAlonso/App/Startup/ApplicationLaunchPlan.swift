@@ -10,12 +10,40 @@ enum ApplicationLaunchPlan: Equatable {
     case invalidFixtureConfiguration
 #endif
 
+#if FRANALONSO_COUNTER_PRACTICE
+    /// The independent app can only enter its synthetic session or reject the installation.
+    static let current = resolvePractice(
+        appEnvironment: Bundle.main.object(forInfoDictionaryKey: "AppEnvironment") as? String,
+        bundleIdentifier: Bundle.main.bundleIdentifier,
+        arguments: ProcessInfo.processInfo.arguments,
+        includesFirebaseConfiguration: Bundle.main.url(forResource: "GoogleService-Info", withExtension: "plist") != nil
+    )
+#else
     /// The sole launch decision consumed by both the application delegate and composition root.
     static let current = resolve(
         appEnvironment: Bundle.main.object(forInfoDictionaryKey: "AppEnvironment") as? String,
         bundleIdentifier: Bundle.main.bundleIdentifier,
         arguments: ProcessInfo.processInfo.arguments
     )
+#endif
+
+#if FRANALONSO_AUTH_FIXTURE
+    private static let practiceID = "com.plusprojects.FranAlonso.develop.practice"
+
+    /// A launch from the iPad icon needs no arguments. Reject any competing app-specific intent.
+    static func resolvePractice(
+        appEnvironment: String?,
+        bundleIdentifier: String?,
+        arguments: [String],
+        includesFirebaseConfiguration: Bool
+    ) -> ApplicationLaunchPlan {
+        guard appEnvironment == "develop", bundleIdentifier == practiceID, !includesFirebaseConfiguration,
+              !arguments.contains(where: { $0.hasPrefix("--franalonso-") }) else {
+            return .invalidFixtureConfiguration
+        }
+        return .demo(.counterPractice)
+    }
+#endif
 
     /// Resolves an isolated route only when its compile-time, environment, bundle and argument gates agree.
     static func resolve(
@@ -24,6 +52,7 @@ enum ApplicationLaunchPlan: Equatable {
         arguments: [String]
     ) -> ApplicationLaunchPlan {
 #if FRANALONSO_AUTH_FIXTURE
+        guard bundleIdentifier != practiceID else { return .invalidFixtureConfiguration }
         let authenticationArguments = arguments.filter {
             $0.hasPrefix("--franalonso-auth-fixture-")
         }
@@ -48,6 +77,10 @@ enum ApplicationLaunchPlan: Equatable {
                 .demo(.clients)
             case "--franalonso-demo-clients-response-lost":
                 .demo(.clientsResponseLost)
+            case "--franalonso-demo-counter":
+                .demo(.counter)
+            case "--franalonso-demo-counter-practice":
+                .demo(.counterPractice)
             case "--franalonso-demo-workday":
                 .demo(.workday)
             default:

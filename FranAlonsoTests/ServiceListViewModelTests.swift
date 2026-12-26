@@ -154,7 +154,7 @@ struct ServiceListViewModelTests {
 
 enum ServiceListTerminal { case empty, finished, failed, cancelled }
 
-private actor ServiceListStreamStub: ServiceRepository {
+actor ServiceListStreamStub: ServiceRepository {
     private let first: AsyncThrowingStream<[Service], any Error>
     private let started: AsyncStream<Void>.Continuation
     private let current: [Service]

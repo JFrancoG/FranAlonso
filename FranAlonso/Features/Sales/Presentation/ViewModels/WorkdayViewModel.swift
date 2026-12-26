@@ -18,11 +18,34 @@ final class WorkdayViewModel {
     private(set) var lastError: (any Error)?
     private(set) var clientDisplayNames: [ClientID: String] = [:]
     private let observeSales: ObserveSalesUseCase
+    let isCounter: Bool
     private let getClient: GetClientUseCase?
     private let policy = WorkdaySalesPolicy()
     private let makeID: @MainActor () -> UUID
     @ObservationIgnored private var observationGeneration: UUID?
     @ObservationIgnored private var clientNamesGeneration: UUID?
+
+    /// A paid sale remains actionable for its document but must never appear in the queue to collect.
+    var checkoutSections: [CheckoutSection]? {
+        guard isCounter else { return nil }
+        switch state {
+        case .empty: return []
+        case let .content(board): return CheckoutSection.sections(for: board)
+        default: return nil
+        }
+    }
+
+    var loadingTitle: LocalizedStringResource {
+        isCounter ? "checkout.loading" : "sales.workday.loading"
+    }
+
+    var errorTitle: LocalizedStringResource {
+        isCounter ? "checkout.failed" : "sales.workday.error.title"
+    }
+
+    var navigationTitle: LocalizedStringResource {
+        isCounter ? "app.shell.tab.checkout" : "sales.workday.title"
+    }
 
     var selectedSaleID: SaleID? {
         guard let destination, destination.mode != .create else { return nil }
@@ -150,9 +173,11 @@ final class WorkdayViewModel {
     init(
         observe: ObserveSalesUseCase,
         getClient: GetClientUseCase? = nil,
+        isCounter: Bool = false,
         makeID: @escaping @MainActor () -> UUID = { UUID() }
     ) {
         observeSales = observe
+        self.isCounter = isCounter
         self.getClient = getClient
         self.makeID = makeID
     }

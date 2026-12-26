@@ -7,21 +7,21 @@ import Testing
 @MainActor
 struct SaleReversalDurabilityTests {
     @Test
-    func `disk failure reopens closed then retry persists mixed payloads without rewriting historical bytes`() throws {
-        try withPhaseFiveMigrationStore { url in
+    func `failed reversal reopens closed then retry saves mixed payloads preserving historical bytes`() async throws {
+        try await withRecoveryStore { url in
             let closed = try saleReversalClosedFixture()
-            let lifetime = SaleReversalLifetime()
+            let lifetime = DiskStoreLifetime()
             let originals = try failReversalOnDisk(at: url, closed: closed, lifetime: lifetime)
-            #expect(lifetime.container == nil)
+            try await lifetime.requireRelease()
             try verifyClosedReversalDisk(
                 at: url,
                 closed: closed,
                 originals: originals,
                 lifetime: lifetime
             )
-            #expect(lifetime.container == nil)
+            try await lifetime.requireRelease()
             let complete = try acceptReversalOnDisk(at: url, closed: closed, lifetime: lifetime)
-            #expect(lifetime.container == nil)
+            try await lifetime.requireRelease()
             #expect(complete.count == 7)
             #expect(originals.allSatisfy { complete[$0.key] == $0.value })
             for _ in 0..<2 {
@@ -31,14 +31,14 @@ struct SaleReversalDurabilityTests {
                     bytes: complete,
                     lifetime: lifetime
                 )
-                #expect(lifetime.container == nil)
+                try await lifetime.requireRelease()
             }
         }
     }
 }
 
 @MainActor
-private func failReversalOnDisk(at url: URL, closed: Sale, lifetime: SaleReversalLifetime) throws -> [UUID: Data] {
+private func failReversalOnDisk(at url: URL, closed: Sale, lifetime: DiskStoreLifetime) throws -> [UUID: Data] {
     let container = try stockSyncDiskContainer(at: url)
     lifetime.container = container
     try seedSaleReversal(closed, in: container)
@@ -66,7 +66,7 @@ private func verifyClosedReversalDisk(
     at url: URL,
     closed: Sale,
     originals: [UUID: Data],
-    lifetime: SaleReversalLifetime
+    lifetime: DiskStoreLifetime
 ) throws {
     let container = try stockSyncDiskContainer(at: url)
     lifetime.container = container
@@ -78,7 +78,7 @@ private func verifyClosedReversalDisk(
 }
 
 @MainActor
-private func acceptReversalOnDisk(at url: URL, closed: Sale, lifetime: SaleReversalLifetime) throws -> [UUID: Data] {
+private func acceptReversalOnDisk(at url: URL, closed: Sale, lifetime: DiskStoreLifetime) throws -> [UUID: Data] {
     let container = try stockSyncDiskContainer(at: url)
     lifetime.container = container
     _ = try saleReversalSourceVoid(closed, in: container.mainContext)
@@ -90,7 +90,7 @@ private func verifyAcceptedReversalDisk(
     at url: URL,
     closed: Sale,
     bytes: [UUID: Data],
-    lifetime: SaleReversalLifetime
+    lifetime: DiskStoreLifetime
 ) throws {
     let container = try stockSyncDiskContainer(at: url)
     lifetime.container = container

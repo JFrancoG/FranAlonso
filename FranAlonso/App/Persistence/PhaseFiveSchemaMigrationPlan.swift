@@ -48,7 +48,8 @@ enum PhaseFiveSchemaMigrationPlan: SchemaMigrationPlan {
             ClientDocumentsSchema.self,
             StockMovementsSchema.self,
             StockSyncSchema.self,
-            BillingDocumentsSchema.self
+            BillingDocumentsSchema.self,
+            CatalogueCategoriesSchema.self
         ]
     }
 
@@ -57,7 +58,8 @@ enum PhaseFiveSchemaMigrationPlan: SchemaMigrationPlan {
             .lightweight(fromVersion: PhaseFiveBaselineSchema.self, toVersion: ClientDocumentsSchema.self),
             .lightweight(fromVersion: ClientDocumentsSchema.self, toVersion: StockMovementsSchema.self),
             .lightweight(fromVersion: StockMovementsSchema.self, toVersion: StockSyncSchema.self),
-            .lightweight(fromVersion: StockSyncSchema.self, toVersion: BillingDocumentsSchema.self)
+            .lightweight(fromVersion: StockSyncSchema.self, toVersion: BillingDocumentsSchema.self),
+            .lightweight(fromVersion: BillingDocumentsSchema.self, toVersion: CatalogueCategoriesSchema.self)
         ]
     }
 }

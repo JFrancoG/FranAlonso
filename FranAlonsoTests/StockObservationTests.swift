@@ -243,7 +243,7 @@ private struct StockObservationSetup {
     }
 }
 
-private func cancelStockObservation(_ stream: AsyncThrowingStream<Int, any Error>) async {
+func cancelStockObservation(_ stream: AsyncThrowingStream<Int, any Error>) async {
     let consuming = Task {
         for try await _ in stream {}
     }

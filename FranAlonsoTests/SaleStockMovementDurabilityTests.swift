@@ -18,7 +18,7 @@ struct SaleStockMovementDurabilityTests {
         let lifetime = SaleStockLifetime()
         let payloads = try await acceptSaleStockOnDisk(at: url, sale: sale, lifetime: lifetime)
         #expect(payloads.count == 3)
-        #expect(lifetime.container == nil)
+        try await lifetime.store.requireRelease()
         #expect(lifetime.writer == nil)
         try await replaySaleStockOnDisk(
             at: url,
@@ -26,16 +26,16 @@ struct SaleStockMovementDurabilityTests {
             payloads: payloads,
             lifetime: lifetime
         )
-        #expect(lifetime.container == nil)
+        try await lifetime.store.requireRelease()
         #expect(lifetime.writer == nil)
         try verifySaleStockOnDisk(at: url, payloads: payloads, lifetime: lifetime)
-        #expect(lifetime.container == nil)
+        try await lifetime.store.requireRelease()
     }
 }
 
 @MainActor
 private final class SaleStockLifetime {
-    weak var container: ModelContainer?
+    let store = DiskStoreLifetime()
     weak var writer: StockPersistenceActor?
 }
 
@@ -61,7 +61,7 @@ private func acceptSaleStockOnDisk(at url: URL, sale: Sale, lifetime: SaleStockL
     _ = try saleStockRepository(in: container)
     let writer = StockPersistenceActor(modelContainer: container)
     let repository = DefaultStockRepository(persistenceActor: writer, observationSignal: ProductObservationSignal())
-    lifetime.container = container
+    lifetime.store.container = container
     lifetime.writer = writer
     _ = try await CreateSaleStockMovementsUseCase(repository: repository)(sale: sale, paymentID: saleStockPaymentID)
     return try stockPayloads(in: ModelContext(container))
@@ -77,7 +77,7 @@ private func replaySaleStockOnDisk(
     let container = try saleStockDiskContainer(at: url)
     let writer = StockPersistenceActor(modelContainer: container)
     let repository = DefaultStockRepository(persistenceActor: writer, observationSignal: ProductObservationSignal())
-    lifetime.container = container
+    lifetime.store.container = container
     lifetime.writer = writer
     let result = try await CreateSaleStockMovementsUseCase(repository: repository)(
         sale: sale,
@@ -97,7 +97,7 @@ private func replaySaleStockOnDisk(
 @MainActor
 private func verifySaleStockOnDisk(at url: URL, payloads: [UUID: Data], lifetime: SaleStockLifetime) throws {
     let container = try saleStockDiskContainer(at: url)
-    lifetime.container = container
+    lifetime.store.container = container
     let context = ModelContext(container)
     #expect(try stockPayloads(in: context) == payloads)
     let rows = try context.fetch(FetchDescriptor<StockMovementModel>())

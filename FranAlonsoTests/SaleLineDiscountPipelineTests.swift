@@ -17,6 +17,7 @@ struct SaleLineDiscountPipelineTests {
         let editor = saleDiscountCoordinator(draft: draft, line: original.lines[0], locale: locale)
         editor.discountText = text
         editor.requestApply()
+        editor.confirmReview(try #require(editor.review).id)
         _ = try #require(editor.requestID)
         await editor.submit()
 
@@ -52,12 +53,14 @@ struct SaleLineDiscountPipelineTests {
         let zeroEditor = saleDiscountCoordinator(draft: draft, line: original.lines[0])
         zeroEditor.discountText = "0"
         zeroEditor.requestApply()
+        zeroEditor.confirmReview(try #require(zeroEditor.review).id)
         _ = try #require(zeroEditor.requestID)
         await zeroEditor.submit()
         #expect(draft.sale?.lines[0].discount?.percentage == 0)
         let currentLine = try #require(draft.sale?.lines.first)
         let removalEditor = saleDiscountCoordinator(draft: draft, line: currentLine)
         removalEditor.requestRemoval()
+        removalEditor.confirmReview(try #require(removalEditor.review).id)
         _ = try #require(removalEditor.requestID)
         await removalEditor.submit()
 
@@ -81,6 +84,7 @@ struct SaleLineDiscountPipelineTests {
         await sales.failNextUpdate()
         editor.discountText = "10"
         editor.requestApply()
+        editor.confirmReview(try #require(editor.review).id)
         _ = try #require(editor.requestID)
         await editor.submit()
         #expect(editor.hasAcceptanceError)
@@ -112,6 +116,7 @@ struct SaleLineDiscountPipelineTests {
         await sales.holdNextUpdate(at: checkpoint, phase: .before)
         editor.discountText = "10"
         editor.requestApply()
+        editor.confirmReview(try #require(editor.review).id)
         let requestID = try #require(editor.requestID)
         editor.requestApply()
         editor.requestRemoval()
@@ -152,6 +157,7 @@ struct SaleLineDiscountPipelineTests {
         await sales.holdNextUpdate(at: checkpoint, phase: .before)
         editor.discountText = "10"
         editor.requestApply()
+        editor.confirmReview(try #require(editor.review).id)
         _ = try #require(editor.requestID)
         let pending = Task {
             await editor.submit()
@@ -186,6 +192,7 @@ struct SaleLineDiscountPipelineTests {
         await sales.holdNextUpdate(at: checkpoint, phase: .after)
         editor.discountText = "100"
         editor.requestApply()
+        editor.confirmReview(try #require(editor.review).id)
         _ = try #require(editor.requestID)
         let pending = Task {
             await editor.submit()
@@ -221,6 +228,7 @@ struct SaleLineDiscountPipelineTests {
         let editor = saleDiscountCoordinator(draft: draft, line: original.lines[0])
         editor.discountText = "10"
         editor.requestApply()
+        editor.confirmReview(try #require(editor.review).id)
         _ = try #require(editor.requestID)
         let checkpoint = SaleDraftScreenCheckpoint()
         await sales.holdNextUpdate(at: checkpoint, phase: .before)
@@ -258,6 +266,10 @@ private func saleDiscountCoordinator(
         target: .line(serviceName: line.serviceName),
         discount: line.discount,
         locale: Locale(identifier: locale),
+        makeReview: { discount in
+            let sale = try #require(draft.sale)
+            return try SaleDiscountReview(sale: sale, currency: .eur, target: .line(line.id), discount: discount)
+        },
         canEdit: { draft.canAddServices && draft.sale?.lines.contains(where: { $0.id == line.id }) == true },
         apply: { discount in
             _ = try await draft.setDiscount(discount, for: line.id)

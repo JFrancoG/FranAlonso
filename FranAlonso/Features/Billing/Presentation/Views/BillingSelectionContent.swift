@@ -17,24 +17,48 @@ struct BillingSelectionContent<Repository: BillingDocumentReservationRepository>
                 }
             }
             if let request = viewModel.request {
-                BillingPreparedContent(request: request)
+                BillingPreparedContent(request: request, message: viewModel.preparedMessage)
                 if viewModel.requiresPersistence {
                     BillingDocumentProgressView(viewModel: viewModel, closureIsFocused: closureIsFocused)
                 }
             } else {
                 if viewModel.isWorking || viewModel.recoveryFailed || viewModel.requiresDocumentSelection {
                     BillingDocumentProgressView(viewModel: viewModel, closureIsFocused: closureIsFocused)
+                } else if viewModel.showsPreparationFailure {
+                    Section {
+                        Text("billing.document.error.title")
+                            .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(viewModel.progressMessage)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
                 Section {
-                    Text("billing.selection.instructions")
+                    Text(viewModel.selectionInstructions)
                         .fixedSize(horizontal: false, vertical: true)
-                    Picker("billing.selection.kind", selection: selection) {
-                        Text(BillingDocumentKind.ticket.localizedTitle).tag(BillingDocumentKind.ticket)
-                        Text(BillingDocumentKind.invoice.localizedTitle).tag(BillingDocumentKind.invoice)
+                    if viewModel.isEditing {
+                        Text(.billingSelectionTicketNotice)
+                            .font(.callout)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    .pickerStyle(.menu)
-                    .frame(minHeight: 44)
+                    Picker("billing.selection.kind", selection: selection) {
+                        Text(BillingDocumentKind.ticket.localizedTitle)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(minHeight: 44)
+                            .tag(BillingDocumentKind.ticket)
+                        Text(BillingDocumentKind.invoice.localizedTitle)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(minHeight: 44)
+                            .tag(BillingDocumentKind.invoice)
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
                     .disabled(!viewModel.canSelectKind)
+                } header: {
+                    Text("billing.selection.kind")
+                        .foregroundStyle(.textPrimary)
+                        .textCase(nil)
+                        .accessibilityAddTraits(.isHeader)
                 }
                 if viewModel.requiresDocumentSelection {
                     Section {
@@ -64,7 +88,7 @@ struct BillingSelectionContent<Repository: BillingDocumentReservationRepository>
                             Text("billing.selection.unavailable.title")
                                 .font(.headline)
                                 .accessibilityAddTraits(.isHeader)
-                            Text("billing.selection.unavailable.message")
+                            Text(viewModel.unavailableMessage)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
@@ -72,7 +96,7 @@ struct BillingSelectionContent<Repository: BillingDocumentReservationRepository>
                         Button {
                             viewModel.requestPreparation()
                         } label: {
-                            Text("billing.selection.prepare")
+                            Text(viewModel.prepareTitle)
                                 .frame(minHeight: 44)
                         }
                         .disabled(!viewModel.isEditing)

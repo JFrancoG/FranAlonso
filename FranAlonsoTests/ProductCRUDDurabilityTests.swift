@@ -36,7 +36,7 @@ struct ProductCRUDDurabilityTests {
             lifetime: lifetime
         )
 
-        #expect(lifetime.container == nil)
+        try await lifetime.store.requireRelease()
         #expect(lifetime.persistenceActor == nil)
         #expect(lifetime.engine == nil)
         #expect(await remote.failedOperationIDs == Array(repeating: fixture.creationID, count: 3))
@@ -53,7 +53,7 @@ struct ProductCRUDDurabilityTests {
             lifetime: lifetime
         )
 
-        #expect(lifetime.container == nil)
+        try await lifetime.store.requireRelease()
         #expect(lifetime.persistenceActor == nil)
         #expect(lifetime.engine == nil)
         #expect(await timing.recordedSleeps == [.seconds(1), .seconds(2), .seconds(4)])
@@ -69,7 +69,7 @@ struct ProductCRUDDurabilityTests {
 
         try verifyRecoveredProductStore(at: storeURL, fixture: fixture, lifetime: lifetime)
 
-        #expect(lifetime.container == nil)
+        try await lifetime.store.requireRelease()
     }
 }
 
@@ -99,7 +99,7 @@ private struct ProductDurabilityPayload: Equatable {
 
 @MainActor
 private final class ProductDurabilityLifetime {
-    weak var container: ModelContainer?
+    let store = DiskStoreLifetime()
     weak var persistenceActor: ProductPersistenceActor?
     weak var engine: ProductSyncEngine?
 }
@@ -167,7 +167,7 @@ private func acceptOfflineProductChain(
         observationSignal: signal,
         timing: timing.dependency
     )
-    lifetime.container = container
+    lifetime.store.container = container
     lifetime.persistenceActor = persistenceActor
     lifetime.engine = engine
 
@@ -223,7 +223,7 @@ private func recoverReopenedProductChain(
         observationSignal: signal,
         timing: timing.dependency
     )
-    lifetime.container = container
+    lifetime.store.container = container
     lifetime.persistenceActor = persistenceActor
     lifetime.engine = engine
 
@@ -243,7 +243,7 @@ private func verifyRecoveredProductStore(
     lifetime: ProductDurabilityLifetime
 ) throws {
     let container = try productDurabilityContainer(at: storeURL)
-    lifetime.container = container
+    lifetime.store.container = container
     let context = ModelContext(container)
     let source = ProductLocalDataSource()
 

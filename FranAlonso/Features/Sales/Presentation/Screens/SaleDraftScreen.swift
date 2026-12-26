@@ -25,6 +25,7 @@ struct SaleDraftScreen<Repository: BillingDocumentReservationRepository>: View {
     }
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
     @State private var viewModel: SaleDraftViewModel
     @State private var request: Request? = Request(id: UUID(), operation: .load)
@@ -41,8 +42,8 @@ struct SaleDraftScreen<Repository: BillingDocumentReservationRepository>: View {
     var body: some View {
         NavigationStack {
             content
-                .navigationTitle(Text(viewModel.isReadOnly ? LocalizedStringResource("sales.detail.title") :
-                    LocalizedStringResource("sales.draft.title")))
+                .navigationTitle(Text(navigationTitle))
+                .navigationBarTitleDisplayMode(usesCompactTitle ? .inline : .automatic)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         Button("sales.close") {
@@ -116,6 +117,11 @@ struct SaleDraftScreen<Repository: BillingDocumentReservationRepository>: View {
         .task(id: viewModel.sale?.clientID) {
             await viewModel.resolveClientName()
         }
+        .onChange(of: viewModel.selectedPaymentMethod) {
+            guard viewModel.isCounter, !viewModel.requiresReloadAfterActionError,
+                  failedRequest?.operation == .payment || failedRequest?.operation == .preparePayment else { return }
+            failedRequest = nil
+        }
         .onChange(of: viewModel.stockState) {
             guard request == nil, viewModel.servicePickerDestination == nil,
                   viewModel.discountDestination == nil, viewModel.stockConfirmation == nil,
@@ -126,6 +132,12 @@ struct SaleDraftScreen<Repository: BillingDocumentReservationRepository>: View {
             request = nil
             viewModel.close()
         }
+    }
+
+    private var usesCompactTitle: Bool { dynamicTypeSize.isAccessibilitySize && !viewModel.isCounter }
+
+    private var navigationTitle: LocalizedStringResource {
+        usesCompactTitle && !viewModel.isReadOnly ? "sales.status.draft" : viewModel.saleTitle
     }
 
     private var isWorking: Bool { request != nil || viewModel.isBusy }
@@ -325,8 +337,12 @@ struct SaleDraftScreen<Repository: BillingDocumentReservationRepository>: View {
             request = nil
             if current.operation == .discard {
                 dismiss()
-            } else if current.operation == .payment || (current.operation == .preparePayment && viewModel.awaitsDocument) {
-                announce("sales.payment.accepted")
+            } else if current.operation == .payment ||
+                (current.operation == .preparePayment && viewModel.awaitsDocument) {
+                announce(viewModel.paymentAnnouncement)
+                if viewModel.isCounter {
+                    billingIsFocused = true
+                }
             } else if viewModel.stockConfirmation != nil {
                 // The modal communicates the advisory state without a competing background announcement.
             } else if let warning = viewModel.takeStockWarningAnnouncement() {
@@ -339,7 +355,11 @@ struct SaleDraftScreen<Repository: BillingDocumentReservationRepository>: View {
             request = nil
             guard !(error is CancellationError), !Task.isCancelled else { return }
             failedRequest = current
-            announce("sales.action.error.title")
+            if viewModel.retriesConfirmedPayment {
+                announce("checkout.retry.message")
+            } else {
+                announce("sales.action.error.title")
+            }
         }
     }
 
@@ -451,6 +471,45 @@ extension SaleDraftScreen {
     if let model = models[SalesPreviewFixtures.workday.sales[4].id] {
         SaleDraftScreen(
             previewModel: model,
+            makeServicePicker: dependencies.makeSaleServicePicker,
+            makeDiscount: dependencies.makeSaleDiscount,
+            makeBilling: dependencies.makeBilling
+        )
+    }
+}
+
+#Preview("Counter payment", traits: .modifier(CheckoutPreviewModifier())) {
+    @Previewable @Environment(\.checkoutPreview) var sample
+    @Previewable @Environment(\.appDependencies) var dependencies
+    if let sample {
+        SaleDraftScreen(
+            previewModel: sample.payment,
+            makeServicePicker: dependencies.makeSaleServicePicker,
+            makeDiscount: dependencies.makeSaleDiscount,
+            makeBilling: dependencies.makeBilling
+        )
+    }
+}
+
+#Preview("Counter paid", traits: .modifier(CheckoutPreviewModifier())) {
+    @Previewable @Environment(\.checkoutPreview) var sample
+    @Previewable @Environment(\.appDependencies) var dependencies
+    if let sample {
+        SaleDraftScreen(
+            previewModel: sample.paid,
+            makeServicePicker: dependencies.makeSaleServicePicker,
+            makeDiscount: dependencies.makeSaleDiscount,
+            makeBilling: dependencies.makeBilling
+        )
+    }
+}
+
+#Preview("Choose a method", traits: .modifier(CheckoutPreviewModifier())) {
+    @Previewable @Environment(\.checkoutPreview) var sample
+    @Previewable @Environment(\.appDependencies) var dependencies
+    if let sample {
+        SaleDraftScreen(
+            previewModel: sample.unselected,
             makeServicePicker: dependencies.makeSaleServicePicker,
             makeDiscount: dependencies.makeSaleDiscount,
             makeBilling: dependencies.makeBilling

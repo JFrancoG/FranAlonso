@@ -5,6 +5,7 @@ struct ServiceListScreen: View {
     let makeServiceForm: @MainActor @Sendable (ServiceFormDestination, Locale) -> ServiceFormViewModel
     @Environment(\.locale) private var locale
     @AccessibilityFocusState(for: .voiceOver) private var addButtonIsFocused: Bool
+    @AccessibilityFocusState(for: .voiceOver) private var categoriesFocused: Bool
     @State private var hasNotifiedFailureLayout = false
     @State private var observationRequestID = UUID()
     @State private var pendingFormCompletion: (
@@ -16,17 +17,34 @@ struct ServiceListScreen: View {
     var body: some View {
         @Bindable var viewModel = viewModel
 
-        ServiceListContent(
-            state: viewModel.state,
-            visibleServices: viewModel.visibleServices,
-            hasNoSearchResults: viewModel.hasNoSearchResults,
-            onSelect: viewModel.beginEditingService
-        ) {
-            observationRequestID = UUID()
+        VStack(spacing: 0) {
+            CatalogueSearchField(title: .servicesListSearchPrompt, query: $viewModel.query)
+            ServiceListContent(
+                retryCategorySearch: viewModel.retryCategorySearch,
+                state: viewModel.state,
+                visibleServices: viewModel.visibleServices,
+                hasNoSearchResults: viewModel.hasNoSearchResults,
+                onSelect: viewModel.beginEditingService
+            ) {
+                observationRequestID = UUID()
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .navigationTitle(Text(.servicesListTitle))
-        .searchable(text: $viewModel.query, prompt: Text(.servicesListSearchPrompt))
         .toolbar {
+            if viewModel.categories != nil {
+                ToolbarItem(placement: .primaryAction) {
+                    Button(action: viewModel.manageCategories) {
+                        Label {
+                            Text(.categoriesTitle)
+                        } icon: {
+                            Image(systemName: "tag")
+                        }
+                        .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .accessibilityFocused($categoriesFocused)
+                }
+            }
             ToolbarSpacer(.fixed, placement: .primaryAction)
             ToolbarItem(placement: .primaryAction) {
                 Button(action: viewModel.beginCreatingService) {
@@ -41,6 +59,11 @@ struct ServiceListScreen: View {
             }
         }
         .accessibilityDefaultFocus($addButtonIsFocused, true)
+        .sheet(isPresented: categoryPresentation, onDismiss: { categoriesFocused = true }) {
+            if let store = viewModel.categories {
+                CategoryManagerScreen(scope: .services, store: store)
+            }
+        }
         .sheet(item: formDestination, onDismiss: restoreFormFocus) { destination in
             ServiceFormScreen(
                 destination: destination,
@@ -61,6 +84,14 @@ struct ServiceListScreen: View {
             if hasNoSearchResults {
                 announce(.servicesListSearchEmptyTitle)
             }
+        }
+    }
+
+    private var categoryPresentation: Binding<Bool> {
+        Binding {
+            viewModel.showingCategories
+        } set: { showing in
+            if !showing { viewModel.finishCategories() }
         }
     }
 
@@ -124,18 +155,24 @@ struct ServiceListScreen: View {
 
 extension ServiceListScreen {
     init(
+        categories: CatalogueCategoryStore? = nil,
         observeServices: ObserveServicesUseCase,
         makeServiceForm: @escaping @MainActor @Sendable (ServiceFormDestination, Locale) -> ServiceFormViewModel
     ) {
         self.makeServiceForm = makeServiceForm
-        _viewModel = State(initialValue: ServiceListViewModel(observeServices: observeServices))
+        _viewModel = State(initialValue: ServiceListViewModel(observeServices: observeServices, categories: categories))
     }
 }
 
 #Preview(traits: .modifier(AppPreviewModifier())) {
     @Previewable @Environment(\.appDependencies) var dependencies
 
+    @Previewable @State var shell = AppShellViewModel(profile: .counter)
     NavigationStack {
-        ServiceListScreen(observeServices: dependencies.observeServices, makeServiceForm: dependencies.makeServiceForm)
+        ServiceListScreen(
+            categories: shell.categories,
+            observeServices: dependencies.observeServices,
+            makeServiceForm: dependencies.makeServiceForm
+        )
     }
 }

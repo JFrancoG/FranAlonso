@@ -1,0 +1,228 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+/* Begin PBXBuildFile section */
+		E0BFEAB63005221C003251FF /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = E0BFEAB53005221C003251FF /* FirebaseAuth */; };
+		E0BFEAB83005221C003251FF /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = E0BFEAB73005221C003251FF /* FirebaseCore */; };
+		E0BFEABA3005221C003251FF /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = E0BFEAB93005221C003251FF /* FirebaseCrashlytics */; };
+		E0BFEABC3005221C003251FF /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = E0BFEABB3005221C003251FF /* FirebaseFirestore */; };
+		E0BFEABE3005221C003251FF /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = E0BFEABD3005221C003251FF /* FirebaseStorage */; };
+		E0BFEAC330055B9A003251FF /* FirebaseAnalyticsCore in Frameworks */ = {isa = PBXBuildFile; productRef = E0BFEAC230055B9A003251FF /* FirebaseAnalyticsCore */; };
+		A20000000000000000000005 /* PracticeBuildGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A20000000000000000000001 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FranPractica.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Practice.xcconfig; sourceTree = "<group>"; };
+		A20000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeBuildGuard.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A20000000000000000000010 /* Product-specific name */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (Resources/InfoPlist.xcstrings,);
+			target = A20000000000000000000008 /* FranPractica */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A20000000000000000000003 /* Shared application */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (A20000000000000000000010 /* Product-specific name */,);
+			path = ../FranAlonso;
+			sourceTree = "<group>";
+		};
+		A20000000000000000000011 /* Practice resources */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E08BC6282FDB2B72008EECFF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E0BFEAB63005221C003251FF /* FirebaseAuth in Frameworks */,
+				E0BFEABA3005221C003251FF /* FirebaseCrashlytics in Frameworks */,
+				E0BFEAB83005221C003251FF /* FirebaseCore in Frameworks */,
+				E0BFEABE3005221C003251FF /* FirebaseStorage in Frameworks */,
+				E0BFEAC330055B9A003251FF /* FirebaseAnalyticsCore in Frameworks */,
+				E0BFEABC3005221C003251FF /* FirebaseFirestore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A20000000000000000000006 = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000003 /* Shared application */,
+				A20000000000000000000011 /* Practice resources */,
+				A20000000000000000000004 /* PracticeBuildGuard.swift */,
+				A20000000000000000000002 /* Practice.xcconfig */,
+				A20000000000000000000007 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A20000000000000000000007 /* Products */ = {
+			isa = PBXGroup;
+			children = (A20000000000000000000001 /* FranPractica.app */,);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A20000000000000000000008 /* FranPractica */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A20000000000000000000009;
+			buildPhases = (
+				A2000000000000000000000A /* Sources */,
+				E08BC6282FDB2B72008EECFF /* Frameworks */,
+				A2000000000000000000000B /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (
+				A20000000000000000000003 /* Shared application */,
+				A20000000000000000000011 /* Practice resources */,
+			);
+			name = FranPractica;
+			packageProductDependencies = (
+				E0BFEAB53005221C003251FF /* FirebaseAuth */,
+				E0BFEAB73005221C003251FF /* FirebaseCore */,
+				E0BFEAB93005221C003251FF /* FirebaseCrashlytics */,
+				E0BFEABB3005221C003251FF /* FirebaseFirestore */,
+				E0BFEABD3005221C003251FF /* FirebaseStorage */,
+				E0BFEAC230055B9A003251FF /* FirebaseAnalyticsCore */,
+			);
+			productName = FranPractica;
+			productReference = A20000000000000000000001;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A2000000000000000000000C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2730; };
+			buildConfigurationList = A2000000000000000000000D;
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (es, en, Base,);
+			mainGroup = A20000000000000000000006;
+			packageReferences = (E0BFEAB03005221C003251FF /* firebase-ios-sdk */,);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A20000000000000000000007;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A20000000000000000000008 /* FranPractica */,);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A2000000000000000000000B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A2000000000000000000000A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (A20000000000000000000005 /* PracticeBuildGuard.swift in Sources */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A2000000000000000000000E /* Debug-Develop */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				SDKROOT = iphoneos;
+			};
+			name = "Debug-Develop";
+		};
+		A2000000000000000000000F /* Debug-Develop */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A20000000000000000000002 /* Practice.xcconfig */;
+			buildSettings = {};
+			name = "Debug-Develop";
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A20000000000000000000009 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A2000000000000000000000F,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Debug-Develop";
+		};
+		A2000000000000000000000D = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A2000000000000000000000E,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Debug-Develop";
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E0BFEAB03005221C003251FF /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.19.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E0BFEAB53005221C003251FF /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E0BFEAB03005221C003251FF /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		E0BFEAB73005221C003251FF /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E0BFEAB03005221C003251FF /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		E0BFEAB93005221C003251FF /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E0BFEAB03005221C003251FF /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		E0BFEABB3005221C003251FF /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E0BFEAB03005221C003251FF /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		E0BFEABD3005221C003251FF /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E0BFEAB03005221C003251FF /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+		E0BFEAC230055B9A003251FF /* FirebaseAnalyticsCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E0BFEAB03005221C003251FF /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+	};
+	rootObject = A2000000000000000000000C /* Project object */;
+}

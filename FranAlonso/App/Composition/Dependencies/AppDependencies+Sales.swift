@@ -4,26 +4,25 @@ extension AppDependencies {
     /// Historical screens observe the same local source without obtaining draft/payment mutation capabilities.
     static func salesHistoryFactory(
         saleRepository: any SaleRepository,
-        clientRepository: any ClientRepository
+        getClient: GetClientUseCase?
     ) -> SalesHistoryFactory {
         {
-            SalesHistoryViewModel(
-                observe: ObserveSalesUseCase(repository: saleRepository),
-                getClient: GetClientUseCase(repository: clientRepository)
-            )
+            SalesHistoryViewModel(observe: ObserveSalesUseCase(repository: saleRepository), getClient: getClient)
         }
     }
 
     /// Creates an independent live terminal inspection for each presentation identity.
     static func saleDetailFactory(
         saleRepository: any SaleRepository,
-        clientRepository: any ClientRepository
+        getClient: GetClientUseCase?,
+        billing: BillingDocumentComposition? = nil
     ) -> SaleDetailFactory {
         { destination in
             SaleDetailViewModel(
                 destination: destination,
                 observe: ObserveSalesUseCase(repository: saleRepository),
-                getClient: GetClientUseCase(repository: clientRepository)
+                getClient: getClient,
+                makeArchive: billing?.archive
             )
         }
     }
@@ -36,6 +35,8 @@ extension AppDependencies {
         destination: SaleDiscountDestination,
         locale: Locale
     ) -> SaleDiscountViewModel {
+        let openingSale = draft.sale
+        let currency = draft.calculation?.total.currency
         let target: SaleDiscountViewModel.Target
         let discount: Discount?
         switch destination.target {
@@ -51,8 +52,17 @@ extension AppDependencies {
             target: target,
             discount: discount,
             locale: locale,
+            makeReview: { discount in
+                guard let openingSale, let currency else { throw SaleDraftStoreError.noDraft }
+                return try SaleDiscountReview(
+                    sale: openingSale,
+                    currency: currency,
+                    target: destination.target,
+                    discount: discount
+                )
+            },
             canEdit: {
-                guard draft.discountDestination?.id == destination.id else { return false }
+                guard draft.discountDestination == destination, draft.sale == openingSale else { return false }
                 switch destination.target {
                 case let .line(id): return draft.canEditDiscount(for: id)
                 case .global: return draft.canEditGlobalDiscount
@@ -73,11 +83,25 @@ extension AppDependencies {
     /// Closing the selector invalidates only its presentation; it never closes or discards the parent draft.
     @MainActor
     func makeSaleServicePicker(for draft: SaleDraftViewModel) -> SaleServicePickerViewModel {
-        SaleServicePickerViewModel(
-            picker: makeServicePicker(),
+        makeSaleServicePicker(for: draft, categories: nil)
+    }
+
+    @MainActor
+    func makeSaleServicePicker(
+        for draft: SaleDraftViewModel,
+        categories: CatalogueCategoryStore?
+    ) -> SaleServicePickerViewModel {
+        let openingSale = draft.sale
+        let selector = draft.servicePickerDestination?.id
+        return SaleServicePickerViewModel(
+            picker: ServicePickerViewModel(observeServices: observeServices, categories: categories),
             canAdd: { draft.canAddServices },
-            addLine: { line in
-                _ = try await draft.addLine(line)
+            canReview: {
+                draft.isCounter && selector != nil && draft.servicePickerDestination?.id == selector
+                    && openingSale == draft.sale
+            },
+            addLines: { lines in
+                _ = try await draft.addLines(lines)
             }
         )
     }
@@ -85,12 +109,14 @@ extension AppDependencies {
     /// Supplies caller-owned observations and client labels over the same local source as draft acceptance.
     static func workdayFactory(
         saleRepository: any SaleRepository,
-        clientRepository: any ClientRepository
+        getClient: GetClientUseCase?,
+        isCounter: Bool
     ) -> WorkdayFactory {
         {
             WorkdayViewModel(
                 observe: ObserveSalesUseCase(repository: saleRepository),
-                getClient: GetClientUseCase(repository: clientRepository)
+                getClient: getClient,
+                isCounter: isCounter
             )
         }
     }
@@ -99,8 +125,9 @@ extension AppDependencies {
     /// Inspection reads and accepted edits share the existing repository and observation signal.
     static func saleDraftFactory(
         saleRepository: any SaleRepository,
-        clientRepository: any ClientRepository,
-        stockRepository: (any StockRepository)? = nil
+        getClient: GetClientUseCase?,
+        stockRepository: (any StockRepository)?,
+        isCounter: Bool
     ) -> SaleDraftFactory {
         { destination in
             SaleDraftViewModel(
@@ -112,10 +139,11 @@ extension AppDependencies {
                 update: UpdateSaleDraftUseCase(repository: saleRepository),
                 discard: DiscardSaleDraftUseCase(repository: saleRepository),
                 getSale: GetSaleUseCase(repository: saleRepository),
-                getClient: GetClientUseCase(repository: clientRepository),
+                getClient: getClient,
                 getStock: stockRepository.map { GetSaleStockQuantitiesUseCase(repository: $0) },
                 advance: AdvanceSaleUseCase(repository: saleRepository),
-                registerPayment: RegisterSalePaymentUseCase(repository: saleRepository)
+                registerPayment: RegisterSalePaymentUseCase(repository: saleRepository),
+                isCounter: isCounter
             )
         }
     }

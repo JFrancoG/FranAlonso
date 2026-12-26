@@ -65,11 +65,18 @@ Swift Testing attachments exported from the FINAL focal `.xcresult`; exact bytes
 `/tmp/franalonso-13-8-final-pdfs/` and rasterized via Poppler100dpi without editing PDF content.
 The source fixtures are synthetic. Magenta is the deliberately obvious80×40 synthetic signature oracle.
 
-- [Ticket sample](/tmp/franalonso-13-8-final-pdfs/13-8-ticket-sample.pdf),1page.
-- [Invoice sample](/tmp/franalonso-13-8-final-pdfs/13-8-invoice-sample.pdf),1page.
-- [Ticket20lines](/tmp/franalonso-13-8-final-pdfs/13-8-ticket-many-lines.pdf),10pages.
-- [Invoice20lines](/tmp/franalonso-13-8-final-pdfs/13-8-invoice-many-lines.pdf),12pages.
-- [Long Unicode ticket](/tmp/franalonso-13-8-final-pdfs/13-8-ticket-long-unicode.pdf),3pages.
+**Availability checked on 2026-12-17.** The five original temporary files are absent.
+The names and page counts below describe the historical run. Use Xcode MCP to run
+[BillingDocumentPDFComposerTests](../../FranAlonsoTests/BillingDocumentPDFComposerTests.swift)
+and inspect the Swift Testing attachments for fresh samples. A new run cannot recover the original bytes.
+
+| Historical attachment | Pages | Test to reproduce |
+|---|---:|---|
+| `13-8-ticket-sample.pdf` | 1 | realTemplateSnapshots, ticket |
+| `13-8-invoice-sample.pdf` | 1 | realTemplateSnapshots, invoice |
+| `13-8-ticket-many-lines.pdf` | 10 | manyLinesAndFinalTotals, ticket |
+| `13-8-invoice-many-lines.pdf` | 12 | manyLinesAndFinalTotals, invoice |
+| `13-8-ticket-long-unicode.pdf` | 3 | completeUnicodePagination |
 
 Root inspected sample ticket/invoice, long Unicode first/final pages and both final signature pages.
 Confirmed labels below rules, unobscured captured fiscal values, complete colored emoji/combining accents,

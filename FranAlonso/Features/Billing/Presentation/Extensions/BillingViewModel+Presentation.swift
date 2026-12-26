@@ -1,6 +1,29 @@
 import Foundation
 
 extension BillingViewModel {
+    var selectionInstructions: LocalizedStringResource {
+        preparationOnly ? "checkout.document.instructions" : "billing.selection.instructions"
+    }
+
+    var prepareTitle: LocalizedStringResource {
+        preparationOnly ? "checkout.document.save" : "billing.selection.prepare"
+    }
+
+    var preparedMessage: LocalizedStringResource {
+        preparationOnly ? "checkout.document.saved" : "billing.prepared.message"
+    }
+
+    var unavailableMessage: LocalizedStringResource {
+        preparationOnly ? "checkout.document.unavailable" : "billing.selection.unavailable.message"
+    }
+
+    var operationErrorMessage: LocalizedStringResource {
+        if preparationOnly, request == nil, !recoveryFailed, isEditing {
+            return "checkout.document.saveError"
+        }
+        return preparationOnly ? "checkout.document.error" : "billing.document.error.message"
+    }
+
     var progressMessage: LocalizedStringResource {
         if closedSale != nil {
             return "billing.closure.accepted"
@@ -17,9 +40,12 @@ extension BillingViewModel {
         if requiresDocumentSelection {
             return "billing.document.recover.choose"
         }
+        if showsPreparationFailure {
+            return operationErrorMessage
+        }
         guard let delivery else { return "billing.document.recovering" }
         if delivery.document == nil {
-            return "billing.document.pending.number"
+            return preparationOnly ? "checkout.document.pending" : "billing.document.pending.number"
         }
         if delivery.pdf == nil {
             return "billing.document.pending.pdf"
@@ -32,6 +58,6 @@ extension BillingViewModel {
     }
 
     var operationAnnouncement: LocalizedStringResource {
-        operationFailed && !recoveryFailed ? "billing.document.error.message" : progressMessage
+        operationFailed && !recoveryFailed ? operationErrorMessage : progressMessage
     }
 }

@@ -44,6 +44,7 @@ actor SwiftDataStorePristineDataSource {
         guard try !contains(SaleSyncConflictModel.self) else { return false }
         guard try !contains(SaleSyncCursorModel.self) else { return false }
         guard try !contains(SaleSyncRetryModel.self) else { return false }
+        guard try !contains(CatalogueCategoryModel.self) else { return false }
         return true
     }
 

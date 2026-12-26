@@ -19,6 +19,26 @@ contraste medido, preferencias, orientación, ventana estrecha y RTL quedan pend
 La evidencia heredada de [08.7](08-7-consent-flow.md) y [08.8](08-8-client-activation.md) no cambia:
 PLU-44/45/38 conservan sus fallos y pendientes; esta matriz no los absorbe ni los convierte en PASS.
 
+## 20.7 · Cabecera de práctica · 26 de diciembre de 2026
+
+Suplemento de la matriz para PLU-48 y PLU-25. Se conserva la clasificación original. El título
+y el aviso de reinicio de la práctica sustituyen los textos ordinarios en las mismas dos posiciones.
+Sin acciones nuevas. La advertencia permanente y agrupada distingue esta variante del ensayo de copias.
+Véanse [escenario y recorrido](../../progress/20-7-calidad-candidato.md).
+
+- 1.3.1, 1.3.2, 1.4.4, 1.4.10 y 4.1.2. Xcode MCP Develop en iPad mini A20 Pro simulado 27.2.
+  RenderPreview en Large ES claro vertical estándar, XXX Large EN oscuro apaisado con contraste aumentado
+  y AX 5 ES claro vertical con contraste aumentado. Acceso 024311, 024316, 024322. Mostrador 024333,
+  024338, 024344. Las tres últimas capturan el estado de carga. El texto se ajusta, título y búsqueda
+  quedan debajo. En AX 5 hay pestañas en el menú de desbordamiento. La jerarquía del simulador
+  02_42_52_567 muestra las dos frases en un único elemento antes del contenido.
+- 1.4.3. Máximo contraste del trazo frente al color dominante del fondo en recortes del original sRGB
+  sin escalar, leído en BMP con sips. En 024311, x 16–371, y 55–89, título #070607 sobre #E2E6EB,
+  16,14 a 1. En 024316, x 22–420, y 61–104, #FFFFFF sobre #1C1C1E, 17,01 a 1. En 024322,
+  x 20–791, y 170–284, aviso #000000 sobre #E5E7EB, 16,96 a 1. Son muestras puntuales.
+- Pendientes Inspector, ayudas, foco, locución, teclado, ventanas estrechas y preferencias del sistema
+  tras estabilizar con Fran y antes del primer candidato de uso real. Mismos responsables que la matriz.
+
 ## Previews y corrección del encuadre
 
 Root inspecciona seis previews finales mediante Xcode MCP estable, esquema Develop. El pipeline renderiza realmente

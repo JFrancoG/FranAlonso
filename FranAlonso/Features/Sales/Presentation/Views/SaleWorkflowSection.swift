@@ -9,9 +9,22 @@ struct SaleWorkflowSection: View {
     var onSelectBilling: @MainActor () -> Void = {}
     var billingIsFocused: AccessibilityFocusState<Bool>.Binding?
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
         if viewModel.showsWorkflow {
             Section {
+                if viewModel.prioritizesCheckout, let total = viewModel.calculation?.total {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("sales.totals.total").font(.headline)
+                        Text(total.amount, format: .currency(code: total.currency.rawValue).locale(locale))
+                            .font(.title.bold())
+                        if let method = viewModel.checkoutMethod {
+                            Text(method)
+                        }
+                    }
+                    .accessibilityElement(children: .combine)
+                }
                 ForEach(Array(viewModel.progressActions.enumerated()), id: \.offset) { _, action in
                     Button {
                         onAdvance(action)
@@ -21,14 +34,9 @@ struct SaleWorkflowSection: View {
                     .disabled(isWorking)
                 }
                 if viewModel.showsPayment {
-                    Picker("sales.history.paymentMethod", selection: paymentMethod) {
-                        Text("sales.payment.chooseMethod").tag(nil as PaymentMethod?)
-                        Text("sales.history.cash").tag(PaymentMethod.cash as PaymentMethod?)
-                        Text("sales.history.card").tag(PaymentMethod.card as PaymentMethod?)
-                    }
-                    .disabled(isWorking)
+                    methodPicker
                     Button(action: onPayment) {
-                        Text("sales.payment.register").frame(minHeight: 44)
+                        Text(viewModel.paymentActionTitle).frame(minHeight: 44)
                     }
                     .disabled(isWorking || !viewModel.canRegisterPayment)
                     .accessibilityFocused(paymentIsFocused)
@@ -44,9 +52,25 @@ struct SaleWorkflowSection: View {
                     }
                 }
             } header: {
-                Text("sales.workflow.title").textCase(nil).accessibilityAddTraits(.isHeader)
+                Text(viewModel.workflowTitle)
+                    .foregroundStyle(.textPrimary)
+                    .textCase(nil)
+                    .accessibilityAddTraits(.isHeader)
             }
         }
+    }
+
+    private var methodPicker: some View {
+        Picker("sales.history.paymentMethod", selection: paymentMethod) {
+            Text("sales.payment.chooseMethod")
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(minHeight: 44)
+                .tag(nil as PaymentMethod?)
+            Text("sales.history.cash").frame(minHeight: 44).tag(PaymentMethod.cash as PaymentMethod?)
+            Text("sales.history.card").frame(minHeight: 44).tag(PaymentMethod.card as PaymentMethod?)
+        }
+        .pickerStyle(.inline)
+        .disabled(isWorking)
     }
 
     private var paymentMethod: Binding<PaymentMethod?> {

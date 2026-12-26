@@ -4,12 +4,13 @@ import SwiftUI
 struct DevelopDemoBanner: View {
     let simulatesResponseLoss: Bool
     var includesHistoricalSamples = false
+    var isCounterPractice = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(.demoTitle)
+            Text(isCounterPractice ? .demoPracticeTitle : .demoTitle)
                 .font(.headline)
-            Text(.demoResetMessage)
+            Text(isCounterPractice ? .demoPracticeReset : .demoResetMessage)
                 .font(.subheadline)
             if includesHistoricalSamples {
                 Text("sales.history.demoSamples").font(.subheadline)
@@ -50,7 +51,7 @@ struct DevelopDemoBanner: View {
 #Preview("Shell framing", traits: .modifier(AppPreviewModifier())) {
     VStack(spacing: 0) {
         DevelopDemoBanner(simulatesResponseLoss: false)
-        AppShellScreen(requestSignOut: {})
+        AppShellScreen(profile: .integrated) {}
     }
 }
 
@@ -73,7 +74,26 @@ struct DevelopDemoBanner: View {
 #Preview("Historical shell framing", traits: .modifier(SalesHistoryPreviewModifier())) {
     VStack(spacing: 0) {
         DevelopDemoBanner(simulatesResponseLoss: false, includesHistoricalSamples: true)
-        AppShellScreen(requestSignOut: {})
+        AppShellScreen(profile: .integrated) {}
+    }
+}
+
+#Preview("Practice login", traits: .modifier(AppPreviewModifier())) {
+    VStack(spacing: 0) {
+        DevelopDemoBanner(simulatesResponseLoss: false, isCounterPractice: true)
+        NavigationStack {
+            LoginScreen(
+                viewModel: LoginViewModel(signIn: AuthenticationPreviewFixtures.standard.makeSignInUseCase()),
+                onSignInSucceeded: { _ in }
+            )
+        }
+    }
+}
+
+#Preview("Practice counter", traits: .modifier(AppPreviewModifier())) {
+    VStack(spacing: 0) {
+        DevelopDemoBanner(simulatesResponseLoss: false, isCounterPractice: true)
+        AppShellScreen(profile: .counter) {}
     }
 }
 #endif

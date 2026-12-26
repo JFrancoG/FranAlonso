@@ -132,6 +132,37 @@ struct SaleWorkflowTests {
         #expect(try fixture.read()?.status == .awaitingPayment)
     }
 
+    @Test(arguments: [true, false])
+    func counterRetryIdentifiesItsEffectAndRetainsPaymentMetadata(changeMethod: Bool) async throws {
+        let fixture = try await workflowFixture(stock: 1, isCounter: true)
+        let model = fixture.model
+        model.selectPaymentMethod(.card)
+        #expect(try await !model.preparePayment())
+        let review = try #require(model.stockConfirmation)
+        #expect(model.confirmPayment(review.id))
+        await fixture.sales.loseNextPaymentResponse()
+        await #expect(throws: SalePaymentError.persistenceUnavailable) {
+            _ = try await model.registerPreparedPayment()
+        }
+        #expect(model.paymentActionTitle == LocalizedStringResource("checkout.retry"))
+        if changeMethod {
+            model.selectPaymentMethod(.cash)
+            #expect(model.paymentActionTitle == LocalizedStringResource("checkout.review.title"))
+            #expect(try await !model.preparePayment())
+            #expect(!model.confirmPayment(review.id))
+            #expect(model.stockConfirmation?.review?.method == .cash)
+            #expect(await fixture.sales.paymentAttempts.count == 1)
+        } else {
+            #expect(try await model.preparePayment())
+            _ = try await model.registerPreparedPayment()
+            let attempts = await fixture.sales.paymentAttempts
+            try #require(attempts.count == 2)
+            #expect(attempts[0] == attempts[1])
+        }
+        #expect(try fixture.operations().count == 1)
+        #expect(try fixture.movementCount() == 1)
+    }
+
     @Test
     func `lost acceptance response retries the same command without adding a second payment`() async throws {
         let fixture = try await workflowFixture(stock: 1)
@@ -307,7 +338,7 @@ private struct WorkflowFixture {
 }
 
 @MainActor
-private func workflowFixture(stock: Int?) async throws -> WorkflowFixture {
+private func workflowFixture(stock: Int?, isCounter: Bool = false) async throws -> WorkflowFixture {
     let container = try ModelContainer.inMemory(for: .franAlonso)
     let productID = ProductID(rawValue: viewModelUUID(950))
     var sale = try Sale.draft(
@@ -347,7 +378,8 @@ private func workflowFixture(stock: Int?) async throws -> WorkflowFixture {
         getSale: GetSaleUseCase(repository: sales),
         getStock: GetSaleStockQuantitiesUseCase(repository: WorkflowStockReader(quantity: stock)),
         advance: AdvanceSaleUseCase(repository: sales),
-        registerPayment: RegisterSalePaymentUseCase(repository: sales)
+        registerPayment: RegisterSalePaymentUseCase(repository: sales),
+        isCounter: isCounter
     )
     _ = try await model.load()
     return WorkflowFixture(

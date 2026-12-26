@@ -39,13 +39,15 @@ struct SaleDraftLineRow: View {
             if isReadOnly {
                 Text(.salesQuantity(line.quantity))
             } else {
-                Stepper(onIncrement: onIncrease, onDecrement: onDecrease) {
-                    Text(.salesQuantity(line.quantity))
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .frame(minHeight: 44)
-                .accessibilityLabel(Text(.salesQuantityFor(line.serviceName)))
-                .accessibilityValue(Text(line.quantity, format: .number))
+                SaleLineQuantityControl(
+                    title: .salesQuantity(line.quantity),
+                    name: .salesQuantityFor(line.serviceName),
+                    increaseLabel: .salesQuantityIncrease(line.serviceName),
+                    decreaseLabel: .salesQuantityDecrease(line.serviceName),
+                    quantity: line.quantity,
+                    onIncrease: onIncrease,
+                    onDecrease: onDecrease
+                )
 
                 Button(action: onEditDiscount) {
                     Text("sales.discount.edit")
@@ -57,6 +59,7 @@ struct SaleDraftLineRow: View {
 
                 Button(role: .destructive, action: onRemove) {
                     Text("sales.line.remove")
+                        .foregroundStyle(.errorInk)
                         .frame(minHeight: 44)
                 }
                 .buttonStyle(.borderless)

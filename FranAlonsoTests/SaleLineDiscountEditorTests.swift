@@ -23,6 +23,7 @@ struct SaleLineDiscountEditorTests {
         let editor = discountEditor(recorder: recorder, locale: locale)
         editor.discountText = text
         editor.requestApply()
+        editor.confirmReview(try #require(editor.review).id)
         await editor.submit()
 
         #expect(recorder.commands.count == 1)
@@ -74,6 +75,7 @@ struct SaleLineDiscountEditorTests {
         #expect(recorder.commands.isEmpty)
         #expect(editor.hasInputError)
         editor.requestRemoval()
+        editor.confirmReview(try #require(editor.review).id)
         await editor.submit()
 
         #expect(recorder.commands.count == 1)
@@ -109,6 +111,7 @@ struct SaleLineDiscountEditorTests {
         let editor = discountEditor(recorder: recorder)
         editor.discountText = "12,5"
         editor.requestApply()
+        editor.confirmReview(try #require(editor.review).id)
         let firstRequest = try #require(editor.requestID)
         await editor.submit()
         #expect(editor.hasAcceptanceError)
@@ -136,6 +139,7 @@ struct SaleLineDiscountEditorTests {
         let editor = discountEditor(recorder: recorder)
         editor.discountText = "10"
         editor.requestApply()
+        editor.confirmReview(try #require(editor.review).id)
         _ = try #require(editor.requestID)
         await editor.submit()
         #expect(editor.hasAcceptanceError)
@@ -145,6 +149,7 @@ struct SaleLineDiscountEditorTests {
         await editor.submit()
         #expect(recorder.commands.count == 1)
         editor.requestApply()
+        editor.confirmReview(try #require(editor.review).id)
         await editor.submit()
 
         #expect(recorder.commands.map { $0?.percentage } == [10, 20])
@@ -158,6 +163,7 @@ struct SaleLineDiscountEditorTests {
         editor.discountText = "10"
         if requestedFirst {
             editor.requestApply()
+            editor.confirmReview(try #require(editor.review).id)
             _ = try #require(editor.requestID)
         }
         recorder.isEditable = false
@@ -172,6 +178,31 @@ struct SaleLineDiscountEditorTests {
     }
 
     @Test
+    func failedProjectionLeavesAnEditableFieldWithoutSubmitting() async {
+        let recorder = SaleLineDiscountRecorder()
+        let editor = SaleDiscountViewModel(
+            target: .global,
+            discount: nil,
+            locale: Locale(identifier: "es_ES"),
+            makeReview: { _ in throw SaleDraftStoreError.noDraft },
+            canEdit: { true },
+            apply: { try recorder.apply($0) }
+        )
+        editor.discountText = "10"
+        editor.requestApply()
+        #expect(editor.hasCalculationError)
+        #expect(editor.issue != nil)
+        #expect(editor.feedbackID != nil)
+        #expect(editor.review == nil)
+        #expect(editor.requestID == nil)
+        await editor.submit()
+        #expect(recorder.commands.isEmpty)
+        #expect(editor.canEdit)
+        editor.discountText = "20"
+        #expect(editor.issue == nil)
+    }
+
+    @Test
     func `invalid input clears when edited and can then be explicitly accepted`() async throws {
         let recorder = SaleLineDiscountRecorder()
         let editor = discountEditor(recorder: recorder)
@@ -181,6 +212,7 @@ struct SaleLineDiscountEditorTests {
         editor.discountText = "100"
         #expect(!editor.hasInputError)
         editor.requestApply()
+        editor.confirmReview(try #require(editor.review).id)
         await editor.submit()
 
         #expect(recorder.commands.map { $0?.percentage } == [100])
@@ -213,6 +245,11 @@ private func discountEditor(
         target: .line(serviceName: "Kit original"),
         discount: initial,
         locale: Locale(identifier: locale),
+        makeReview: { discount in
+            let sale = try globalEditorDraft()
+            let line = try #require(sale.lines.first)
+            return try SaleDiscountReview(sale: sale, currency: .eur, target: .line(line.id), discount: discount)
+        },
         canEdit: { recorder.isEditable },
         apply: {
             try recorder.apply($0)

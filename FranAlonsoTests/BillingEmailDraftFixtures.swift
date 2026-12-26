@@ -1,5 +1,4 @@
 import Foundation
-import SwiftData
 import Testing
 @testable import FranAlonso
 
@@ -35,7 +34,7 @@ struct BillingEmailDraftFixtures {
         at url: URL,
         document: BillingDocument,
         pdf: Data,
-        probe: BillingEmailDraftDiskOwnerProbe
+        probe: DiskStoreLifetime
     ) async throws -> BillingDocumentDelivery {
         let container = try BillingMaterializationPersistenceFixtures.container(at: url)
         probe.container = container
@@ -46,11 +45,6 @@ struct BillingEmailDraftFixtures {
             pdf: pdf
         )
     }
-}
-
-@MainActor
-final class BillingEmailDraftDiskOwnerProbe {
-    weak var container: ModelContainer?
 }
 
 enum BillingEmailDraftReadFailure: Error {

@@ -337,3 +337,14 @@ private actor DocumentAuthorizationProbe {
         continuation = nil
     }
 }
+
+@MainActor
+func withAuthorizedDocumentRoot(
+    _ operation: @MainActor (AuthenticationRootViewModel) async throws -> Void
+) async throws {
+    let fixture = DocumentAuthenticationFixture()
+    let observation = fixture.observe()
+    defer { observation.cancel() }
+    await fixture.authenticate()
+    try await operation(fixture.root)
+}
