@@ -29,6 +29,7 @@ struct SaleGlobalDiscountSection: View {
             }
         } header: {
             Text("sales.discount.global.title")
+                .foregroundStyle(.textPrimary)
                 .textCase(nil)
                 .accessibilityAddTraits(.isHeader)
         }

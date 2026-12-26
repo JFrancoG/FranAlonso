@@ -59,6 +59,7 @@ struct SaleDraftLineRow: View {
 
                 Button(role: .destructive, action: onRemove) {
                     Text("sales.line.remove")
+                        .foregroundStyle(.errorInk)
                         .frame(minHeight: 44)
                 }
                 .buttonStyle(.borderless)

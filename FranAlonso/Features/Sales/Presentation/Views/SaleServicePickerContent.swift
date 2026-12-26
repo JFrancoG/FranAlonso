@@ -157,7 +157,8 @@ struct SaleServicePickerContent: View {
                         .disabled(!canSelectServices)
                     }
                 } header: {
-                    Text("sales.lines.title")
+                    Text("checkout.lines")
+                        .foregroundStyle(.textPrimary)
                         .textCase(nil)
                         .accessibilityAddTraits(.isHeader)
                 }

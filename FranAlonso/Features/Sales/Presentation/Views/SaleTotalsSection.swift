@@ -16,6 +16,7 @@ struct SaleTotalsSection: View {
                 .font(.headline)
         } header: {
             Text("sales.totals.title")
+                .foregroundStyle(.textPrimary)
                 .textCase(nil)
                 .accessibilityAddTraits(.isHeader)
         }

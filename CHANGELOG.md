@@ -305,6 +305,8 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- 2026-12-26 | 🐛 fix(sales): clarify lines and improve contrast
+
 - 2026-12-26 | 🐛 fix(inventory): avoid duplicate product names
 
 - 2026-12-26 | 🐛 fix(a11y): improve counts and review return

@@ -57,7 +57,10 @@ struct SaleDetailContent: View {
                         )))
                     }
                 } header: {
-                    Text("sales.lines.title").accessibilityAddTraits(.isHeader).textCase(nil)
+                    Text("checkout.lines")
+                        .foregroundStyle(.textPrimary)
+                        .accessibilityAddTraits(.isHeader)
+                        .textCase(nil)
                 }
                 Section {
                     Text("sales.history.originalAmounts").fixedSize(horizontal: false, vertical: true)
