@@ -18,17 +18,26 @@ el saldo intacto. Al agotarlo se registra una sola salida manual de una unidad p
 No se reparte el consumo entre visitas. Un envase vendido se descuenta al cobrar y queda fuera de
 este ajuste. Fran quiere crear sus propias categorías y confirma que ninguna debe ser fija.
 
+## Respuestas del 26 de diciembre de 2026
+
+Jesús traslada tres aclaraciones del cuestionario del día 25.
+
+- **1 · Categorías.** También para servicios hay que elegir otra categoría y trasladarlos antes de eliminar la categoría de origen.
+- **2 · Descuentos.** Fran usa porcentajes tanto por producto o servicio como sobre el total.
+  Queda aclarar la acumulación entre descuentos y con promociones.
+- **6 · Recuperación.** Si Jesús no está localizable, Fran puede esperar hasta que llegue el primer cliente.
+  El margen depende de la jornada. Falta ensayar esa situación y acordar una alternativa si Jesús sigue sin estar disponible.
+
 ## Segunda ronda del 25 de diciembre de 2026
 
 Respuestas trasladadas por Jesús. Los números corresponden al cuestionario del día 24 y actualizan la primera ronda.
 
 - **1–3 · Catálogo.** Como máximo una categoría por producto o servicio. Una categoría vacía
   puede eliminarse. Si contiene productos, hay que pedir otra categoría y reasignarlos antes
-  de eliminarla. Confirmar si se aplica la misma regla a servicios. Fran ya distingue variantes
+  de eliminarla. La misma regla para servicios quedó confirmada el día 26. Fran ya distingue variantes
   por nombre y tamaño, por ejemplo «Champú Brisa 250 ml» y «Champú Brisa 500 ml».
 - **4–6 · Caja.** Sigue el mismo proceso al vender solo un producto o combinarlo con un servicio.
-  Aplica descuentos por línea y sobre el total. Faltan formato y compatibilidad entre descuentos
-  y promociones. En la aplicación actual, elige ticket o factura pulsando uno de dos botones
+  Aplica descuentos por línea y sobre el total. El día 26 confirmó el formato porcentual. Falta concretar la acumulación. En la aplicación actual, elige ticket o factura pulsando uno de dos botones
   contiguos. Es una descripción del flujo actual.
 - **7–9 · Facturación.** Solo Fran emite desde un único iPad con la aplicación anterior de Jesús.
   Recuerda el último número o lo apunta en la agenda. Falta saber si lleva una o dos cuentas.
@@ -101,7 +110,7 @@ y *Diseño de cejas* en **Cejas**. Al escribir «color» deben aparecer juntos l
 esa palabra en el nombre; *Diseño de cejas* no coincide. Buscar un servicio por su nombre debe seguir funcionando.
 Buscar o seleccionar un grupo no cambia precios, existencias ni la venta.
 
-**Pendiente de implementar.** Modificación y eliminación de categorías.
+La [edición local](20-3-gestion-propuesta.md) permite renombrar, borrar grupos vacíos y trasladar productos. Falta implementar el traslado de servicios antes del borrado.
 La [gestión local](20-3-categorias-propuesta.md) permite crear y asignar grupos. Fran pide como máximo un grupo por elemento.
 
 **Prueba pendiente para 20.3.** Partir de un catálogo sin el grupo ficticio «Color». Fran crea la
@@ -138,7 +147,7 @@ sin conservar audio, transcripción ni datos personales. Estas cifras no son res
 
 | Decisión | Punto de partida para la conversación | Quién la contrasta y cuándo |
 |---|---|---|
-| Catálogo y categorías | Acordados catálogo a su PVP, sin línea libre ni precio puntual, y búsqueda de servicios por nombre de categoría. Para un concepto nuevo, darlo de alta primero. Crear categorías propias está confirmado. Ninguna será fija. Sin preferencias iniciales. Una como máximo por elemento. Reasignar los productos antes de borrar una categoría ocupada. | Fran y propietario, en 20.1. |
+| Catálogo y categorías | Acordados catálogo a su PVP, sin línea libre ni precio puntual, y búsqueda de servicios por nombre de categoría. Para un concepto nuevo, darlo de alta primero. Crear categorías propias está confirmado. Ninguna será fija. Sin preferencias iniciales. Una como máximo por elemento. Reasignar los productos o servicios antes de borrar una categoría ocupada. | Fran y propietario, en 20.1. |
 | Vista de stock | Acordado: solo saldo actual por producto. Se mantienen entradas y salidas con motivo; no se pide historial visible, mínimos, alertas de reposición ni lista de compra. El aviso de stock insuficiente al cobrar sigue su regla de venta. | Decisión del propietario en 20.1; comprobar el saldo en 20.3 y tras un reintento en 20.6. |
 | iPad y dictado | Jesús confirma por captura **iPad de 9.ª generación**. La captura del 27 de noviembre mostraba iPadOS 27.2.1, superior al mínimo 27.0. [Admite iPadOS 27](https://support.apple.com/es-es/148850). El [A13 Bionic](https://support.apple.com/es-es/111898) queda fuera de [Apple Intelligence](https://support.apple.com/es-es/121115). El [intérprete de la app](../../FranAlonso/Features/Assistant/Data/Adapters/FoundationFormInterpreter.swift) exige el modelo local. | Jesús anotará la versión efectiva al instalar. Probar allí el flujo manual con modelo ausente, idioma, teclado y Mail. Distinguir el dictado del teclado si está disponible. Evaluar la extracción de campos solo en hardware compatible. |
 | Entrega del documento | Acordado: PDF por correo a petición tanto para ticket como para factura; impresión fuera de V1. Sin petición no se exige dirección de correo; si se pide, se indica aparte de la identidad fiscal y Fran controla el envío. Cancelar Mail no reemite ni reabre la venta. | Propietario: conectar y verificar 13.11 con Mail configurado y comprobar cancelación/no disponibilidad en 20.5–20.7, incluida PLU-108. |

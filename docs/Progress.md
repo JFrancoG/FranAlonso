@@ -1,17 +1,17 @@
 # Project Progress
 
-Última actualización: 2026-12-25
+Última actualización: 2026-12-26
 
-[20.3 local](progress/20-3-gestion-propuesta.md). Renombrar, borrar grupos vacíos y exigir destino al
-eliminar categorías con productos. Pendiente el borrado de grupos con servicios.
+[20.3](progress/20-3-gestion-propuesta.md). Renombrar, borrar grupos vacíos y exigir destino al
+eliminar categorías con productos. Fran confirma la misma regla para servicios. Falta implementarla.
 
-**[20.7 · Calidad del mostrador](progress/20-7-calidad-candidato.md) en la [PR 63 en borrador](https://github.com/JFrancoG/FranAlonso/pull/63). Avance parcial.**
+**[20.7](progress/20-7-calidad-candidato.md) en la [PR 63 en borrador](https://github.com/JFrancoG/FranAlonso/pull/63). Parcial.**
 [Apertura](accessibility/evidence/20-2-counter-entry.md), [búsqueda](accessibility/evidence/20-3-categorias.md),
 [cantidad y selección](accessibility/evidence/20-7-cantidad.md) y [formularios](accessibility/evidence/20-7-formularios.md)
-con rótulos y avisos revisados. Probada la cancelación en SwiftData.
+revisados. Cancelación probada en SwiftData.
 [Práctica para Fran](progress/20-7-guia-fran.md). Pasan 3478/3478 pruebas Develop y 1107 textos.
-Ambos esquemas compilan para pruebas con dos avisos de AppIntents por registro.
-Pendientes Release, pruebas físicas, accesibilidad integral, demás respuestas de Fran, emisión y recuperación reales.
+Builds de pruebas con dos avisos AppIntents por esquema.
+Pendientes Release, iPad, accesibilidad, respuestas, emisión y recuperación reales.
 
 [20.6 · Recuperación](progress/20-6-ensayo-recuperacion.md) sigue parcial.
 [Copias de demo](accessibility/evidence/20-7-copias.md) con avisos de subida separados.
@@ -24,10 +24,11 @@ desde carpetas de solo lectura en simulador.
 Fran elige a Jesús para acceder a la copia y custodiar la clave. Pendientes procedimiento de custodia,
 verificación del titular, proveedor y recuperación operativa real en otro iPad.
 
-[Respuestas de Fran del 24 y 25 de diciembre](progress/20-1-counter-workflow.md) y [preguntas pendientes](progress/20-1-preguntas-para-fran.md).
-Una categoría como máximo por elemento. Descuentos por línea y total. Solo Fran emite desde un iPad y
+[Respuestas de Fran del 24 al 26 de diciembre](progress/20-1-counter-workflow.md) y [preguntas pendientes](progress/20-1-preguntas-para-fran.md).
+Una categoría como máximo por elemento. Descuentos porcentuales por línea y total. Solo Fran emite desde un iPad y
 consultará la numeración con la asesoría antes del cambio sin solapamiento.
-Mail y acceso a fórmulas desde el iPhone confirmados por Fran. Sin suplente designado para la recuperación.
+Mail y acceso a fórmulas desde el iPhone confirmados por Fran.
+Si Jesús no está disponible, Fran puede esperar hasta la llegada del primer cliente. Sin suplente designado.
 [Plan](progress/20-plan-entrega-fran.md).
 
 [20.4](progress/20-4-ensayo-mostrador.md) conserva el pago y la solicitud local sin emitir.
@@ -60,9 +61,8 @@ iPad de 9.ª generación, iPadOS 27.2.1 en noviembre. Ensayar por teclado sin Ap
 | Dictado de formularios | [PLU-47](progress/phase-16.md) cubre el asistente escrito de demo. 20.3a y 20.4a añaden dictado local revisable a cinco formularios. | Comprobar vía manual en su iPad y voz en otro compatible. |
 | Integración y distribución | Specs [17](specs/17_sync_integration_hardening.md) y [18](specs/18_qa_release.md) dividen la verificación por entrega. | Restauración probada, accesibilidad integral de todo lo alcanzable, QA en iPad y build distribuida. No consta V1 instalada, emisión fiscal validada ni activación de motores. |
 
-Cada deuda no aplicable a V1 requiere evidencia de exclusión, responsable y momento de recuperación antes de exponer
-esa ruta. La deuda de un componente compartido sí cuenta si afecta a V1. El avance de una issue funcional no sustituye
-una prueba de extremo a extremo en el entorno previsto.
+Documentar cada exclusión de V1 con evidencia, responsable y fecha de revisión antes de exponer la ruta.
+Incluir componentes compartidos y validar de extremo a extremo en el entorno previsto.
 
 ## Trabajo reservado para después de V1
 
@@ -79,4 +79,4 @@ una prueba de extremo a extremo en el entorno previsto.
 
 [Proyecto en Linear](https://linear.app/plusprojects/project/franalonso-ced946bf6e7e): In Progress.
 PLU-112 en curso. Sin issue propia de 20.2–20.7 ni cambios de estado. Sin distribución,
-correo real ni emisión. La validación en simulador no acredita el dispositivo de Fran.
+correo real ni emisión. Falta validar en su iPad.

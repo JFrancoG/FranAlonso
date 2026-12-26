@@ -1,5 +1,13 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-26 · 20.1 · Categorías de servicios, descuentos y espera ante una avería
+
+[Respuestas 1, 2 y 6](20-1-counter-workflow.md). Fran exige reasignar también los servicios antes de borrar
+su categoría, usa porcentajes por línea y sobre el total y puede esperar hasta la llegada del primer cliente
+si Jesús no está disponible. Pendientes la implementación para servicios y el ensayo de recuperación.
+[Preguntas 3, 4 y 5](20-1-preguntas-para-fran.md) sobre acumulación, promociones y numeración.
+Xcode N/A por actualización exclusivamente documental.
+
 ## 2026-12-25 · 20.3 local · Edición y eliminación de categorías
 
 [Propuesta](20-3-gestion-propuesta.md) sobre 81cfda5 y [criterios de Fran](20-1-counter-workflow.md).
