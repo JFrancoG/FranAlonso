@@ -331,6 +331,8 @@ All notable changes to this project are documented in this file.
 
 ### Documentation
 
+- 2026-12-26 | 📝 docs(qa): record the counter rehearsal
+
 - 2026-12-26 | 📝 docs(qa): record service transfer checks
 
 - 2026-12-26 | 📝 docs(qa): record discount and payment checks

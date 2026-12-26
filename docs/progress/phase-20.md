@@ -1,5 +1,63 @@
 # Fase transversal 20 — Registro de planificación y entrega
 
+## 2026-12-26 · 20.7 · Práctica de mostrador
+
+[Propuesta](20-7-practica-mostrador.md) sobre dbb9c06 y [guía](20-7-guia-fran.md).
+PLU-112 y PLU-25 en curso. Entrega funcional local parcial sin distribución ni cierre integral.
+
+- En Debug-Develop, usar solo `--franalonso-demo-counter-practice` en la ejecución de prueba.
+  No heredar Jornada ni combinar demos. El acceso es sintético y la cabecera identifica la práctica.
+  Inicio con dos envases, cuatro conceptos, sin fichas ni ventas. El catálogo del ensayo respeta la guía
+  sin cambiar las demos de copias ni Jornada. La autoridad de práctica conserva el aislamiento de Mail
+  y solo permite guardar solicitudes. Sin reserva, PDF, cobros externos, exportación ni servicios live.
+- PRE técnico favorable, solo lectura con 1307 rutas estables
+  (`aeccad39bbdbeceace26f6701f15246fa3444fe010b13358bc666537ab2dc913`).
+  PRE accesible de fila y de textos favorables en las mismas 1307 rutas
+  (`17c635a3384bc278d92c5f73548f4b9443f66091b40b7fcc8427c04542ff44f0` y
+  `5b6d105734c829e4a936c136489dbf52afa0e7bb3fd608c8392580bcd7e8f3c6`).
+- Xcode MCP, iPad mini A20 Pro simulado 27.2 y SDK 27.3. RED `B673E26A` 61/62, el argumento nuevo
+  no abría la demo aislada. Tras corregir un `try` ausente en la prueba, GREEN `B0378F10` 64/64.
+  Ampliación `2A78C2FD` 231/231. Se carga el catálogo real de la práctica, se traslada la categoría de
+  servicios, se repite una entrada y se consume un envase. El descuento de línea y global se aplica
+  y retira antes de pagar. Se cancela, reabre y repite el pago con la misma identidad. Tras preparar
+  ambos documentos se reconstruye el estado en memoria con cinco movimientos, dos pagos por 70,70 €,
+  dos solicitudes pendientes y dos envases. Ninguna ficha. Un lanzamiento nuevo inicia otra práctica.
+- [Ensayo del simulador](20-7-calidad-candidato.md) y evidencia de
+  [cabecera](../accessibility/evidence/08-8a-reusable-demo.md),
+  [inventario](../accessibility/evidence/20-3-inventory.md) y
+  [venta](../accessibility/evidence/20-7-pago.md). El equipo iOS retomará las ayudas, objetivos,
+  foco, desplazamiento y anuncios tras el feedback y estabilización, antes del primer candidato real.
+  Faltan el ensayo físico en el iPad de Fran y la recuperación operativa tras pérdida del dispositivo.
+- PRE de contraste y de detalle favorables, con 1307 rutas estables en cada revisión
+  (`170c9b7e417d85e45c4141abee0d53e44cf01b515354d3ced0b991d6c8d9f7f5` y
+  `22d95fedec75a6418353c5cfe5b5792e9126245662d84bc66e4c13b549aa77f1`).
+  Se elimina el nombre duplicado en Inventario si coincide con la única oferta. Nombres de acciones
+  ES/EN para comprar productos, retirar líneas y consultar la solicitud. Se mantiene la confirmación
+  destructiva. Tras revisar los reintentos, `63AC5921` 233/233 y `91A5C76B` 3500/3500.
+  Un diagnóstico cancelado y dos reintentos de RenderPreview por `__designTimeSelection`.
+  La comprobación de importes en Historial detectó otro título que omitía los productos y con
+  contraste insuficiente. Se corrige en el detalle de ventas cerradas y anuladas.
+- Con el ajuste del detalle, 272/272 en 21 suites de Develop (`E5471235`) y 3500/3500 en la
+  regresión (`22C8181F`), sin omisiones. Compilaciones para pruebas de Develop `030556` y
+  Production `030636` correctas. Dos avisos del extractor de AppIntents en cada una, sin avisos Swift.
+  El argumento de práctica está en la biblioteca de depuración de Develop y ausente en la de Production
+  del simulador. Sin ejecutar Production. Diagnósticos limpios en los 16 Swift tras repetir el cancelado.
+  Revisadas 51 muestras finales en Large, XXX Large y AX 5. Cinco correcciones de contraste.
+  Validación de 1140 textos en ES/EN, enlaces nuevos, gobernanza y diferencias correctas.
+  La única sugerencia de estilo corresponde a una tupla UUID preexistente que se conserva.
+- PLU-48, PLU-54, PLU-57, PLU-77, PLU-79, PLU-81, PLU-84 y PLU-91 mantienen la deuda de sus
+  recorridos. Sin cambios en Linear. Se conservan aparte las modificaciones locales de proyecto,
+  esquema y nombre de aplicación. Sin activación externa ni distribución.
+- Entrega autorizada por bloques en la [PR 63 en borrador](https://github.com/JFrancoG/FranAlonso/pull/63).
+  Práctica y pruebas en `0c50474`, inventario en `4cb99c9` y accesibilidad de venta en `ad3b55c`.
+  La fase 20 y la subfase 20.7 siguen abiertas.
+- POST técnico sin hallazgos y POST accesible sin bloqueos para esta demo parcial (ADR 0029).
+  Revisiones independientes en paralelo, solo lectura, mismas 1307 rutas antes y después
+  (`66da5e53595ec3cdd9e3f1acb4c45cfa56098d36ce845fa0a12d7b9395f087d5`).
+  Verificadas las 51 capturas de 17 estados. Queda medir el área operable de Cerrar en Documento
+  y el desplazamiento al total en AX 5. Restaurado el destino original y cerrado el espacio temporal.
+  Registro de resultados exclusivamente documental, Xcode no aplica a esa anotación.
+
 ## 2026-12-26 · 20.3 · Reasignación obligatoria de servicios
 
 [Propuesta](20-3-traslado-servicios.md) sobre e28d089. PRE independiente favorable, 1306 rutas estables

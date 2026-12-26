@@ -1,13 +1,16 @@
 # Práctica de mostrador para Fran
 
 **Borrador para probar con Jesús y datos inventados.** No lo uses aún para ventas del salón.
-En este ensayo no muevas dinero, no uses el terminal ni escribas datos de clientes. Si al abrir ves
-**Jornada** o **Clientes**, estás en otra demostración. Pide a Jesús que prepare el mostrador de prueba.
+No muevas dinero, no uses el terminal ni escribas datos de clientes. Comprueba que arriba dice
+**Práctica · Sin cobros reales**. Si falta ese aviso, pide a Jesús que abra la práctica correcta.
+
+Puedes salir de una venta y volver a ella desde **Cobrar**. Si reinicias la app, la práctica
+empieza de cero. Completa las dos ventas sin reiniciarla. En este ejercicio solo guardarás las
+solicitudes. No se asignarán números ni se crearán o enviarán documentos.
 
 ## Comprueba las existencias
 
-En **Inventario** busca *Champú Brisa 250 ml*. Comprueba el tamaño y el saldo. Para practicar,
-Jesús habrá preparado dos envases, el champú a 15,50 € y un corte a 24,20 €.
+En **Inventario** busca *Champú Brisa 250 ml*. Ya tienes dos envases a 15,50 € y un corte a 24,20 €. No tienes que darlos de alta.
 
 1. Abre **Ajustar stock**, elige **Entrada**, escribe 4 y pon como motivo «Recepción de prueba».
    Pulsa **Registrar** una vez y comprueba que quedan 6.
@@ -21,8 +24,7 @@ En **Nombre o grupo** puedes escribir el nombre de un artículo o el de una cate
 a ver la lista completa, toca la cruz del campo. Si el aviso indica que solo se busca por nombre,
 pulsa **Reintentar**. La búsqueda se conserva.
 
-En tu iPad de 9.ª generación usaremos el teclado. Para practicar, Jesús habrá preparado dos servicios
-de ejemplo, *Mechas* y *Baño de brillo*.
+Usa el teclado. En **Servicios** ya tienes *Mechas* y *Baño de brillo*.
 
 1. Abre **Servicios** y toca **Categorías** (la etiqueta). Si no aparece, abre **Más** en la barra superior. Pulsa **Crear categoría**, escribe
    *Color*, marca los dos servicios y pulsa **Guardar**. Cierra la ventana y busca *Color*.
@@ -86,19 +88,27 @@ antes de iniciar la venta. Usa solo los precios del ejemplo. El orden de los des
 
 1. En **Cobrar**, pulsa **Nueva venta** y **Crear borrador**. En **Añadir servicio o producto**,
    elige el corte y un champú. Comprueba los precios. Si quieres practicar los descuentos, hazlo ahora
-   y retíralos como se explica arriba. Inicia la venta e inicia y termina cada línea.
+   y retíralos como se explica arriba. Baja hasta **Iniciar venta**. Pulsa **Iniciar** y **Terminar** en cada línea.
+   Si los botones se desplazan, vuelve a bajar. Al terminar la última, vuelve arriba para revisar el pago.
 2. Elige **Efectivo** y pulsa **Revisar pago**. Debes ver **39,70 €**. Cancela la revisión y comprueba
    que siguen quedando 5 envases. Abre la misma venta, vuelve a elegir **Efectivo**, revisa el pago
-   y confirma una sola vez. Si necesitas quitar la elección antes de confirmar, pulsa **Sin método de pago**.
-3. Elige **Ticket** y pulsa **Guardar solicitud**. Quedarán 4 envases. La solicitud se puede consultar
-   en **Cobrar → Pagadas · Pendientes de documento**. Todavía no se emite el documento.
-4. Abre otra venta con dos champús. Completa las líneas como antes. Elige **Tarjeta** y revisa **31,00 €**.
+   y pulsa **Continuar y registrar pago** una sola vez. Si necesitas quitar la elección antes de confirmar, pulsa **Sin método de pago**.
+3. Al confirmar el pago quedan 4 envases. Pulsa **Preparar o consultar documento**. Comprueba
+   que está marcado **Ticket** y pulsa **Guardar solicitud**. Cierra la ventana y busca la venta
+   en **Cobrar → Pagadas · Pendientes de documento**. Abre otra vez **Preparar o consultar documento**.
+   Comprueba que la solicitud está guardada. No repitas el cobro.
+4. Abre otra venta. Añade el champú y pulsa **+** (**Aumentar cantidad de Champú Brisa 250 ml**)
+   una vez para dejar la cantidad en 2.
+   Completa la línea como antes. Elige **Tarjeta** y revisa **31,00 €**.
    La aplicación solo registra el pago. Para esta práctica imagina que el terminal ya lo ha aceptado.
-   Confirma una vez. Elige **Factura**, rellena los datos inventados y revísalos antes de guardar.
+   Pulsa **Continuar y registrar pago** una vez. Abre **Preparar o consultar documento** y elige **Factura**.
+   Escribe solo datos inventados. Revísalos antes de pulsar **Guardar solicitud**.
    Si cambias a **Ticket**, se borran los datos del destinatario del borrador. Una vez guardada
    la solicitud, no podrás cambiarlos aquí.
 
-Al terminar comprueba **2 envases**, **dos pagos que suman 70,70 €** y **dos solicitudes**.
+Al terminar, comprueba los **2 envases** en **Inventario**. En **Cobrar** verás las dos ventas
+pagadas pendientes de documento. Suma **39,70 € + 31,00 € = 70,70 €**. Abre cada una y comprueba
+que hay **dos solicitudes** en total, un ticket y una factura.
 Puedes hacerlo todo a mano. Si pruebas el dictado donde esté disponible, revisa cada propuesta.
 Descártala y usa el teclado si hay ruido, falta permiso o algo no coincide.
 
@@ -107,11 +117,13 @@ Descártala y usa el teclado si hay ruido, falta permiso o algo no coincide.
 - **El registro del pago ha dado error y la venta sigue abierta.** Si aparece **Reintentar registro del
   pago**, pulsa esa opción sin cerrar la venta ni cambiar el método. Solo se reintenta el registro.
   No repitas el cargo ni hagas una salida manual por los productos vendidos.
-- **Ya he cerrado la venta o se ha interrumpido la app.** Busca la misma venta en **Cobrar**. Si ya figura
+- **He cerrado la ventana de la venta.** Busca esa venta en **Cobrar** durante la misma sesión. Si ya figura
   pagada, continúa con el documento. Tras cerrar ya no se conserva la orden de reintento. Si no está claro
   qué se guardó, detente y comprueba con Jesús el cobro, la venta y el saldo antes de repetir nada.
   No crees otra venta.
-- **Falta un documento o el saldo no cuadra.** Detén esa operación. Apunta qué paso estabas haciendo
+- **Se ha reiniciado la app.** La práctica vuelve a los dos envases iniciales y no conserva las ventas.
+  Si necesitas repetir el ensayo, empieza por la entrada de cuatro envases.
+- **Falta una solicitud o el saldo no cuadra.** Detén esa operación. Apunta qué paso estabas haciendo
   y avisa a Jesús sin enviar datos de clientes. Deja los pendientes como están.
 - **No se pudieron abrir los datos.** Pulsa **Reintentar** una vez. Si lees **Los datos siguen sin
   abrirse** o el inventario aparece vacío cuando ya tenías productos, para y avisa a Jesús.
@@ -121,7 +133,8 @@ Descártala y usa el teclado si hay ruido, falta permiso o algo no coincide.
 
 ## Prueba la copia temporal con Jesús
 
-Haz esta práctica por separado, con la demo que empieza con **8 champús y 2 mascarillas**.
+Termina antes las dos ventas y comprueba el resultado con Jesús. Pídele que cambie a la demo
+de copias, que empieza con **8 champús y 2 mascarillas**. Es una práctica independiente.
 La copia de esta ventana es solo para ensayar. Al salir de la cuenta o cerrar la ventana de la app
 se pierde. Si guardas archivos aparte, esos archivos permanecen.
 
@@ -136,9 +149,9 @@ se pierde. Si guardas archivos aparte, esos archivos permanecen.
 
 ## Ensaya el traslado a otro iPad con Jesús
 
-Usa solo los datos inventados de la prueba anterior. **No uses información del salón.** Jesús y tú
-todavía tenéis que acordar dónde se guardará la copia real, quién custodiará su llave y cómo
-comprobaréis que es la última.
+Usa solo los datos inventados de la prueba anterior. **No uses información del salón.** Jesús custodiará
+la llave de la copia real. Todavía tenéis que acordar dónde se guardará la copia, cómo se comprobará
+la identidad y cómo sabréis que es la última.
 
 1. Después de guardar la copia de **9 champús y 2 mascarillas**, vuelve a la copia. Pulsa
    **Guardar fuera del iPad** y **Elegir carpeta para la copia**. Selecciona una carpeta

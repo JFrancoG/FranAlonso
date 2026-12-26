@@ -1,5 +1,67 @@
 # 20.7 · Método de pago y títulos de venta
 
+## 26 de diciembre de 2026 · Práctica de venta, retirada y solicitud
+
+Evidencia funcional parcial del [recorrido de caja](../../progress/20-7-calidad-candidato.md) en Develop.
+La primera sesión detectó «Retirar servicio» para un producto y «Seleccionar documento» después de guardar.
+En la segunda ya se leyó «Retirar línea de Champú Brisa 250 ml» en la jerarquía (02_51_00_011, 90 × 44 pt).
+Tras cancelar, se pudo pagar la misma línea y reabrir el ticket desde «Preparar o consultar documento»
+sin repetir la solicitud. El selector aún decía «Servicios». La cabecera mixta y los ajustes posteriores
+de contraste y texto se revisaron en código y previews, sin repetir la interacción.
+
+RenderPreview de Xcode MCP del 26 de diciembre, iPad mini A20 Pro simulado con iPadOS 27.2.
+Hora local de cada PNG. Large vertical ES claro estándar, XXX Large horizontal EN oscuro y AX 5
+vertical ES claro, ambos con contraste aumentado. Nombres de muestra y región independientes del idioma.
+
+| Vista y estado | Large | XXX Large | AX 5 |
+|---|---|---|---|
+| Selector mixto | 030014 | 030019 | 030025 |
+| Línea editable | 030039 | 030044 | 030049 |
+| Pago registrado en mostrador | 030128 | 030133 | 030139 |
+| Importes | 030153 | 030158 | 030203 |
+| Descuento global | 030215 | 030221 | 030226 |
+| En curso, vista integrada | 030240 | 030246 | 030252 |
+| Historial, venta cerrada | 030718 | 030722 | 030727 |
+| Historial, venta anulada | 030728 | 030733 | 030738 |
+| Catálogo vacío | 030332 | 030338 | 030343 |
+| Error de catálogo | 030344 | 030349 | 030355 |
+| Error al añadir | 030359 | 030404 | 030410 |
+| Porcentaje global inválido | 025836 | 025842 | 025848 |
+
+| Criterios | Estado | Evidencia y límite |
+|---|---|---|
+| 1.3.1, 1.3.2, 2.4.6, 2.5.3, 4.1.2 | Limitado | El catálogo admite servicios y productos. El nombre accesible de retirada incluye el texto visible y el concepto. Se conserva el rol destructivo. Verificar orden, lectura de importes y activación por voz. |
+| 1.4.3 | Limitado | Se corrigieron cinco muestras claras bajo 4,5 a 1. Medidas puntuales abajo. Falta comprobar el resto de estados, fondos y preferencias en dispositivo. |
+| 1.4.4, 1.4.10, 2.4.11, 2.5.8 | Limitado | En AX 5 el acceso al documento ocupa dos líneas. En la hoja hay que desplazarse entre acciones de línea y pago. Verificar scroll efectivo, foco visible, tamaños táctiles y ventana estrecha con ayudas. |
+| 3.3.1, 3.3.4 | Limitado | 101 % muestra el intervalo válido. La revisión de pago distingue efectivo y tarjeta. Cancelar mantiene el saldo. El guardado de solicitud es independiente. Comprobar comprensión y recuperación sin ayuda. |
+| 4.1.3 | Pendiente | Verificar anuncios de alta, reintento, retirada, confirmación y retorno al mismo control con lector. Las jerarquías del simulador no demuestran locuciones. |
+
+Contraste aproximado de píxeles de texto sobre fondo local, sin escalar los PNG, con conversión BMP
+mediante sips y luminancia relativa sRGB. Orden de las muestras como en la tabla. No se promedian
+los bordes suavizados. Se compara el píxel de mayor contraste dentro del rótulo y el fondo dominante.
+
+- Selector 025311, 3,87 a 1. Tras pasar a textPrimary, 18,25 / 21,00 / 17,67 a 1.
+- Retirar línea 025340, 3,76 a 1. Tras aplicar errorInk al texto, 7,29 / 8,11 / 10,71 a 1.
+  Píxeles #AE1106 sobre blanco, #FFA39F sobre #242426 y #800909 sobre blanco.
+- Cabeceras de descuento global e importes en la venta pagada 025609, 4,10 y 3,77 a 1.
+  Con textPrimary en las secciones aisladas, 18,71 / 21,00 / 17,67 y 18,25 / 21,00 / 17,67 a 1.
+  En AX 5 el total queda al borde inferior. Pendiente comprobar el desplazamiento hasta el final.
+
+- En la venta cerrada, el rótulo «Servicios» de 030306 solo alcanzaba 3,67 a 1.
+  Tras reutilizar «Servicios y productos» con textPrimary, 17,52 / 21,00 / 17,67 a 1.
+
+La revisión POST identificó un marco de 74 × 36 pt para «Cerrar» en la hoja de Documento
+(02_51_52_411). El marco de la jerarquía no determina por sí solo el área operable.
+Para 2.5.8 queda medir en Inspector y por toque si alcanza los 44 × 44 pt del proyecto
+y corregir si procede. Comprobar también el retorno del foco al acceso al documento.
+
+Deuda de [jornada](11-5-workday-screens.md) PLU-77, [selector](11-6-sale-service-selector.md) PLU-79,
+[descuentos](11-7-sale-line-discounts.md) PLU-81,
+[historial](11-9-sales-history.md) PLU-84 y [pago](https://linear.app/plusprojects/issue/PLU-91).
+Responsable, equipo iOS. Tras el feedback de Fran y la estabilización, antes del primer candidato real,
+completar Inspector, VoiceOver, teclado completo, Control por voz y por botón, RTL, ventanas y preferencias
+en el iPad físico. Se mantienen los pendientes de las matrices de origen. Sin cierre integral.
+
 ## 26 de diciembre de 2026 · 20.4 · Desglose antes de confirmar el pago
 
 Actualización por impacto del [editor de descuentos](11-7-sale-line-discounts.md).

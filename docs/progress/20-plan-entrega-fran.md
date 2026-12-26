@@ -9,8 +9,9 @@ entrada, sesión, reintento de apertura, listado con saldo, PVP y ajuste, cobro 
 ya generados. Quedan pendientes los ensayos físicos de [dictado de catálogo](20-3a-ensayo-ipad.md),
 [venta y factura](20-4a-ensayo-ipad.md) y [documentos](20-5-ensayo-documentos.md).
 El [inventario de QA](20-7-calidad-candidato.md) identifica la evidencia y la deuda por recorrido.
-La [guía de práctica](20-7-guia-fran.md) separa cobro, solicitud y entrega del original. Pendiente probar
-con Fran. No hay candidato para uso real.
+El 26 de diciembre se completó el [ensayo de mostrador](20-7-guia-fran.md) en simulador con datos ficticios.
+Se conciliaron dos pagos, dos solicitudes sin emitir y dos envases. Falta repetirlo con Fran en el iPad
+y verificar por separado la entrega del original. No hay candidato para uso real.
 
 Este plan desarrolla la [spec 20](../specs/20_stock_first_roadmap.md) y los ADR
 [0035](../ADRs/0035-stock-and-manual-billing-first.md) y [0036](../ADRs/0036-reviewed-dictation-for-manual-entry.md).

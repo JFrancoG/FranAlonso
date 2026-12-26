@@ -6,6 +6,43 @@ La [guía de práctica](20-7-guia-fran.md) usa exclusivamente datos ficticios. E
 debe empezar en Inventario y terminar conciliando las dos ventas. El ejercicio de documentos requiere
 un entorno autorizado aparte. [Resultados y artefactos](phase-20.md) · [Plan de entrega](20-plan-entrega-fran.md).
 
+## Ensayo manual de mostrador · 26 de diciembre de 2026
+
+En un iPad mini A20 Pro simulado con iPadOS 27.2 en vertical, Xcode MCP y esquema Develop, abrir
+con el **único** argumento de demo `--franalonso-demo-counter-practice`. No heredar los argumentos
+del esquema. Para la práctica de copias se mantiene `--franalonso-demo-counter`, en otra ejecución.
+Seguir la [guía](20-7-guia-fran.md) por teclado. Si se termina el proceso, el almacén en memoria se
+descarta. Recuperar una ventana en la misma sesión y relanzar el proceso son pruebas distintas.
+
+Primera sesión de DeviceInteractionSynthesize «Practica Mostrador Fran», datos sintéticos.
+Capturas y jerarquías locales. Antes de ajustar los textos y la fila del producto.
+
+| Paso | Resultado observado | Referencias |
+|---|---|---|
+| Acceso e inventario | Aviso de práctica y cuatro secciones. Brisa a 15,50 €, saldo inicial 2. | 02_42_28_618, 02_42_52_567 |
+| Ajustes | Entrada de cuatro hasta 6 y salida de uno hasta 5. | 02_43_53_422, 02_44_26_776 |
+| Venta mixta | Corte y champú por 39,70 €. Cancelar la revisión mantiene 5. | 02_46_04_726, 02_46_07_854 |
+| Efectivo | Revisión y registro, solicitud de ticket y saldo 4. | 02_46_20_556, 02_46_22_131, 02_46_33_576, 02_46_40_510 |
+| Segunda venta | Dos champús, revisión de 31,00 € y registro de tarjeta sin cargo. | 02_46_59_177, 02_47_24_684, 02_47_30_196 |
+| Factura | Formulario con datos ficticios. Solicitud guardada. | 02_48_32_799 |
+| Conciliación | Dos ventas pagadas pendientes de documento, 39,70 € + 31,00 € = 70,70 €. Dos envases. | 02_48_38_910, 02_48_40_586 |
+| Reapertura | El ticket conserva la solicitud y no se vuelve a ofrecer el guardado. | 02_48_51_653, 02_48_53_320 |
+
+La suma es una comprobación manual. Categorías y aplicación y retirada de descuentos se verificaron
+por separado con Swift Testing. En la hoja hay que desplazarse
+para completar líneas y volver arriba al pagar. Este recorrido no prueba emisión ni recuperación
+tras perder el iPad. Quedan la práctica sin ayuda con Fran, accesibilidad física y validación de Release.
+
+Segunda sesión «Practica Mostrador Retorno» con los cambios de fila y de texto.
+En 02_50_47_607 y 02_50_48_494 se parte de dos unidades y ninguna venta. En 02_50_53_147
+se muestra el filtro y se detecta la cabecera que aún decía «Servicios». Se corrigió después
+en el selector compartido y se comprobó en previews. En 02_51_00_011, 02_51_10_218 y 02_51_14_641
+se conserva la línea tras cancelar su retirada. En 02_51_36_679 y 02_51_38_016 se revisa y
+registra un champú de 15,50 € en efectivo. 02_51_47_548 y 02_51_48_741 muestran la solicitud
+guardada y el regreso al mismo acceso al documento. 02_51_51_184 y 02_51_52_411 muestran la
+reapertura del ticket sin un segundo guardado. 02_52_00_094 y 02_52_03_339 muestran una venta
+y un envase restante. Las dos sesiones se cerraron. Sin pagos ni datos reales.
+
 ## Categorías propias
 
 [Práctica de edición y traslado](20-7-guia-fran.md) y [matriz de categorías](../accessibility/evidence/20-3-categorias.md).

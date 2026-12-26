@@ -2,19 +2,17 @@
 
 Última actualización: 2026-12-26
 
-[20.4](progress/20-4-descuentos-propuesta.md). Revisión previa de descuentos y desglose al pagar.
-Acumulación y promociones pendientes de Fran.
-
-[20.3](progress/20-3-traslado-servicios.md). Renombrar, borrar grupos vacíos y exigir destino al
-eliminar categorías con servicios o productos. Probado en local. Pendiente el recorrido físico.
-
-**[20.7](progress/20-7-calidad-candidato.md) en la [PR 63 en borrador](https://github.com/JFrancoG/FranAlonso/pull/63). Parcial.**
+**[20.7](progress/20-7-calidad-candidato.md) parcial.** [PR 63 en borrador](https://github.com/JFrancoG/FranAlonso/pull/63).
+[Práctica local](progress/20-7-guia-fran.md) en simulador. Dos pagos por 70,70 €, dos solicitudes sin emitir
+y dos envases. [Venta y contraste](accessibility/evidence/20-7-pago.md).
 [Apertura](accessibility/evidence/20-2-counter-entry.md), [búsqueda](accessibility/evidence/20-3-categorias.md),
-[cantidad y selección](accessibility/evidence/20-7-cantidad.md) y [formularios](accessibility/evidence/20-7-formularios.md)
-revisados. Cancelación probada en SwiftData.
-[Práctica para Fran](progress/20-7-guia-fran.md). Pasan 3490/3490 pruebas Develop y 1138 textos.
-Builds de pruebas con dos avisos AppIntents por esquema.
+[cantidad](accessibility/evidence/20-7-cantidad.md) y [formularios](accessibility/evidence/20-7-formularios.md).
+Pasan 3500/3500 pruebas Develop y 1140 textos. Dos avisos AppIntents por esquema.
 Pendientes Release, iPad, accesibilidad, respuestas, emisión y recuperación reales.
+
+[20.3](progress/20-3-traslado-servicios.md). Eliminar grupos con miembros exige reasignarlos.
+[20.4](progress/20-4-descuentos-propuesta.md). Revisión y desglose de descuentos.
+Acumulación y promociones pendientes de Fran.
 
 [20.6 · Recuperación](progress/20-6-ensayo-recuperacion.md) sigue parcial.
 [Copias de demo](accessibility/evidence/20-7-copias.md) con avisos de subida separados.

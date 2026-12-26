@@ -28,6 +28,29 @@ automatizada de presentación con y sin resultados y revisión estática de las 
 porque se conserva la misma disposición y el mensaje ya se mostraba solo junto a las filas. Queda oír el aviso
 con VoiceOver. Criterio 1.4.12 revisado según la matriz de SwiftUI nativo.
 
+## 20.7 · Nombre del concepto junto al PVP · 26 de diciembre de 2026
+
+1.3.1, 1.4.4, 1.4.10, 2.5.3 y 4.1.2. En la primera [práctica](../../progress/20-7-calidad-candidato.md)
+la jerarquía 02_42_52_567 repetía el nombre de Brisa en el botón de edición y en pantalla.
+Cuando el único concepto tiene el mismo nombre que el producto, se muestra una vez junto con
+el saldo y el PVP. En 02_50_47_607 se comprueba la corrección. Ajustar stock sigue siendo un
+botón independiente. Sin cambiar las ofertas ni sus precios.
+
+Xcode MCP Develop en iPad mini A20 Pro simulado 27.2. RenderPreview en Large ES claro vertical
+estándar, XXX Large EN oscuro apaisado y AX 5 ES claro vertical, ambos con contraste aumentado.
+
+| ProductRow | Large | XXX Large | AX 5 |
+|---|---|---|---|
+| Mismo nombre | 024558 | 024603 | 024608 |
+| Nombres diferentes | 024618 | 024623 | 024628 |
+| Varias ofertas, una a cero | 024638 | 024643 | 024648 |
+
+En las muestras con dos precios se leen ambos nombres. En AX 5 la acción queda debajo de la
+información y el PVP sigue visible. Algunas capturas muestran la consulta en curso. El simulador
+con datos del ensayo confirma el saldo cargado. No se ha medido la locución.
+PLU-54 y PLU-57, equipo iOS tras el feedback y estabilización, antes del primer candidato real.
+Se mantienen las clasificaciones y la comprobación D.
+
 ## Capturas locales de la sesión
 
 Artefactos temporales en `ActionArtifacts/default/RenderPreview`. Se conservan fuera de Git.
