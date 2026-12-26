@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- 2026-12-26 | ✨ feat(categories): require service transfers
+
 - 2026-12-26 | ✨ feat(checkout): itemize discounts at payment
 
 - 2026-12-26 | ✨ feat(sales): review discounts before saving

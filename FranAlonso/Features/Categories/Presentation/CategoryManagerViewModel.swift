@@ -5,12 +5,13 @@ import SwiftData
 @Observable @MainActor
 final class CategoryManagerViewModel {
     enum Removal: Equatable {
-        case unavailable, unsaved, servicesInUse, needsDestination, empty, transfer
+        case unavailable, unsaved, needsDestination, empty, transfer
     }
 
     private(set) var removing = false
     private(set) var destination: CatalogueCategory?
-    private(set) var removedName: String?
+    private(set) var completedRemoval: CategoryRemoval?
+    var removedName: String? { completedRemoval?.source.name }
     let scope: CatalogueScope
     private let store: CatalogueCategoryStore
     private let makeID: @MainActor () -> UUID
@@ -43,8 +44,37 @@ final class CategoryManagerViewModel {
         guard let original else { return .unavailable }
         guard !hasChanges else { return .unsaved }
         guard !original.members.isEmpty else { return .empty }
-        guard scope == .products else { return .servicesInUse }
         return destinations.isEmpty ? .needsDestination : .transfer
+    }
+
+    /// A rejected snapshot can only be inspected or reloaded, never confirmed again.
+    var requiresReload: Bool { removing && issue == .stale }
+
+    var needsDestinationMessage: LocalizedStringResource {
+        scope == .services ? .categoriesNeedsServiceDestination : .categoriesNeedsDestination
+    }
+
+    var destinationPrompt: LocalizedStringResource {
+        scope == .services ? .categoriesChooseServiceDestination : .categoriesChooseDestination
+    }
+
+    var movingTitle: LocalizedStringResource {
+        scope == .services ? .categoriesMovingServices : .categoriesMoving
+    }
+
+    var movedTitle: LocalizedStringResource {
+        scope == .services ? .categoriesMovedServices : .categoriesMovedProducts
+    }
+
+    var confirmationTitle: LocalizedStringResource {
+        guard destination != nil else { return .categoriesConfirmEmpty }
+        return scope == .services ? .categoriesConfirmMoveServices : .categoriesConfirmMove
+    }
+
+    /// The transfer includes the whole group even when a search has hidden some of its members.
+    var inactiveCount: Int {
+        guard let original, let snapshot else { return 0 }
+        return snapshot.items.count { $0.inactive && original.members.contains($0.id) }
     }
 
     var savedGroup: CatalogueCategory? {
@@ -59,7 +89,8 @@ final class CategoryManagerViewModel {
     }
 
     func chooseDestination(_ id: UUID) {
-        guard removing, removal == .transfer, let target = destinations.first(where: { $0.id == id }) else { return }
+        guard removing, !requiresReload, removal == .transfer,
+              let target = destinations.first(where: { $0.id == id }) else { return }
         destination = target
         issue = nil
     }
@@ -70,20 +101,21 @@ final class CategoryManagerViewModel {
     }
 
     func resetDestination() {
+        guard !requiresReload else { return }
         destination = nil
         issue = nil
     }
 
     /// Keeps the reviewed values visible after a failed write and prevents repeated confirmation.
     func confirmRemoval(in context: ModelContext) {
-        guard removing, let original, let snapshot, !hasChanges,
+        guard removing, !requiresReload, let original, let snapshot, !hasChanges,
               removal == .empty || (removal == .transfer && destination != nil) else { return }
         do {
             let request = CategoryRemoval(source: original, destination: destination)
             try request.check(in: snapshot)
             self.snapshot = try store.remove(request, baseline: snapshot, in: context)
             discard()
-            removedName = original.name
+            completedRemoval = request
         } catch let error as CategoryError {
             report(error)
         } catch {
@@ -93,7 +125,7 @@ final class CategoryManagerViewModel {
 
     var loaded: Bool { snapshot != nil }
     var groups: [CatalogueCategory] {
-        (snapshot?.groups ?? []).filter { $0.scope == scope }.sorted {
+        (snapshot?.groups ?? []).filter { $0.scope == scope && !$0.isTombstone }.sorted {
             $0.name.localizedStandardCompare($1.name) == .orderedAscending
         }
     }
@@ -191,7 +223,7 @@ final class CategoryManagerViewModel {
     }
 
     private func begin(_ group: CatalogueCategory?) {
-        removedName = nil
+        completedRemoval = nil
         savedID = nil
         issue = nil
         original = group

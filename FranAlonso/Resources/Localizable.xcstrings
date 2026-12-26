@@ -6570,20 +6570,200 @@
         }
       }
     },
-    "categories.occupied": {
-      "comment": "Category editor and deletion review.",
+    "categories.needsServiceDestination": {
+      "comment": "Review or report a category transfer in the catalogue.",
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No puedes eliminar esta categoría mientras tenga servicios."
+            "value": "Para eliminar esta categoría, pulsa Cancelar y crea otra categoría de servicios a la que trasladarlos."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can’t delete this category while it contains services."
+            "value": "To delete this category, tap Cancel and create another service category to move the services to."
+          }
+        }
+      }
+    },
+    "categories.chooseServiceDestination": {
+      "comment": "Review or report a category transfer in the catalogue.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige a qué categoría mover todos los servicios, incluidos los inactivos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a category for all the services, including inactive ones."
+          }
+        }
+      }
+    },
+    "categories.movingServices": {
+      "comment": "Review or report a category transfer in the catalogue.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicios que se moverán"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Services to move"
+          }
+        }
+      }
+    },
+    "categories.confirmMoveServices": {
+      "comment": "Review or report a category transfer in the catalogue.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover servicios y eliminar categoría"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move services and delete category"
+          }
+        }
+      }
+    },
+    "categories.inactiveIncluded": {
+      "comment": "Review or report a category transfer in the catalogue.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactivos incluidos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactive items included"
+          }
+        }
+      }
+    },
+    "categories.movedServices": {
+      "comment": "Review or report a category transfer in the catalogue.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicios trasladados"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Services moved"
+          }
+        }
+      }
+    },
+    "categories.movedProducts": {
+      "comment": "Review or report a category transfer in the catalogue.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Productos trasladados"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Products moved"
+          }
+        }
+      }
+    },
+    "categories.destinationHint": {
+      "comment": "Review or report a category transfer in the catalogue.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona este destino para revisarlo antes de confirmar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select this destination to review it before confirming."
+          }
+        }
+      }
+    },
+    "categories.staleRemoval": {
+      "comment": "Review a category transfer when the catalogue has changed.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El catálogo ha cambiado. Este intento no ha guardado cambios. Recarga las categorías y vuelve a revisar la eliminación."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The catalogue has changed. This attempt saved no changes. Reload the categories and review the deletion again."
+          }
+        }
+      }
+    },
+    "categories.reload": {
+      "comment": "Review a category transfer when the catalogue has changed.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recargar categorías"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reload categories"
+          }
+        }
+      }
+    },
+    "categories.reviewedSource": {
+      "comment": "Review a category transfer when the catalogue has changed.",
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categoría de origen revisada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reviewed source category"
           }
         }
       }

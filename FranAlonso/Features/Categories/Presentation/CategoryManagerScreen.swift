@@ -4,7 +4,7 @@ import SwiftUI
 
 struct CategoryManagerScreen: View {
     private enum Focus: Hashable {
-        case create, name, search, error, saved, remove, review
+        case create, name, search, error, saved, remove, review, confirmation
         case group(UUID)
     }
 
@@ -23,11 +23,14 @@ struct CategoryManagerScreen: View {
                 content
                     .onChange(of: viewModel.feedbackID) {
                         reader.scrollTo(Focus.error, anchor: .top)
+                        if focus == .error, let issue = viewModel.issue {
+                            announce(viewModel.requiresReload ? .categoriesStaleRemoval : issue.message)
+                        }
                         focus = .error
-                        if let issue = viewModel.issue { announce(issue.message) }
                     }
                     .onChange(of: viewModel.removing) {
                         guard viewModel.editing else { return }
+                        input = nil
                         let target: Focus = viewModel.removing ? .review : .remove
                         reader.scrollTo(target, anchor: .top)
                         focus = target
@@ -35,13 +38,12 @@ struct CategoryManagerScreen: View {
                     .onChange(of: viewModel.destination) {
                         guard viewModel.removing else { return }
                         reader.scrollTo(Focus.review, anchor: .top)
-                        focus = .review
+                        focus = viewModel.destination == nil ? .review : .confirmation
                     }
                     .onChange(of: viewModel.removedName) {
                         guard viewModel.removedName != nil else { return }
                         reader.scrollTo(Focus.saved, anchor: .top)
                         focus = .saved
-                        announce(.categoriesRemoved)
                     }
                     .onChange(of: viewModel.savedID) {
                         guard viewModel.savedID != nil else { return }
@@ -70,14 +72,18 @@ struct CategoryManagerScreen: View {
     private var content: some View {
         List {
             if let issue = viewModel.issue {
-                Text(issue.message)
+                Text(viewModel.requiresReload ? .categoriesStaleRemoval : issue.message)
                     .font(.headline)
                     .fixedSize(horizontal: false, vertical: true)
                     .id(Focus.error)
                     .accessibilityFocused($focus, equals: .error)
             }
             if viewModel.removing, let original = viewModel.original {
-                review(original)
+                if viewModel.requiresReload {
+                    staleReview(original)
+                } else {
+                    review(original)
+                }
             } else if viewModel.editing {
                 editor
             } else if viewModel.loaded {
@@ -98,8 +104,8 @@ struct CategoryManagerScreen: View {
     private var directory: some View {
         if let group = viewModel.savedGroup {
             result(.categoriesSaved, name: group.name)
-        } else if let removed = viewModel.removedName {
-            result(.categoriesRemoved, name: removed)
+        } else if let removal = viewModel.completedRemoval {
+            result(.categoriesRemoved, name: removal.source.name, transfer: removal)
         }
         Section {
             Button {
@@ -195,10 +201,16 @@ struct CategoryManagerScreen: View {
         }
     }
 
-    private func result(_ title: LocalizedStringResource, name: String) -> some View {
-        VStack(alignment: .leading) {
+    private func result(_ title: LocalizedStringResource, name: String, transfer: CategoryRemoval? = nil) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
             Text(title).font(.headline)
             Text(verbatim: name)
+            if let transfer, let target = transfer.destination {
+                Text(viewModel.movedTitle).font(.headline)
+                Text(transfer.source.members.count, format: .number)
+                Text(.categoriesTarget).font(.headline)
+                Text(verbatim: target.name)
+            }
         }
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .combine)
@@ -213,10 +225,9 @@ struct CategoryManagerScreen: View {
             EmptyView()
         case .unsaved:
             Text(.categoriesUnsaved)
-        case .servicesInUse:
-            Text(.categoriesOccupied)
         case .needsDestination:
-            Text(.categoriesNeedsDestination)
+            Text(viewModel.needsDestinationMessage)
+                .fixedSize(horizontal: false, vertical: true)
         case .empty, .transfer:
             Button {
                 viewModel.beginRemoval()
@@ -234,6 +245,26 @@ struct CategoryManagerScreen: View {
         }
     }
 
+    private func staleReview(_ group: CatalogueCategory) -> some View {
+        Section {
+            Button {
+                discard()
+            } label: {
+                actionLabel(.categoriesReload)
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                Text(.categoriesReviewedSource).font(.headline)
+                Text(verbatim: group.name)
+                if let target = viewModel.destination {
+                    Text(.categoriesTarget).font(.headline)
+                    Text(verbatim: target.name)
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityElement(children: .combine)
+        }
+    }
+
     @ViewBuilder
     private func review(_ group: CatalogueCategory) -> some View {
         Section {
@@ -241,8 +272,13 @@ struct CategoryManagerScreen: View {
                 Text(.categoriesToRemove).font(.headline)
                 Text(verbatim: group.name)
                 if viewModel.removal == .transfer {
-                    Text(.categoriesMoving).font(.headline)
+                    Text(viewModel.movingTitle).font(.headline)
                     Text(group.members.count, format: .number)
+                    let inactive = viewModel.inactiveCount
+                    if inactive > 0 {
+                        Text(.categoriesInactiveIncluded).font(.headline)
+                        Text(inactive, format: .number)
+                    }
                 } else {
                     Text(.categoriesEmptyRemoval)
                 }
@@ -255,12 +291,13 @@ struct CategoryManagerScreen: View {
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
             .id(Focus.review)
-            .accessibilityFocused($focus, equals: .review)
+            .accessibilityFocused($focus, equals: viewModel.destination == nil ? .review : .confirmation)
         }
         if viewModel.removal == .transfer && viewModel.destination == nil {
             Section {
-                Text(.categoriesChooseDestination)
+                Text(viewModel.destinationPrompt)
                     .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 ForEach(viewModel.destinations) { group in
                     Button {
@@ -271,7 +308,9 @@ struct CategoryManagerScreen: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     }
+                    .accessibilityHint(.categoriesDestinationHint)
                 }
+                keepCategoryButton
             }
         } else {
             Section {
@@ -282,22 +321,26 @@ struct CategoryManagerScreen: View {
                         actionLabel(.categoriesChooseAgain)
                     }
                 }
-                Button {
-                    viewModel.cancelRemoval()
-                } label: {
-                    actionLabel(.categoriesKept)
-                }
+                keepCategoryButton
                 Button(role: .destructive) {
                     viewModel.confirmRemoval(in: context)
                 } label: {
                     Label {
-                        actionLabel(viewModel.destination == nil ? .categoriesConfirmEmpty : .categoriesConfirmMove)
+                        actionLabel(viewModel.confirmationTitle)
                     } icon: {
                         Image(systemName: "trash")
                             .accessibilityHidden(true)
                     }
                 }
             }
+        }
+    }
+
+    private var keepCategoryButton: some View {
+        Button {
+            viewModel.cancelRemoval()
+        } label: {
+            actionLabel(.categoriesKept)
         }
     }
 
@@ -357,7 +400,9 @@ struct CategoryManagerScreen: View {
     private var actions: some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
             Button {
-                if viewModel.removing {
+                if viewModel.requiresReload {
+                    discard()
+                } else if viewModel.removing {
                     viewModel.cancelRemoval()
                 } else if !viewModel.editing {
                     dismiss()
@@ -453,52 +498,92 @@ private extension CategoryManagerViewModel {
 
 #Preview("Review transfer", traits: .modifier(CounterPreviewModifier())) {
     @Previewable @Environment(\.modelContext) var context
-    CategoryManagerScreen(preview: .productsPreview(in: context, step: .confirm))
+    CategoryManagerScreen(preview: .transferPreview(in: context, scope: .products, step: .confirm))
 }
 
 #Preview("Choose destination", traits: .modifier(CounterPreviewModifier())) {
     @Previewable @Environment(\.modelContext) var context
-    CategoryManagerScreen(preview: .productsPreview(in: context, step: .choose))
+    CategoryManagerScreen(preview: .transferPreview(in: context, scope: .products, step: .choose))
 }
 
 #Preview("Rename", traits: .modifier(CounterPreviewModifier())) {
     @Previewable @Environment(\.modelContext) var context
-    CategoryManagerScreen(preview: .productsPreview(in: context, step: .edit))
+    CategoryManagerScreen(preview: .transferPreview(in: context, scope: .products, step: .edit))
+}
+
+#Preview("Services need a destination", traits: .modifier(CounterPreviewModifier())) {
+    @Previewable @Environment(\.modelContext) var context
+    CategoryManagerScreen(preview: .transferPreview(in: context, scope: .services, step: .missing))
+}
+
+#Preview("Choose service destination", traits: .modifier(CounterPreviewModifier())) {
+    @Previewable @Environment(\.modelContext) var context
+    CategoryManagerScreen(preview: .transferPreview(in: context, scope: .services, step: .choose))
+}
+
+#Preview("Confirm service transfer", traits: .modifier(CounterPreviewModifier())) {
+    @Previewable @Environment(\.modelContext) var context
+    CategoryManagerScreen(preview: .transferPreview(in: context, scope: .services, step: .confirm))
+}
+
+#Preview("Services moved", traits: .modifier(CounterPreviewModifier())) {
+    @Previewable @Environment(\.modelContext) var context
+    CategoryManagerScreen(preview: .transferPreview(in: context, scope: .services, step: .moved))
+}
+
+#Preview("Service destination changed", traits: .modifier(CounterPreviewModifier())) {
+    @Previewable @Environment(\.modelContext) var context
+    CategoryManagerScreen(preview: .transferPreview(in: context, scope: .services, step: .stale))
 }
 
 private extension CategoryManagerViewModel {
     enum PreviewStep {
-        case edit, choose, confirm
+        case edit, missing, choose, confirm, moved, stale
     }
 
-    static func productsPreview(in context: ModelContext, step: PreviewStep) -> CategoryManagerViewModel {
-        let products = ProductPreviewFixtures.standard.products
-        let items = products.map {
-            CategoryItem(id: $0.id.rawValue, name: $0.name, inactive: $0.status == .inactive)
+    static func transferPreview(
+        in context: ModelContext,
+        scope: CatalogueScope,
+        step: PreviewStep
+    ) -> CategoryManagerViewModel {
+        let items: [CategoryItem]
+        switch scope {
+        case .services:
+            items = ServicePreviewFixtures.standard.services.map {
+                CategoryItem(id: $0.id.rawValue, name: $0.name, inactive: $0.status == .inactive, service: $0)
+            }
+        case .products:
+            items = ProductPreviewFixtures.standard.products.map {
+                CategoryItem(id: $0.id.rawValue, name: $0.name, inactive: $0.status == .inactive)
+            }
         }
         let ids = ProductPreviewFixtures.list250.map { $0.id.rawValue }
         let store = CatalogueCategoryStore(
             read: { _, _ in
                 let source = try CatalogueCategory(
                     id: ids[0],
-                    scope: .products,
+                    scope: scope,
                     name: "Color y cuidado del cabello",
                     members: Set(items.map(\.id)),
                     operationID: ids[1]
                 )
                 let target = try CatalogueCategory(
                     id: ids[2],
-                    scope: .products,
+                    scope: scope,
                     name: "Hidratación y tratamientos para cabello teñido",
                     members: [],
                     operationID: ids[3]
                 )
-                return CategorySnapshot(groups: [source, target], items: items)
+                return CategorySnapshot(groups: step == .missing ? [source] : [source, target], items: items)
             },
             write: { _, _, _ in throw CategoryError.unavailable },
-            remove: { _, _, _ in throw CategoryError.unavailable }
+            remove: { request, snapshot, _ in
+                guard step != .stale else { throw CategoryError.stale }
+                let changes = try request.changes(in: snapshot)
+                return CategorySnapshot(groups: changes.filter { !$0.isTombstone }, items: items)
+            }
         )
-        let editor = CategoryManagerViewModel(scope: .products, store: store)
+        let editor = CategoryManagerViewModel(scope: scope, store: store)
         editor.load(in: context)
         editor.edit(ids[0])
         if step == .edit {
@@ -506,8 +591,11 @@ private extension CategoryManagerViewModel {
         } else {
             editor.beginRemoval()
         }
-        if step == .confirm {
+        if step == .confirm || step == .moved || step == .stale {
             editor.chooseDestination(ids[2])
+        }
+        if step == .moved || step == .stale {
+            editor.confirmRemoval(in: context)
         }
         return editor
     }
